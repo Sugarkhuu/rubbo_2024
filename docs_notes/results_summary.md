@@ -524,3 +524,14 @@ come from an earlier table vintage whose raw file is not archived. The archived 
 Re-solving the baseline regimes with the 2008 primitives (`code/chile2008_point.m`, `results/chile2008_regimes.csv`):
 Float 28.55, Managed 10.98, Peg 104.39 (x1e-4) vs 25.47 / 10.17 / 102.05 as used -> same ranking, ratios 2.6/9.5 vs
 2.5/10.0, levels within 12%. Documented in dissertation Appendix C.
+
+## Welfare by shock x component (2026-10-19)
+`code/shock_welfare_decomp.m` (driver `code/drive_shock_welfare.sh`) -> `results/shock_welfare_decomp.csv`;
+figure `figs/shock_welfare_decomp.pdf` (`figs/make_shock_welfare_fig.py`). All 7 shocks isolated (others' variances
+zeroed), each split into output gap / within-sector / cross-sector, on the main 3-sector Chile model, baseline rule.
+Exactly additive (error < 1e-8). Totals (x1e-4): Float 26.23 (gap 1.41, within 24.07, cross .76), Managed 10.97
+(1.61 / 8.56 / .80), Peg 107.39 (79.53 / 22.51 / 5.34). Shares of total: Peg RP 75.0%, import price 9.7%, TFP-S 9.6%,
+ToT 2.1%; Float TFP 90.9% (S 75.2, M 14.8), RP 8.3% (94% of Float's output-gap term); Managed TFP-S 60.7, TFP-M 18.1,
+pF 9.8, RP 7.7. Cross-sector adds 3.0 / 7.9 / 5.2% (replaces earlier 3.3 / 8.4 / 4.5, which mixed model variants and
+did not rescale the consumption weights; Phi_C now uses weights omega*beta_k and 1-omega). CORRECTION: Float's RP share is 8.3%,
+not the ~11% previously quoted. Paper: Sec 6.2, Tables 3-4, Fig 1; deck slide "What Drives Each Regime's Loss?".

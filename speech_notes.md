@@ -256,7 +256,7 @@ have had to make up, into something I can actually compute: a weighted
 variance of the markup gap across the three sectors. I added that markup
 gap as a reporting variable to the model — doesn't change anything else,
 it's a pure definition — reran the three regimes, and did the sum.
-Answer: it adds three to eight percent on top of what I already had.
+Answer: it adds three to eight percent on top of what I already had (3.0 for Float, 7.9 for Managed, 5.2 for Peg).
 Real, not zero, but small — and the ranking doesn't move at all. So the
 honest update is: I was missing a term, now I'm not, and it doesn't
 change the story, it just makes the accounting complete. I want to flag
@@ -267,30 +267,44 @@ exact derivation."
 
 ---
 
-## What Drives Each Regime's Loss? Shock Decomposition (1:30)
-"What's actually driving these numbers, shock by shock. [point] For Peg,
-one shock explains three-quarters of the loss: an exogenous shock to the
-country risk premium — the genuinely stochastic piece from the Foreign
-Sector slide, not the small debt-elastic $\psi$ stabilizer, which barely
-moves anything on its own. And to be clear, this isn't because I gave that
-shock a bigger kick — all seven shocks in the model share the same size,
-one percent. It's structural: a peg removes the exchange-rate buffer that
-would otherwise absorb a risk-premium shock, so the whole thing goes
-straight into the interest rate and the output gap instead. For Float and
-Managed it's completely different — TFP shocks dominate instead, and the
-risk-premium shock barely registers, because the exchange rate, or partial
-smoothing under Managed, absorbs it before it reaches output. Import price,
-foreign demand, export price — all second-order, in every regime. This is
-not a terms-of-trade story — if someone asks about Galí-Monacelli here,
-the answer is: their model has complete markets and no risk-premium channel
-at all, so this mechanism couldn't exist in their setup to begin with."
+## What Drives Each Regime's Loss? (1:30)
+"What's actually driving these numbers, shock by shock — and which part of
+the welfare formula each shock hits. [point at the three panels] All seven
+shocks are kept separate, including the three sectoral productivity shocks,
+and each bar is split into the three terms of the welfare formula: output
+gap in red, within-sector price dispersion in blue, the cross-sector term in
+green. I get each bar by switching off the other six shocks and re-solving,
+so the pieces add up exactly. For Peg, one shock explains three-quarters of
+the loss — 75 percent: the exogenous country-risk-premium shock from the
+Foreign Sector slide, not the small debt-elastic stabilizer. And it hits the
+output gap: 81 percent of Peg's output-gap term. The import-price shock and
+Services productivity add about ten percent each; the export price — the
+terms-of-trade channel — is two percent. This isn't because I gave the
+risk premium a bigger kick: all seven shocks have the same size, one percent.
+It's structural: a peg removes the exchange-rate buffer, so the shock goes
+straight into the interest rate and the output gap. For Float it's
+completely different: sectoral productivity is 91 percent of the loss —
+Services alone is 75 — and it is almost all blue, price dispersion. The
+risk premium is only eight percent of Float's loss, but it is 94 percent of
+Float's small output-gap term. Managed sits in between: Services
+productivity 61 percent, Manufacturing 18, the import price ten, the risk
+premium eight. And the cross-sector term, in green, is small everywhere and
+follows the same shocks as the within-sector term. This is not a
+terms-of-trade story — if someone asks about Galí-Monacelli here, the
+answer is: their model has complete markets and no risk-premium channel at
+all, so this mechanism couldn't exist in their setup to begin with."
+
+Q&A: "Why does the risk premium matter so little for Float's total but so
+much for its output gap?" Because Float's loss is dominated by sticky-price
+dispersion from TFP, which dwarfs everything; the output gap itself is tiny
+under Float, and the risk premium is nearly all of it.
 
 ---
 
 ## How Much Does Peg's Loss Depend on the Risk-Premium Shock? (1:15)
 "I want to show you something uncomfortable, because it should be said
 plainly rather than buried. The last slide showed risk-premium driving
-seventy-six percent of Peg's loss. That shock is calibrated at one
+seventy-five percent of Peg's loss. That shock is calibrated at one
 percent standard deviation — same as every other shock in the model. So
 the natural question is: how much is that one number doing? [point] If I
 switch the risk-premium shock off entirely, Peg is not the worst regime

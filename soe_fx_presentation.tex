@@ -597,9 +597,9 @@ Korea / Czechia & \textbf{entire calibration} (all $\Omega^H,\Omega^F,\bm\beta^H
 & \textbf{Float} & \textbf{Managed} & \textbf{Peg} \\
 \midrule
 Within-sector $+$ output gap (headline) & $25.47$ & $10.17$ & $102.05$ \\
-Cross-sector $\Phi_C+\sum_s\lambda_s\Phi_s$ (new) & $0.83$ & $0.86$ & $4.57$ \\
-\textbf{New total} & $\mathbf{26.31}$ & $\mathbf{11.03}$ & $\mathbf{106.62}$ \\
-\% added & $3.3\%$ & $8.4\%$ & $4.5\%$ \\
+Cross-sector $\Phi_C+\sum_s\lambda_s\Phi_s$ (new) & $0.76$ & $0.80$ & $5.34$ \\
+\textbf{New total} & $\mathbf{26.23}$ & $\mathbf{10.97}$ & $\mathbf{107.39}$ \\
+\% added & $3.0\%$ & $7.9\%$ & $5.2\%$ \\
 \bottomrule
 \end{tabular}}
 \end{center}
@@ -610,24 +610,24 @@ Cross-sector $\Phi_C+\sum_s\lambda_s\Phi_s$ (new) & $0.83$ & $0.86$ & $4.57$ \\
 \end{frame}
 
 %==============================================================
-\begin{frame}{What Drives Each Regime's Loss? Shock Decomposition}
+\begin{frame}{What Drives Each Regime's Loss?}
 %==============================================================
 
 \vspace{-4pt}
 \begin{center}
-\includegraphics[width=0.62\textwidth]{figs/shock_decomposition.pdf}
+\includegraphics[width=0.95\textwidth]{figs/shock_welfare_decomp.pdf}
 \end{center}
 
-\vspace{4pt}
-{\footnotesize
-\begin{itemize}\setlength{\itemsep}{4pt}
-\item \textbf{Peg:} risk-premium/UIP $\to$ 76\% of loss, mostly output gap
-\item \textbf{Float \& Managed:} TFP shocks dominate instead --- risk-premium barely registers since the exchange rate (Float) or partial smoothing (Managed) absorbs it before it reaches output
-\item Import price, foreign demand, and export price are second-order for every regime
+\vspace{-2pt}
+{\scriptsize
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\topsep}{0pt}
+\item \textbf{Peg:} risk premium $=75\%$ of the loss ($80.5$ of $107.4$; $81\%$ of the output-gap term); import price $9.7\%$, Services TFP $9.6\%$, export price only $2.1\%$
+\item \textbf{Float:} sectoral TFP $=91\%$ (Services $75\%$), almost all within-sector; risk premium $8\%$ of the total but $94\%$ of Float's small output-gap term
+\item \textbf{Managed:} Services TFP $61\%$, Manufacturing TFP $18\%$, import price $10\%$, risk premium $8\%$
+\item Within-sector is $92\%$ / $78\%$ of Float / Managed; output gap is $74\%$ of Peg
 \end{itemize}}
 
-\vspace{2pt}
-{\scriptsize \textbf{How to read this:} allocates \emph{total welfare loss} (previous slide) across shocks using Dynare's own variance decomposition, exactly --- $\%$-of-variance-by-shock $\times$ that variable's total variance, summed with the same $\kappa_i$/$(\gamma{+}\varphi)$ weights as the welfare formula, so shock contributions add up exactly to the total (\texttt{code/analysis.py::compute\_welfare\_by\_shock}). Not a hand-attribution --- if a bar reads $76\%$, that's the model's own linear variance decomposition, unweighted-average-of-eyeballed-IRFs.}
+{\tiny \textbf{Reading:} seven shocks separate (TFP-R/M/S = Resource/Manufacturing/Services); each isolated by zeroing the other six, so terms add exactly (\texttt{code/shock\_welfare\_decomp.m}). Components = the welfare formula's output-gap, within-sector and cross-sector terms. Exact numbers: dissertation Tables 3--4.}
 
 \end{frame}
 
@@ -635,7 +635,7 @@ Cross-sector $\Phi_C+\sum_s\lambda_s\Phi_s$ (new) & $0.83$ & $0.86$ & $4.57$ \\
 \begin{frame}{How Much Does Peg's Loss Depend on the Risk-Premium Shock?}
 %==============================================================
 
-{\footnotesize Adam: "effects of the volatility of the exchange-rate processes." Risk-premium/UIP drives 76\% of Peg's loss (previous slide) --- calibrated at the \textbf{same} $1\%$ s.d.\ as every other shock, no independent target. \textbf{Important, uncomfortable finding, stated plainly:}}
+{\footnotesize Adam: "effects of the volatility of the exchange-rate processes." Risk-premium/UIP drives 75\% of Peg's loss (previous slide) --- calibrated at the \textbf{same} $1\%$ s.d.\ as every other shock, no independent target. \textbf{Important, uncomfortable finding, stated plainly:}}
 
 \vspace{4pt}
 \begin{center}

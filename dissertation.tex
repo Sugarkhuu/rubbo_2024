@@ -665,7 +665,7 @@ elasticity of substitution between any pair of their arguments is exactly one, a
 terms $\Phi_C,\Phi_s$ collapse to a weighted variance of the markup-gap vector, with only the outer
 consumption nest (home versus foreign consumption, $\eta=1.5$) contributing a genuine
 non-unitary elasticity. Numerically (Appendix \ref{app:proofs}, Remark \ref{rem:cross_sector_numeric}),
-this cross-sector term adds a modest 3.3--8.4\% on top of the output-gap-plus-within-sector total,
+this cross-sector term adds a modest 3.0--7.9\% on top of the output-gap-plus-within-sector total,
 depending on the regime, without affecting the regime ranking; the headline welfare numbers reported
 in Section \ref{sec:results} use the output-gap-plus-within-sector total (equation
 \eqref{eq:welfare_main}'s first two terms) as the primary object of comparison, consistent with how
@@ -795,34 +795,100 @@ mechanism generating this ranking is not the one that literature emphasizes.
 
 Including the cross-sector welfare term of equation \eqref{eq:welfare_main} (Section \ref{sec:theory},
 Remark on Cobb--Douglas cross-sector aggregators) raises every regime's loss modestly ---
-3.3\% for Float, 8.4\% for Managed, and 4.5\% for Peg --- to totals of 26.31, 11.03, and 106.62
-($\times10^{-4}$) respectively, without affecting the ranking; unless stated otherwise, all
+3.0\% for Float, 7.9\% for Managed, and 5.2\% for Peg --- to totals of 26.23, 10.97, and 107.39
+($\times10^{-4}$) respectively, without affecting the ranking (Section \ref{sec:shock_decomp} splits
+all three components by shock); unless stated otherwise, all
 subsequent tables in this paper use the output-gap-plus-within-sector total for direct comparability
 with the extensive robustness campaign of Section \ref{sec:robustness}, none of which recomputes the
 cross-sector term at every grid point.
 
-\subsection{Shock Decomposition: The Risk-Premium Channel}
+\subsection{Shock Decomposition: Which Shock, Which Component}
 \label{sec:shock_decomp}
 
-Table \ref{tab:shock_decomp} decomposes each regime's total welfare loss by the shock responsible for
-it, using Dynare's own forecast-error variance decomposition. The result is stark: the risk-premium
-shock $\varepsilon^{RP}_t$ --- a purely financial, non-import shock entering only through the UIP
-condition \eqref{eq:uip_main} --- accounts for 75\% of Peg's total welfare loss at the model's
-baseline calibration, far exceeding the terms-of-trade (export-price) channel that is the star of the
-classical open-economy literature (a mere 2.16 out of 102.05, or roughly 2\%, of Peg's total loss).
+Tables \ref{tab:shock_decomp} and \ref{tab:shock_shares} and Figure \ref{fig:shock_welfare} decompose each
+regime's welfare loss along two dimensions at once: by the shock responsible, with all seven shocks
+(including the three sectoral TFP shocks) kept separate, and by the three components of equation
+\eqref{eq:welfare_main} --- the output-gap term, the within-sector (price-dispersion) term, and the cross-sector
+term. The shocks are independent and the solution is first order, so each component is a quadratic form in the
+covariance matrix of the model's variables and is exactly additive across shocks. I therefore isolate each
+shock by setting the innovation variances of the other six to zero and re-solving; the seven contributions sum to
+the all-shocks total to within $10^{-8}$ for every component and regime. All three components are computed on the
+same model and the same solution, with the cross-sector term built from the covariance matrix of the sectoral
+markup gaps as in Appendix \ref{app:proofs}, Remark \ref{rem:cross_sector_numeric}.
 
 \begin{table}[H]
 \centering
-\caption{Share of each regime's welfare loss attributable to the risk-premium shock ($\%$)}
+\caption{Welfare loss ($\times10^{-4}$) by shock and by component: output gap (G), within-sector (W), cross-sector (X); baseline rule, all shocks 1\%}
 \label{tab:shock_decomp}
-\begin{tabular}{lccc}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lcccccccccccc}
 \toprule
- & Float & Managed & Peg \\
+ & \multicolumn{4}{c}{Float} & \multicolumn{4}{c}{Managed} & \multicolumn{4}{c}{Peg} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
+Shock & G & W & X & Total & G & W & X & Total & G & W & X & Total \\
 \midrule
-Risk-premium shock's \% of total loss & $\approx$11 & $\approx$8 & \textbf{75} \\
+TFP, Resource & 0.00 & 0.22 & 0.00 & 0.22 & 0.01 & 0.07 & 0.00 & 0.09 & 0.04 & 0.05 & 0.00 & 0.09 \\
+TFP, Manufacturing & 0.01 & 3.71 & 0.18 & 3.89 & 0.13 & 1.69 & 0.17 & 1.99 & 0.50 & 1.45 & 0.17 & 2.12 \\
+TFP, Services & 0.01 & 19.19 & 0.52 & 19.72 & 0.42 & 5.70 & 0.55 & 6.66 & 4.19 & 5.08 & 1.00 & 10.27 \\
+Import price & 0.04 & 0.03 & 0.00 & 0.07 & 0.51 & 0.54 & 0.03 & 1.08 & 7.02 & 3.07 & 0.37 & 10.46 \\
+Foreign demand & 0.01 & 0.04 & 0.00 & 0.05 & 0.12 & 0.02 & 0.00 & 0.14 & 1.33 & 0.33 & 0.05 & 1.71 \\
+Export price (ToT) & 0.01 & 0.09 & 0.00 & 0.11 & 0.15 & 0.03 & 0.00 & 0.18 & 1.66 & 0.50 & 0.06 & 2.21 \\
+Risk premium (UIP) & 1.32 & 0.79 & 0.06 & 2.17 & 0.28 & 0.51 & 0.06 & 0.85 & 64.78 & 12.05 & 3.69 & 80.52 \\
+\midrule
+\textbf{All shocks} & \textbf{1.41} & \textbf{24.07} & \textbf{0.76} & \textbf{26.23} & \textbf{1.61} & \textbf{8.56} & \textbf{0.80} & \textbf{10.97} & \textbf{79.53} & \textbf{22.51} & \textbf{5.34} & \textbf{107.39} \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{table}[H]
+\centering
+\caption{Share of each regime's total welfare loss by shock ($\%$)}
+\label{tab:shock_shares}
+\small
+\begin{tabular}{lccc}
+\toprule
+Shock & Float & Managed & Peg \\
+\midrule
+TFP, Resource & 0.9 & 0.8 & 0.1 \\
+TFP, Manufacturing & 14.8 & 18.1 & 2.0 \\
+TFP, Services & 75.2 & 60.7 & 9.6 \\
+Import price & 0.3 & 9.8 & 9.7 \\
+Foreign demand & 0.2 & 1.2 & 1.6 \\
+Export price (ToT) & 0.4 & 1.6 & 2.1 \\
+Risk premium (UIP) & 8.3 & 7.7 & 75.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figs/shock_welfare_decomp.pdf}
+\caption{Welfare loss by shock and component ($\times10^{-4}$): output gap, within-sector, cross-sector. TFP-R/M/S: Resource, Manufacturing, Services productivity; Imp.\ price: import-price shock; For.\ dem.: foreign demand; Exp.\ price: export price (terms of trade); Risk prem.: risk premium.}
+\label{fig:shock_welfare}
+\end{figure}
+
+\emph{By shock.} Under Peg, the risk-premium shock accounts for 75.0\% of the total loss (80.5 of 107.4), far
+more than the terms-of-trade (export-price) channel emphasized by the classical open-economy literature (2.1\%).
+Two other shocks matter under Peg: the import-price shock (9.7\%) and Services TFP (9.6\%). Under Float,
+the picture is different: sectoral TFP accounts for 90.9\% of the loss (Services 75.2\%, Manufacturing 14.8\%,
+Resource 0.9\%), and the risk premium only 8.3\%. Managed is in between, with Services TFP at 60.7\%,
+Manufacturing TFP at 18.1\%, the import-price shock at 9.8\% and the risk premium at 7.7\%. The foreign-demand and export-price
+shocks are second order in every regime (1--2\% under Managed and Peg, below half a percent under Float).
+
+\emph{By component.} Float's and Managed's losses are almost entirely price dispersion: the within-sector term is
+92\% of Float's total and 78\% of Managed's, and it comes almost entirely from Services (and
+Manufacturing) TFP. Peg's loss is, by contrast, an output-gap loss: the output-gap term is 74\% of its total, and
+the risk-premium shock alone contributes 64.8 of the 79.5 (81\%). The risk-premium shock is also the only
+shock that matters for Float's \emph{output-gap} term: it contributes 1.32 of Float's 1.41 (94\%), even though it
+is only 8\% of Float's total loss. Managed spreads its (small) output-gap loss across Services TFP, the import-price
+shock, the foreign-demand and export-price shocks.
+
+\emph{The cross-sector term.} It is 0.76, 0.80 and 5.34 (Float, Managed, Peg), i.e.\ 3.0\%, 7.9\% and 5.2\% on top of
+the output-gap-plus-within-sector total (2.9\%, 7.3\% and 5.0\% of the new totals of 26.23, 10.97 and 107.39).
+It follows the same pattern as the within-sector term: it is concentrated in the shocks that move relative prices
+across sectors (Services and Manufacturing TFP under Float and Managed; the risk premium and the import-price
+shock under Peg, which together are 76\% of Peg's cross-sector term), and it does not change the ranking.
 
 This finding is quantitatively central to the paper, and uncomfortable in one specific sense that I
 confront directly: Section \ref{sec:robustness}'s risk-premium volatility sweep shows that with the
@@ -2065,8 +2131,12 @@ $\Phi_C(\bm\mu,\bm\mu)$ to a weighted variance of the markup-gap vector, with th
 markup identically zero under the law of one price. Only the outer CES consumption nest ($\eta=1.5$)
 contributes a genuinely non-unitary elasticity, entering as a practical stand-in for the true nested
 cross-elasticity between domestic and imported goods. Numerically, in the Chile calibration, this
-cross-sector term adds 3.3\% (Float), 8.4\% (Managed), and 4.5\% (Peg) on top of the output-gap-plus-
-within-sector total, without affecting the regime ranking.
+cross-sector term adds 3.0\% (Float), 7.9\% (Managed), and 5.2\% (Peg) on top of the output-gap-plus-
+within-sector total, without affecting the regime ranking. These figures are computed on the same
+model and the same solution as the other two terms (\texttt{code/shock\_welfare\_decomp.m}), with household
+consumption weights $\omega\beta^H_k$ for the domestic goods and $1-\omega$ for the import composite
+(summing to one); they replace an earlier calculation that took the markup-gap covariances from a different
+model variant and did not rescale the consumption weights.
 \end{remark}
 
 \subsection{Which Sectors Prefer Which Regime: Supporting Derivation}
