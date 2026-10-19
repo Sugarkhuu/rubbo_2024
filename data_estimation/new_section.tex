@@ -1,0 +1,170 @@
+%======================================================================
+\section{Empirical Discipline and Validation}
+\label{sec:empirical}
+%======================================================================
+
+The robustness campaign of Section \ref{sec:robustness} treats the shock process as a free parameter
+and shows that the regime ranking survives wide variation in it. That leaves two questions that
+the data can speak to. First, what are plausible sizes for the shocks, and does the ranking,
+and in particular the peg's disadvantage, survive at those sizes? Second, does the calibrated model
+reproduce the broad volatilities and the exchange-rate pass-through of an actual small open economy?
+This section answers both for Chile, using freely available data (FRED and the Groningen Growth and
+Development Centre 10-Sector Database). It is a moment-based discipline of the calibration, not a
+structural estimation of the model; the limits of that distinction are discussed in Section
+\ref{sec:discussion}.
+
+\subsection{The risk-premium process}
+
+The risk-premium shock $\varepsilon^{RP}_t$ is the shock on which the peg's loss depends most
+(Section \ref{sec:shock_decomp}), and the baseline gives it the same 1\% standard deviation as every
+other shock for want of a target. Three data-based measures bracket it. All are quarterly and start in
+2004Q3, the first quarter for which the relevant Chilean series are available on FRED.
+
+\begin{table}[H]
+\centering
+\caption{Data-based measures of the risk-premium (UIP wedge) process, Chile, quarterly}
+\label{tab:rp_estimates}
+\begin{tabular}{lcc}
+\toprule
+Measure & Persistence $\rho$ & Innovation s.d.\ (\%) \\
+\midrule
+10-year Chile--US government yield spread (87 quarters) & 0.90 & 0.10 \\
+Ex-post UIP wedge: 3-month interbank rate differential less realized depreciation & 0.23 & 4.8 \\
+Model-matched: $\sigma_{RP}$ for which the float model's s.d.\ of quarterly depreciation equals the observed 5.1\% & 0.90 (imposed) & 1.1--1.4 \\
+\midrule
+Paper baseline & 0.80 & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The sovereign spread is persistent (an AR(1) coefficient of 0.90, similar before and after 2019) but
+small: its innovations have a standard deviation of about 0.1\% per quarter, a tenth of the baseline.
+It is a lower bound, because it measures the sovereign credit premium and not the full wedge between
+domestic and foreign returns. The ex-post wedge is the opposite: its standard deviation, 4.8\%, is
+essentially the volatility of the exchange rate itself (4.9\%), because the realized depreciation is
+almost purely a forecast error. It is an upper bound and, being mostly an expectational error, is
+uninformative about persistence. The third row is the discipline I use. Holding the other shocks
+at a given size and the risk-premium persistence at 0.90 (the estimate from the spread), I choose the
+risk-premium standard deviation so that the float model reproduces the observed volatility of the
+quarterly depreciation, 5.1\%. This gives 1.1--1.4\%, depending on how large the other shocks are.
+The baseline's 1\% is therefore close to the volatility-matching value, not an outlier, although the
+baseline persistence (0.8) is somewhat lower than the 0.9 that the spread suggests.
+
+\subsection{Sectoral and commodity shocks}
+
+The same logic applies to the other shocks, which the baseline also sets to 1\%. I use three
+sources. For sectoral productivity, the GGDC database gives value added at constant prices and
+employment for ten sectors of the Chilean economy. The standard deviation of the annual growth of
+labor productivity over 1990--2011 is 15.3\% for the Resource group (agriculture and mining), 7.3\%
+for Manufacturing (including utilities and construction) and 6.1\% for Services. Mapping this to the
+model's quarterly AR(1) productivity process with persistence 0.9 (the annual change of such a
+process has variance $2(1+\rho^2)\sigma^2$) implies quarterly innovation standard deviations of
+8.0\%, 3.8\% and 3.2\%. These are large, because labor productivity is a poor proxy for TFP: it
+contains capital deepening, labor hoarding, ore-grade variation in mining and measurement error, and
+the data are available only for ten sectors and only to 2011. I therefore treat these numbers as an
+upper case and also report a case with productivity volatility cut by half. For the
+import-price shock, the quarterly innovation of the US import price index is 2.8--3.0\%
+(persistence 0.77--0.90). For the export-price shock, the quarterly innovation of the log copper
+price is 12\% (persistence 0.75--0.84); since copper is roughly half of Chilean goods exports, I scale
+it by one half, to 6\%, an approximation. The foreign-demand shock is left at 1\%.
+
+\subsection{The regime ranking at data-disciplined shock sizes}
+
+Table \ref{tab:rp_regimes} re-solves the three regimes under the baseline rule for three real-shock
+sets: the paper's baseline (all 1\%), a ``half'' case (productivity volatility cut to half of the
+labor-productivity-implied value, with the import and export price shocks as above) and a ``full''
+case (productivity volatility at the labor-productivity-implied value). For each, the risk premium is
+set either to the volatility-matching value or to the sovereign-spread estimate. Figure
+\ref{fig:rp_regimes} shows the full grid over the risk-premium size (72 solves, 24 shock scenarios).
+
+\begin{table}[H]
+\centering
+\caption{Welfare loss ($\times10^{-4}$) by regime at data-disciplined shock sizes; risk-premium persistence 0.90}
+\label{tab:rp_regimes}
+\begin{tabular}{llcccccc}
+\toprule
+Real shocks & Risk premium & Float & Managed & Peg & Peg/Float & Peg/Managed & RP share of Peg \\
+\midrule
+Baseline  & matched (1.42\%)  &  33.1 &  18.0 & 446.3 & 13.5 & 24.8 & 94\% \\
+Baseline  & spread (0.10\%)   &  23.4 &   9.4 &  27.3 &  1.2 &  2.9 &  8\% \\
+Half      & matched (1.23\%)  &  78.0 &  46.0 & 521.8 &  6.7 & 11.3 & 61\% \\
+Half      & spread (0.10\%)   &  70.6 &  39.5 & 204.3 &  2.9 &  5.2 &  1\% \\
+Full      & matched (1.11\%)  & 275.0 & 115.6 & 561.0 &  2.0 &  4.9 & 47\% \\
+Full      & spread (0.10\%)   & 268.9 & 110.3 & 301.0 &  1.1 &  2.7 &  1\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figs/rp_est_regimes.pdf}
+\caption{Welfare loss by regime against the risk-premium shock size (multiple of 1\%), for the
+baseline and the two data-disciplined real-shock sets. Dotted line: the sovereign-spread estimate;
+shaded band: the volatility-matching range.}
+\label{fig:rp_regimes}
+\end{figure}
+
+Four conclusions follow. First, the ordering Managed $<$ Float $<$ Peg holds in every one of the 24
+scenarios, so the ranking itself is not sensitive to the calibration of the shock process. Second, the
+\emph{level} of the Float and Managed losses is: moving from the paper's baseline to the
+data-disciplined shocks raises them by a factor of two to eight, because productivity and
+commodity-price shocks in the data are several times larger than 1\%. Third, the peg's relative
+disadvantage falls as the real shocks rise (Peg/Float of 13.5 at the baseline and 6.7 and 2.0 with the
+larger real shocks), because the real shocks hurt every regime while the risk-premium shock hurts
+mainly the peg. Fourth, the financial shock is the main driver of the peg's loss only if the risk
+premium is as volatile as the exchange rate implies (47--94\% of Peg's loss); if it is as small as
+the sovereign spread, the peg is only 10--190\% worse than a float. The qualitative statement that the
+peg is the worst regime is therefore robust, but ``ten times worse'' is an outcome of the baseline
+shock sizes and should be read as a range, from about 2 to about 14 times a float at the
+volatility-matching risk premium.
+
+\subsection{Validation against Chilean moments}
+
+A weaker but more direct check is whether the model reproduces unconditional moments that were not
+used to calibrate it. Table \ref{tab:validation} compares the Chilean data (2004Q3--2023Q4, 76
+quarters; the OECD CPI series on FRED ends in 2023Q4) with the Float and Managed regimes under the
+``half'' shock set and the volatility-matching risk premium. The pass-through entry $PT(h)$ is the
+slope of cumulative CPI inflation over quarters $t,\dots,t+h$ on the quarter-$t$ depreciation, that
+is, the unconditional local-projection coefficient. It is computed in the data by OLS with
+Newey--West standard errors and in the model from the exact population autocovariances, so that it
+mixes all shocks as the data do.
+
+\begin{table}[H]
+\centering
+\caption{Data and model moments, Chile (quarterly)}
+\label{tab:validation}
+\begin{tabular}{lcccl}
+\toprule
+ & Data (s.e.) & Float & Managed & Note \\
+\midrule
+S.d.\ of CPI inflation & 0.96\% & 0.94\% & 0.61\% & not targeted \\
+S.d.\ of depreciation & 5.1\% & 5.1\% & 4.2\% & matched by construction (Float) \\
+S.d.\ of the policy rate & 0.65\% & 1.34\% & 1.24\% & model about 2$\times$ too volatile \\
+Corr(inflation, depreciation) & 0.35 & 0.63 & 0.46 & \\
+$PT(0)$ & 0.065 (0.021) & 0.116 & 0.066 & \\
+$PT(4)$ & 0.032 (0.116) & 0.167 & 0.009 & Float about 1.2 s.e.\ above \\
+$PT(8)$ & 0.004 (0.094) & 0.193 & $-0.015$ & Float about 2 s.e.\ above \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The model passes some checks and fails others. It reproduces the volatility of inflation (0.94\%
+against 0.96\%, a moment that was not targeted), which supports the data-disciplined real shocks over
+the 1\% baseline: with the baseline shocks the model's inflation volatility under Float is 0.8\%. But
+it overstates the co-movement of the exchange rate and prices. The correlation is 0.63 under Float
+against 0.35 in the data, the impact pass-through of 0.116 is almost twice the estimate of 0.065, and
+the Float pass-through does not decay as it does in the data. The policy rate is twice as volatile as
+observed. The Managed regime matches the impact pass-through almost exactly but then understates the
+volatilities of inflation and depreciation. Neither regime is meant to be Chile's: the Chilean central
+bank runs an inflation-targeting float, which is closer to a Float with an aggressive inflation
+response than to either of the baseline rules.
+
+The reading I draw is limited. The model's mechanism, in which an exchange-rate move transmits to
+prices through imported inputs and the network, is not contradicted by the data on size, but the data
+show more disconnect between the exchange rate and prices than the model has. That is what the
+dominant-currency literature (Gopinath and Itskhoki, 2022) would predict for a country that invoices
+mostly in dollars. A lower pass-through would shrink $\bm\Gamma$ and with it the cost-push channel
+through which the exchange rate breaks the divine coincidence. It would reduce the value of an
+explicit exchange-rate term in the rule and would make the peg's cost depend even more on the
+financial shock. I flag this as a limitation in Section \ref{sec:discussion} and do not correct it here.
+

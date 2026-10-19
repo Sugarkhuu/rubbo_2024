@@ -491,3 +491,28 @@ All in `code/`, outputs in `results/`+`figs/`: `network_exposure_decomposition.p
 `drive_risk_premium_chile_sweep.sh` (rewritten), `analysis_risk_premium_chile.py`,
 `run_markupgap_chile.m`, `cross_sector_welfare.py`, `analysis_netdens_chile_v2.py`,
 `analysis_phi_s_netdens.py`.
+
+## Empirical discipline of the shock process + validation (2026-10-19)
+Dissertation §8 ("Empirical Discipline and Validation"). Data in `data_estimation/` (FRED csvs, GGDC
+10-sector xlsx; scripts `est_rp.py`, `est_sectoral_vol.py`, `est_shocks.py`, `validate.py`); model
+runs `code/rp_est_point.m`, `shock_scen_point.m`, `validation_moments.m`, `validation_joint.m` (drivers
+`code/drive_*.sh`); outputs `results/rp_est_grid.csv`, `shock_scen_grid.csv`, `validation_*.csv`,
+`validation_data_moments.csv`, `sectoral_vol_chile.csv`, `shock_estimates_chile.csv`; figure
+`figs/rp_est_regimes.pdf` (`figs/make_rp_est_fig.py`).
+- Risk-premium process (quarterly, Chile 2004Q3+): 10y CL-US spread AR(1) rho=0.90, innovation 0.10%
+  (lower bound); ex-post UIP wedge innovation 4.8%, rho 0.23 (upper bound, mostly forecast error);
+  float-model-matched to observed sd(dS)=5.1% gives sigma_RP = 1.1-1.4% at rho 0.9. Baseline (1%, 0.8) is close.
+- Real shocks (multipliers on 1%): GGDC labour-productivity growth implies TFP [8.0, 3.8, 3.2]% per
+  quarter (upper case; "half" = [4, 1.9, 1.6] used too), US import price 3%, copper 12% x 0.5 = 6%.
+- Ranking Managed < Float < Peg holds in ALL 24 (shock set x RP size) scenarios (72 solves). Peg/Float
+  = 13.5 / 6.7 / 2.0 at matched RP for baseline / half / full real shocks; ~1.1-2.9 at the spread-only
+  RP. RP share of Peg loss 94 / 61 / 47% at matched RP. Float/Managed LEVELS rise 2-8x with data-sized
+  real shocks. => "Peg ten times worse" is a range (2-14x), not a point.
+- Validation vs Chile 2004Q3-2023Q4 ("half" set, matched RP): sd(pi) .94% vs .96% (not targeted),
+  sd(dS) 5.1% (targeted), sd(i) 1.3% vs .65% (model 2x too volatile), corr(pi,dS) .63 vs .35,
+  PT(0) .116 vs .065(.021), PT(4) .167 vs .032(.116). Managed matches PT(0) (.066). Model has too little
+  exchange-rate disconnect -> dominant-currency pricing is the natural extension.
+- Gotcha: Dynare 6.3 `oo_.gamma_y{1}` is the covariance matrix but `gamma_y{k+1}` is the AUTOcorrelation
+  matrix (corr(y_i,t, y_j,t-k)); multiply by sd's to get covariances.
+- NOT done: cross-border multi-sector (WIOD/TiVA) calibration; structural (Bayesian) estimation;
+  optimal rule at full resolution / under the estimated shock set; Ramsey; DCP extension.

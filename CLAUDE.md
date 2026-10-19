@@ -55,12 +55,20 @@ cost-push channel; it survives only in the knife-edge Ω^F ∝ α. Welfare = out
    cost and its dependence on the financial (UIP) shock, (c) when an explicit FX term is worth adding
    (network × shock type). "Managed dominates Float" should NOT be a headline.
 
-## Remaining work (not doable from the repo alone)
-Cross-border multi-sector calibration (WIOD/TiVA, cf. Qiu/Wang/Xu/Zanetti 2026); estimated
-risk-premium process and sectoral shock volatilities; empirical validation section (external data,
-Silva 2024 as template); optimal-rule exercise at full native resolution (needs simulated moments
-and a one-parse-per-scenario driver, pattern in `code/opt_rule_point.m`); fully optimal (Ramsey)
-policy; dominant-currency pricing extension. The deck does not yet carry the full robustness campaign.
+## Update 2026-10-19: empirical discipline done (dissertation §8, now 60 pp.)
+Stale "Managed dominates" claims fixed throughout (baseline-rule statement only; 3-6% once optimized).
+Shock process disciplined with FRED/GGDC data (`data_estimation/`, results in `docs_notes/results_summary.md`
+last section): ranking Managed<Float<Peg survives all 24 scenarios, but Peg/Float is 2-14x (not "10x"),
+Float/Managed levels rise 2-8x with data-sized real shocks; validation vs Chile: matches inflation
+volatility, overstates exchange-rate/price co-movement (corr .63 vs .35, PT(0) .12 vs .065) and policy-rate
+volatility (2x). QWXZ output-gap-weight engagement added as Remark in the theory section.
+
+## Remaining work
+Cross-border multi-sector calibration (WIOD/TiVA, cf. Qiu/Wang/Xu/Zanetti 2026); structural (Bayesian)
+estimation of the shock processes instead of moment matching; optimal-rule exercise at full native
+resolution under the estimated shock set (simulated moments, one-parse-per-scenario driver, pattern in
+`code/opt_rule_point.m`); fully optimal (Ramsey) policy; dominant-currency pricing extension (the
+validation points to it); update the deck and speech notes with the robustness/optimal-rule/empirical results.
 
 ## Key code added in the late phase
 - Full resolution: `data_calibration/generate_mod.py`, `build_*_calibration.py` (`build_full()`),

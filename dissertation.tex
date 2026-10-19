@@ -46,7 +46,7 @@ divine-coincidence index is the unique left null vector of a cost-push matrix th
 annihilate the exchange-rate pass-through vector, two conditions that a single vector can jointly
 satisfy only in the knife-edge case where pass-through is proportional to labor intensity. I take the
 model to three real national input--output calibrations (Chile, South Korea, Czechia) and compare
-float, peg, and managed-float exchange-rate regimes. Managed float dominates in every calibration;
+float, peg, and managed-float exchange-rate regimes. At a common conventional baseline rule, managed float beats float in every calibration, though this margin largely disappears once both rules are optimized (below);
 peg is the worst regime, and its loss is driven overwhelmingly (58--83\% depending on the calibration
 of the debt-elastic risk-premium coefficient) by a purely financial risk-premium/uncovered-interest-parity
 shock rather than by the terms-of-trade channel emphasized in the classical Mundell--Fleming and
@@ -61,10 +61,15 @@ index. Jointly optimizing the policy rule shows that the optimal rule is close t
 leaves the ranking intact and shows that Peg's loss is invariant to sectoral resolution while Float's
 and Managed's fall by up to two-thirds, a granular-diversification effect of many small sectoral
 shocks, so that Peg's relative penalty grows from about 3--4 times Float's to 7--10 times. I discuss the paper's
-relation to the contemporaneous and independent Qiu, Wang, Xu and Zanetti (2026) result, and lay out
-the concrete steps --- a cross-border multi-sector calibration, an estimated (rather than assumed)
-risk-premium process, and an empirical validation exercise chief among them --- required before the
-quantitative ranking can be treated as more than suggestive.
+relation to the contemporaneous and independent Qiu, Wang, Xu and Zanetti (2026) result. Finally, I
+replace the assumption that every shock has a 1\% standard deviation with estimates from Chilean and
+world data. The ranking Managed $<$ Float $<$ Peg survives in every scenario, but the size of the peg's
+disadvantage ranges from about 1.1 to 14 times a float depending on how volatile the risk premium is
+(the sovereign spread says 0.1\%; matching the exchange rate's volatility says 1.1--1.4\%), and the
+level of the float losses rises two- to eight-fold with data-sized productivity and commodity shocks.
+A comparison with Chilean moments shows that the model reproduces inflation volatility but overstates
+the co-movement of the exchange rate and prices. A cross-border multi-sector calibration and a
+structural estimation remain for future work.
 \end{abstract}
 
 \tableofcontents
@@ -105,9 +110,11 @@ if no simple inflation index can costlessly close the output gap under a float, 
 actually at stake across the natural menu of exchange-rate regimes --- float, hard peg, and managed
 float --- and through which shocks? I calibrate the model to real, disaggregated national
 input--output data for three small open economies (Chile, South Korea, and Czechia) and solve it in
-Dynare under each regime. The headline finding is that a managed float --- a conventional Taylor rule
-augmented with a modest, positive response to the exchange rate --- dominates both corners in every
-calibration, and that a hard peg is by a wide margin the worst regime. This ranking replicates the
+Dynare under each regime. At a common conventional baseline rule, a managed float --- a Taylor rule
+augmented with a modest, positive response to the exchange rate --- beats a free float in every
+calibration, and a hard peg is by a wide margin the worst regime; Section \ref{sec:optrule} shows that
+the managed-float-over-float margin is mostly a statement about a weak baseline float rule, whereas
+the peg's disadvantage is not. This ranking replicates the
 classical Mundell--Fleming/Gal\'i-Monacelli conclusion that flexible exchange rates are stabilizing,
 but the \emph{mechanism} is different and, I would argue, more interesting: decomposing each regime's
 welfare loss by shock shows that the peg's dominance is driven overwhelmingly by a purely financial
@@ -159,15 +166,17 @@ price rigidity; the debt-elasticity coefficient of the risk-premium process, on 
 network density, and jointly with the risk-premium shock's own volatility; and the exact design of the
 monetary policy rule, including strict domestic- and consumer-price-inflation targeting and a
 coarse grid search over the Taylor rule's own coefficients. The central qualitative conclusion ---
-Managed float dominates Float, which dominates Peg, in every single one of these variations --- is
-remarkably stable. Two secondary findings from this exercise are, I think, worth flagging on their own
+that, at the common baseline rule, Managed float beats Float, which beats Peg, in every single one of
+these variations --- is remarkably stable. Two secondary findings from this exercise are, I think, worth flagging on their own
 terms: first, that a sufficiently aggressive plain inflation-targeting rule, with no explicit
 exchange-rate response at all, can rival the managed float's performance; and second, that once
 policy is that aggressive, targeting domestic (producer) price inflation outperforms targeting the
 theoretically privileged divine-coincidence index, reversing the ranking found under more moderate
-policy coefficients. Both nuance, without overturning, the paper's central welfare ranking, and both
-are flagged explicitly as preliminary rather than settled, since neither has yet been checked against
-a fully re-optimized managed-float rule at the same level of policy aggressiveness.
+policy coefficients. These two findings were first flagged as preliminary, since neither had been
+checked against a fully re-optimized managed-float rule at the same aggressiveness; Section
+\ref{sec:optrule} does exactly that, and confirms the first (once both rules are optimized the
+managed float's advantage over the float is only 3--6\%) while showing that the optimized rule is close
+to strict targeting of the divine-coincidence index.
 
 The remainder of the paper proceeds as follows. Section \ref{sec:litreview} reviews the related
 literature in three strands: closed-economy production networks, open-economy monetary policy, and
@@ -179,7 +188,9 @@ Section \ref{sec:data} describes the data and calibration strategy for the three
 calibrations. Section \ref{sec:results} presents the headline quantitative results: the welfare
 ranking, its shock decomposition, a mechanism analysis of why the stickiest, least import-exposed
 sector (``Services'') nonetheless bears the largest share of the welfare cost, and cross-country
-robustness. Section \ref{sec:robustness} presents the full robustness campaign. Section
+robustness, the full-resolution calibrations and the optimal-rule exercise. Section
+\ref{sec:robustness} presents the full robustness campaign. Section \ref{sec:empirical} disciplines
+the shock process with data and compares the model's moments with those of Chile. Section
 \ref{sec:discussion} discusses policy implications and the paper's remaining limitations. Section
 \ref{sec:conclusion} concludes. Appendix \ref{app:proofs} collects the detailed, step-by-step proofs
 of all lemmas and propositions stated in the main text.
@@ -595,6 +606,32 @@ qualitative conclusion is worth treating as corroboration of the underlying econ
 redundant results.
 \end{remark}
 
+\begin{remark}[How the two output-gap characterizations relate]
+\label{rem:qwxz_og}
+The comparison with Qiu et al.\ can be made sharper than corroboration. In their static economy the
+real exchange rate is determined jointly with the output gap by the labor-supply condition and the
+open-economy budget constraint, so the exchange rate is an \emph{endogenous function of the sectoral
+markup wedges}; substituting it out is what produces the expenditure-switching and profit terms in
+their output-gap (OG) weights, and the OG weight vector, in turn, defines their divine-coincidence
+index. In the present model the nominal exchange rate is instead pinned down by a dynamic
+uncovered-interest-parity condition with a debt-elastic risk premium, so it moves with financial
+shocks and with the net-foreign-asset state that have no counterpart in the sectoral markup wedges.
+It therefore cannot be substituted out of the sectoral Phillips curves in favor of the wedges: it
+enters them as the additional cost-push term $\bm\Gamma\Delta e_t$. The two routes thus break the
+divine coincidence for related but distinct reasons. In their economy the DC index exists but must
+carry expenditure-switching and profit weights that differ from the Domar weights, so that
+\emph{Domar-weighted} (PPI-type) targeting is no longer output-gap targeting. In mine the
+exchange rate is a source of fluctuations that is independent of the wedges, so that \emph{no} fixed
+index closes the gap except in the knife-edge case of Proposition \ref{prop:dc_breakdown}. I do not
+attempt to nest the two models: their derivation presumes the budget-constraint closure of a static
+economy, mine the financial closure of a dynamic one. What the comparison does indicate is where
+each would need the other. Adding my financial block to their trade block would let their OG weights
+vary with the risk-premium state, and adding their expenditure-switching and profit channels to my
+Phillips curve would modify $\bm\Gamma$ (which here contains only the import-cost channel) by an
+expenditure-switching term proportional to the trade elasticity; the latter is the same direction of
+extension as the dominant-currency-pricing extension discussed in Section \ref{sec:discussion}.
+\end{remark}
+
 \subsection{Welfare}
 
 \begin{proposition}[Welfare, open economy]
@@ -741,8 +778,10 @@ Relative to Managed & 2.5$\times$ & 1$\times$ (best) & 10.0$\times$ \\
 \end{tabular}
 \end{table}
 
-Managed float dominates both corner regimes by a wide margin; Peg is roughly four times worse than
-Float and ten times worse than Managed float. This is, superficially, the same ranking the classical
+At this common baseline rule, Managed float beats both corner regimes by a wide margin; Peg is
+roughly four times worse than Float and ten times worse than Managed float. (The Managed-over-Float
+margin is specific to the weak baseline float rule: Section \ref{sec:optrule} shows it falls to
+3--6\% once both rules are optimized, whereas Peg's disadvantage persists.) This is, superficially, the same ranking the classical
 Mundell--Fleming/Gal\'i--Monacelli literature would predict --- flexible exchange rates are
 stabilizing, hard pegs are costly --- but Section \ref{sec:results}'s shock decomposition shows the
 mechanism generating this ranking is not the one that literature emphasizes.
@@ -850,7 +889,7 @@ cost --- it need not pick a sectoral winner to improve on both corner regimes at
 \label{sec:crosscountry}
 
 Table \ref{tab:crosscountry} repeats the headline welfare comparison using independently constructed
-national IO calibrations for South Korea and Czechia. The ranking --- Managed float dominant, Peg
+national IO calibrations for South Korea and Czechia. The baseline-rule ranking --- Managed float best, Peg
 worst by a wide margin --- replicates in both, with both economies' losses uniformly higher than
 Chile's, consistent with both having denser domestic networks and higher import exposure than Chile
 in the underlying IO data --- itself supporting evidence that the mechanism is a genuine network
@@ -1412,6 +1451,181 @@ TFP-volatility rescaling (full res.) & Yes & Float/Managed rise several-fold; Pe
 \end{table}
 
 %======================================================================
+\section{Empirical Discipline and Validation}
+\label{sec:empirical}
+%======================================================================
+
+The robustness campaign of Section \ref{sec:robustness} treats the shock process as a free parameter
+and shows that the regime ranking survives wide variation in it. That leaves two questions that
+the data can speak to. First, what are plausible sizes for the shocks, and does the ranking,
+and in particular the peg's disadvantage, survive at those sizes? Second, does the calibrated model
+reproduce the broad volatilities and the exchange-rate pass-through of an actual small open economy?
+This section answers both for Chile, using freely available data (FRED and the Groningen Growth and
+Development Centre 10-Sector Database). It is a moment-based discipline of the calibration, not a
+structural estimation of the model; the limits of that distinction are discussed in Section
+\ref{sec:discussion}.
+
+\subsection{The risk-premium process}
+
+The risk-premium shock $\varepsilon^{RP}_t$ is the shock on which the peg's loss depends most
+(Section \ref{sec:shock_decomp}), and the baseline gives it the same 1\% standard deviation as every
+other shock for want of a target. Three data-based measures bracket it. All are quarterly and start in
+2004Q3, the first quarter for which the relevant Chilean series are available on FRED.
+
+\begin{table}[H]
+\centering
+\caption{Data-based measures of the risk-premium (UIP wedge) process, Chile, quarterly}
+\label{tab:rp_estimates}
+\small
+\begin{tabular}{p{8.2cm}cc}
+\toprule
+Measure & Persistence $\rho$ & Innovation s.d.\ (\%) \\
+\midrule
+10-year Chile--US government yield spread (87 quarters) & 0.90 & 0.10 \\
+Ex-post UIP wedge: 3-month interbank rate differential less realized depreciation & 0.23 & 4.8 \\
+Model-matched: $\sigma_{RP}$ for which the float model's s.d.\ of quarterly depreciation equals the observed 5.1\% & 0.90 (imposed) & 1.1--1.4 \\
+\midrule
+Paper baseline & 0.80 & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The sovereign spread is persistent (an AR(1) coefficient of 0.90, similar before and after 2019) but
+small: its innovations have a standard deviation of about 0.1\% per quarter, a tenth of the baseline.
+It is a lower bound, because it measures the sovereign credit premium and not the full wedge between
+domestic and foreign returns. The ex-post wedge is the opposite: its standard deviation, 4.8\%, is
+essentially the volatility of the exchange rate itself (4.9\%), because the realized depreciation is
+almost purely a forecast error. It is an upper bound and, being mostly an expectational error, is
+uninformative about persistence. The third row is the discipline I use. Holding the other shocks
+at a given size and the risk-premium persistence at 0.90 (the estimate from the spread), I choose the
+risk-premium standard deviation so that the float model reproduces the observed volatility of the
+quarterly depreciation, 5.1\%. This gives 1.1--1.4\%, depending on how large the other shocks are.
+The baseline's 1\% is therefore close to the volatility-matching value, not an outlier, although the
+baseline persistence (0.8) is somewhat lower than the 0.9 that the spread suggests.
+
+\subsection{Sectoral and commodity shocks}
+
+The same logic applies to the other shocks, which the baseline also sets to 1\%. I use three
+sources. For sectoral productivity, the GGDC database gives value added at constant prices and
+employment for ten sectors of the Chilean economy. The standard deviation of the annual growth of
+labor productivity over 1990--2011 is 15.3\% for the Resource group (agriculture and mining), 7.3\%
+for Manufacturing (including utilities and construction) and 6.1\% for Services. Mapping this to the
+model's quarterly AR(1) productivity process with persistence 0.9 (the annual change of such a
+process has variance $2(1+\rho^2)\sigma^2$) implies quarterly innovation standard deviations of
+8.0\%, 3.8\% and 3.2\%. These are large, because labor productivity is a poor proxy for TFP: it
+contains capital deepening, labor hoarding, ore-grade variation in mining and measurement error, and
+the data are available only for ten sectors and only to 2011. I therefore treat these numbers as an
+upper case and also report a case with productivity volatility cut by half. For the
+import-price shock, the quarterly innovation of the US import price index is 2.8--3.0\%
+(persistence 0.77--0.90). For the export-price shock, the quarterly innovation of the log copper
+price is 12\% (persistence 0.75--0.84); since copper is roughly half of Chilean goods exports, I scale
+it by one half, to 6\%, an approximation. The foreign-demand shock is left at 1\%.
+
+\subsection{The regime ranking at data-disciplined shock sizes}
+
+Table \ref{tab:rp_regimes} re-solves the three regimes under the baseline rule for three real-shock
+sets: the paper's baseline (all 1\%), a ``half'' case (productivity volatility cut to half of the
+labor-productivity-implied value, with the import and export price shocks as above) and a ``full''
+case (productivity volatility at the labor-productivity-implied value). For each, the risk premium is
+set either to the volatility-matching value or to the sovereign-spread estimate. Figure
+\ref{fig:rp_regimes} shows the full grid over the risk-premium size (72 solves, 24 shock scenarios).
+
+\begin{table}[H]
+\centering
+\caption{Welfare loss ($\times10^{-4}$) by regime at data-disciplined shock sizes; risk-premium persistence 0.90}
+\label{tab:rp_regimes}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccccc}
+\toprule
+Real shocks & Risk premium & Float & Managed & Peg & $\frac{\text{Peg}}{\text{Float}}$ & $\frac{\text{Peg}}{\text{Man.}}$ & RP share of Peg \\
+\midrule
+Baseline  & matched (1.42\%)  &  33.1 &  18.0 & 446.3 & 13.5 & 24.8 & 94\% \\
+Baseline  & spread (0.10\%)   &  23.4 &   9.4 &  27.3 &  1.2 &  2.9 &  8\% \\
+Half      & matched (1.23\%)  &  78.0 &  46.0 & 521.8 &  6.7 & 11.3 & 61\% \\
+Half      & spread (0.10\%)   &  70.6 &  39.5 & 204.3 &  2.9 &  5.2 &  1\% \\
+Full      & matched (1.11\%)  & 275.0 & 115.6 & 561.0 &  2.0 &  4.9 & 47\% \\
+Full      & spread (0.10\%)   & 268.9 & 110.3 & 301.0 &  1.1 &  2.7 &  1\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figs/rp_est_regimes.pdf}
+\caption{Welfare loss by regime against the risk-premium shock size (multiple of 1\%), for the
+baseline and the two data-disciplined real-shock sets. Dotted line: the sovereign-spread estimate;
+shaded band: the volatility-matching range.}
+\label{fig:rp_regimes}
+\end{figure}
+
+Four conclusions follow. First, the ordering Managed $<$ Float $<$ Peg holds in every one of the 24
+scenarios, so the ranking itself is not sensitive to the calibration of the shock process. Second, the
+\emph{level} of the Float and Managed losses is: moving from the paper's baseline to the
+data-disciplined shocks raises them by a factor of two to eight, because productivity and
+commodity-price shocks in the data are several times larger than 1\%. Third, the peg's relative
+disadvantage falls as the real shocks rise (Peg/Float of 13.5 at the baseline and 6.7 and 2.0 with the
+larger real shocks), because the real shocks hurt every regime while the risk-premium shock hurts
+mainly the peg. Fourth, the financial shock is the main driver of the peg's loss only if the risk
+premium is as volatile as the exchange rate implies (47--94\% of Peg's loss); if it is as small as
+the sovereign spread, the peg is only 10--190\% worse than a float. The qualitative statement that the
+peg is the worst regime is therefore robust, but ``ten times worse'' is an outcome of the baseline
+shock sizes and should be read as a range, from about 2 to about 14 times a float at the
+volatility-matching risk premium.
+
+\subsection{Validation against Chilean moments}
+
+A weaker but more direct check is whether the model reproduces unconditional moments that were not
+used to calibrate it. Table \ref{tab:validation} compares the Chilean data (2004Q3--2023Q4, 76
+quarters; the OECD CPI series on FRED ends in 2023Q4) with the Float and Managed regimes under the
+``half'' shock set and the volatility-matching risk premium. The pass-through entry $PT(h)$ is the
+slope of cumulative CPI inflation over quarters $t,\dots,t+h$ on the quarter-$t$ depreciation, that
+is, the unconditional local-projection coefficient. It is computed in the data by OLS with
+Newey--West standard errors and in the model from the exact population autocovariances, so that it
+mixes all shocks as the data do.
+
+\begin{table}[H]
+\centering
+\caption{Data and model moments, Chile (quarterly)}
+\label{tab:validation}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{4.3cm}cccp{4.2cm}}
+\toprule
+ & Data (s.e.) & Float & Managed & Note \\
+\midrule
+S.d.\ of CPI inflation & 0.96\% & 0.94\% & 0.61\% & not targeted \\
+S.d.\ of depreciation & 5.1\% & 5.1\% & 4.2\% & matched by construction (Float) \\
+S.d.\ of the policy rate & 0.65\% & 1.34\% & 1.24\% & model about 2$\times$ too volatile \\
+Corr(inflation, depreciation) & 0.35 & 0.63 & 0.46 & \\
+$PT(0)$ & 0.065 (0.021) & 0.116 & 0.066 & \\
+$PT(4)$ & 0.032 (0.116) & 0.167 & 0.009 & Float about 1.2 s.e.\ above \\
+$PT(8)$ & 0.004 (0.094) & 0.193 & $-0.015$ & Float about 2 s.e.\ above \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The model passes some checks and fails others. It reproduces the volatility of inflation (0.94\%
+against 0.96\%, a moment that was not targeted), which supports the data-disciplined real shocks over
+the 1\% baseline: with the baseline shocks the model's inflation volatility under Float is 0.8\%. But
+it overstates the co-movement of the exchange rate and prices. The correlation is 0.63 under Float
+against 0.35 in the data, the impact pass-through of 0.116 is almost twice the estimate of 0.065, and
+the Float pass-through does not decay as it does in the data. The policy rate is twice as volatile as
+observed. The Managed regime matches the impact pass-through almost exactly but then understates the
+volatilities of inflation and depreciation. Neither regime is meant to be Chile's: the Chilean central
+bank runs an inflation-targeting float, which is closer to a Float with an aggressive inflation
+response than to either of the baseline rules.
+
+The reading I draw is limited. The model's mechanism, in which an exchange-rate move transmits to
+prices through imported inputs and the network, is not contradicted by the data on size, but the data
+show more disconnect between the exchange rate and prices than the model has. That is what the
+dominant-currency literature (Gopinath and Itskhoki, 2022) would predict for a country that invoices
+mostly in dollars. A lower pass-through would shrink $\bm\Gamma$ and with it the cost-push channel
+through which the exchange rate breaks the divine coincidence. It would reduce the value of an
+explicit exchange-rate term in the rule and would make the peg's cost depend even more on the
+financial shock. I flag this as a limitation in Section \ref{sec:discussion} and do not correct it here.
+
+%======================================================================
 \section{Discussion}
 \label{sec:discussion}
 %======================================================================
@@ -1420,9 +1634,11 @@ TFP-volatility rescaling (full res.) & Yes & Float/Managed rise several-fold; Pe
 
 Three practical implications follow from this paper's results, with appropriate caveats attached to
 each. First, for a small open economy with a production network resembling this paper's calibrations,
-a managed float with a modest, positive response to the exchange rate is likely to dominate both
-corner regimes by a wide margin, and this conclusion appears robust to essentially every dimension of
-model misspecification examined in Section \ref{sec:robustness}. Second, the specific mechanism
+a hard peg is by a wide margin the worst regime, whereas a rule that responds aggressively to
+(divine-coincidence-index) inflation, with or without a small exchange-rate term, performs almost
+equally well: once both rules are optimized the managed float beats the float by only 3--6\% (Section
+\ref{sec:optrule}). The peg's disadvantage, unlike the managed-over-float margin, appears robust to
+essentially every dimension of model misspecification examined in Section \ref{sec:robustness}. Second, the specific mechanism
 generating this ranking --- a financial risk-premium/UIP channel, not the terms-of-trade channel
 emphasized by the classical literature --- means that policies aimed at reducing exposure to the
 risk-premium channel specifically (for example, reserve accumulation along the lines of Fanelli and
@@ -1438,48 +1654,45 @@ target index exactly right.
 
 \subsection{Limitations and Directions for Future Work}
 
-Honestly assessed, this paper is not yet ready for submission to a top-five journal, and treating the
-current draft as a checkpoint rather than a near-final product is the right frame. Several concrete
-gaps remain. First and most importantly, the three-sector aggregation used in the main analysis, while
-sufficient to establish the qualitative mechanism and to permit the extensive robustness campaign of
-Section \ref{sec:robustness}, is coarser than a competing paper in this space (Qiu, Wang, Xu and
-Zanetti, 2026) that has already cleared peer review using a considerably more disaggregated
-cross-border input--output dataset (the World Input-Output Database, 43 countries by 56 sectors); a
-Section \ref{sec:fullres} partly closes this gap by re-solving the model at native national
-resolution (12, 33 and 81 sectors) and confirming the ranking, and it identifies a new caveat in the
-process: the level of Float's and Managed's losses depends on how sectoral shock volatility is
-normalized as the sector count changes. What remains is a genuinely cross-border multi-sector
-calibration using an analogous disaggregated database (for example, OECD's Trade in Value Added
-tables), together with an empirical discipline on sectoral shock volatilities; this is likely to be
-requested by referees. Second, and directly related to the robustness campaign's central finding, several
-parameters driving the headline result --- most importantly the risk-premium shock's standard
-deviation and the debt-elasticity coefficient $\Psi$, but also the within- and across-sector
-elasticities of substitution and the shock persistence parameters --- are literature defaults rather
-than estimates specific to this setting or this country; an independently estimated risk-premium
-process, in particular, is a necessary input before the margin (though not, per Section
-\ref{sec:robustness}, the qualitative ranking) of the peg-dominated result can be treated as more than
-suggestive. Third, the paper currently contains no empirical validation section tying the model's
-quantitative magnitudes to data from an actual historical exchange-rate regime episode; Silva's (2024)
-Chilean CPI-elasticity application is a natural template for such an exercise, and a natural
-complement rather than a substitute for this paper's own normative, regime-comparison exercise. Fourth,
-even a complete, referee-ready draft addressing the above typically undergoes two to three referee
-rounds over one to two or more years at the journals this paper aspires to; that clock has not yet
-started. The necessary condition for a genuine contribution --- the paper fills a gap explicitly
-flagged as open by the authors of the closest competing paper themselves (Section
-\ref{sec:litreview}) --- appears to be met; the sufficient condition, a complete and fully
-referee-proofed paper, remains realistically several months to a year of further work away, beginning
-with the multi-sector calibration and a fuller engagement with Qiu, Wang, Xu and Zanetti's (2026)
-output-gap-weight derivation directly in the model section rather than solely as a literature-review
-citation.
+This paper is a complete chapter, but several limitations should be stated plainly. They are ordered
+by how much they could change the conclusions.
 
-Beyond these gaps required for submission readiness, several extensions raised during the robustness
-campaign (Section \ref{sec:robustness}) would repay further work. The question of whether an aggressive plain
-float rule genuinely rivals the managed float is answered, for the three-sector Chile calibration, in Section
-\ref{sec:optrule} (it does, to within 3--6\%); repeating that joint optimization at full native resolution and under
-an estimated risk-premium process remains to be done. A dominant-currency-pricing extension along the lines of Gopinath and
-Itskhoki (2022), replacing this paper's producer-currency-pricing assumption with a mixed invoicing
-regime, which would alter the exchange-rate pass-through vector $\Gamma$ in ways this paper's current
-model cannot represent.
+\emph{Calibration of the shock process.} Section \ref{sec:empirical} replaces the assumption that all
+shocks have a 1\% standard deviation with estimates from Chilean and world data. It leaves the
+qualitative ranking intact, but it shows that the \emph{levels} of the welfare losses, and the size of
+the peg's disadvantage, depend materially on three quantities that the data discipline only loosely.
+The risk-premium innovation is bracketed between 0.1\% (the sovereign yield spread, a lower bound) and
+4.8\% (the ex-post UIP wedge, an upper bound containing forecast error), and I use the value that makes the
+model reproduce the observed volatility of the exchange rate (1.1--1.4\%). Sectoral productivity
+volatility is proxied by labor productivity, which overstates TFP volatility by an unknown amount
+(hence the two bracketing cases). The export-price shock is a rescaled copper price. A proper
+estimation would be structural (for example, Bayesian estimation of the full model on Chilean
+quarterly data), which this chapter does not attempt.
+
+\emph{Empirical fit.} The validation exercise of Section \ref{sec:empirical} is a moment comparison,
+not a test of the regime ranking, which no single country's data can provide. It identifies two
+discrepancies. The model overstates the correlation between exchange-rate movements and inflation
+and the contemporaneous pass-through of depreciation to consumer prices (about 0.13 versus an
+estimated 0.065), and it generates a policy rate that is roughly twice as volatile as observed. Both
+point to missing ingredients (dominant-currency invoicing, which lowers pass-through; interest-rate
+smoothing) rather than to a problem with the regime comparison, but the direction in which
+correcting them would move the welfare numbers is not established here.
+
+\emph{Domestic network, no cross-border network.} Imported inputs enter through a sector-specific
+import cost share taken from the national input--output table; there is no foreign production
+network. The cross-border multi-sector calibration used by Qiu, Wang, Xu and Zanetti (2026), which
+uses the World Input-Output Database (43 countries by 56 sectors), would let the import shares, the
+export destinations and the foreign sectors' own shocks be disciplined jointly, and is the most
+natural next step; I have not done it. Section \ref{sec:fullres} confirms the ranking at each
+country's native national resolution (12, 33 and 81 sectors), but that exercise is domestic.
+
+\emph{Policy.} The optimal-rule exercise of Section \ref{sec:optrule} is restricted to the family of
+Taylor-type rules and to the three-sector Chile calibration. Repeating it at full native resolution
+(which needs simulated moments), under the estimated shock set of Section \ref{sec:empirical}, and
+for the fully optimal (Ramsey) policy, remain to be done. Also, the model assumes producer-currency
+pricing; a dominant-currency-pricing extension along the lines of Gopinath and Itskhoki (2022) would
+change the exchange-rate pass-through vector $\bm\Gamma$ and, given the pass-through discrepancy
+above, is the extension most likely to improve the model's empirical fit.
 
 %======================================================================
 \section{Conclusion}
@@ -1491,8 +1704,9 @@ a small open economy, and shows that her central divine-coincidence result --- t
 single inflation index whose targeting simultaneously closes the output gap --- generically breaks
 down once the exchange rate is introduced as a second, independent cost-push channel alongside
 sectoral productivity. Quantitatively, calibrating the model to three real national input--output
-datasets, I find that a managed float dominates both a free float and a hard peg, and that this
-ranking is driven overwhelmingly by a financial risk-premium/uncovered-interest-parity channel rather
+datasets, I find that a hard peg is by far the worst regime, that a managed float beats a free float
+at a common baseline rule (by only 3--6\% once both rules are optimized), and that the peg's
+disadvantage is driven overwhelmingly by a financial risk-premium/uncovered-interest-parity channel rather
 than the terms-of-trade mechanism emphasized by the classical open-economy literature. An extensive
 robustness campaign --- spanning network density and shape, price rigidity, the calibration of the
 risk-premium process, and alternative monetary policy rules --- confirms this qualitative ranking is
@@ -1502,7 +1716,15 @@ Jointly optimizing the rule shows that the optimal policy is close to strict tar
 shows that the peg's loss is invariant to sectoral resolution, and shows that the float regimes' losses
 are not: they fall as many small independent sectoral shocks diversify, so the margin of the peg's
 disadvantage is a joint product of the risk-premium process and the sectoral shock normalization, neither
-of which is estimated here.
+of which is pinned down by the national input--output tables. Replacing the 1\% shock sizes with
+estimates from Chilean and world data (Section \ref{sec:empirical}) preserves the ranking in all 24
+scenarios examined, but changes the magnitudes: the peg is between about 1.1 and 14 times worse than
+a float depending on the size of the risk premium (0.1\% from the sovereign spread, 1.1--1.4\% from the
+volatility of the exchange rate), and the level of the float losses rises two- to eight-fold with
+data-sized productivity and commodity shocks. The model reproduces Chilean inflation volatility but
+overstates the correlation between the exchange rate and prices (0.63 against 0.35) and the impact
+pass-through (0.12 against 0.065), which points to dominant-currency invoicing as the extension most
+likely to improve the fit.
 The paper's relationship to the contemporaneous and independent work of Qiu, Wang, Xu and Zanetti
 (2026) is, I have argued, one of corroboration and natural extension rather than redundancy: their own
 stated top-priority direction for future research --- relaxing the assumption of financial autarky ---
