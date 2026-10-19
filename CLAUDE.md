@@ -1,16 +1,80 @@
 # Project: Small Open Economy Extension of Rubbo (2024)
 
 Extending Rubbo (2024) "Networks, Phillips Curves, and Monetary Policy" to a small open economy
-with FX policy analysis. Presentation given **July 22, 2026**. Post-presentation revision phase
-(Christian/Benny/Adam feedback) is done, followed by a full robustness campaign (2026-07-30/31,
-~350 additional Dynare solves). A full dissertation-style paper draft now exists:
-**`dissertation.tex` / `dissertation.pdf`** (47 pages — intro, literature review, model, theory
-with proofs, calibration, results, full robustness section, discussion, appendix). It is a
-first complete draft, not a referee-ready submission — see its own §8.2 ("Limitations and
-Directions for Future Work") for the concrete remaining gaps (genuinely multi-sector calibration,
-estimated risk-premium process, empirical validation section). **Read `dissertation.tex` first**
-for a from-scratch orientation — it's the single most complete, current summary of the whole
-project, more so than any individual `docs_notes/` file.
+with FX policy analysis. Presentation given **July 22, 2026**. Timeline since: post-presentation
+revisions (Christian/Benny/Adam feedback) → robustness campaign (2026-07-30/31, ~350 Dynare solves)
+→ full native-resolution calibration (Chile N=12, Korea N=33, Czechia N=81; 2026-07-31/08-02)
+→ mechanism for the full-resolution margin (2026-09-30) → joint optimal-FX-rule exercise with and
+without the network + framework anatomy (2026-10-01).
+
+**Main deliverable: `dissertation.tex` / `dissertation.pdf`** (55 pp.: intro, literature review,
+model, theory with proofs, calibration, results incl. full-resolution and optimal-rule sections,
+robustness, discussion, appendix). A first complete draft, not referee-ready — see its §8.2
+("Limitations and Directions for Future Work"). **Read `dissertation.tex` first** for a from-scratch
+orientation; it is more complete and current than any individual `docs_notes/` file.
+Other deliverables: `soe_fx_presentation.tex/pdf` (deck, 34 pp.), `speech_notes.md` (script + Q&A),
+`framework_anatomy.tex/pdf` (6 pp.: what each model piece does, ablations, claim-conditions table,
+audience crib sheet).
+
+## Project summary: what the model says (one screen)
+**Theory.** Open-economy sectoral Phillips curve π = ρ(I−V)Eπ' + B(γ+φ)ỹ − Vχ + ΓΔe, with
+Γ ∝ Ã·Ω^F (Ã = Δ(I−Ω^HΔ)^-1: direct + inherited imports). Rubbo's divine coincidence (a unique
+index whose targeting closes the output gap) generically BREAKS once the exchange rate is a second
+cost-push channel; it survives only in the knife-edge Ω^F ∝ α. Welfare = output-gap term +
+Σ λ_i ε(1−δ̂_i)/δ̂_i Var(π_i) + cross-sector markup term.
+
+**Quantitative results (all ranking claims below survive every robustness check run).**
+1. *Regime ranking at the paper's baseline rule (φπ=1.5, φy=0.5, φs=0.3 managed), 3-sector Chile, ×10⁻⁴:*
+   Float 25.47, Managed 10.17, Peg 102.05. Peg is driven ~75% by the risk-premium/UIP shock, not
+   terms of trade. The Peg margin is very sensitive to σ_RP and Ψ (both literature defaults, not estimated).
+2. *Full native resolution* (Chile 12 / Korea 33 / Czechia 81 sectors): same ranking. Peg's loss is
+   UNCHANGED vs 3-sector (+6% / −0.4% / −2%); Float falls 37–67%, Managed 8–35% — so Peg/Float grows
+   from ~3–4x to 7–10x because Float gets cheaper, NOT because Peg gets worse. Mechanism:
+   the risk-premium shock is one aggregate shock (invariant to N); Float/Managed loss is 81–92%
+   sectoral TFP, and N small independent sectoral shocks diversify (Σλ² falls to 28/11/14% of its
+   3-sector value; Gabaix 2011). Rescaling TFP s.d. to match 3-sector aggregate variance sends Float/
+   Managed up several-fold and moves Peg's output-gap term ≤7% (an upper bound). Caveat: the LEVEL of
+   Float/Managed loss depends on the sectoral-shock-volatility normalization, which no IO table
+   disciplines. Simulated (not analytic) moments are required at N≥33 (near-unit-root eigenvalue).
+3. *Optimal rule with/without network* (3-sector Chile, joint grid over φπ,φy,φs; network dial ρ;
+   risk-premium shock scale): optimum is φπ≈20–50, φy≈1 (near strict DC-index targeting); φs is a
+   small correction. Baseline→optimized: Managed 10.17→6.26, Float 25.5→6.65. **Managed beats Float by
+   only 3–6% once both are optimized; the headline "2.5x" was mostly the weak baseline float rule.**
+   Peg stays 16–20x worse than an optimized rule (≈4x worse even with the risk-premium shock off).
+   Value of the FX term (near-optimal slice φπ=20, φy=1): real shocks only 0.4/1.7/5.3/12.3% for
+   ρ=0/.5/1/1.5 (φs* 0.1/0.3/0.5/1.0); baseline shocks 3.3–8.4%; doubled risk-premium shock ≈11% at
+   every ρ (φs*≈0.2). I.e. the network matters for the FX response to REAL shocks, not to financial
+   ones. Loss is flat in φs near the optimum (φs weakly identified; report the VALUE of the FX term).
+4. *Ablations* (ρ=1, baseline shocks; FX-term value, base 5.9%): uniform stickiness 4.2%, no imported
+   inputs 3.6%, flat economy (uniform δ, uniform OF, no network) 1.7%, Ψ 0.005/0.1 → 5.7/5.2%.
+   Putting the import-heavy role on Services (stickiest) raises optimized loss ~12% (Christian's point).
+5. *Robustness campaign* (earlier): ranking survives network density/topology, rigidity, ψ, σ_RP,
+   regime-rule variants, second-order solution, Korea/Czechia. Network premium ≈ +213%/+169%/+92%
+   (Float/Peg/Managed). With the risk-premium shock off, Peg ≈ a weak float.
+6. *Honest read of the paper:* the robust contributions are (a) the DC-breakdown theory, (b) Peg's
+   cost and its dependence on the financial (UIP) shock, (c) when an explicit FX term is worth adding
+   (network × shock type). "Managed dominates Float" should NOT be a headline.
+
+## Remaining work (not doable from the repo alone)
+Cross-border multi-sector calibration (WIOD/TiVA, cf. Qiu/Wang/Xu/Zanetti 2026); estimated
+risk-premium process and sectoral shock volatilities; empirical validation section (external data,
+Silva 2024 as template); optimal-rule exercise at full native resolution (needs simulated moments
+and a one-parse-per-scenario driver, pattern in `code/opt_rule_point.m`); fully optimal (Ramsey)
+policy; dominant-currency pricing extension. The deck does not yet carry the full robustness campaign.
+
+## Key code added in the late phase
+- Full resolution: `data_calibration/generate_mod.py`, `build_*_calibration.py` (`build_full()`),
+  `code/run_full_regime_welfare.m`, `code/run_full_shock_decomposition.m`,
+  `code/make_scaled_tfp_mods.py` + `code/drive_scaled_tfp.sh` (TFP-rescaling test),
+  `results/full_calib_*.csv`.
+- Optimal rule: `code/opt_rule_point.m` (+ `_hipi`, `_slice`, `_peg` copies; drivers
+  `code/drive_opt_rule*.sh`), `code/analysis_opt_rule.py`, `code/network_anatomy.py`,
+  `figs/make_opt_rule_fig.py`, `results/opt_rule_*.csv`. Trick: ONE `dynare` parse per scenario, then
+  hundreds of `stoch_simul` reruns after changing `M_.params`/`M_.Sigma_e` (valid for params that
+  don't enter the steady state) — fast (≈40 s/scenario incl. startup for 3-sector).
+- Gotchas: Bash heredocs/`sed` here can collapse `\\`→`\` and eat `$N` in LaTeX — write `.tex`/slide
+  text with the Write/Edit tools, not heredocs; use raw strings in Python edit scripts; check files for
+  CRLF before string-matching. `pdflatex` can hang on an error without `-halt-on-error`.
 
 ## Where things live
 Detailed project notes have been split out of this file into `docs_notes/` — read the relevant one
@@ -38,15 +102,6 @@ before starting work rather than relying on memory of past sessions:
 - `speech_feedback_20260722.txt` — raw feedback notes from Christian/Benny/Adam (source of the
   post-presentation revision work), plus a later follow-up reply from Christian appended to it.
 - `speech_notes.md` — full talk script + anticipated Q&A, kept in sync with the deck.
-
-## Status (2026-10-01)
-`dissertation.tex` (55 pp.) has the full-native-resolution section (§`sec:fullres`) and the optimal-FX-rule section
-(§`sec:optrule`). `framework_anatomy.pdf` = ablation anatomy + audience crib sheet. Deck has 4 new slides (full resolution x2,
-optimal rule x2). **Key reframing:** the regime-comparison headline "Managed beats Float 2.5x" is mostly a weak-baseline-rule
-artifact; with optimized rules Managed beats Float by 3-6%, Peg stays 16-20x worse, and the FX term's value depends on the
-network for real shocks only. **Remaining (not doable from the repo alone):** cross-border multi-sector calibration (WIOD/TiVA),
-estimated risk-premium process and sectoral shock volatilities, empirical validation (external data); optimal-rule exercise at
-full native resolution (needs simulated moments), dominant-currency pricing.
 
 ## GitHub
 https://github.com/Sugarkhuu/rubbo_2024
