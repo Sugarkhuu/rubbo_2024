@@ -67,3 +67,14 @@ candidate for the *next* revision, not this one. See `decisions.md` for why it w
 - Do not remove: booktabs; tikz/pgfplots/pgffor/`\usetikzlibrary`/`\pgfplotsset{compat=1.18}`;
   `appendixnumberbeamer`; colors sectorres/sectorman/sectorserv/riskred; macros
   `\bpi`/`\ty`/`\tA`/`\bom`/`\shockregimelegend`; the `slide fig` pgfplots style.
+
+## Added 2026-10-19 (deck now 38 pages)
+- Four new slides: **Disciplining the Shock Process with Chilean Data**, **Ranking at Data-Based Shock Sizes**
+  (figure `figs/rp_est_regimes.pdf`), **Does the Model Match Chile? Validation** (after "Regimes at Optimized
+  Rules") and **Limitations and Next Steps** (after Conclusion). Numbers come from `results/shock_scen_grid.csv`,
+  `results/validation_joint_moments.csv`, `results/validation_data_moments.csv`.
+- Reframed: "Welfare Ranking: Managed Float Dominates" -> "Welfare Ranking at the Baseline Rule"; This Paper gains
+  the "why divine-coincidence breakdown is non-trivial / how much does it matter" framing; Conclusion bullets
+  qualified (Managed's edge is 3-6% once optimized; Peg's disadvantage is the robust result).
+- NOTE the deck's headline numbers (10.96/25.15/90.45) are from the sector-specific-export Chile variant, whereas the
+  dissertation headline (10.17/25.47/102.05) is the non-export variant; ranking and mechanism are identical. Not unified.

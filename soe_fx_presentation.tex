@@ -157,12 +157,13 @@
 %==============================================================
 
 {\small
-\begin{itemize}\setlength{\itemsep}{6pt}
+\begin{itemize}\setlength{\itemsep}{3pt}
 \item Extend Rubbo (2024) $\to$ SOE: imported inputs, UIP and debt-elastic premium
 \item \textbf{Three literatures, none overlapping fully} (network only; open economy only; network $+$ open economy but no regime choice) --- \textbf{first to put all three together}
 \item \textbf{Calibrate}: Chile's real IO table, also Korea, Czechia
-\item Ask: rank FX regimes? How does the network amplify foreign shocks? How do sector heterogeneity and network structure matter?
-\item \textbf{Result}: \textbf{Managed $<$ Float $\ll$ Peg} (welfare loss $10.96/25.15/90.45\times10^{-4}$)
+\item \textbf{Why it is non-trivial}: with the exchange rate as a second cost-push channel, Rubbo's single index that closes the output gap no longer exists (``divine coincidence'' breaks) --- so FX policy design matters. \textbf{The question is how much}
+\item Ask: rank FX regimes? How does the network amplify foreign shocks? When is an explicit FX term in the rule worth adding?
+\item \textbf{Result}: at the baseline rule \textbf{Managed $<$ Float $\ll$ Peg} (welfare loss $10.96/25.15/90.45\times10^{-4}$); Peg's disadvantage is the robust part, Managed's edge over Float is not (3--6\% once both are optimized)
 \end{itemize}}
 
 \vspace{4pt}
@@ -550,13 +551,13 @@ Korea / Czechia & \textbf{entire calibration} (all $\Omega^H,\Omega^F,\bm\beta^H
 \end{tabular}}
 
 \vspace{4pt}
-{\scriptsize \textbf{Not yet swept}: the debt-elastic risk-premium \emph{elasticity} $\psi$ itself (only its shock's \emph{volatility} is, above) --- flagged as the one remaining diagnostic on the "75\% risk-premium share" result.}
+{\scriptsize \textbf{Also checked}: the debt-elastic premium elasticity $\psi$ ($0.005$--$0.1$) and the shock's persistence; the \emph{size} of the risk-premium shock and of every other shock is replaced by data-based values near the end of the talk (``Disciplining the Shock Process'').}
 
 \end{frame}
 
 
 %==============================================================
-\begin{frame}{Welfare Ranking: Managed Float Dominates}
+\begin{frame}{Welfare Ranking at the Baseline Rule}
 %==============================================================
 
 \vspace{-4pt}
@@ -567,7 +568,7 @@ Korea / Czechia & \textbf{entire calibration} (all $\Omega^H,\Omega^F,\bm\beta^H
 \vspace{4pt}
 {\footnotesize
 \begin{itemize}\setlength{\itemsep}{4pt}
-\item \textbf{Managed $<$ Float $\ll$ Peg:} $10.96 / 25.15 / 90.45$ ($\times10^{-4}$)
+\item \textbf{Managed $<$ Float $\ll$ Peg:} $10.96 / 25.15 / 90.45$ ($\times10^{-4}$) --- at the common baseline rule $(\phi_\pi,\phi_y)=(1.5,0.5)$; Managed's edge over Float shrinks to 3--6\% when both rules are optimized (later slide)
 \item \textbf{Float \& Managed:} almost entirely price dispersion, concentrated in Services
 \item \textbf{Peg:} almost entirely output gap
 \item \textbf{Without the network}: \textbf{same ranking}, but the network roughly \textbf{doubles-to-triples} every regime's loss
@@ -989,6 +990,94 @@ Korea, TFP rescaled    & 88.9 & 65.7 & 121.4 \\
 \end{frame}
 
 %==============================================================
+\begin{frame}{Disciplining the Shock Process with Chilean Data}
+%==============================================================
+
+{\footnotesize The baseline gives all seven shocks a 1\% s.d.\ for want of a target. Replace it with data (FRED; GGDC 10-sector database), quarterly, Chile:}
+
+\vspace{4pt}
+\begin{center}
+{\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{2.1cm}p{4.3cm}p{2.7cm}@{}}
+\toprule
+\textbf{Shock} & \textbf{Data measure} & \textbf{s.d.\ (baseline $=1$)} \\
+\midrule
+Risk premium & 10y Chile--US yield spread, AR(1) $\rho=0.90$ & $0.10$ (lower bound) \\
+ & ex-post UIP wedge & $4.8$ (upper bound) \\
+ & \textbf{match float model's s.d.\ of depreciation $=5.1\%$} & \textbf{1.1--1.4} \\
+TFP (R / M / S) & GGDC labor-productivity growth & $8.0\,/\,3.8\,/\,3.2$ (upper); half: $4.0\,/\,1.9\,/\,1.6$ \\
+Import price & US import-price innovation & $3$ \\
+Export price & copper innovation $\times\tfrac12$ & $6$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\vspace{4pt}
+{\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item The baseline's \textbf{1\% risk premium is close to the volatility-matching value} --- not an outlier
+\item The \textbf{real shocks are too small}: productivity and commodity shocks in the data are several times larger
+\item Labor productivity overstates TFP volatility $\Rightarrow$ report a ``half'' case too
+\end{itemize}}
+
+\end{frame}
+
+%==============================================================
+\begin{frame}{Ranking at Data-Based Shock Sizes}
+%==============================================================
+
+\vspace{-4pt}
+\begin{center}
+\includegraphics[width=0.98\textwidth]{figs/rp_est_regimes.pdf}
+\end{center}
+
+\vspace{-2pt}
+{\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\topsep}{0pt}
+\item \textbf{Managed $<$ Float $<$ Peg in all 24 shock scenarios} (72 solves) --- the ranking does not depend on the shock calibration
+\item \textbf{Levels do}: Float/Managed losses rise $2$--$8\times$ with data-sized real shocks
+\item \textbf{Peg/Float $=13.5,\ 6.7,\ 2.0$} (baseline / half / full real shocks) at the matched risk premium; only $1.1$--$2.9$ at the $0.1\%$ spread value
+\item Risk premium = $94 / 61 / 47\%$ of Peg's loss $\Rightarrow$ ``Peg is ten times worse'' is a \textbf{range, $2$--$14\times$}
+\end{itemize}}
+
+\end{frame}
+
+%==============================================================
+\begin{frame}{Does the Model Match Chile? Validation}
+%==============================================================
+
+{\footnotesize Chile 2004Q3--2023Q4; model = ``half'' shock set, volatility-matched risk premium. Pass-through $PT(h)$: slope of cumulative CPI inflation on the quarter-$t$ depreciation.}
+
+\vspace{4pt}
+\begin{center}
+{\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Data (s.e.) & Float & Managed \\
+\midrule
+s.d.\ CPI inflation & 0.96\% & 0.94\% & 0.61\% \\
+s.d.\ depreciation & 5.1\% & 5.1\% (targeted) & 4.2\% \\
+s.d.\ policy rate & 0.65\% & 1.34\% & 1.24\% \\
+corr(inflation, depreciation) & 0.35 & 0.63 & 0.46 \\
+$PT(0)$ & 0.065 (0.021) & 0.116 & 0.066 \\
+$PT(4)$ & 0.032 (0.116) & 0.167 & 0.009 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\vspace{4pt}
+{\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item \textbf{Passes}: inflation volatility (not targeted) --- supports data-sized real shocks over the 1\% baseline
+\item \textbf{Fails}: too much exchange-rate/price \emph{co-movement}; policy rate $2\times$ too volatile
+\item Reading: the data show more ``disconnect'' than the model $\Rightarrow$ \textbf{dominant-currency pricing} is the next extension (lower $\Gamma$, so lower value of an FX term)
+\end{itemize}}
+
+\end{frame}
+
+%==============================================================
 \begin{frame}{Robustness: Is Indirect Exposure a General Pattern?}
 %==============================================================
 
@@ -1019,10 +1108,26 @@ Korea, TFP rescaled    & 88.9 & 65.7 & 121.4 \\
 \begin{itemize}\setlength{\itemsep}{6pt}
 \item \textbf{The network matters for severity and incidence, not the ranking:} switching it on raises welfare losses in every regime and reallocates who bears them, but \textbf{Managed $<$ Float $<$ Peg either way}
 % \item \textbf{Peg is dominated by a different mechanism than the textbook story:} not terms-of-trade, but risk-premium/UIP --- zero monetary autonomy forces the shock straight into the output gap
-\item \textbf{Managed float wins} because it dampens the FX pass-through channel without fully reimposing peg's loss of autonomy
+\item \textbf{Managed float beats float at the baseline rule} because it dampens the FX pass-through channel without fully reimposing peg's loss of autonomy --- but the \textbf{robust} result is that \textbf{Peg is far worse}, and why: the financial (UIP) shock
 \item \textbf{Robust} across three real-data calibrations (Chile, Korea, Czechia) and a genuine second-order solution
 \item \textbf{Optimal rule}: near strict DC-index targeting; the FX term is worth 3--8\% at baseline, more with a dense network (real shocks) or large UIP shocks; managed vs.\ float shrinks to 3--6\% when both are optimized, peg stays far worse
 \item \textbf{Full native resolution ($N=12,33,81$)}: ranking unchanged; Peg's loss invariant to resolution, Float's falls 37--67\% (diversification of sectoral shocks) --- so the Peg/Float \emph{margin} is not pinned down without an estimated risk-premium process
+\item \textbf{Data-based shocks} (Chile): ranking holds in all 24 scenarios; Peg/Float is $2$--$14\times$ depending on the risk premium ($0.1\%$ spread vs.\ $1.1$--$1.4\%$ volatility-matched); the model matches inflation volatility but overstates FX--price co-movement
+\end{itemize}}
+
+\end{frame}
+
+%==============================================================
+\begin{frame}{Limitations and Next Steps}
+%==============================================================
+
+{\footnotesize
+\begin{itemize}\setlength{\itemsep}{6pt}
+\item \textbf{Shock process is disciplined by moments, not estimated}: structural (Bayesian) estimation of the risk premium, $\psi$ and sectoral TFP volatility on Chilean data
+\item \textbf{Domestic network only}: no foreign production network; cross-border multi-sector calibration (WIOD / OECD TiVA, as in Qiu et al.\ 2026)
+\item \textbf{Producer-currency pricing}: the validation points to \textbf{dominant-currency pricing} (lower pass-through $\Gamma$) as the first extension
+\item \textbf{Policy}: optimal rule at full native resolution and under the estimated shocks; fully optimal (Ramsey) policy
+\item \textbf{Data note}: the Chile 3-sector primitives come from an earlier table vintage; re-solving with the archived 2008 table gives the same ranking (levels within 12\%)
 \end{itemize}}
 
 \end{frame}

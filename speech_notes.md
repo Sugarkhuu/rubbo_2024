@@ -75,9 +75,14 @@ only, both together but no regime choice — none overlap fully, and I'm the
 first to put all three in one model. I calibrate to Chile's real
 input-output table — also Korea and Czechia for robustness. The questions:
 how do the three FX regimes rank? How does the network amplify foreign
-shocks? How do sector heterogeneity and network structure matter? And so
-you have the destination in mind as we build the model — here's the
-headline result already: Managed beats Float, which clearly beats Peg. I'll
+shocks? When is an explicit exchange-rate term in the policy rule worth
+adding? Why is that non-trivial? Because once the exchange rate is a second
+cost-push channel, Rubbo's single index that closes the output gap no
+longer exists — divine coincidence breaks. That is why FX policy design
+matters at all; the question I care about is how much. Here's the headline
+already, so you have the destination in mind: at a common baseline rule,
+Managed beats Float, which clearly beats Peg — and I'll show you later that
+the robust part is the Peg result, not the Managed-versus-Float margin. I'll
 spend the next twenty minutes building the model and showing you why."
 
 ---
@@ -217,9 +222,12 @@ not on re-reading bullet points the audience can already see.
 
 ---
 
-## Welfare Ranking: Managed Float Dominates (1:30)
-"Here's the headline. [point at the chart] Managed beats Float, which beats
-Peg by a wide margin — 10.96, 25.15, 90.45, times ten-to-the-minus-four.
+## Welfare Ranking at the Baseline Rule (1:30)
+"Here's the headline. [point at the chart] At the common baseline rule,
+Managed beats Float, which beats Peg by a wide margin — 10.96, 25.15,
+90.45, times ten-to-the-minus-four. (Flag now that Managed's edge over Float
+shrinks to three-to-six percent once both rules are optimized — a later
+slide.)
 Two things to notice beyond the ranking itself. First, look at *what*
 drives each regime's loss: Float and Managed's losses are almost entirely
 price dispersion — sticky prices failing to adjust uniformly — concentrated
@@ -567,6 +575,63 @@ inherited through suppliers. Full crib sheet: framework_anatomy.pdf.
 
 ---
 
+## Disciplining the Shock Process with Chilean Data (1:15)
+"One thing I was uncomfortable with all along: every shock had the same one
+percent standard deviation, because I had no target. So I took Chilean and
+world data. [point at the table] For the risk premium I get three numbers.
+The Chile–US ten-year spread is persistent, rho of 0.9, but small — about
+0.1 percent: a lower bound, because it only measures the sovereign premium.
+The ex-post UIP wedge is about 4.8 percent: an upper bound, because it's
+mostly exchange-rate forecast error. The number I use is the one that makes
+the float model reproduce the observed volatility of the exchange rate,
+5.1 percent a quarter — that's 1.1 to 1.4 percent. So my baseline one
+percent was not an outlier. The real shocks are another story: sectoral
+productivity from the Groningen database implies several times one percent,
+and the same for copper and import prices. Labor productivity overstates TFP
+volatility, so I also run a half case.
+
+Q&A: "Is this an estimate?" No — it's moment matching, not structural
+estimation; that's on the next-steps slide. "Why copper times one half?"
+Roughly half of Chile's goods exports; it's an approximation and I say so."
+
+---
+
+## Ranking at Data-Based Shock Sizes (1:15)
+"Here's what happens to the ranking. [point at the three panels] Loss by
+regime against the size of the risk-premium shock, for the baseline real
+shocks and the two data-based sets; the dotted line is the sovereign-spread
+value, the grey band the volatility-matched range. Four things. The ordering
+Managed, Float, Peg holds in all 24 scenarios — 72 solves — so the ranking
+does not depend on how I calibrate the shocks. The levels do: Float and
+Managed losses rise two to eight times with data-sized real shocks. Peg's
+disadvantage is a range, not a number: Peg over Float is 13.5, 6.7 or 2.0
+at the matched risk premium, depending on how big the real shocks are, and
+only about 1.1 to 2.9 at the tiny spread value. And the risk premium is 94,
+61 or 47 percent of Peg's loss. So 'Peg is ten times worse' — I would now say
+'two to fourteen times'."
+
+---
+
+## Does the Model Match Chile? Validation (1:15)
+"A weaker but more direct check: does the model reproduce moments I did not
+calibrate to? [point at the table] It passes one: inflation volatility, 0.94
+percent against 0.96 in the data, not targeted — and that is better with
+the data-sized real shocks than with one percent. It fails on co-movement:
+the correlation between depreciation and inflation is 0.63 in the float
+model against 0.35 in the data, impact pass-through is 0.12 against 0.065,
+and the policy rate is twice as volatile as in the data. The Managed regime
+matches impact pass-through but understates the volatilities; neither is
+meant to be Chile's actual rule. My reading: the data show more disconnect
+between the exchange rate and prices than my model, which is what
+dominant-currency invoicing would give — lower pass-through, a smaller
+Gamma, and so a smaller value for an explicit exchange-rate term. That is the
+first extension I would do.
+
+Q&A: "Does this overturn the ranking?" No — the validation is of moments,
+not of the regime comparison, which no single country can test."
+
+---
+
 ## Robustness: Is Indirect Exposure a General Pattern? (1:00)
 "Adam asked whether the Services story — low direct import, high indirect
 import — is a general downstream-sector pattern or a one-off. Honestly:
@@ -603,17 +668,40 @@ It's not terms-of-trade, it's the risk-premium, UIP channel — a hard peg
 has zero monetary autonomy, so that shock goes straight into the output
 gap.
 
-Three: Managed float wins because it dampens the FX pass-through channel
-without fully giving up monetary autonomy the way a peg does.
+Three: Managed float beats Float at the baseline rule because it dampens the
+FX pass-through channel without fully giving up monetary autonomy the way a
+peg does — but once both rules are optimized the edge is three to six
+percent. The robust result is that Peg is far worse.
 
-Four: this is robust — three real-data calibrations, and a genuine
-second-order, not just log-linear, solution.
+Four: this is robust — three real-data calibrations, a genuine
+second-order solution, full native resolution, and shocks sized from Chilean
+data: the ranking holds in all 24 scenarios, but the size of Peg's
+disadvantage is two to fourteen times Float's, depending on the risk
+premium. The model matches inflation volatility but overstates the link
+between the exchange rate and prices.
 
 Thank you — happy to take questions."
 
 ---
 
+## Limitations and Next Steps (0:45)
+"Where this stands, honestly. The shocks are disciplined by moments, not
+estimated; a structural estimation is next. The network is domestic only —
+a cross-border multi-sector calibration, like Qiu and coauthors' WIOD one, is
+the other big step. Pricing is producer-currency; the validation points
+to dominant-currency pricing first. And the optimal-rule exercise should be
+redone at full resolution and under the estimated shocks, and ideally with
+fully optimal policy. One data note: the Chile three-sector numbers come from
+an earlier table vintage; with the archived 2008 table the ranking is
+identical and levels move by at most twelve percent."
+
+---
+
 ## Timing check
+(2026-10-19: the deck now has 38 pages; the new slides — Disciplining the Shock
+Process, Ranking at Data-Based Shock Sizes, Validation, Limitations — add
+about 4 minutes. For a 30-minute slot cut the robustness-extension slides
+before the new ones: Import/Export Openness and Indirect-Exposure robustness.)
 Read the whole script once, out loud, before the day — target 23 minutes.
 If you're running long, the first cuts should be the second half of
 "Firms: Price Setting" and "Firms: Production Network" (the audience can
