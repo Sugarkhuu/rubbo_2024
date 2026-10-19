@@ -49,7 +49,7 @@ model to three real national input--output calibrations (Chile, South Korea, Cze
 float, peg, and managed-float exchange-rate regimes. At a common conventional baseline rule, managed float beats float in every calibration, though this margin largely disappears once both rules are optimized (below);
 peg is the worst regime, and its loss is driven overwhelmingly (58--83\% depending on the calibration
 of the debt-elastic risk-premium coefficient) by a purely financial risk-premium/uncovered-interest-parity
-shock rather than by the terms-of-trade channel emphasized in the classical Mundell--Fleming and
+shock rather than by the terms-of-trade channel emphasized in the classical Mundell--Fleming (Fleming, 1962; Mundell, 1963) and
 Gal\'i--Monacelli literature. An extensive robustness campaign --- roughly 350 additional model
 solves spanning network density, network topology, uniform and sector-specific price rigidity, the
 interaction between the risk-premium shock and its closing-device elasticity, and alternative
@@ -193,7 +193,10 @@ robustness, the full-resolution calibrations and the optimal-rule exercise. Sect
 the shock process with data and compares the model's moments with those of Chile. Section
 \ref{sec:discussion} discusses policy implications and the paper's remaining limitations. Section
 \ref{sec:conclusion} concludes. Appendix \ref{app:proofs} collects the detailed, step-by-step proofs
-of all lemmas and propositions stated in the main text.
+of all lemmas and propositions stated in the main text, Appendix \ref{app:model} states the complete equilibrium
+system exactly as it is solved numerically (with the steady state and solution method), Appendix
+\ref{app:calibration} documents the data sources, the sector concordances and all calibrated parameters, and
+Appendix \ref{app:estimation} gives the data and estimation details behind Section \ref{sec:empirical}.
 
 %======================================================================
 \section{Literature Review}
@@ -434,15 +437,17 @@ state target $\bar B^*$, the standard device restoring stationarity to an otherw
 net foreign asset position) and $\mathrm{RP}_t$ is an exogenous, stochastic risk-premium shock,
 $\log\mathrm{RP}_t = \rho_{RP}\log\mathrm{RP}_{t-1}+\varepsilon_t^{RP}$. This risk-premium shock plays
 the central quantitative role in the paper's results and is subjected to extensive robustness analysis
-in Section \ref{sec:robustness}. The economy's net foreign asset position evolves according to the
-balance of payments,
+in Section \ref{sec:robustness}. In the numerical implementation the net foreign asset position, now measured in units of the domestic
+consumption basket, evolves according to the balance of payments,
 \begin{equation}
-    B_t^* = \frac{1+i_{t-1}^*}{\Pi_t^*}\,\mathrm{RP}_{t-1}\,B_{t-1}^* + \frac{\mathrm{TB}_t}{\mathcal E_tP_t^*},
+    B_t^* = \frac{I_{t-1}}{\Pi^C_t}\,B_{t-1}^* + \frac{P^H_t\,EX_t - P^{FH}_t\,IM_t}{P^C_t},
 \end{equation}
-where $\mathrm{TB}_t$ is the nominal trade balance (exports minus imports). Exports are driven by
-foreign demand and the relative price of domestic to foreign goods, $EX_t = \kappa_{EX}D_t^*
+where $EX_t$ and $IM_t$ are real exports and imports and $\Pi^C_t=P^C_t/P^C_{t-1}$ is consumer-price
+inflation; the risk-premium wedge and the debt-elastic term enter only the UIP condition
+\eqref{eq:uip_main}. Exports are driven by foreign demand, an exogenous export-price (terms-of-trade)
+shifter $P^X_t$, and the relative price of domestic to foreign goods, $EX_t = \kappa_{EX}D_t^*P^X_t
 (P_t^H/P_t^{FH})^{-\theta^*}$, with $\theta^*$ the (CES) elasticity of foreign demand for domestic
-goods.
+goods. Appendix \ref{app:model} lists every equation as solved.
 
 \subsection{Monetary Policy Regimes}
 
@@ -684,8 +689,10 @@ numbers are best read as a stylized precursor.
 \subsection{Input--Output Data and Sector Aggregation}
 
 For each country, I take the national supply-and-use (or, for Chile, Cuadro de Origen y Recursos,
-CdeR) tables and collapse the native sectoral classification (12 sectors for Chile, using Banco
-Central de Chile's 2018 CdeR tables at 2023 reference prices) to three broad sectors --- Resource,
+CdeR) tables and collapse the native sectoral classification (12 sectors for Chile; the three-sector
+parameterization follows Banco Central de Chile's 2018 CdeR tables at 2023 reference prices, whereas the
+full-resolution run of Section \ref{sec:fullres} uses the archived 2008-base-year table, see Appendix
+\ref{app:calibration} for the vintages and for a check that they give the same ranking) to three broad sectors --- Resource,
 Manufacturing, and Services --- chosen to span a wide range of import intensity and price stickiness
 while keeping the calibrated model computationally tractable for the extensive robustness campaign in
 Section \ref{sec:robustness}. From each country's IO table I compute: the domestic IO matrix
@@ -1507,14 +1514,14 @@ baseline persistence (0.8) is somewhat lower than the 0.9 that the spread sugges
 
 The same logic applies to the other shocks, which the baseline also sets to 1\%. I use three
 sources. For sectoral productivity, the GGDC database gives value added at constant prices and
-employment for ten sectors of the Chilean economy. The standard deviation of the annual growth of
+employment for nine sectors of the Chilean economy (the database has ten, but government services are missing for Chile). The standard deviation of the annual growth of
 labor productivity over 1990--2011 is 15.3\% for the Resource group (agriculture and mining), 7.3\%
 for Manufacturing (including utilities and construction) and 6.1\% for Services. Mapping this to the
 model's quarterly AR(1) productivity process with persistence 0.9 (the annual change of such a
 process has variance $2(1+\rho^2)\sigma^2$) implies quarterly innovation standard deviations of
 8.0\%, 3.8\% and 3.2\%. These are large, because labor productivity is a poor proxy for TFP: it
 contains capital deepening, labor hoarding, ore-grade variation in mining and measurement error, and
-the data are available only for ten sectors and only to 2011. I therefore treat these numbers as an
+the data cover only nine sectors and only run to 2011. I therefore treat these numbers as an
 upper case and also report a case with productivity volatility cut by half. For the
 import-price shock, the quarterly innovation of the US import price index is 2.8--3.0\%
 (persistence 0.77--0.90). For the export-price shock, the quarterly innovation of the log copper
@@ -1783,6 +1790,8 @@ Business Cycle Comovement. \textit{American Economic Review}, 108(1), 82--108.
 \item Fanelli, S. and Straub, L. (2021). A Theory of Foreign Exchange Interventions. \textit{Review of
 Economic Studies}, 88(6), 2857--2885.
 
+\item Fleming, J. M. (1962). Domestic Financial Policies under Fixed and under Floating Exchange Rates. \textit{IMF Staff Papers}, 9(3), 369--380.
+
 \item Gabaix, X. (2011). The Granular Origins of Aggregate Fluctuations. \textit{Econometrica}, 79(3), 733--772.
 
 \item Galí, J. and Monacelli, T. (2005). Monetary Policy and Exchange Rate Volatility in a Small Open
@@ -1800,8 +1809,12 @@ Studies}, 45(3), 511--518.
 \item La'O, J. and Tahbaz-Salehi, A. (2022). Optimal Monetary Policy in Production Networks.
 \textit{Econometrica}, 90(3), 1295--1336.
 
+\item Mundell, R. A. (1963). Capital Mobility and Stabilization Policy under Fixed and Flexible Exchange Rates. \textit{Canadian Journal of Economics and Political Science}, 29(4), 475--485.
+
 \item Nakamura, E. and Steinsson, J. (2008). Five Facts about Prices: A Reevaluation of Menu Cost
 Models. \textit{Quarterly Journal of Economics}, 123(4), 1415--1464.
+
+\item Newey, W. K. and West, K. D. (1987). A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix. \textit{Econometrica}, 55(3), 703--708.
 
 \item Obstfeld, M. and Rogoff, K. (2000). New Directions for Stochastic Open Economy Models.
 \textit{Journal of International Economics}, 50(1), 117--153.
@@ -1826,6 +1839,8 @@ Involuntary Unemployment. \textit{Journal of Political Economy}, 124(5), 1466--1
 
 \item Silva, A. (2024). Inflation in Disaggregated Small Open Economies. Federal Reserve Bank of
 Boston Working Paper 24-12; arXiv:2410.00705.
+
+\item Timmer, M. P., de Vries, G. J. and de Vries, K. (2015). Patterns of Structural Change in Developing Countries. In J. Weiss and M. Tribe (eds), \textit{Routledge Handbook of Industry and Development}, 65--83. Routledge.
 
 \end{list}
 
@@ -2080,5 +2095,433 @@ over float dominates the aggregate ranking between the two corner regimes, even 
 individually prefers float. Managed float dominates for every sector simultaneously because a positive
 $\phi_s$ damps the exchange rate's contribution to inflation variance without fully re-imposing the
 peg's relocation cost, requiring no sectoral trade-off to still improve on both corner regimes.
+
+
+%======================================================================
+\newpage
+\section{Complete Model Equations, Steady State and Solution}
+\label{app:model}
+%======================================================================
+
+Section \ref{sec:model} describes the environment; this appendix states the equilibrium system
+\emph{exactly as it is solved numerically}, so that the quantitative results of Sections
+\ref{sec:results}--\ref{sec:empirical} can be reproduced from the text alone. Upper-case letters are
+levels. Three notational remarks. First, the discount factor is written $\rho$ in the model and proofs
+(Rubbo's convention) and $\beta$ here and in the numerical implementation; the same symbol $\rho$
+also denotes the network-density dial of Section \ref{sec:robustness}, and $\rho_x$ the persistence of
+shock $x$. Second, $\bm\beta^H$ is the vector of household consumption shares across domestic sectors,
+and $\beta_i$ below always has a sector index. Third, the three sectors are indexed $i,j\in\{1,2,3\}$
+(Resource, Manufacturing, Services) in the baseline and $i,j\in\{1,\dots,N\}$ at full resolution; the
+equations are identical.
+
+\subsection{Equilibrium conditions}
+
+\textbf{Marginal cost and labor demand.}
+\begin{align}
+MC_{it} &= \frac{1}{A_{it}}\,W_t^{\alpha_i}\prod_{j}P_{jt}^{\Omega^H_{ij}}\,\big(P^{FH}_t\big)^{\Omega^F_i},
+&L_{it} &= \alpha_i\,\frac{MC_{it}Y_{it}}{W_t}. \label{eq:B_mc}
+\end{align}
+\textbf{Calvo pricing} (exact nonlinear recursion; $\Pi_{it}\equiv P_{it}/P_{i,t-1}$, $\mu\equiv\varepsilon/(\varepsilon-1)$):
+\begin{align}
+X^{1}_{it} &= \frac{MC_{it}}{P_{it}}Y_{it}+(1-\delta_i)\beta\Big(\frac{C_{t+1}}{C_t}\Big)^{-\gamma}\Pi_{i,t+1}^{\varepsilon}X^{1}_{i,t+1},\\
+X^{2}_{it} &= Y_{it}+(1-\delta_i)\beta\Big(\frac{C_{t+1}}{C_t}\Big)^{-\gamma}\Pi_{i,t+1}^{\varepsilon-1}X^{2}_{i,t+1},\\
+P^{\#}_{it} &= \mu\,X^{1}_{it}/X^{2}_{it},\qquad
+1=(1-\delta_i)\Pi_{it}^{\varepsilon-1}+\delta_i\big(P^{\#}_{it}\big)^{1-\varepsilon}, \label{eq:B_calvo}
+\end{align}
+where $P^{\#}_{it}$ is the reset price relative to $P_{it}$, and $\delta_i$ is the Calvo \emph{reset}
+probability. \textbf{Goods-market clearing} (output equals domestic consumption, intermediate demand
+from all buying sectors, and exports, the latter allocated like household consumption):
+\begin{equation}
+P_{it}Y_{it}=\beta^H_i\,P^H_t\,(C^H_t+EX_t)+\sum_{j}\Omega^H_{ji}\,MC_{jt}Y_{jt}. \label{eq:B_mc_clear}
+\end{equation}
+\textbf{Price indices and consumption demand.}
+\begin{align}
+P^H_t&=\prod_iP_{it}^{\beta^H_i},\qquad
+P^C_t=\Big[\omega(P^H_t)^{1-\eta}+(1-\omega)(P^{FH}_t)^{1-\eta}\Big]^{\frac1{1-\eta}},\qquad
+\Pi^C_t=\frac{P^C_t}{P^C_{t-1}},\\
+C^H_t&=\omega\Big(\frac{P^H_t}{P^C_t}\Big)^{-\eta}C_t,\qquad
+C^F_t=(1-\omega)\Big(\frac{P^{FH}_t}{P^C_t}\Big)^{-\eta}C_t.
+\end{align}
+\textbf{Household.}
+\begin{equation}
+C_t^{-\gamma}=\beta I_t\,\frac{C_{t+1}^{-\gamma}}{\Pi^C_{t+1}},\qquad
+\frac{W_t}{P^C_t}=C_t^{\gamma}L_t^{\varphi},\qquad L_t=\sum_iL_{it}. \label{eq:B_hh}
+\end{equation}
+\textbf{Exchange-rate block.} With $P^{FH}_t=S_tP^F_t$ (law of one price, producer-currency pricing; $S_t$
+is the nominal exchange rate in home currency per unit of foreign currency and $P^F_t$ the exogenous
+foreign price of the imported composite), and $B^*_t$ the net foreign asset position measured in units
+of the domestic consumption basket,
+\begin{align}
+I_t&=I^*\,\big[1-\Psi\,(B^*_t-\bar B^*)\big]\,RP_t\,\frac{S_{t+1}}{S_t},\qquad I^*=1/\beta, \label{eq:B_uip}\\
+B^*_t&=\frac{I_{t-1}}{\Pi^C_t}B^*_{t-1}+\frac{P^H_tEX_t-P^{FH}_tIM_t}{P^C_t}, \label{eq:B_nfa}\\
+EX_t&=\kappa_{EX}\,D^*_t\,P^X_t\,\Big(\frac{P^H_t}{P^{FH}_t}\Big)^{-\theta^*},\qquad
+IM_t=C^F_t+\frac{1}{P^{FH}_t}\sum_i\Omega^F_i\,MC_{it}Y_{it}. \label{eq:B_trade}
+\end{align}
+In this implementation the risk premium $RP_t$ and the debt-elastic term enter only the UIP condition
+\eqref{eq:B_uip}, and the position earns the domestic gross rate in \eqref{eq:B_nfa}; this is the
+standard simplified form of the Schmitt-Groh\'e--Uribe closing device, and it is what Section
+\ref{sec:model} refers to. $P^X_t$ is the export-price (terms-of-trade) shifter and $D^*_t$ the foreign
+demand shifter. \textbf{Monetary policy} (one of):
+\begin{align}
+\text{Float:}&\quad \log(I_t/I^*)=\phi_\pi\,\pi^{DC}_t+\phi_y\,\tilde y_t,\\
+\text{Managed:}&\quad \log(I_t/I^*)=\phi_\pi\,\pi^{DC}_t+\phi_y\,\tilde y_t+\phi_s\log S_t,\\
+\text{Peg:}&\quad S_t\equiv1\ (I_t\text{ residual from \eqref{eq:B_uip}}),\\
+\text{CPI-IT:}&\quad \log(I_t/I^*)=\phi_\pi\log\Pi^C_t+\phi_y\tilde y_t,\\
+\text{PPI-IT:}&\quad \log(I_t/I^*)=\phi_\pi\log(P^H_t/P^H_{t-1})+\phi_y\tilde y_t.
+\end{align}
+\textbf{Policy targets.} The divine-coincidence index and the output gap are
+\begin{equation}
+\pi^{DC}_t=\sum_iw^{DC}_i\log\Pi_{it},\qquad
+\tilde y_t=\sum_i\lambda_i\Big[\log\frac{Y_{it}}{\bar Y_i}-\log A_{it}\Big], \label{eq:B_targets}
+\end{equation}
+with the weights defined in Section \ref{sec:B_derived}; $\bar Y_i$ is the steady-state output.
+\textbf{Shocks.} $\log A_{it}=\rho_A\log A_{i,t-1}+\varepsilon^{A_i}_t$ and likewise for $P^F_t$
+(persistence $\rho_{PF}$), $D^*_t$ ($\rho_D$), $P^X_t$ ($\rho_{PX}$) and $RP_t$ ($\rho_{RP}$), all
+with independent normal innovations. \textbf{Reporting identity:} $GDP_t=P^C_tC_t+P^H_tEX_t-P^{FH}_tIM_t$.
+
+\subsection{Derived network and welfare objects}
+\label{sec:B_derived}
+
+With $\mathcal L\equiv(I-\Omega^H)^{-1}$, $\bm\lambda^\top=(\bm\beta^H)^\top\mathcal L$ (Domar weights),
+$\bm M^{imp}=\mathcal L\,\bm\Omega^F$ (total import centrality), the effective Calvo parameter
+$\hat\delta_i=\delta_i\big(1-\beta(1-\delta_i)\big)/\big(1-\beta\delta_i(1-\delta_i)\big)$, and the
+divine-coincidence weights
+\begin{equation}
+w^{DC}_i=\frac{\lambda_i(1-\hat\delta_i)/\hat\delta_i}{\sum_k\lambda_k(1-\hat\delta_k)/\hat\delta_k}.
+\end{equation}
+The welfare loss is evaluated from the model's unconditional variances,
+\begin{equation}
+\mathbb W=\tfrac12\Big[(\gamma+\varphi)\,\mathrm{Var}(\tilde y_t)+\sum_i\lambda_i\,\varepsilon\,
+\frac{1-\hat\delta_i}{\hat\delta_i}\,\mathrm{Var}(\log\Pi_{it})\Big], \label{eq:B_welfare}
+\end{equation}
+i.e.\ the first two terms of equation \eqref{eq:welfare_main} (the cross-sector term is added in
+Section \ref{sec:results} and Appendix \ref{app:proofs}); all reported losses are $\mathbb W\times10^4$.
+
+\subsection{Steady state}
+
+The non-stochastic steady state has $A_i=P^F=D^*=P^X=RP=S=1$, zero inflation ($\Pi_i=\Pi^C=1$),
+$I=1/\beta$, $B^*=\bar B^*=0$ and balanced trade, $IM=P^HEX/P^{FH}$. Prices are the flexible-price
+markup $\mu$ over marginal cost ($P_i=\mu MC_i$), so that, given the wage, the vector of log prices solves
+the linear system $(I-\Omega^H)\log\bm P=\log\mu+\bm\alpha\log W+\bm\Omega^F\log P^{FH}$ (up to the
+markup, which is common across sectors), and sectoral outputs solve the linear market-clearing system
+\eqref{eq:B_mc_clear}; the wage and aggregate consumption then follow from \eqref{eq:B_hh} and the
+trade-balance condition. The export scale $\kappa_{EX}$ is set to 0.5. The robustness extension with
+sector-specific export intensities replaces the single scale by sector-specific scales calibrated so
+that each sector's steady-state export-to-output ratio matches the data (Table
+\ref{tab:app_derived}), keeping total exports close to the baseline.
+
+\subsection{Numerical solution}
+
+The model is solved by first-order perturbation around the steady state with Dynare 6.3 (MATLAB R2018a),
+which is checked against a second-order
+solution in Section \ref{sec:robustness}. Unconditional variances are computed analytically at $N=3$.
+At $N\ge33$ one generalized eigenvalue of the system lies numerically on the unit circle (the net foreign
+asset position and the nominal exchange-rate level are near-unit-root processes: the first-order
+autocorrelation of $B^*$ is 0.991 and of $S$ above 0.999 in the baseline), so the analytic formulas return
+\texttt{NaN} for the stationary variables, and moments are instead computed from a 20{,}000-period
+simulation with a fixed seed. The welfare terms depend only on stationary variables ($\tilde y_t$ and
+sectoral inflation), so the near-unit root in the level of $S$ does not affect them. Policy-rule
+coefficients and shock persistences do not enter the steady state, so grids over them (Sections
+\ref{sec:optrule} and \ref{sec:empirical}) parse the model once and re-solve with updated parameters and
+shock variances.
+
+%======================================================================
+\newpage
+\section{Calibration Details and Data Sources}
+\label{app:calibration}
+%======================================================================
+
+\subsection{Input--output sources and sector concordance}
+
+\begin{table}[H]
+\centering
+\caption{Input--output sources and aggregation to three sectors}
+\label{tab:app_sources}
+\small
+\begin{tabular}{p{1.6cm}p{5.0cm}p{2.0cm}p{5.0cm}}
+\toprule
+Country & Source & Native $N$ & Concordance to Resource / Manufacturing / Services \\
+\midrule
+Chile & Banco Central de Chile, Cuadros 12$\times$12 (supply-use tables at basic prices; the full-resolution run uses the 2008-base-year table) & 12 activities & Resource: agriculture, fishing, mining (3); Manufacturing: manufacturing, electricity-gas-water, construction (3); Services: trade-hotels-restaurants, transport and communications, financial and business services, housing services, personal services, public administration (6) \\
+Korea & Bank of Korea, 2022 Input-Output Tables (producer prices, large-sized, 33 sectors) & 33 activities & Resource: A, B (2); Manufacturing: C01--C14, D, E, F (17); Services: G--T (14) \\
+Czechia & Eurostat \texttt{naio\_10\_cp1700}, symmetric input-output table at basic prices, product by product, 2022 & 81 products (after dropping 8 with no output) & Resource: A01--A03, B05--B09 (8); Manufacturing: C10--C33, D, E36--E39 (excluding dropped), F41--F43 (29); Services: G--U (44) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each country, $\Omega^H_{ij}$ is the purchases by buying activity $i$ from domestic supplier $j$ divided by
+$i$'s total cost, $\Omega^F_i$ the purchases of imported intermediates divided by total cost, $\beta^H_i$
+the share of sector $i$ in household consumption of domestic products, and $\alpha_i=1-\sum_j\Omega^H_{ij}-\Omega^F_i$
+the residual, i.e.\ value added including capital and net taxes, since the model has no separate capital
+factor. Raw domestic and imported use matrices are divided by gross output (total input) of the buying activity, and each
+row of shares is renormalized so that $\alpha_i+\sum_j\Omega^H_{ij}+\Omega^F_i=1$ exactly. In the
+Korean and Chilean tables rows are supplying products and columns using activities, so $\Omega^H$ is the
+transpose of the raw matrix. The export share of own output is exports divided by gross output. At full
+resolution the same shares are computed at native $N$ and the three-way classification is used \emph{only}
+to assign each activity its category's Calvo probability. The Chilean full-resolution table is a
+2008-vintage table that carries a thirteenth residual product row (margins and taxes) with no matching
+activity, which I drop rather than attribute to any sector.
+
+\subsection{Three-sector primitives}
+
+\begin{table}[H]
+\centering
+\caption{Three-sector primitives I: cost and consumption shares (Resource, Manufacturing, Services)}
+\label{tab:app_chile3}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccccccc}
+\toprule
+ & \multicolumn{3}{c}{Value added $\alpha_i$} & \multicolumn{3}{c}{Imports $\Omega^F_i$} & \multicolumn{3}{c}{Consumption $\beta^H_i$} \\
+\midrule
+Chile (as used in the main text) & .5026 & .3589 & .6035 & .0767 & .1945 & .0704 & .0265 & .2294 & .7441 \\
+Chile (2008 table, regenerated) & .5286 & .3064 & .5710 & .0842 & .2113 & .0810 & .0203 & .2495 & .7302 \\
+Korea (2022) & .4576 & .2582 & .5574 & .0404 & .2409 & .0508 & .0176 & .2494 & .7330 \\
+Czechia (2022) & .4008 & .2559 & .5486 & .1560 & .3178 & .1009 & .0312 & .3144 & .6544 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Three-sector primitives II: domestic input--output matrix $\Omega^H$ (row = buyer; columns = seller R, M, S)}
+\label{tab:app_omegah}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccccccc}
+\toprule
+ & $\Omega_{11}$ & $\Omega_{12}$ & $\Omega_{13}$ & $\Omega_{21}$ & $\Omega_{22}$ & $\Omega_{23}$ & $\Omega_{31}$ & $\Omega_{32}$ & $\Omega_{33}$ \\
+\midrule
+Chile (as used) & .0750 & .1526 & .1932 & .0991 & .2022 & .1453 & .0018 & .0581 & .2661 \\
+Chile (2008 table) & .0911 & .1560 & .1401 & .1021 & .2305 & .1497 & .0017 & .0825 & .2637 \\
+Korea (2022) & .0444 & .3106 & .1470 & .0147 & .3624 & .1238 & .0050 & .1430 & .2438 \\
+Czechia (2022) & .1244 & .1667 & .1521 & .0207 & .2624 & .1432 & .0035 & .0672 & .2798 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Three-sector primitives III: export shares and derived network objects}
+\label{tab:app_derived}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccccccc}
+\toprule
+ & \multicolumn{3}{c}{Export share of output} & \multicolumn{3}{c}{Domar weight $\lambda_i$} & \multicolumn{3}{c}{DC weight $w^{DC}_i$} \\
+\midrule
+Chile (as used) & .6019 & .1797 & .0357 & .0718 & .3820 & 1.1084 & .0002 & .0720 & .9277 \\
+Chile (2008 table) & .5972 & .1922 & .0694 & .0758 & .4575 & 1.0992 & .0002 & .0857 & .9140 \\
+Korea (2022) & .0179 & .2888 & .0747 & .0340 & .6505 & 1.0826 & .0001 & .1192 & .8807 \\
+Czechia (2022) & .2814 & .5346 & .0875 & .0523 & .5314 & 1.0254 & .0002 & .1045 & .8953 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Provenance of the Chile primitives.} The ``as used'' row is the parameterization hard-coded in
+the Chile model files and used for every three-sector result in Sections \ref{sec:results},
+\ref{sec:robustness} and \ref{sec:empirical} (it is Table \ref{tab:chile_calib}). It was extracted on 15 July
+2026 from a Banco Central de Chile Cuadros 12$\times$12 table which the main text identifies as the 2018
+edition at 2023 reference prices. That raw file is not archived in the project repository, so these
+exact figures cannot be regenerated from it. The repository's build script reads the 2008-vintage table that
+is archived (\texttt{data\_calibration/cou\_12x12.xlsx}), and the ``2008 table'' row is what it produces. The
+differences are modest (for example $\Omega^F_2$ is 0.195 against 0.211). To check that nothing depends on
+the vintage I re-solved the three regimes at the baseline rule and shock sizes with the 2008 primitives
+(\texttt{code/chile2008\_point.m}). The losses ($\times10^{-4}$) are Float 28.6, Managed 11.0 and Peg
+104.4, against 25.5, 10.2 and 102.1 with the primitives used in the text: the ranking is unchanged, the
+ratios are 2.6 and 9.5 against 2.5 and 10.0, and no level moves by more than 12\%.
+
+\subsection{Parameters}
+
+\begin{table}[H]
+\centering
+\caption{Preference, technology, policy and shock parameters (quarterly)}
+\label{tab:app_params}
+\small
+\begin{tabular}{p{4.4cm}p{3.0cm}p{6.0cm}}
+\toprule
+Parameter & Value & Basis \\
+\midrule
+Discount factor $\beta$ & 0.99 & standard quarterly value; $I^*=1/\beta$ \\
+Risk aversion $\gamma$; inverse Frisch $\varphi$ & 1; 2 & literature defaults \\
+Within-sector elasticity $\varepsilon$ & 8 & literature default; markup $\mu=8/7$ \\
+Calvo reset probabilities $\delta_{1,2,3}$ & 0.90, 0.31, 0.16 & Dhyne et al.\ (2005), Nakamura and Steinsson (2008); see below \\
+Home--foreign elasticity $\eta$ & 1.5 & Gal\'i and Monacelli (2005) \\
+Foreign share of the consumption nest $1-\omega$ & 0.10 & literature default \\
+Export-demand elasticity $\theta^*$; scale $\kappa_{EX}$ & 2.0; 0.5 & literature default; scale sets the export share \\
+Debt elasticity $\Psi$; target $\bar B^*$ & 0.02; 0 & Schmitt-Groh\'e and Uribe (2003) device; Section \ref{sec:robustness} varies $\Psi$ from 0.005 to 0.1 \\
+Persistences $\rho_A,\rho_{PF},\rho_D,\rho_{PX},\rho_{RP}$ & 0.90, 0.85, 0.80, 0.85, 0.80 & assumed; Section \ref{sec:empirical} suggests $\rho_{RP}\approx0.9$ \\
+Shock s.d.\ (all seven) & 1\% & assumed; Section \ref{sec:empirical} replaces it with data-based values \\
+Baseline rule $(\phi_\pi,\phi_y,\phi_s)$ & (1.5, 0.5, 0.3) & Taylor-type; Float sets $\phi_s=0$, Managed uses all three, Peg none \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Calvo frequencies.} Monthly frequencies of price change $f$ (energy 78.0\% and unprocessed food 28.3\%,
+averaging 53.2\% for Resource; processed food 13.7\% and non-energy industrial goods 9.2\%, averaging 11.5\% for
+Manufacturing; services 5.6\%) are converted to quarterly Calvo reset probabilities by $\delta=1-(1-f)^3$,
+giving 0.90, 0.31 and 0.16. These are euro-area and US averages, not Chilean, Korean or Czech estimates; the
+cross-check against Nakamura and Steinsson (2008) is a US producer-price duration of 8.7 months, which converts to 0.31 for Manufacturing.
+
+\subsection{Full-resolution calibration}
+
+At native resolution the model has $N=12$ (Chile), 33 (Korea) and 81 (Czechia) sectors, with $3$, $2$ and
+$8$ Resource, $3$, $17$ and $29$ Manufacturing and $6$, $14$ and $44$ Services activities respectively.
+Each activity takes its category's $\delta$, and $\Omega^H$, $\bm\Omega^F$, $\bm\beta^H$, $\bm\alpha$ and
+the export shares come from the native tables. All other parameters and the shock sizes are those of the
+baseline. The model files are generated by \texttt{generate\_mod.py} (in \texttt{data\_calibration/}) from the calibration
+files, with the network objects (Domar weights, $\hat\delta_i$ and the DC weights) entered as constants computed in
+Python. The rescaled-TFP test of Section \ref{sec:fullres} multiplies the productivity shock s.d.\ by the
+factor that equates the aggregate TFP variance to its three-sector value (\texttt{make\_scaled\_tfp\_mods.py}, in \texttt{code/}).
+
+%======================================================================
+\newpage
+\section{Data and Estimation Details for Section \ref{sec:empirical}}
+\label{app:estimation}
+%======================================================================
+
+\subsection{Series and transformations}
+
+All series are downloaded from FRED (St.\ Louis Fed) unless stated otherwise and converted to quarterly
+frequency by averaging the monthly (or daily) observations within the quarter.
+
+\begin{table}[H]
+\centering
+\caption{Series used in Section \ref{sec:empirical}}
+\label{tab:app_series}
+\small
+\begin{tabular}{p{3.4cm}p{6.6cm}p{3.6cm}}
+\toprule
+Object & Series (FRED identifier) & Sample \\
+\midrule
+Chile 3-month interbank rate & Interest rates: 3-month or 90-day rates, Chile (\texttt{IR3TIB01CLM156N}) & 1997M7--2026M9 \\
+US 3-month rate & Interest rates: 3-month, US (\texttt{IR3TIB01USM156N}) & 1964M6--2026M9 \\
+Chile 10-year yield & Long-term government bond yield, Chile (\texttt{IRLTLT01CLM156N}) & 2004M7--2026M9 \\
+US 10-year yield & Long-term government bond yield, US (\texttt{IRLTLT01USM156N}) & 1953M4--2026M9 \\
+Exchange rate & CLP per USD, monthly average (\texttt{CCUSMA02CLM618N}) & 1957M1--2026M9 \\
+Chile CPI & Consumer price index, all items, Chile, quarterly (\texttt{CHLCPIALLQINMEI}) & 1970Q1--2023Q4 \\
+Copper price & Global price of copper (\texttt{PCOPPUSDM}) & 1992M1--2026M7 \\
+US import prices & Import price index, all commodities (\texttt{IR}) & 1982M9--2026M9 \\
+Sectoral productivity & GGDC 10-Sector Database, 2014 release (value added at constant prices, persons employed): Timmer, de Vries and de Vries (2015) & 1950--2011 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The estimation sample is 2004Q3 onward (the start of the Chilean long-term yield series), ending
+2026Q3 for the financial series and 2023Q4 for the CPI, which FRED stops updating after 2023. The
+exchange-rate and CPI measures in Table \ref{tab:validation} therefore use 2004Q3--2023Q4 (76
+quarters); excluding 2020--2023 changes the pass-through estimates by less than their standard errors
+(for example, $PT(0)=0.063$ on 2004Q3--2019Q4, against 0.065).
+
+\subsection{Risk-premium process}
+
+Let $y^{CL}_t,y^{US}_t$ be the 10-year yields in percent per year. The spread measure is
+$sp_t=(y^{CL}_t-y^{US}_t)/400$ (a quarterly rate). I estimate $sp_t-\overline{sp}=\rho\,(sp_{t-1}-\overline{sp})+u_t$ by OLS and report $\hat\rho$ and the
+standard deviation of the residual $u_t$. The result is $\hat\rho=0.90$, residual s.d.\ $0.096\%$ on
+2004Q3--2026Q3 and $\hat\rho=0.92$, $0.083\%$ on 2004Q3--2019Q3. The ex-post UIP wedge is
+\begin{equation}
+w_t=\frac{i^{CL}_t-i^{US}_t}{400}-\big(\log S_{t+1}-\log S_t\big),
+\end{equation}
+with $i$ the 3-month rates and $S$ the quarterly-average exchange rate. Its AR(1) coefficient is 0.23 and
+its residual s.d.\ 4.8\%, against a standard deviation of the quarterly depreciation of 4.9\%. The
+model-matched value in Table \ref{tab:rp_estimates} solves
+\begin{equation}
+\mathrm{sd}\big(\Delta s\big)^{\text{Float model}}\big(\sigma_{RP}\big)=0.0512,
+\end{equation}
+with $\rho_{RP}=0.90$ and the other shocks at the sizes of the relevant row of Table
+\ref{tab:rp_regimes}, where the model's standard deviation of depreciation is
+$\sqrt{2\,[\mathrm{Var}(S)-\mathrm{Cov}(S_t,S_{t-1})]}$, computed from the exact population second moments, and
+$\sigma_{RP}$ is found by linear interpolation on the grid of Figure \ref{fig:rp_regimes}. The
+solutions are 1.42\%, 1.23\% and 1.11\% for the baseline, half and full real-shock sets.
+
+\subsection{Sectoral productivity}
+
+\begin{table}[H]
+\centering
+\caption{Standard deviation of annual log labor-productivity growth, Chile (GGDC; value added per person employed)}
+\label{tab:app_ggdc}
+\small
+\begin{tabular}{lcc}
+\toprule
+Sector & 1990--2011 & 1999--2011 \\
+\midrule
+Agriculture & 0.117 & 0.090 \\
+Mining & 0.236 & 0.262 \\
+Manufacturing & 0.077 & 0.056 \\
+Utilities & 0.212 & 0.252 \\
+Construction & 0.107 & 0.068 \\
+Trade, restaurants and hotels & 0.079 & 0.072 \\
+Transport, storage and communication & 0.081 & 0.056 \\
+Finance, insurance, real estate and business services & 0.068 & 0.065 \\
+Community, social and personal services & 0.076 & 0.030 \\
+\midrule
+\emph{Model groups (aggregate value added per person):} & & \\
+Resource (agriculture, mining) & 0.153 & 0.171 \\
+Manufacturing (manufacturing, utilities, construction) & 0.073 & 0.027 \\
+Services (the four service sectors) & 0.061 & 0.028 \\
+Whole economy & 0.061 & 0.030 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The model's productivity process is a quarterly AR(1) with persistence $\rho_A=0.9$. If $a_t=\rho_Aa_{t-1}+\sigma\varepsilon_t$ is
+sampled as a quarterly average and differenced over four quarters, the variance of the annual change is
+approximately $2(1+\rho_A^2)\sigma^2$, so $\sigma\approx\mathrm{sd}(\Delta_4\log\text{LP})/\sqrt{2(1+\rho_A^2)}=\mathrm{sd}/1.90$. Applied to the
+1990--2011 group figures this gives the multipliers $8.0$, $3.8$ and $3.2$ (relative to the 1\% baseline)
+used for the ``full'' case, and half of those, $4.0$, $1.9$ and $1.6$, for the ``half'' case. Labor
+productivity is an upper bound on TFP volatility, as the text explains; the 1999--2011 figures, which cover
+the inflation-targeting period only, are lower for Manufacturing and Services but higher for Resource.
+
+\subsection{Commodity and import prices}
+
+\begin{table}[H]
+\centering
+\caption{AR(1) estimates for the quarterly log price series, 2004Q3--2023Q4}
+\label{tab:app_commod}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccc}
+\toprule
+Series & Detrending & Persistence & Innov.\ s.d. & Uncond.\ s.d. \\
+\midrule
+Copper price & HP ($\lambda=1600$) & 0.75 & 0.121 & 0.183 \\
+Copper price & demeaned & 0.84 & 0.125 & 0.284 \\
+US import price index & HP & 0.77 & 0.028 & 0.044 \\
+US import price index & demeaned & 0.90 & 0.030 & 0.085 \\
+WTI crude oil (not used) & HP & 0.71 & 0.160 & 0.224 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The import-price multiplier is 3 (the innovation s.d.\ of about 3\% on either detrending) and the
+export-price multiplier is 6 (the copper innovation of about 12\%, scaled by an assumed export share of
+one half). The persistence parameters $\rho_{PF}=\rho_{PX}=0.85$ of the baseline lie within the range of the
+estimates and are left unchanged.
+
+\subsection{Pass-through and moment comparison}
+
+The data pass-through coefficient $PT(h)$ is the OLS slope $b_h$ in
+\begin{equation}
+\sum_{j=0}^{h}\pi_{t+j}=a_h+b_h\,\Delta s_t+e_{t,h},
+\end{equation}
+with $\pi_t$ the quarterly log CPI change and $\Delta s_t$ the quarterly log change in the quarterly average
+exchange rate; standard errors are Newey and West (1987) with $h+2$ lags. The model counterpart is the
+population coefficient $\sum_{j=0}^h\mathrm{Cov}(\pi_{t+j},\Delta s_t)/\mathrm{Var}(\Delta s_t)$, computed from the
+model's exact autocovariances (with $\mathrm{Cov}(\pi_{t+j},\Delta s_t)=\mathrm{Cov}(\pi_{t+j},s_t)-\mathrm{Cov}(\pi_{t+j},s_{t-1})$).
+Both mix all shocks in proportion to their variances, so no shock is identified. Data moments for
+the shorter sample 2004Q3--2019Q4 are: s.d.\ of inflation 0.87\%, of depreciation 5.0\%, of the policy rate
+0.40\%, correlation 0.36, $PT(0)=0.063\ (0.020)$, $PT(1)=0.043\ (0.042)$, $PT(2)=-0.009\ (0.068)$,
+$PT(4)=-0.044\ (0.089)$ and $PT(8)=-0.016\ (0.089)$.
+
+\subsection{Replication}
+\sloppy
+
+All estimation scripts are in \texttt{data\_estimation/} (\texttt{est\_rp.py}, \texttt{est\_sectoral\_vol.py},
+\texttt{est\_shocks.py}, \texttt{validate.py}); the downloaded series are stored there as CSV files. The model
+runs are \texttt{code/rp\_est\_point.m} (risk-premium grid), \texttt{code/shock\_scen\_point.m} (24 shock
+scenarios of Table \ref{tab:rp_regimes} and Figure \ref{fig:rp_regimes}), \texttt{code/validation\_moments.m}
+and \texttt{code/validation\_joint.m} (model moments of Table \ref{tab:validation}), each driven by the
+corresponding \texttt{code/drive\_*.sh} script, and write to \texttt{results/}. Figure
+\ref{fig:rp_regimes} is produced by \texttt{figs/make\_rp\_est\_fig.py}.
 
 \end{document}

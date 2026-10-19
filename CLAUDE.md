@@ -7,7 +7,7 @@ revisions (Christian/Benny/Adam feedback) → robustness campaign (2026-07-30/31
 → mechanism for the full-resolution margin (2026-09-30) → joint optimal-FX-rule exercise with and
 without the network + framework anatomy (2026-10-01).
 
-**Main deliverable: `dissertation.tex` / `dissertation.pdf`** (55 pp.: intro, literature review,
+**Main deliverable: `dissertation.tex` / `dissertation.pdf`** (76 pp. incl. appendices A-D: intro, literature review,
 model, theory with proofs, calibration, results incl. full-resolution and optimal-rule sections,
 robustness, discussion, appendix). A first complete draft, not referee-ready — see its §8.2
 ("Limitations and Directions for Future Work"). **Read `dissertation.tex` first** for a from-scratch
@@ -55,20 +55,50 @@ cost-push channel; it survives only in the knife-edge Ω^F ∝ α. Welfare = out
    cost and its dependence on the financial (UIP) shock, (c) when an explicit FX term is worth adding
    (network × shock type). "Managed dominates Float" should NOT be a headline.
 
-## Update 2026-10-19: empirical discipline done (dissertation §8, now 60 pp.)
-Stale "Managed dominates" claims fixed throughout (baseline-rule statement only; 3-6% once optimized).
-Shock process disciplined with FRED/GGDC data (`data_estimation/`, results in `docs_notes/results_summary.md`
-last section): ranking Managed<Float<Peg survives all 24 scenarios, but Peg/Float is 2-14x (not "10x"),
-Float/Managed levels rise 2-8x with data-sized real shocks; validation vs Chile: matches inflation
-volatility, overstates exchange-rate/price co-movement (corr .63 vs .35, PT(0) .12 vs .065) and policy-rate
-volatility (2x). QWXZ output-gap-weight engagement added as Remark in the theory section.
+## Update 2026-10-19: chapter is now self-contained (dissertation.pdf, 76 pp.)
+Done in this session: (a) stale "Managed dominates" claims fixed throughout (baseline-rule statement only; 3-6%
+once both rules are optimized); (b) new §8 "Empirical Discipline and Validation" (risk-premium process from the
+Chile-US spread and from matching FX volatility; GGDC sectoral productivity, copper and US import-price shocks;
+regime ranking over 24 shock scenarios; validation vs Chile moments); (c) Remark in the theory section relating the
+DC breakdown to Qiu-Wang-Xu-Zanetti's output-gap weights; (d) rewritten §9.2 Limitations; (e) NEW APPENDICES:
+B = complete nonlinear equation system as solved, steady state, welfare formula, solution method; C = IO sources,
+concordances, all primitives (Chile as-used / Chile 2008 / Korea / Czechia), parameter table, Calvo derivation,
+full-resolution notes; D = data series (FRED ids), estimation formulas, GGDC table, replication guide;
+(f) Model section aligned with the implemented system (NFA in consumption units, export-price shifter P^X);
+(g) missing references added (Fleming, Mundell, Newey-West, Timmer et al.).
+Key findings: ranking Managed<Float<Peg in all 24 scenarios, but Peg/Float is 2-14x at the volatility-matched risk
+premium (1.1-2.9x at the 0.1% sovereign-spread value), Float/Managed LEVELS rise 2-8x with data-sized real shocks;
+model matches inflation volatility but overstates FX/price co-movement (corr .63 vs .35, PT(0) .12 vs .065) and
+policy-rate volatility (2x). Details: `docs_notes/results_summary.md` (last two sections).
+**Data provenance caveat:** the Chile 3-sector primitives hard-coded in all `open_economy_network_chile*.mod` files
+come from an earlier table vintage (text says 2018 CdeR at 2023 prices) whose raw file is NOT in the repo; the
+archived 2008-vintage file regenerates different numbers (`chile_calibration_results.json`). Check done:
+ranking identical, levels within 12% (`code/chile2008_point.m`, `results/chile2008_regimes.csv`). Ideally rebuild
+all Chile 3-sector runs on one archived table.
 
-## Remaining work
-Cross-border multi-sector calibration (WIOD/TiVA, cf. Qiu/Wang/Xu/Zanetti 2026); structural (Bayesian)
-estimation of the shock processes instead of moment matching; optimal-rule exercise at full native
-resolution under the estimated shock set (simulated moments, one-parse-per-scenario driver, pattern in
-`code/opt_rule_point.m`); fully optimal (Ramsey) policy; dominant-currency pricing extension (the
-validation points to it); update the deck and speech notes with the robustness/optimal-rule/empirical results.
+## TO DO (what is left, in priority order)
+1. **Reframe the headline** (decided 2026-10-19 after discussing "why does DC breakdown matter?"): abstract/intro
+   should lead with the quantitative findings (Peg's cost and its dependence on the financial/UIP shock; value of an
+   FX term by network density x shock type; diversification at full resolution) and present the DC breakdown as the
+   reason the question is non-trivial, not as the main result. Reason: Qiu et al. (2026) independently derive the
+   breakdown, and in this paper's own results the optimal rule is near strict DC-index targeting (FX term worth only
+   0.4-12% for real shocks, ~11% for financial shocks). Suggested committee line: "The breakdown is why the exchange
+   rate matters for policy design at all; the finding is how much: little for real shocks under a good rule, a great
+   deal for a peg and for financial shocks."
+2. **Cross-border multi-sector calibration** (WIOD / OECD TiVA-ICIO, cf. Qiu et al. 2026): jointly discipline import
+   shares, export destinations and foreign sectoral shocks. Not started (files are large; needs design choices).
+3. **Structural estimation** of the shock processes (Bayesian, Chile quarterly data) instead of the moment matching in §8;
+   also an estimated Psi and rho_RP; sectoral TFP volatility from a proper TFP source (labour productivity overstates it).
+4. **Dominant-currency pricing extension** (Gopinath-Itskhoki 2022): the validation shows too little exchange-rate
+   disconnect (corr .63 vs .35; impact pass-through .12 vs .065); DCP lowers Gamma and should be the first model change.
+5. **Optimal rule at full native resolution and under the estimated shock set** (needs simulated moments and a
+   one-parse-per-scenario driver; pattern in `code/opt_rule_point.m`); fully optimal (Ramsey) policy.
+6. **Rebuild Chile 3-sector runs on the archived table** (see provenance caveat above) or locate the original file.
+7. **Update the deck (`soe_fx_presentation.tex`) and `speech_notes.md`** with the robustness campaign, optimal-rule,
+   full-resolution and empirical-discipline results (the deck still carries the old "Managed dominates" framing).
+8. **Polish before circulating:** one more read-through of Sections 6-7 for consistency with §8 (a few robustness
+   tables still quote baseline 1% shock sizes), check the remaining overfull boxes in the log, and consider shortening.
+9. Longer-term (not for this chapter): HANK / household heterogeneity in FX-regime preferences (see memory file).
 
 ## Key code added in the late phase
 - Full resolution: `data_calibration/generate_mod.py`, `build_*_calibration.py` (`build_full()`),

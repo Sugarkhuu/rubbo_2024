@@ -516,3 +516,11 @@ runs `code/rp_est_point.m`, `shock_scen_point.m`, `validation_moments.m`, `valid
   matrix (corr(y_i,t, y_j,t-k)); multiply by sd's to get covariances.
 - NOT done: cross-border multi-sector (WIOD/TiVA) calibration; structural (Bayesian) estimation;
   optimal rule at full resolution / under the estimated shock set; Ramsey; DCP extension.
+
+## Chile table-vintage check (2026-10-19)
+The Chile 3-sector primitives hard-coded in the .mod files (alpha .5026/.3589/.6035, OF .0767/.1945/.0704, ...)
+come from an earlier table vintage whose raw file is not archived. The archived 2008 table regenerates different
+3-sector numbers (`data_calibration/chile_calibration_results.json`: alpha .5286/.3064/.5710, OF .0842/.2113/.0810).
+Re-solving the baseline regimes with the 2008 primitives (`code/chile2008_point.m`, `results/chile2008_regimes.csv`):
+Float 28.55, Managed 10.98, Peg 104.39 (x1e-4) vs 25.47 / 10.17 / 102.05 as used -> same ranking, ratios 2.6/9.5 vs
+2.5/10.0, levels within 12%. Documented in dissertation Appendix C.

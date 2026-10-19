@@ -1,0 +1,149 @@
+
+%======================================================================
+\newpage
+\section{Calibration Details and Data Sources}
+\label{app:calibration}
+%======================================================================
+
+\subsection{Input--output sources and sector concordance}
+
+\begin{table}[H]
+\centering
+\caption{Input--output sources and aggregation to three sectors}
+\label{tab:app_sources}
+\small
+\begin{tabular}{p{1.6cm}p{5.0cm}p{2.0cm}p{5.0cm}}
+\toprule
+Country & Source & Native $N$ & Concordance to Resource / Manufacturing / Services \\
+\midrule
+Chile & Banco Central de Chile, Cuadros 12$\times$12 (supply-use tables at basic prices; the full-resolution run uses the 2008-base-year table) & 12 activities & Resource: agriculture, fishing, mining (3); Manufacturing: manufacturing, electricity-gas-water, construction (3); Services: trade-hotels-restaurants, transport and communications, financial and business services, housing services, personal services, public administration (6) \\
+Korea & Bank of Korea, 2022 Input-Output Tables (producer prices, large-sized, 33 sectors) & 33 activities & Resource: A, B (2); Manufacturing: C01--C14, D, E, F (17); Services: G--T (14) \\
+Czechia & Eurostat \texttt{naio\_10\_cp1700}, symmetric input-output table at basic prices, product by product, 2022 & 81 products (after dropping 8 with no output) & Resource: A01--A03, B05--B09 (8); Manufacturing: C10--C33, D, E36--E39 (excluding dropped), F41--F43 (29); Services: G--U (44) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each country, $\Omega^H_{ij}$ is the purchases by buying activity $i$ from domestic supplier $j$ divided by
+$i$'s total cost, $\Omega^F_i$ the purchases of imported intermediates divided by total cost, $\beta^H_i$
+the share of sector $i$ in household consumption of domestic products, and $\alpha_i=1-\sum_j\Omega^H_{ij}-\Omega^F_i$
+the residual, i.e.\ value added including capital and net taxes, since the model has no separate capital
+factor. Raw domestic and imported use matrices are divided by gross output (total input) of the buying activity, and each
+row of shares is renormalized so that $\alpha_i+\sum_j\Omega^H_{ij}+\Omega^F_i=1$ exactly. In the
+Korean and Chilean tables rows are supplying products and columns using activities, so $\Omega^H$ is the
+transpose of the raw matrix. The export share of own output is exports divided by gross output. At full
+resolution the same shares are computed at native $N$ and the three-way classification is used \emph{only}
+to assign each activity its category's Calvo probability. The Chilean full-resolution table is a
+2008-vintage table that carries a thirteenth residual product row (margins and taxes) with no matching
+activity, which I drop rather than attribute to any sector.
+
+\subsection{Three-sector primitives}
+
+\begin{table}[H]
+\centering
+\caption{Three-sector primitives I: cost and consumption shares (Resource, Manufacturing, Services)}
+\label{tab:app_chile3}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccccccc}
+\toprule
+ & \multicolumn{3}{c}{Value added $\alpha_i$} & \multicolumn{3}{c}{Imports $\Omega^F_i$} & \multicolumn{3}{c}{Consumption $\beta^H_i$} \\
+\midrule
+Chile (as used in the main text) & .5026 & .3589 & .6035 & .0767 & .1945 & .0704 & .0265 & .2294 & .7441 \\
+Chile (2008 table, regenerated) & .5286 & .3064 & .5710 & .0842 & .2113 & .0810 & .0203 & .2495 & .7302 \\
+Korea (2022) & .4576 & .2582 & .5574 & .0404 & .2409 & .0508 & .0176 & .2494 & .7330 \\
+Czechia (2022) & .4008 & .2559 & .5486 & .1560 & .3178 & .1009 & .0312 & .3144 & .6544 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Three-sector primitives II: domestic input--output matrix $\Omega^H$ (row = buyer; columns = seller R, M, S)}
+\label{tab:app_omegah}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccccccc}
+\toprule
+ & $\Omega_{11}$ & $\Omega_{12}$ & $\Omega_{13}$ & $\Omega_{21}$ & $\Omega_{22}$ & $\Omega_{23}$ & $\Omega_{31}$ & $\Omega_{32}$ & $\Omega_{33}$ \\
+\midrule
+Chile (as used) & .0750 & .1526 & .1932 & .0991 & .2022 & .1453 & .0018 & .0581 & .2661 \\
+Chile (2008 table) & .0911 & .1560 & .1401 & .1021 & .2305 & .1497 & .0017 & .0825 & .2637 \\
+Korea (2022) & .0444 & .3106 & .1470 & .0147 & .3624 & .1238 & .0050 & .1430 & .2438 \\
+Czechia (2022) & .1244 & .1667 & .1521 & .0207 & .2624 & .1432 & .0035 & .0672 & .2798 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Three-sector primitives III: export shares and derived network objects}
+\label{tab:app_derived}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccccccc}
+\toprule
+ & \multicolumn{3}{c}{Export share of output} & \multicolumn{3}{c}{Domar weight $\lambda_i$} & \multicolumn{3}{c}{DC weight $w^{DC}_i$} \\
+\midrule
+Chile (as used) & .6019 & .1797 & .0357 & .0718 & .3820 & 1.1084 & .0002 & .0720 & .9277 \\
+Chile (2008 table) & .5972 & .1922 & .0694 & .0758 & .4575 & 1.0992 & .0002 & .0857 & .9140 \\
+Korea (2022) & .0179 & .2888 & .0747 & .0340 & .6505 & 1.0826 & .0001 & .1192 & .8807 \\
+Czechia (2022) & .2814 & .5346 & .0875 & .0523 & .5314 & 1.0254 & .0002 & .1045 & .8953 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Provenance of the Chile primitives.} The ``as used'' row is the parameterization hard-coded in
+the Chile model files and used for every three-sector result in Sections \ref{sec:results},
+\ref{sec:robustness} and \ref{sec:empirical} (it is Table \ref{tab:chile_calib}). It was extracted on 15 July
+2026 from a Banco Central de Chile Cuadros 12$\times$12 table which the main text identifies as the 2018
+edition at 2023 reference prices. That raw file is not archived in the project repository, so these
+exact figures cannot be regenerated from it. The repository's build script reads the 2008-vintage table that
+is archived (\texttt{data\_calibration/cou\_12x12.xlsx}), and the ``2008 table'' row is what it produces. The
+differences are modest (for example $\Omega^F_2$ is 0.195 against 0.211). To check that nothing depends on
+the vintage I re-solved the three regimes at the baseline rule and shock sizes with the 2008 primitives
+(\texttt{code/chile2008\_point.m}). The losses ($\times10^{-4}$) are Float 28.6, Managed 11.0 and Peg
+104.4, against 25.5, 10.2 and 102.1 with the primitives used in the text: the ranking is unchanged, the
+ratios are 2.6 and 9.5 against 2.5 and 10.0, and no level moves by more than 12\%.
+
+\subsection{Parameters}
+
+\begin{table}[H]
+\centering
+\caption{Preference, technology, policy and shock parameters (quarterly)}
+\label{tab:app_params}
+\small
+\begin{tabular}{p{4.4cm}p{3.0cm}p{6.0cm}}
+\toprule
+Parameter & Value & Basis \\
+\midrule
+Discount factor $\beta$ & 0.99 & standard quarterly value; $I^*=1/\beta$ \\
+Risk aversion $\gamma$; inverse Frisch $\varphi$ & 1; 2 & literature defaults \\
+Within-sector elasticity $\varepsilon$ & 8 & literature default; markup $\mu=8/7$ \\
+Calvo reset probabilities $\delta_{1,2,3}$ & 0.90, 0.31, 0.16 & Dhyne et al.\ (2005), Nakamura and Steinsson (2008); see below \\
+Home--foreign elasticity $\eta$ & 1.5 & Gal\'i and Monacelli (2005) \\
+Foreign share of the consumption nest $1-\omega$ & 0.10 & literature default \\
+Export-demand elasticity $\theta^*$; scale $\kappa_{EX}$ & 2.0; 0.5 & literature default; scale sets the export share \\
+Debt elasticity $\Psi$; target $\bar B^*$ & 0.02; 0 & Schmitt-Groh\'e and Uribe (2003) device; Section \ref{sec:robustness} varies $\Psi$ from 0.005 to 0.1 \\
+Persistences $\rho_A,\rho_{PF},\rho_D,\rho_{PX},\rho_{RP}$ & 0.90, 0.85, 0.80, 0.85, 0.80 & assumed; Section \ref{sec:empirical} suggests $\rho_{RP}\approx0.9$ \\
+Shock s.d.\ (all seven) & 1\% & assumed; Section \ref{sec:empirical} replaces it with data-based values \\
+Baseline rule $(\phi_\pi,\phi_y,\phi_s)$ & (1.5, 0.5, 0.3) & Taylor-type; $\phi_s=0$ for Float, only $\phi_s$ is active in Managed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Calvo frequencies.} Monthly frequencies of price change $f$ (energy 78.0\% and unprocessed food 28.3\%,
+averaging 53.2\% for Resource; processed food 13.7\% and non-energy industrial goods 9.2\%, averaging 11.5\% for
+Manufacturing; services 5.6\%) are converted to quarterly Calvo reset probabilities by $\delta=1-(1-f)^3$,
+giving 0.90, 0.31 and 0.16. These are euro-area and US averages, not Chilean, Korean or Czech estimates; the
+cross-check against Nakamura and Steinsson (2008) is a US producer-price duration of 8.7 months, which converts to 0.31 for Manufacturing.
+
+\subsection{Full-resolution calibration}
+
+At native resolution the model has $N=12$ (Chile), 33 (Korea) and 81 (Czechia) sectors, with $3$, $2$ and
+$8$ Resource, $3$, $17$ and $29$ Manufacturing and $6$, $14$ and $44$ Services activities respectively.
+Each activity takes its category's $\delta$, and $\Omega^H$, $\bm\Omega^F$, $\bm\beta^H$, $\bm\alpha$ and
+the export shares come from the native tables. All other parameters and the shock sizes are those of the
+baseline. The model files are generated by \texttt{data\_calibration/generate\_mod.py} from the calibration
+files, with the network objects (Domar weights, $\hat\delta_i$ and the DC weights) entered as constants computed in
+Python. The rescaled-TFP test of Section \ref{sec:fullres} multiplies the productivity shock s.d.\ by the
+factor that equates the aggregate TFP variance to its three-sector value (\texttt{code/make\_scaled\_tfp\_mods.py}).

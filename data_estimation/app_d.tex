@@ -1,0 +1,148 @@
+
+%======================================================================
+\newpage
+\section{Data and Estimation Details for Section \ref{sec:empirical}}
+\label{app:estimation}
+%======================================================================
+
+\subsection{Series and transformations}
+
+All series are downloaded from FRED (St.\ Louis Fed) unless stated otherwise and converted to quarterly
+frequency by averaging the monthly (or daily) observations within the quarter.
+
+\begin{table}[H]
+\centering
+\caption{Series used in Section \ref{sec:empirical}}
+\label{tab:app_series}
+\small
+\begin{tabular}{p{3.4cm}p{6.6cm}p{3.6cm}}
+\toprule
+Object & Series (FRED identifier) & Sample \\
+\midrule
+Chile 3-month interbank rate & Interest rates: 3-month or 90-day rates, Chile (\texttt{IR3TIB01CLM156N}) & 1997M7--2026M9 \\
+US 3-month rate & Interest rates: 3-month, US (\texttt{IR3TIB01USM156N}) & 1964M6--2026M9 \\
+Chile 10-year yield & Long-term government bond yield, Chile (\texttt{IRLTLT01CLM156N}) & 2004M7--2026M9 \\
+US 10-year yield & Long-term government bond yield, US (\texttt{IRLTLT01USM156N}) & 1953M4--2026M9 \\
+Exchange rate & CLP per USD, monthly average (\texttt{CCUSMA02CLM618N}) & 1957M1--2026M9 \\
+Chile CPI & Consumer price index, all items, Chile, quarterly (\texttt{CHLCPIALLQINMEI}) & 1970Q1--2023Q4 \\
+Copper price & Global price of copper (\texttt{PCOPPUSDM}) & 1992M1--2026M7 \\
+US import prices & Import price index, all commodities (\texttt{IR}) & 1982M9--2026M9 \\
+Sectoral productivity & GGDC 10-Sector Database, 2014 release (value added at constant prices, persons employed): Timmer, de Vries and de Vries (2015) & 1950--2011 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The estimation sample is 2004Q3 onward (the start of the Chilean long-term yield series), ending
+2026Q3 for the financial series and 2023Q4 for the CPI, which FRED stops updating after 2023. The
+exchange-rate and CPI measures in Table \ref{tab:validation} therefore use 2004Q3--2023Q4 (76
+quarters); excluding 2020--2023 changes the pass-through estimates by less than their standard errors
+(for example, $PT(0)=0.063$ on 2004Q3--2019Q4, against 0.065).
+
+\subsection{Risk-premium process}
+
+Let $y^{CL}_t,y^{US}_t$ be the 10-year yields in percent per year. The spread measure is
+$sp_t=(y^{CL}_t-y^{US}_t)/400$ (a quarterly rate). I estimate $sp_t-\overline{sp}=\rho\,(sp_{t-1}-\overline{sp})+u_t$ by OLS and report $\hat\rho$ and the
+standard deviation of the residual $u_t$. The result is $\hat\rho=0.90$, residual s.d.\ $0.096\%$ on
+2004Q3--2026Q3 and $\hat\rho=0.92$, $0.083\%$ on 2004Q3--2019Q3. The ex-post UIP wedge is
+\begin{equation}
+w_t=\frac{i^{CL}_t-i^{US}_t}{400}-\big(\log S_{t+1}-\log S_t\big),
+\end{equation}
+with $i$ the 3-month rates and $S$ the quarterly-average exchange rate. Its AR(1) coefficient is 0.23 and
+its residual s.d.\ 4.8\%, against a standard deviation of the quarterly depreciation of 4.9\%. The
+model-matched value in Table \ref{tab:rp_estimates} solves
+\begin{equation}
+\mathrm{sd}\big(\Delta s\big)^{\text{Float model}}\big(\sigma_{RP}\big)=0.0512,
+\end{equation}
+with $\rho_{RP}=0.90$ and the other shocks at the sizes of the relevant row of Table
+\ref{tab:rp_regimes}, where the model's standard deviation of depreciation is
+$\sqrt{2\,[\mathrm{Var}(S)-\mathrm{Cov}(S_t,S_{t-1})]}$, computed from the exact population second moments, and
+$\sigma_{RP}$ is found by linear interpolation on the grid of Figure \ref{fig:rp_regimes}. The
+solutions are 1.42\%, 1.23\% and 1.11\% for the baseline, half and full real-shock sets.
+
+\subsection{Sectoral productivity}
+
+\begin{table}[H]
+\centering
+\caption{Standard deviation of annual log labor-productivity growth, Chile (GGDC; value added per person employed)}
+\label{tab:app_ggdc}
+\small
+\begin{tabular}{lcc}
+\toprule
+Sector & 1990--2011 & 1999--2011 \\
+\midrule
+Agriculture & 0.117 & 0.090 \\
+Mining & 0.236 & 0.262 \\
+Manufacturing & 0.077 & 0.056 \\
+Utilities & 0.212 & 0.252 \\
+Construction & 0.107 & 0.068 \\
+Trade, restaurants and hotels & 0.079 & 0.072 \\
+Transport, storage and communication & 0.081 & 0.056 \\
+Finance, insurance, real estate and business services & 0.068 & 0.065 \\
+Community, social and personal services & 0.076 & 0.030 \\
+\midrule
+\emph{Model groups (aggregate value added per person):} & & \\
+Resource (agriculture, mining) & 0.153 & 0.171 \\
+Manufacturing (manufacturing, utilities, construction) & 0.073 & 0.027 \\
+Services (the four service sectors) & 0.061 & 0.028 \\
+Whole economy & 0.061 & 0.030 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The model's productivity process is a quarterly AR(1) with persistence $\rho_A=0.9$. If $a_t=\rho_Aa_{t-1}+\sigma\varepsilon_t$ is
+sampled as a quarterly average and differenced over four quarters, the variance of the annual change is
+approximately $2(1+\rho_A^2)\sigma^2$, so $\sigma\approx\mathrm{sd}(\Delta_4\log\text{LP})/\sqrt{2(1+\rho_A^2)}=\mathrm{sd}/1.90$. Applied to the
+1990--2011 group figures this gives the multipliers $8.0$, $3.8$ and $3.2$ (relative to the 1\% baseline)
+used for the ``full'' case, and half of those, $4.0$, $1.9$ and $1.6$, for the ``half'' case. Labor
+productivity is an upper bound on TFP volatility, as the text explains; the 1999--2011 figures, which cover
+the inflation-targeting period only, are lower for Manufacturing and Services but higher for Resource.
+
+\subsection{Commodity and import prices}
+
+\begin{table}[H]
+\centering
+\caption{AR(1) estimates for the quarterly log price series, 2004Q3--2023Q4}
+\label{tab:app_commod}
+\small
+\begin{tabular}{llccc}
+\toprule
+Series & Detrending & Persistence & Innovation s.d. & Unconditional s.d. \\
+\midrule
+Copper price & HP ($\lambda=1600$) & 0.75 & 0.121 & 0.183 \\
+Copper price & demeaned & 0.84 & 0.125 & 0.284 \\
+US import price index & HP & 0.77 & 0.028 & 0.044 \\
+US import price index & demeaned & 0.90 & 0.030 & 0.085 \\
+WTI crude oil (not used) & HP & 0.71 & 0.160 & 0.224 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The import-price multiplier is 3 (the innovation s.d.\ of about 3\% on either detrending) and the
+export-price multiplier is 6 (the copper innovation of about 12\%, scaled by an assumed export share of
+one half). The persistence parameters $\rho_{PF}=\rho_{PX}=0.85$ of the baseline lie within the range of the
+estimates and are left unchanged.
+
+\subsection{Pass-through and moment comparison}
+
+The data pass-through coefficient $PT(h)$ is the OLS slope $b_h$ in
+\begin{equation}
+\sum_{j=0}^{h}\pi_{t+j}=a_h+b_h\,\Delta s_t+e_{t,h},
+\end{equation}
+with $\pi_t$ the quarterly log CPI change and $\Delta s_t$ the quarterly log change in the quarterly average
+exchange rate; standard errors are Newey and West (1987) with $h+2$ lags. The model counterpart is the
+population coefficient $\sum_{j=0}^h\mathrm{Cov}(\pi_{t+j},\Delta s_t)/\mathrm{Var}(\Delta s_t)$, computed from the
+model's exact autocovariances (with $\mathrm{Cov}(\pi_{t+j},\Delta s_t)=\mathrm{Cov}(\pi_{t+j},s_t)-\mathrm{Cov}(\pi_{t+j},s_{t-1})$).
+Both mix all shocks in proportion to their variances, so no shock is identified. Data moments for
+the shorter sample 2004Q3--2019Q4 are: s.d.\ of inflation 0.87\%, of depreciation 5.0\%, of the policy rate
+0.40\%, correlation 0.36, $PT(0)=0.063\ (0.020)$, $PT(1)=0.043\ (0.042)$, $PT(2)=-0.009\ (0.068)$,
+$PT(4)=-0.044\ (0.089)$ and $PT(8)=-0.016\ (0.089)$.
+
+\subsection{Replication}
+
+All estimation scripts are in \texttt{data\_estimation/} (\texttt{est\_rp.py}, \texttt{est\_sectoral\_vol.py},
+\texttt{est\_shocks.py}, \texttt{validate.py}); the downloaded series are stored there as CSV files. The model
+runs are \texttt{code/rp\_est\_point.m} (risk-premium grid), \texttt{code/shock\_scen\_point.m} (24 shock
+scenarios of Table \ref{tab:rp_regimes} and Figure \ref{fig:rp_regimes}), \texttt{code/validation\_moments.m}
+and \texttt{code/validation\_joint.m} (model moments of Table \ref{tab:validation}), each driven by the
+corresponding \texttt{code/drive\_*.sh} script, and write to \texttt{results/}. Figure
+\ref{fig:rp_regimes} is produced by \texttt{figs/make\_rp\_est\_fig.py}.

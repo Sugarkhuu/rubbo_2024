@@ -1,0 +1,128 @@
+
+%======================================================================
+\newpage
+\section{Complete Model Equations, Steady State and Solution}
+\label{app:model}
+%======================================================================
+
+Section \ref{sec:model} describes the environment; this appendix states the equilibrium system
+\emph{exactly as it is solved numerically}, so that the quantitative results of Sections
+\ref{sec:results}--\ref{sec:empirical} can be reproduced from the text alone. Upper-case letters are
+levels. Three notational remarks. First, the discount factor is written $\rho$ in the model and proofs
+(Rubbo's convention) and $\beta$ here and in the numerical implementation; the same symbol $\rho$
+also denotes the network-density dial of Section \ref{sec:robustness}, and $\rho_x$ the persistence of
+shock $x$. Second, $\bm\beta^H$ is the vector of household consumption shares across domestic sectors,
+and $\beta_i$ below always has a sector index. Third, the three sectors are indexed $i,j\in\{1,2,3\}$
+(Resource, Manufacturing, Services) in the baseline and $i,j\in\{1,\dots,N\}$ at full resolution; the
+equations are identical.
+
+\subsection{Equilibrium conditions}
+
+\textbf{Marginal cost and labor demand.}
+\begin{align}
+MC_{it} &= \frac{1}{A_{it}}\,W_t^{\alpha_i}\prod_{j}P_{jt}^{\Omega^H_{ij}}\,\big(P^{FH}_t\big)^{\Omega^F_i},
+&L_{it} &= \alpha_i\,\frac{MC_{it}Y_{it}}{W_t}. \label{eq:B_mc}
+\end{align}
+\textbf{Calvo pricing} (exact nonlinear recursion; $\Pi_{it}\equiv P_{it}/P_{i,t-1}$, $\mu\equiv\varepsilon/(\varepsilon-1)$):
+\begin{align}
+X^{1}_{it} &= \frac{MC_{it}}{P_{it}}Y_{it}+(1-\delta_i)\beta\Big(\frac{C_{t+1}}{C_t}\Big)^{-\gamma}\Pi_{i,t+1}^{\varepsilon}X^{1}_{i,t+1},\\
+X^{2}_{it} &= Y_{it}+(1-\delta_i)\beta\Big(\frac{C_{t+1}}{C_t}\Big)^{-\gamma}\Pi_{i,t+1}^{\varepsilon-1}X^{2}_{i,t+1},\\
+P^{\#}_{it} &= \mu\,X^{1}_{it}/X^{2}_{it},\qquad
+1=(1-\delta_i)\Pi_{it}^{\varepsilon-1}+\delta_i\big(P^{\#}_{it}\big)^{1-\varepsilon}, \label{eq:B_calvo}
+\end{align}
+where $P^{\#}_{it}$ is the reset price relative to $P_{it}$, and $\delta_i$ is the Calvo \emph{reset}
+probability. \textbf{Goods-market clearing} (output equals domestic consumption, intermediate demand
+from all buying sectors, and exports, the latter allocated like household consumption):
+\begin{equation}
+P_{it}Y_{it}=\beta^H_i\,P^H_t\,(C^H_t+EX_t)+\sum_{j}\Omega^H_{ji}\,MC_{jt}Y_{jt}. \label{eq:B_mc_clear}
+\end{equation}
+\textbf{Price indices and consumption demand.}
+\begin{align}
+P^H_t&=\prod_iP_{it}^{\beta^H_i},\qquad
+P^C_t=\Big[\omega(P^H_t)^{1-\eta}+(1-\omega)(P^{FH}_t)^{1-\eta}\Big]^{\frac1{1-\eta}},\qquad
+\Pi^C_t=\frac{P^C_t}{P^C_{t-1}},\\
+C^H_t&=\omega\Big(\frac{P^H_t}{P^C_t}\Big)^{-\eta}C_t,\qquad
+C^F_t=(1-\omega)\Big(\frac{P^{FH}_t}{P^C_t}\Big)^{-\eta}C_t.
+\end{align}
+\textbf{Household.}
+\begin{equation}
+C_t^{-\gamma}=\beta I_t\,\frac{C_{t+1}^{-\gamma}}{\Pi^C_{t+1}},\qquad
+\frac{W_t}{P^C_t}=C_t^{\gamma}L_t^{\varphi},\qquad L_t=\sum_iL_{it}. \label{eq:B_hh}
+\end{equation}
+\textbf{Exchange-rate block.} With $P^{FH}_t=S_tP^F_t$ (law of one price, producer-currency pricing; $S_t$
+is the nominal exchange rate in home currency per unit of foreign currency and $P^F_t$ the exogenous
+foreign price of the imported composite), and $B^*_t$ the net foreign asset position measured in units
+of the domestic consumption basket,
+\begin{align}
+I_t&=I^*\,\big[1-\Psi\,(B^*_t-\bar B^*)\big]\,RP_t\,\frac{S_{t+1}}{S_t},\qquad I^*=1/\beta, \label{eq:B_uip}\\
+B^*_t&=\frac{I_{t-1}}{\Pi^C_t}B^*_{t-1}+\frac{P^H_tEX_t-P^{FH}_tIM_t}{P^C_t}, \label{eq:B_nfa}\\
+EX_t&=\kappa_{EX}\,D^*_t\,P^X_t\,\Big(\frac{P^H_t}{P^{FH}_t}\Big)^{-\theta^*},\qquad
+IM_t=C^F_t+\frac{1}{P^{FH}_t}\sum_i\Omega^F_i\,MC_{it}Y_{it}. \label{eq:B_trade}
+\end{align}
+In this implementation the risk premium $RP_t$ and the debt-elastic term enter only the UIP condition
+\eqref{eq:B_uip}, and the position earns the domestic gross rate in \eqref{eq:B_nfa}; this is the
+standard simplified form of the Schmitt-Groh\'e--Uribe closing device, and it is what Section
+\ref{sec:model} refers to. $P^X_t$ is the export-price (terms-of-trade) shifter and $D^*_t$ the foreign
+demand shifter. \textbf{Monetary policy} (one of):
+\begin{align}
+\text{Float:}&\quad \log(I_t/I^*)=\phi_\pi\,\pi^{DC}_t+\phi_y\,\tilde y_t,\qquad
+\text{Managed:}\quad \log(I_t/I^*)=\phi_\pi\,\pi^{DC}_t+\phi_y\,\tilde y_t+\phi_s\log S_t,\\
+\text{Peg:}&\quad S_t\equiv1\ (I_t\text{ residual from \eqref{eq:B_uip}}),\\
+\text{CPI-IT:}&\quad \log(I_t/I^*)=\phi_\pi\log\Pi^C_t+\phi_y\tilde y_t,\qquad
+\text{PPI-IT:}\quad \log(I_t/I^*)=\phi_\pi\log(P^H_t/P^H_{t-1})+\phi_y\tilde y_t.
+\end{align}
+\textbf{Policy targets.} The divine-coincidence index and the output gap are
+\begin{equation}
+\pi^{DC}_t=\sum_iw^{DC}_i\log\Pi_{it},\qquad
+\tilde y_t=\sum_i\lambda_i\Big[\log\frac{Y_{it}}{\bar Y_i}-\log A_{it}\Big], \label{eq:B_targets}
+\end{equation}
+with the weights defined in Section \ref{sec:B_derived}; $\bar Y_i$ is the steady-state output.
+\textbf{Shocks.} $\log A_{it}=\rho_A\log A_{i,t-1}+\varepsilon^{A_i}_t$ and likewise for $P^F_t$
+(persistence $\rho_{PF}$), $D^*_t$ ($\rho_D$), $P^X_t$ ($\rho_{PX}$) and $RP_t$ ($\rho_{RP}$), all
+with independent normal innovations. \textbf{Reporting identity:} $GDP_t=P^C_tC_t+P^H_tEX_t-P^{FH}_tIM_t$.
+
+\subsection{Derived network and welfare objects}
+\label{sec:B_derived}
+
+With $\mathcal L\equiv(I-\Omega^H)^{-1}$, $\bm\lambda^\top=(\bm\beta^H)^\top\mathcal L$ (Domar weights),
+$\bm M^{imp}=\mathcal L\,\bm\Omega^F$ (total import centrality), the effective Calvo parameter
+$\hat\delta_i=\delta_i\big(1-\beta(1-\delta_i)\big)/\big(1-\beta\delta_i(1-\delta_i)\big)$, and the
+divine-coincidence weights
+\begin{equation}
+w^{DC}_i=\frac{\lambda_i(1-\hat\delta_i)/\hat\delta_i}{\sum_k\lambda_k(1-\hat\delta_k)/\hat\delta_k}.
+\end{equation}
+The welfare loss is evaluated from the model's unconditional variances,
+\begin{equation}
+\mathbb W=\tfrac12\Big[(\gamma+\varphi)\,\mathrm{Var}(\tilde y_t)+\sum_i\lambda_i\,\varepsilon\,
+\frac{1-\hat\delta_i}{\hat\delta_i}\,\mathrm{Var}(\log\Pi_{it})\Big], \label{eq:B_welfare}
+\end{equation}
+i.e.\ the first two terms of equation \eqref{eq:welfare_main} (the cross-sector term is added in
+Section \ref{sec:results} and Appendix \ref{app:proofs}); all reported losses are $\mathbb W\times10^4$.
+
+\subsection{Steady state}
+
+The non-stochastic steady state has $A_i=P^F=D^*=P^X=RP=S=1$, zero inflation ($\Pi_i=\Pi^C=1$),
+$I=1/\beta$, $B^*=\bar B^*=0$ and balanced trade, $IM=P^HEX/P^{FH}$. Prices are the flexible-price
+markup $\mu$ over marginal cost ($P_i=\mu MC_i$), so that, given the wage, the vector of log prices solves
+the linear system $(I-\Omega^H)\log\bm P=\log\mu+\bm\alpha\log W+\bm\Omega^F\log P^{FH}$ (up to the
+markup, which is common across sectors), and sectoral outputs solve the linear market-clearing system
+\eqref{eq:B_mc_clear}; the wage and aggregate consumption then follow from \eqref{eq:B_hh} and the
+trade-balance condition. The export scale $\kappa_{EX}$ is set to 0.5. The robustness extension with
+sector-specific export intensities replaces the single scale by sector-specific scales calibrated so
+that each sector's steady-state export-to-output ratio matches the data (Table
+\ref{tab:app_chile3}), keeping total exports close to the baseline.
+
+\subsection{Numerical solution}
+
+The model is solved by first-order perturbation around the steady state with Dynare 6.3 (MATLAB R2018a),
+which is checked against a second-order
+solution in Section \ref{sec:robustness}. Unconditional variances are computed analytically at $N=3$.
+At $N\ge33$ one generalized eigenvalue of the system lies numerically on the unit circle (the net foreign
+asset position and the nominal exchange-rate level are near-unit-root processes: the first-order
+autocorrelation of $B^*$ is 0.991 and of $S$ above 0.999 in the baseline), so the analytic formulas return
+\texttt{NaN} for the stationary variables, and moments are instead computed from a 20{,}000-period
+simulation with a fixed seed. The welfare terms depend only on stationary variables ($\tilde y_t$ and
+sectoral inflation), so the near-unit root in the level of $S$ does not affect them. Policy-rule
+coefficients and shock persistences do not enter the steady state, so grids over them (Sections
+\ref{sec:optrule} and \ref{sec:empirical}) parse the model once and re-solve with updated parameters and
+shock variances.
