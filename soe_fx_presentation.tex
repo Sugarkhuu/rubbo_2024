@@ -163,7 +163,7 @@
 \item \textbf{Calibrate}: Chile's real IO table, also Korea, Czechia
 \item \textbf{Why it is non-trivial}: with the exchange rate as a second cost-push channel, Rubbo's single index that closes the output gap no longer exists (``divine coincidence'' breaks) --- so FX policy design matters. \textbf{The question is how much}
 \item Ask: rank FX regimes? How does the network amplify foreign shocks? When is an explicit FX term in the rule worth adding?
-\item \textbf{Result}: at the baseline rule \textbf{Managed $<$ Float $\ll$ Peg} (welfare loss $10.96/25.15/90.45\times10^{-4}$); Peg's disadvantage is the robust part, Managed's edge over Float is not (3--6\% once both are optimized)
+\item \textbf{Result}: at the baseline rule \textbf{Managed $<$ Float $\ll$ Peg} (welfare loss $10.97/26.23/107.39\times10^{-4}$); Peg's disadvantage is the robust part, Managed's edge over Float is not (3--6\% once both are optimized)
 \end{itemize}}
 
 \vspace{4pt}
@@ -562,20 +562,35 @@ Korea / Czechia & \textbf{entire calibration} (all $\Omega^H,\Omega^F,\bm\beta^H
 
 \vspace{-4pt}
 \begin{center}
-\includegraphics[width=0.68\textwidth]{figs/welfare_gap_dispersion.pdf}
+\includegraphics[width=0.62\textwidth]{figs/welfare_components.pdf}
 \end{center}
 
-\vspace{4pt}
-{\footnotesize
-\begin{itemize}\setlength{\itemsep}{4pt}
-\item \textbf{Managed $<$ Float $\ll$ Peg:} $10.96 / 25.15 / 90.45$ ($\times10^{-4}$) --- at the common baseline rule $(\phi_\pi,\phi_y)=(1.5,0.5)$; Managed's edge over Float shrinks to 3--6\% when both rules are optimized (later slide)
-\item \textbf{Float \& Managed:} almost entirely price dispersion, concentrated in Services
-\item \textbf{Peg:} almost entirely output gap
-\item \textbf{Without the network}: \textbf{same ranking}, but the network roughly \textbf{doubles-to-triples} every regime's loss
+\vspace{2pt}
+{\scriptsize
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$\times10^{-4}$ & \textbf{Managed} & \textbf{Float} & \textbf{Peg} \\
+\midrule
+Output-gap term & $1.61$ & $1.41$ & $79.53$ \\
+Within-sector term & $8.56$ & $24.07$ & $22.51$ \\
+Cross-sector term & $0.80$ & $0.76$ & $5.34$ \\
+\textbf{Total} & $\mathbf{10.97}$ & $\mathbf{26.23}$ & $\mathbf{107.39}$ \\
+\bottomrule
+\end{tabular}
+\end{center}}
+
+\vspace{-2pt}
+{\scriptsize
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\topsep}{0pt}
+\item \textbf{Managed $<$ Float $\ll$ Peg} at the common baseline rule $(\phi_\pi,\phi_y)=(1.5,0.5)$; Managed's edge over Float shrinks to 3--6\% when both rules are optimized (later slide)
+\item \textbf{Float \& Managed:} price dispersion ($92\%$ / $78\%$), concentrated in Services; \textbf{Peg:} output gap ($74\%$)
+\item \textbf{Cross-sector term} (Rubbo Prop.\ 3, next slide): $3.0 / 7.9 / 5.2\%$ on top of gap $+$ within; \textbf{ranking unaffected}
+\item Without the network: same ranking, but losses fall by half to two-thirds
 \end{itemize}}
 
-\vspace{3pt}
-{\scriptsize \textbf{Units:} $\mathcal W=\tfrac12[(\gamma+\varphi)\mathrm{Var}(\tilde y_t)+\sum_i\kappa_i\mathrm{Var}(\pi_{it})]$ is a \textbf{per-period, consumption-equivalent fraction} (standard Rotemberg--Woodford quadratic-loss normalization) --- Managed's $10.96\times10^{-4}$ means an average per-period loss of $\approx0.11\%$ of steady-state consumption, every period, forever, from stabilization policy alone (on top of any level effects, which this second-order approximation does not price). \textbf{Cross-sector dispersion term} $\Phi_C+\sum_s\lambda_s\Phi_s$ (Rubbo Prop.\ 3, next slide): now computed, adds $3$--$8\%$, \textbf{ranking unaffected}}
+{\tiny \textbf{Units:} per-period consumption-equivalent fraction (Rotemberg--Woodford): Managed's $10.97\times10^{-4}\approx0.11\%$ of steady-state consumption per period.}
 
 \end{frame}
 
@@ -583,29 +598,52 @@ Korea / Czechia & \textbf{entire calibration} (all $\Omega^H,\Omega^F,\bm\beta^H
 \begin{frame}{Counting the Cross-Sector Term (Rubbo Prop.\ 3)}
 %==============================================================
 
-{\footnotesize Christian: \emph{"I really need to count for that."} Rubbo's welfare formula has a \textbf{between-sector} piece, $\Phi_C+\sum_s\lambda_s\Phi_s$ (relative-price misallocation across sectors), that every number so far omits. Now built and computed, not just flagged.}
+{\footnotesize Christian: \emph{"I really need to count for that."} Rubbo's welfare formula has a \textbf{between-sector} piece, $\Phi_C+\sum_s\lambda_s\Phi_s$ (relative-price misallocation across sectors). Now computed, and split by regime and by shock.}
+
+\vspace{3pt}
+{\tiny \textbf{Closed form:} Cobb-Douglas aggregators $\Rightarrow$ elasticity exactly 1, so $\Phi_C,\Phi_s$ collapse to a \textbf{weighted variance of the markup gap} $\mu_{it}=\log(P_{it}/MC_{it})-\log\frac{\varepsilon}{\varepsilon-1}$ (only the outer $C^H/C^F$ nest is CES, $\eta{=}1.5$).}
 
 \vspace{4pt}
-{\scriptsize \textbf{Closed form:} both cross-sector aggregators here are \textbf{Cobb-Douglas} (household consumption across domestic sectors $\bm\beta^H$; firm input bundles $\Omega^H,\Omega^F$) --- Cobb-Douglas has Allen-Uzawa elasticity of substitution \emph{exactly} 1 by construction, so $\Phi_C,\Phi_s$ collapse to a \textbf{weighted variance of the markup gap} $\mu_{it}=\log(P_{it}/MC_{it})-\log\frac{\varepsilon}{\varepsilon-1}$ across sectors (only the outer $C^H/C^F$ nest is genuine CES, $\eta{=}1.5$, used for the one domestic-vs-import pair). $\mu_{it}$ added as a pure reporting definition to the \texttt{.mod} files --- changes nothing else.}
-
-\vspace{5pt}
-\begin{center}
+\begin{minipage}[t]{0.47\textwidth}
+\centering
+{\tiny \textbf{(a) By regime} ($\times10^{-4}$)}\\[2pt]
 {\scriptsize
-\renewcommand{\arraystretch}{1.3}
+\renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}lccc@{}}
 \toprule
-& \textbf{Float} & \textbf{Managed} & \textbf{Peg} \\
+& \textbf{Flt} & \textbf{Man} & \textbf{Peg} \\
 \midrule
-Within-sector $+$ output gap (headline) & $25.47$ & $10.17$ & $102.05$ \\
-Cross-sector $\Phi_C+\sum_s\lambda_s\Phi_s$ (new) & $0.76$ & $0.80$ & $5.34$ \\
-\textbf{New total} & $\mathbf{26.23}$ & $\mathbf{10.97}$ & $\mathbf{107.39}$ \\
-\% added & $3.0\%$ & $7.9\%$ & $5.2\%$ \\
+Output gap & $1.41$ & $1.61$ & $79.53$ \\
+Within-sector & $24.07$ & $8.56$ & $22.51$ \\
+Gap $+$ within & $25.47$ & $10.17$ & $102.05$ \\
+Cross-sector & $0.76$ & $0.80$ & $5.34$ \\
+\textbf{Total} & $\mathbf{26.23}$ & $\mathbf{10.97}$ & $\mathbf{107.39}$ \\
+\% added & $3.0$ & $7.9$ & $5.2$ \\
 \bottomrule
 \end{tabular}}
-\end{center}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\textwidth}
+\centering
+{\tiny \textbf{(b) Cross-sector term by shock} ($\times10^{-4}$)}\\[2pt]
+{\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& \textbf{Flt} & \textbf{Man} & \textbf{Peg} \\
+\midrule
+TFP, Resource & $0.00$ & $0.00$ & $0.00$ \\
+TFP, Manuf. & $0.18$ & $0.17$ & $0.17$ \\
+TFP, Services & $0.52$ & $0.55$ & $1.00$ \\
+Import price & $0.00$ & $0.03$ & $0.37$ \\
+Foreign demand & $0.00$ & $0.00$ & $0.05$ \\
+Export price & $0.00$ & $0.00$ & $0.06$ \\
+Risk premium & $0.06$ & $0.06$ & $3.69$ \\
+\bottomrule
+\end{tabular}}
+\end{minipage}
 
 \vspace{4pt}
-{\scriptsize \textbf{Ranking unchanged}: Managed $<$ Float $\ll$ Peg, same as before --- the cross-sector term is real (not zero) but \textbf{second-order} relative to within-sector dispersion, because it's mechanically bounded by the \emph{spread} across only 3 sectors' price gaps, not any single sector's own variance. \textbf{Caveat}: domestic-vs-import cross-elasticity uses $\eta$ as a practical stand-in for the true nested-CES Allen-Uzawa elasticity, not an exact derivation}
+{\scriptsize \textbf{Ranking unchanged.} The term is real but \textbf{second-order} and follows the same shocks as within-sector dispersion (TFP under Float/Managed; risk premium and import price $=76\%$ of it under Peg). Full shock $\times$ term table: dissertation Tables 3--4. \emph{Caveat}: $\eta$ stands in for the exact nested-CES elasticity.}
 
 \end{frame}
 

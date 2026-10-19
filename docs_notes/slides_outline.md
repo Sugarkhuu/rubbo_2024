@@ -78,3 +78,11 @@ candidate for the *next* revision, not this one. See `decisions.md` for why it w
   qualified (Managed's edge is 3-6% once optimized; Peg's disadvantage is the robust result).
 - NOTE the deck's headline numbers (10.96/25.15/90.45) are from the sector-specific-export Chile variant, whereas the
   dissertation headline (10.17/25.47/102.05) is the non-export variant; ranking and mechanism are identical. Not unified.
+
+## Update 2026-10-19 (decomposition on the ranking slides)
+- "Welfare Ranking at the Baseline Rule" now shows the headline loss split into output gap / within-sector / cross-sector
+  (figure `figs/welfare_components.pdf`, `figs/make_welfare_components_fig.py`) plus a table; "Counting the Cross-Sector
+  Term" shows (a) the split by regime and (b) the cross-sector term by shock; "What Drives Each Regime's Loss?" shows all
+  7 shocks x 3 terms. Headline numbers on these slides + "This Paper" are now the dissertation's model
+  (26.23/10.97/107.39 incl. cross; 25.47/10.17/102.05 gap+within). Older sweep slides still come from the export variant
+  (25.15/10.96/90.45): same ranking, slightly different levels (see speech_notes.md provenance note).

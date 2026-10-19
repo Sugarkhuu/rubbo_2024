@@ -768,8 +768,10 @@ robustness analysis in Section \ref{sec:robustness}.
 
 Table \ref{tab:headline} reports the model's central quantitative result: welfare loss, in units of
 $10^{-4}$ (i.e., basis points of steady-state consumption-equivalent loss times 100), for each of the
-three monetary/exchange-rate regimes, computed from equation \eqref{eq:welfare_main}'s output-gap-plus-
-within-sector terms using the order-1 (log-linear) solution's unconditional variances.
+three monetary/exchange-rate regimes, computed from the order-1 (log-linear) solution's unconditional
+variances and split into the three terms of equation \eqref{eq:welfare_main}: the output-gap term, the
+within-sector (price-dispersion) term, and the cross-sector term. The bold row, the sum of the first two, is the
+loss used throughout the robustness campaign; the last two rows add the cross-sector term.
 
 \begin{table}[H]
 \centering
@@ -779,8 +781,14 @@ within-sector terms using the order-1 (log-linear) solution's unconditional vari
 \toprule
  & Float & Managed Float & Peg \\
 \midrule
-Welfare loss ($\times10^{-4}$) & 25.47 & 10.17 & 102.05 \\
+Output-gap term & 1.41 & 1.61 & 79.53 \\
+Within-sector (price-dispersion) term & 24.07 & 8.56 & 22.51 \\
+\textbf{Welfare loss, gap + within ($\times10^{-4}$)} & \textbf{25.47} & \textbf{10.17} & \textbf{102.05} \\
 Relative to Managed & 2.5$\times$ & 1$\times$ (best) & 10.0$\times$ \\
+\midrule
+Cross-sector term & 0.76 & 0.80 & 5.34 \\
+Total, all three terms & 26.23 & 10.97 & 107.39 \\
+Relative to Managed & 2.4$\times$ & 1$\times$ (best) & 9.8$\times$ \\
 \bottomrule
 \end{tabular}
 \end{table}

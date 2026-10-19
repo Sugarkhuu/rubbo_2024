@@ -13,13 +13,16 @@ your own words once you know it — this is a rehearsal script, not a thing
 to read verbatim on the day.
 
 **Data-provenance note, for you, not the audience:** every Results slide
-uses the real **Chile calibration**, sector-specific-export version
-(`open_economy_network_chile_exp*.mod`) — Float 25.15, Managed 10.96, Peg
-90.45 ($\times10^{-4}$) baseline, confirmed consistent across every Results
-slide as of 2026-07-22. Exports are genuinely sector-specific in this
-version (each sector has its own $KAPEX_i$ and its own price $P_{it}$ in the
-export-demand equation) — don't undersell that if asked, it's the model
-actually used for every number you'll show, not a simplification.
+uses the real **Chile calibration**. UPDATE 2026-10-19: the headline slides
+(This Paper, Welfare Ranking, Counting the Cross-Sector Term, What Drives Each
+Regime's Loss) now use the SAME model as the dissertation
+(`open_economy_network_chile.mod`, aggregate export block): output gap + within
++ cross-sector = Float 26.23, Managed 10.97, Peg 107.39 ($\times10^{-4}$); gap +
+within only = 25.47 / 10.17 / 102.05. The older sweep slides (Isolating the
+Network Channel, openness, risk-premium volatility, etc.) were produced on the
+sector-specific-export variant (`open_economy_network_chile_exp*.mod`, Float
+25.15, Managed 10.96, Peg 90.45); ranking and mechanism are identical, but the
+levels differ slightly — if someone compares across slides, that is why.
 
 ---
 
@@ -224,17 +227,20 @@ not on re-reading bullet points the audience can already see.
 
 ## Welfare Ranking at the Baseline Rule (1:30)
 "Here's the headline. [point at the chart] At the common baseline rule,
-Managed beats Float, which beats Peg by a wide margin — 10.96, 25.15,
-90.45, times ten-to-the-minus-four. (Flag now that Managed's edge over Float
-shrinks to three-to-six percent once both rules are optimized — a later
-slide.)
+Managed beats Float, which beats Peg by a wide margin — 10.97, 26.23,
+107.39, times ten-to-the-minus-four, adding up all three terms of the welfare
+formula. (Flag now that Managed's edge over Float shrinks to three-to-six
+percent once both rules are optimized — a later slide.)
 Two things to notice beyond the ranking itself. First, look at *what*
-drives each regime's loss: Float and Managed's losses are almost entirely
-price dispersion — sticky prices failing to adjust uniformly — concentrated
-in Services. Peg's loss is almost entirely the output gap instead — a
-completely different failure mode. Second — and this is the paper's second
+drives each regime's loss — the bars split it into the output gap in red,
+within-sector price dispersion in blue, and the cross-sector term in green.
+Float and Managed's losses are almost entirely price dispersion — 92 and 78
+percent — sticky prices failing to adjust uniformly, concentrated in Services.
+Peg's loss is mostly the output gap instead — 74 percent — a completely
+different failure mode. The cross-sector term is small everywhere, three to
+eight percent on top. Second — and this is the paper's second
 result, not just the first — without the network at all, the same ranking
-survives, but every regime's loss is two-to-three times smaller. So the
+survives, but every regime's loss is half to two-thirds smaller. So the
 network isn't just decoration on top of an open-economy story; it's roughly
 doubling the stakes of getting the FX regime right. I'll show you exactly
 why in a few slides."
@@ -256,7 +262,11 @@ have had to make up, into something I can actually compute: a weighted
 variance of the markup gap across the three sectors. I added that markup
 gap as a reporting variable to the model — doesn't change anything else,
 it's a pure definition — reran the three regimes, and did the sum.
-Answer: it adds three to eight percent on top of what I already had (3.0 for Float, 7.9 for Managed, 5.2 for Peg).
+Answer: it adds three to eight percent on top of what I already had (3.0 for
+Float, 7.9 for Managed, 5.2 for Peg). [point at the right-hand table] And here
+it is by shock: under Float and Managed it comes from Services and
+Manufacturing productivity; under Peg, from the risk premium and the import
+price — 76 percent of it.
 Real, not zero, but small — and the ranking doesn't move at all. So the
 honest update is: I was missing a term, now I'm not, and it doesn't
 change the story, it just makes the accounting complete. I want to flag
