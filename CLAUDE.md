@@ -7,12 +7,12 @@ revisions (Christian/Benny/Adam feedback) → robustness campaign (2026-07-30/31
 → mechanism for the full-resolution margin (2026-09-30) → joint optimal-FX-rule exercise with and
 without the network + framework anatomy (2026-10-01).
 
-**Main deliverable: `dissertation.tex` / `dissertation.pdf`** (76 pp. incl. appendices A-D: intro, literature review,
+**Main deliverable: `dissertation.tex` / `dissertation.pdf`** (82 pp. incl. appendices A-D: intro, literature review,
 model, theory with proofs, calibration, results incl. full-resolution and optimal-rule sections,
 robustness, discussion, appendix). A first complete draft, not referee-ready — see its §8.2
 ("Limitations and Directions for Future Work"). **Read `dissertation.tex` first** for a from-scratch
 orientation; it is more complete and current than any individual `docs_notes/` file.
-Other deliverables: `soe_fx_presentation.tex/pdf` (deck, 34 pp.), `speech_notes.md` (script + Q&A),
+Other deliverables: `soe_fx_presentation.tex/pdf` (deck, 40 pp.), `speech_notes.md` (script + Q&A),
 `framework_anatomy.tex/pdf` (6 pp.: what each model piece does, ablations, claim-conditions table,
 audience crib sheet).
 
@@ -76,15 +76,28 @@ archived 2008-vintage file regenerates different numbers (`chile_calibration_res
 ranking identical, levels within 12% (`code/chile2008_point.m`, `results/chile2008_regimes.csv`). Ideally rebuild
 all Chile 3-sector runs on one archived table.
 
+## Update 2026-10-20: paper and deck reframed around structure-dependence of FX stabilization
+Thesis now leading the abstract/intro/conclusion/deck: *how much FX stabilization is worth depends on the economy's
+structure (imported inputs, network, stickiness, shock mix); the network is part of that structure.* Paper structure:
+Sec 4.4 (NEW, theory: which structural objects enter the exchange-rate correction, xi = phi^DC'Gamma / phi^DC'B),
+Sec 6 (regimes at a baseline rule), **Sec 7 (NEW core section: Economic Structure and the Value of FX Stabilization:
+7.1 optimal rule & network, 7.2 ablations, 7.3 data-based shock sizes, 7.4 which structure is crucial (summary table),
+7.5 implication for the regime ranking)**, Sec 8 robustness, Sec 9 empirical discipline, Sec 10 discussion, Sec 11 conclusion.
+New runs (`code/opt_rule_point_data.m`, `code/drive_opt_rule_data.sh` [SEQUENTIAL; parallel Dynare runs in one folder
+crash and one hung], `code/analysis_opt_rule_data.py`, `results/opt_rule_data*.csv`): value of the FX term at data-based
+shock sizes (40 scenarios) + ablations. Findings: value of FX term (phi_pi=20, phi_y=1) still rises with network density in
+every shock set (real shocks: 0.4->12.3 baseline, 0.4->10.7 'full', 0.1->3.8 'half'; matched RP: 1.5->4.0 half, 0.8->8.1
+full, flat 6.7-7.7 baseline); level modest (1-4% benchmark data case at Chile density); network raises loss of near-optimal
+rule 62/77/77%; at phi_pi=5 the value is 11-15% (no network), 22-28% (Chile), 27-35% (rho=1.5); ablations at data-based sizes
+(base 2.5%): uniform stickiness 1.4, no imports 1.2, flat 1.4, flat no network 0.7. Honest scale: the FX term is a correction;
+the first-order choice is the regime (peg 16-20x worse). Deck: 40 pp., new slides 'Does Structure-Dependence Survive
+Data-Based Shocks?' and 'Which Structure Is Crucial?'; speech notes updated.
+
 ## TO DO (what is left, in priority order)
-1. **Reframe the headline** (decided 2026-10-19 after discussing "why does DC breakdown matter?"): abstract/intro
-   should lead with the quantitative findings (Peg's cost and its dependence on the financial/UIP shock; value of an
-   FX term by network density x shock type; diversification at full resolution) and present the DC breakdown as the
-   reason the question is non-trivial, not as the main result. Reason: Qiu et al. (2026) independently derive the
-   breakdown, and in this paper's own results the optimal rule is near strict DC-index targeting (FX term worth only
-   0.4-12% for real shocks, ~11% for financial shocks). Suggested committee line: "The breakdown is why the exchange
-   rate matters for policy design at all; the finding is how much: little for real shocks under a good rule, a great
-   deal for a peg and for financial shocks."
+1. ~~Reframe the headline~~ DONE 2026-10-20 (structure-dependence thesis; see update above). Remaining polish: the
+   Robustness section (Sec 8) and Sec 6 still carry some older framing sentences; read them once for consistency.
+   Possible extension to strengthen the thesis: repeat the value-of-the-FX-term exercise for Korea and Czechia and at
+   full native resolution (needs simulated moments; pattern in `code/opt_rule_point_data.m`).
 2. **Cross-border multi-sector calibration** (WIOD / OECD TiVA-ICIO, cf. Qiu et al. 2026): jointly discipline import
    shares, export destinations and foreign sectoral shocks. Not started (files are large; needs design choices).
 3. **Structural estimation** of the shock processes (Bayesian, Chile quarterly data) instead of the moment matching in §8;
@@ -94,8 +107,8 @@ all Chile 3-sector runs on one archived table.
 5. **Optimal rule at full native resolution and under the estimated shock set** (needs simulated moments and a
    one-parse-per-scenario driver; pattern in `code/opt_rule_point.m`); fully optimal (Ramsey) policy.
 6. **Rebuild Chile 3-sector runs on the archived table** (see provenance caveat above) or locate the original file.
-7. **Update the deck (`soe_fx_presentation.tex`) and `speech_notes.md`** with the robustness campaign, optimal-rule,
-   full-resolution and empirical-discipline results (the deck still carries the old "Managed dominates" framing).
+7. ~~Update the deck and speech notes~~ DONE 2026-10-20 (deck 40 pp.). The deck's older sweep slides are still on the
+   sector-specific-export model variant (levels differ slightly from the paper's); optionally regenerate them.
 8. **Polish before circulating:** one more read-through of Sections 6-7 for consistency with §8 (a few robustness
    tables still quote baseline 1% shock sizes), check the remaining overfull boxes in the log, and consider shortening.
 9. Longer-term (not for this chapter): HANK / household heterogeneity in FX-regime preferences (see memory file).

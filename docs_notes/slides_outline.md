@@ -86,3 +86,8 @@ candidate for the *next* revision, not this one. See `decisions.md` for why it w
   7 shocks x 3 terms. Headline numbers on these slides + "This Paper" are now the dissertation's model
   (26.23/10.97/107.39 incl. cross; 25.47/10.17/102.05 gap+within). Older sweep slides still come from the export variant
   (25.15/10.96/90.45): same ranking, slightly different levels (see speech_notes.md provenance note).
+
+## Update 2026-10-20 (deck now 40 pages)
+Reframed around structure-dependence: Motivation question, "This Paper" (thesis/why/ask/results), Conclusion rewritten.
+New slides after "Ranking at Data-Based Shock Sizes": "Does Structure-Dependence Survive Data-Based Shocks?" and
+"Which Structure Is Crucial?" (numbers: dissertation Tables 10-11 / Sec 7.3-7.4).

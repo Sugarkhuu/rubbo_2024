@@ -124,7 +124,7 @@
 
 \vspace{8pt}
 \begin{center}
-{\small\textbf{Does accounting for production networks change the optimal exchange-rate regime?}}
+{\small\textbf{How much should a central bank lean against the exchange rate --- and does the production network change the answer?}}
 \end{center}
 
 \end{frame}
@@ -156,18 +156,19 @@
 \begin{frame}{This Paper}
 %==============================================================
 
-{\small
-\begin{itemize}\setlength{\itemsep}{3pt}
-\item Extend Rubbo (2024) $\to$ SOE: imported inputs, UIP and debt-elastic premium
-\item \textbf{Three literatures, none overlapping fully} (network only; open economy only; network $+$ open economy but no regime choice) --- \textbf{first to put all three together}
-\item \textbf{Calibrate}: Chile's real IO table, also Korea, Czechia
-\item \textbf{Why it is non-trivial}: with the exchange rate as a second cost-push channel, Rubbo's single index that closes the output gap no longer exists (``divine coincidence'' breaks) --- so FX policy design matters. \textbf{The question is how much}
-\item Ask: rank FX regimes? How does the network amplify foreign shocks? When is an explicit FX term in the rule worth adding?
-\item \textbf{Result}: at the baseline rule \textbf{Managed $<$ Float $\ll$ Peg} (welfare loss $10.97/26.23/107.39\times10^{-4}$); Peg's disadvantage is the robust part, Managed's edge over Float is not (3--6\% once both are optimized)
+{\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Extend Rubbo (2024) $\to$ SOE (imported inputs, UIP, debt-elastic premium); calibrated to real IO tables of Chile, Korea, Czechia
+\item \textbf{Gap}: network only; open economy only; network $+$ open economy but no regime choice --- \textbf{first to put all three together}
+\item \textbf{Thesis}: how much FX stabilization is worth depends on the economy's \emph{structure} --- imported inputs, the production network, price stickiness, the shock mix
+\item \textbf{Why}: the exchange rate is a second cost-push channel, so no single index closes the output gap; what is left after targeting Rubbo's index is a correction $\propto\Gamma=\tilde A\,\Omega^F$, $\tilde A=\Delta(I-\Omega^H\Delta)^{-1}$ (direct $+$ inherited imports)
+\item \textbf{Ask}: which structure is crucial --- is the network one of them? Measure: the \textbf{value of an explicit FX term} in a near-optimal rule
+\item \textbf{Result 1}: value rises with network density against real shocks ($0.4\%\to12\%$), $\approx11\%$ against financial shocks, falls $30$--$50\%$ without imported inputs or stickiness; the network raises the loss of a near-optimal rule by $60$--$80\%$
+\item \textbf{Result 2}: a peg is $16$--$20\times$ worse than an optimized rule (financial shock); Managed beats Float by only $3$--$6\%$ once both are optimized
 \end{itemize}}
 
 \vspace{4pt}
-{\scriptsize \textbf{Seven shocks, two kinds --- keep this distinction throughout}: \textbf{cost-push} (sector TFP $A_i$, import price $PF$) enters marginal cost directly and breaks divine coincidence; \textbf{demand} (foreign demand $D^*$, export price/ToT $PX$, risk-premium/UIP $RP$) moves $\tilde y_t$ without a first-order cost-push term of its own --- but under a \textbf{fixed} exchange rate, the interest-rate response needed to defend $\hat s_t{=}0$ turns even a pure demand shock into a large output-gap cost (see Peg, throughout)}
+{\tiny \textbf{Seven shocks, two kinds}: \textbf{cost-push} (sector TFP $A_i$, import price $PF$) enters marginal cost directly; \textbf{demand} (foreign demand $D^*$, export price $PX$, risk premium $RP$) moves $\tilde y_t$ without a cost-push term --- but under a \textbf{fixed} exchange rate the interest-rate response needed to defend $\hat s_t{=}0$ turns even a demand shock into a large output-gap cost}
 
 \end{frame}
 
@@ -1082,6 +1083,78 @@ Export price & copper innovation $\times\tfrac12$ & $6$ \\
 \end{frame}
 
 %==============================================================
+\begin{frame}{Does Structure-Dependence Survive Data-Based Shocks?}
+%==============================================================
+
+{\footnotesize Value of the FX term (\% of loss) on a near-optimal rule ($\phi_\pi{=}20,\phi_y{=}1$), 40 scenarios: three real-shock sets $\times$ risk premium $\times$ network density $\rho$:}
+
+\vspace{3pt}
+\begin{center}
+{\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Real shocks & Risk premium & $\rho{=}0$ & $0.5$ & $1$ & $1.5$ \\
+\midrule
+Baseline (1\%) & off & $0.4$ & $1.7$ & $5.3$ & $12.3$ \\
+ & matched (1.42\%) & $6.7$ & $6.9$ & $6.8$ & $7.7$ \\
+Data, ``half'' TFP & off & $0.1$ & $0.4$ & $1.3$ & $3.8$ \\
+ & matched (1.23\%) & $1.5$ & $2.0$ & $2.5$ & $4.0$ \\
+Data, ``full'' TFP & off & $0.4$ & $1.6$ & $4.8$ & $10.7$ \\
+ & matched (1.11\%) & $0.8$ & $1.8$ & $3.9$ & $8.1$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\vspace{3pt}
+{\scriptsize
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\topsep}{0pt}
+\item \textbf{Survives}: against real shocks the value rises steeply with density in \emph{every} shock set; with the matched risk premium it still rises ($1.5\to4.0$, $0.8\to8.1$); flat only where the financial shock dominates (baseline)
+\item \textbf{But modest}: $1$--$4\%$ at Chilean density in the benchmark data case; level depends on the real-shock mix
+\item \textbf{Network also scales the loss}: no network $\to$ Chile raises a near-optimal rule's loss by $62$ / $77$ / $77\%$
+\item \textbf{Weaker inflation response} ($\phi_\pi{=}5$): value $11$--$15\%$ (no network), $22$--$28\%$ (Chile), $27$--$35\%$ ($\rho{=}1.5$)
+\end{itemize}}
+
+\end{frame}
+
+%==============================================================
+\begin{frame}{Which Structure Is Crucial?}
+%==============================================================
+
+{\footnotesize Value of the FX term (\% of loss) by structural feature, Chile 3-sector:}
+
+\vspace{3pt}
+\begin{center}
+{\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \multicolumn{2}{c}{$\phi_\pi{=}20$} & $\phi_\pi{=}5$ \\
+ & Baseline shocks & Data-based & Data-based \\
+\midrule
+Reference (Chile, $\rho{=}1$) & $5.9$ & $2.5$ & $21.5$ \\
+No network & $3.3$ & $1.5$ & $11.4$ \\
+Dense network ($\rho{=}1.5$) & $8.4$ & $4.0$ & $27.3$ \\
+Uniform stickiness & $4.2$ & $1.4$ & $18.0$ \\
+No imported inputs & $3.6$ & $1.2$ & $4.9$ \\
+Flat (no network, uniform) & $1.7$ & $0.7$ & $9.9$ \\
+Risk premium off & $5.3$ & $1.3$ & $22.2$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\vspace{3pt}
+{\scriptsize
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\topsep}{0pt}
+\item \textbf{Imported inputs}: the necessary condition ($-40\%$, $-52\%$, $-77\%$ when removed)
+\item \textbf{The network}: scales it --- about $\times2.5$ from no network to $1.5\times$ Chile's density in all three columns
+\item \textbf{Stickiness}: second order ($-16$ to $-44\%$); \textbf{shock mix}: financial shocks make the term valuable whatever the network
+\item \textbf{Honest scale}: a correction worth $1$--$12\%$ of the loss at a good inflation response; the first-order choice is the regime (peg $16$--$20\times$ worse)
+\end{itemize}}
+
+\end{frame}
+
+%==============================================================
 \begin{frame}{Does the Model Match Chile? Validation}
 %==============================================================
 
@@ -1144,13 +1217,11 @@ $PT(4)$ & 0.032 (0.116) & 0.167 & 0.009 \\
 
 {\footnotesize
 \begin{itemize}\setlength{\itemsep}{6pt}
-\item \textbf{The network matters for severity and incidence, not the ranking:} switching it on raises welfare losses in every regime and reallocates who bears them, but \textbf{Managed $<$ Float $<$ Peg either way}
-% \item \textbf{Peg is dominated by a different mechanism than the textbook story:} not terms-of-trade, but risk-premium/UIP --- zero monetary autonomy forces the shock straight into the output gap
-\item \textbf{Managed float beats float at the baseline rule} because it dampens the FX pass-through channel without fully reimposing peg's loss of autonomy --- but the \textbf{robust} result is that \textbf{Peg is far worse}, and why: the financial (UIP) shock
-\item \textbf{Robust} across three real-data calibrations (Chile, Korea, Czechia) and a genuine second-order solution
-\item \textbf{Optimal rule}: near strict DC-index targeting; the FX term is worth 3--8\% at baseline, more with a dense network (real shocks) or large UIP shocks; managed vs.\ float shrinks to 3--6\% when both are optimized, peg stays far worse
-\item \textbf{Full native resolution ($N=12,33,81$)}: ranking unchanged; Peg's loss invariant to resolution, Float's falls 37--67\% (diversification of sectoral shocks) --- so the Peg/Float \emph{margin} is not pinned down without an estimated risk-premium process
-\item \textbf{Data-based shocks} (Chile): ranking holds in all 24 scenarios; Peg/Float is $2$--$14\times$ depending on the risk premium ($0.1\%$ spread vs.\ $1.1$--$1.4\%$ volatility-matched); the model matches inflation volatility but overstates FX--price co-movement
+\item \textbf{Structure determines how much FX stabilization is worth}: imported inputs are the necessary condition, the \textbf{network scales it} (value $0.4\%\to12\%$ for real shocks as density rises; $\approx11\%$ for financial shocks; loss of a near-optimal rule $+60$--$80\%$ with the network), stickiness is second order
+\item \textbf{Honest scale}: the FX term is a correction worth $1$--$12\%$ of the loss at a good inflation response (more if the inflation response is weak); with data-based shocks $1.5$--$4\%$ in the benchmark case, same dependence on density
+\item \textbf{Regimes}: a \textbf{peg is far worse} ($16$--$20\times$ an optimized rule; $2$--$14\times$ a float depending on the risk premium) because of the financial (UIP) shock, not terms of trade; Managed beats Float by only $3$--$6\%$ once both are optimized
+\item \textbf{Robust} across three real-data calibrations, a second-order solution, and full native resolution ($N=12,33,81$; Peg's loss invariant, Float's falls with diversification of sectoral shocks)
+\item \textbf{Validation} (Chile): matches inflation volatility, overstates FX--price co-movement $\Rightarrow$ dominant-currency pricing next
 \end{itemize}}
 
 \end{frame}

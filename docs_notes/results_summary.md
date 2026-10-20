@@ -535,3 +535,16 @@ ToT 2.1%; Float TFP 90.9% (S 75.2, M 14.8), RP 8.3% (94% of Float's output-gap t
 pF 9.8, RP 7.7. Cross-sector adds 3.0 / 7.9 / 5.2% (replaces earlier 3.3 / 8.4 / 4.5, which mixed model variants and
 did not rescale the consumption weights; Phi_C now uses weights omega*beta_k and 1-omega). CORRECTION: Float's RP share is 8.3%,
 not the ~11% previously quoted. Paper: Sec 6.2, Tables 3-4, Fig 1; deck slide "What Drives Each Regime's Loss?".
+
+## Value of the FX term at data-based shock sizes (2026-10-20)
+`code/opt_rule_point_data.m` / `code/drive_opt_rule_data.sh` (sequential) -> `results/opt_rule_data.csv`,
+`results/opt_rule_data_summary.csv` (via `code/analysis_opt_rule_data.py`). 3 real-shock sets (base / half [4,1.9,1.6,3,1,6]
+/ full [8,3.8,3.2,3,1,6]) x RP in {off, 0.1, matched 1.42/1.23/1.11; rho_RP=.9} x density {0,.5,1,1.5}, rules (20,1) and (5,1);
+plus ablations at half/matched/rho=1. Value% = (L(phi_s=0) - min L)/L(phi_s=0).
+Rule (20,1), value %: base off .4/1.7/5.3/12.3, matched 6.7/6.9/6.8/7.7; half off .1/.4/1.3/3.8, matched 1.5/2.0/2.5/4.0;
+full off .4/1.6/4.8/10.7, matched .8/1.8/3.9/8.1 (rho = 0/.5/1/1.5). Near-optimal loss rho 0->1 (matched): 4.2->6.8,
+12.2->21.6, 43.0->76.3 (+62/+77/+77%). Rule (5,1) matched: 14.2/17.9/22.3/28.9 (base), 11.4/15.0/21.5/27.3 (half),
+14.6/20.4/27.8/35.0 (full). Ablations (half, matched, rho=1; ref 2.5 at (20,1), 21.5 at (5,1)): uniform delta 1.4/18.0,
+no imports 1.2/4.9, flat (network kept) 1.4/18.3, flat no network (rho=0) .7/9.9.
+Gotcha: running several Dynare/MATLAB drivers in parallel in the same folder crashed most scenarios and left one hung
+process; always run sweeps sequentially.

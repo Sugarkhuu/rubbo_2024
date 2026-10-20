@@ -49,9 +49,9 @@ productivity shock — and it propagates through the exact same network.
 
 Here's the gap. Network models get the propagation right but ignore the
 exchange rate. Open-economy models get the exchange rate right but ignore
-the network. This paper puts both together, and asks one question: does
-accounting for the production network change which exchange-rate regime is
-optimal?"
+the network. This paper puts both together, and asks one question: how
+much should a central bank lean against the exchange rate — and does the
+production network change the answer?"
 
 ---
 
@@ -71,22 +71,26 @@ do."
 ---
 
 ## This Paper (1:00)
-"Briefly, what I do. I extend Rubbo's closed-economy network model to a
-small open economy: imported inputs, uncovered interest parity, a
-debt-elastic risk premium. Three literatures — network only, open economy
-only, both together but no regime choice — none overlap fully, and I'm the
-first to put all three in one model. I calibrate to Chile's real
-input-output table — also Korea and Czechia for robustness. The questions:
-how do the three FX regimes rank? How does the network amplify foreign
-shocks? When is an explicit exchange-rate term in the policy rule worth
-adding? Why is that non-trivial? Because once the exchange rate is a second
-cost-push channel, Rubbo's single index that closes the output gap no
-longer exists — divine coincidence breaks. That is why FX policy design
-matters at all; the question I care about is how much. Here's the headline
-already, so you have the destination in mind: at a common baseline rule,
-Managed beats Float, which clearly beats Peg — and I'll show you later that
-the robust part is the Peg result, not the Managed-versus-Float margin. I'll
-spend the next twenty minutes building the model and showing you why."
+"Here is the thesis, and the rest of the talk is the evidence. How much
+exchange-rate stabilization is worth depends on the economy's structure —
+its imported inputs, its production network, its price stickiness, and the
+mix of shocks it faces. Why? Because once the exchange rate is a second
+cost-push channel, Rubbo's single index that closes the output gap no longer
+exists — divine coincidence breaks. What is left after targeting her index
+is a correction proportional to the exchange-rate pass-through vector, which
+is the network amplifier times the import shares: direct plus inherited
+imports. So the question is: which structure is crucial, and is the network
+one of them? I measure it by the value of an explicit exchange-rate term in
+a near-optimal policy rule. Result one: that value rises with network density
+against real shocks, from under half a percent to twelve percent; it is about
+eleven percent against financial shocks whatever the network; it falls by
+thirty to fifty percent without imported inputs or heterogeneous stickiness;
+and the network raises the loss of a near-optimal rule by sixty to eighty
+percent. Result two, the corners: a peg is sixteen to twenty times worse than
+an optimized rule, and Managed beats Float by only three to six percent once
+both are optimized. I calibrate to real input-output tables for Chile,
+Korea and Czechia — and to my knowledge this is the first paper to put the
+network, the open economy and the regime question together."
 
 ---
 
@@ -636,6 +640,49 @@ only about 1.1 to 2.9 at the tiny spread value. And the risk premium is 94,
 
 ---
 
+## Does Structure-Dependence Survive Data-Based Shocks? (1:15)
+"A fair objection to everything so far: those numbers use one-percent shocks.
+So I redo the exercise with shock sizes from the data — three real-shock
+sets, three risk-premium sizes, four network densities, forty scenarios.
+[point at the table] Read each row left to right: network density going up.
+Against real shocks the value of the exchange-rate term rises steeply with
+density in every shock set: twelve percent at one and a half times Chile's
+density in the baseline set, ten-point-seven with full productivity
+volatility, three-point-eight with half. With the volatility-matched risk
+premium it still rises — one-and-a-half to four, point-eight to eight — and
+is flat only where the financial shock dominates, in the baseline set. So the
+structure-dependence survives. What changes is the level: at Chilean density
+it is one to four percent in the benchmark data case — modest. Two more
+facts: going from no network to the Chilean network raises the loss of a
+near-optimal rule by sixty to eighty percent; and if the central bank's
+inflation response is weaker — phi-pi of five instead of twenty — the
+exchange-rate term is worth eleven to thirty-five percent.
+
+Q&A: "Why does the level differ across real-shock sets?" It is a ratio: it
+depends on how big the shocks that load on the exchange rate are relative to
+the rest. I have not decomposed it further."
+
+---
+
+## Which Structure Is Crucial? (1:15)
+"Putting it together. [point at the table] Each row removes or changes one
+structural feature; the columns are baseline shocks, data-based shocks, and
+data-based shocks with a weaker inflation response. Imported inputs are the
+necessary condition: without them the value falls forty, fifty-two and
+seventy-seven percent. The network scales it: from no network to one and a
+half times Chile's density the value goes up by about two-and-a-half times in
+all three columns. Heterogeneous stickiness is second order — it matters, but
+less. And the shock mix matters: financial shocks make the term valuable
+whatever the network, real shocks only through it. I want to be honest about
+scale. At a good inflation response this is a correction worth one to twelve
+percent of the loss — not a first-order determinant of welfare. The
+first-order choice is the regime: a peg is sixteen to twenty times worse. So
+the answer to 'does accounting for the network matter?' is: yes, it changes
+how much exchange-rate stabilization is worth and how big the loss is — but
+it does not overturn the case against the peg."
+
+---
+
 ## Does the Model Match Chile? Validation (1:15)
 "A weaker but more direct check: does the model reproduce moments I did not
 calibrate to? [point at the table] It passes one: inflation volatility, 0.94
@@ -679,30 +726,32 @@ not something I have today."
 ---
 
 ## Conclusion (1:30)
-"Let me close with four points.
+"Let me close with five points.
 
-One: the network matters for severity and for who bears the cost, not for
-the ranking. FX pass-through and TFP cost-push travel through the exact
-same rigidity-adjusted network operator, so switching the network on
-substantially raises welfare losses in every regime and reallocates which
-sector bears them — but Managed beats Float beats Peg either way.
+One: structure determines how much exchange-rate stabilization is worth.
+Imported inputs are the necessary condition; the network scales it — the
+value rises from under half a percent to twelve percent for real shocks as
+density rises, is about eleven percent for financial shocks whatever the
+network, and the network raises the loss of a near-optimal rule by sixty to
+eighty percent. Stickiness is second order.
 
-Two: Peg is dominated by a different mechanism than the textbook story.
-It's not terms-of-trade, it's the risk-premium, UIP channel — a hard peg
-has zero monetary autonomy, so that shock goes straight into the output
-gap.
+Two: be honest about scale. The exchange-rate term is a correction, worth one
+to twelve percent of the loss at a good inflation response, and more if the
+inflation response is weak. With data-based shocks it is one-and-a-half to
+four percent in the benchmark case, with the same dependence on density.
 
-Three: Managed float beats Float at the baseline rule because it dampens the
-FX pass-through channel without fully giving up monetary autonomy the way a
-peg does — but once both rules are optimized the edge is three to six
-percent. The robust result is that Peg is far worse.
+Three: the regimes. A peg is far worse — sixteen to twenty times an optimized
+rule, two to fourteen times a float depending on the risk premium — because
+of the financial UIP shock, not terms of trade. Managed beats Float by only
+three to six percent once both are optimized.
 
-Four: this is robust — three real-data calibrations, a genuine
-second-order solution, full native resolution, and shocks sized from Chilean
-data: the ranking holds in all 24 scenarios, but the size of Peg's
-disadvantage is two to fourteen times Float's, depending on the risk
-premium. The model matches inflation volatility but overstates the link
-between the exchange rate and prices.
+Four: this is robust across three real-data calibrations, a second-order
+solution, and full native resolution, where the peg's loss is invariant and
+the float's falls with diversification.
+
+Five: against Chilean data the model matches inflation volatility but
+overstates the link between the exchange rate and prices — so
+dominant-currency pricing is next.
 
 Thank you — happy to take questions."
 
