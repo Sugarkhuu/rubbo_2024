@@ -37,39 +37,26 @@ presentation of this material, which shaped much of the robustness analysis in S
 \maketitle
 
 \begin{abstract}
-\noindent I extend Rubbo's (2024) closed-economy theory of Phillips curves in production networks
-to a small open economy (SOE) with an exchange-rate channel, and ask whether her ``divine
-coincidence'' result --- the existence of a single inflation index whose targeting simultaneously
-closes the output gap --- survives when the exchange rate becomes a second, independent cost-push
-channel alongside sectoral productivity. I show theoretically that it generically does not: the
-divine-coincidence index is the unique left null vector of a cost-push matrix that must additionally
-annihilate the exchange-rate pass-through vector, two conditions that a single vector can jointly
-satisfy only in the knife-edge case where pass-through is proportional to labor intensity. I take the
-model to three real national input--output calibrations (Chile, South Korea, Czechia) and compare
-float, peg, and managed-float exchange-rate regimes. At a common conventional baseline rule, managed float beats float in every calibration, though this margin largely disappears once both rules are optimized (below);
-peg is the worst regime, and its loss is driven overwhelmingly (58--83\% depending on the calibration
-of the debt-elastic risk-premium coefficient) by a purely financial risk-premium/uncovered-interest-parity
-shock rather than by the terms-of-trade channel emphasized in the classical Mundell--Fleming (Fleming, 1962; Mundell, 1963) and
-Gal\'i--Monacelli literature. An extensive robustness campaign --- roughly 350 additional model
-solves spanning network density, network topology, uniform and sector-specific price rigidity, the
-interaction between the risk-premium shock and its closing-device elasticity, and alternative
-policy-rule designs --- confirms the ranking survives essentially everywhere, while also uncovering
-that (i) a sufficiently aggressive plain inflation-targeting rule can rival the managed float's
-performance without any explicit exchange-rate term, and (ii) once policy is aggressive, targeting
-domestic (PPI) inflation outperforms targeting the theoretically ``correct'' divine-coincidence
-index. Jointly optimizing the policy rule shows that the optimal rule is close to strict targeting of the divine-coincidence index, that an explicit exchange-rate term adds only 3--8\% to welfare at baseline shock sizes, that its value rises with network density against real shocks but not against financial shocks, and that the managed float's advantage over a float shrinks to 3--6\% once both rules are optimized, while the peg remains 16--20 times worse. Re-solving the model at each country's full native IO resolution (12, 33 and 81 sectors)
-leaves the ranking intact and shows that Peg's loss is invariant to sectoral resolution while Float's
-and Managed's fall by up to two-thirds, a granular-diversification effect of many small sectoral
-shocks, so that Peg's relative penalty grows from about 3--4 times Float's to 7--10 times. I discuss the paper's
-relation to the contemporaneous and independent Qiu, Wang, Xu and Zanetti (2026) result. Finally, I
-replace the assumption that every shock has a 1\% standard deviation with estimates from Chilean and
-world data. The ranking Managed $<$ Float $<$ Peg survives in every scenario, but the size of the peg's
-disadvantage ranges from about 1.1 to 14 times a float depending on how volatile the risk premium is
-(the sovereign spread says 0.1\%; matching the exchange rate's volatility says 1.1--1.4\%), and the
-level of the float losses rises two- to eight-fold with data-sized productivity and commodity shocks.
-A comparison with Chilean moments shows that the model reproduces inflation volatility but overstates
-the co-movement of the exchange rate and prices. A cross-border multi-sector calibration and a
-structural estimation remain for future work.
+\noindent I ask how the optimal degree of exchange-rate stabilization depends on an economy's structure, and
+why the production network is part of that structure. I extend Rubbo's (2024) network New Keynesian model to a small
+open economy with imported inputs, uncovered interest parity with a debt-elastic risk premium, and a menu of
+exchange-rate rules, and calibrate it to Chile, South Korea and Czechia. Theoretically, once the exchange rate is a
+second cost-push channel, Rubbo's ``divine coincidence'' --- a single inflation index whose targeting also closes the
+output gap --- breaks except in a knife-edge case, and what is left after targeting her index is an exchange-rate
+correction whose size is set by imported-input shares, the network (through inherited exposure) and price stickiness.
+Quantitatively, the value of an explicit exchange-rate term in an otherwise near-optimal rule is modest but
+systematically structure-dependent. Against real shocks it rises with network density, from 0.4\% of the loss with no
+network to 12\% at one and a half times Chile's density; against financial shocks it is about 11\% whatever the
+network; and it falls by 30--50\% when imported inputs or heterogeneous price stickiness are removed. With shock
+sizes taken from Chilean data it is lower (1.5--4\% in the benchmark case) but still rises with density, and
+accounting for the network raises the loss of a near-optimal rule by 60--80\%. Across regimes, a hard peg is by far
+the worst, 16--20 times worse than an optimized rule, because of the financial risk-premium shock rather than the
+terms-of-trade channel; at a conventional baseline rule a managed float beats a float, but by only 3--6\% once both are
+optimized. The size of the peg's disadvantage (2--14 times a float) depends on the risk premium's volatility, which I
+bracket with data. Re-solving at full native resolution (12, 33 and 81 sectors) leaves the ranking intact. The model
+reproduces Chilean inflation volatility but overstates the co-movement of the exchange rate and prices, which points to
+dominant-currency pricing as the next extension. I relate the results to the independent work of Qiu, Wang, Xu and
+Zanetti (2026).
 \end{abstract}
 
 \tableofcontents
@@ -105,34 +92,31 @@ independent linear restriction on the same weighting vector, which a vector of f
 satisfy only in a non-generic, measure-zero case. Divine coincidence in the open economy is a
 knife-edge property, not a generic one.
 
-This theoretical result immediately raises a quantitative question with obvious policy relevance:
-if no simple inflation index can costlessly close the output gap under a float, how much welfare is
-actually at stake across the natural menu of exchange-rate regimes --- float, hard peg, and managed
-float --- and through which shocks? I calibrate the model to real, disaggregated national
-input--output data for three small open economies (Chile, South Korea, and Czechia) and solve it in
-Dynare under each regime. At a common conventional baseline rule, a managed float --- a Taylor rule
-augmented with a modest, positive response to the exchange rate --- beats a free float in every
-calibration, and a hard peg is by a wide margin the worst regime; Section \ref{sec:optrule} shows that
-the managed-float-over-float margin is mostly a statement about a weak baseline float rule, whereas
-the peg's disadvantage is not. This ranking replicates the
-classical Mundell--Fleming/Gal\'i-Monacelli conclusion that flexible exchange rates are stabilizing,
-but the \emph{mechanism} is different and, I would argue, more interesting: decomposing each regime's
-welfare loss by shock shows that the peg's dominance is driven overwhelmingly by a purely financial
-shock --- a debt-elastic risk premium on the economy's net foreign asset position, in the tradition
-of Schmitt-Grohé and Uribe's (2003) closing device --- and not by the terms-of-trade channel that is
-the star of the classical open-economy literature. This is an uncomfortable result in one specific
-sense that I confront directly rather than hide: since the risk-premium shock's standard deviation is
-a modeling choice (set equal to every other shock's, for want of an external target), the entire
-``peg is dominated'' headline finding is only as solid as that one calibration choice. I therefore
-subject it, and the closely related debt-elasticity coefficient governing how strongly the risk
-premium reacts to the net foreign asset position, to an extensive battery of robustness checks ---
-described below --- rather than treating the headline number as settled. A further exercise re-solves the model at each
-country's full native input--output resolution, up to 81 sectors, and finds the ranking unchanged but
-the margin very different: Peg's loss does not depend on sectoral resolution, whereas Float's and
-Managed's fall sharply as many small independent sectoral shocks diversify (Section
-\ref{sec:fullres}). Finally, I ask directly how the optimal exchange-rate weight depends on the production network
-(Section \ref{sec:optrule}), and find that it matters for real shocks but not for financial ones, and that much of the managed
-float's headline advantage reflects an unaggressive baseline float rule.
+The paper's question is therefore not only whether a central bank should float or peg, but \emph{how much it
+should lean against the exchange rate, and how that depends on the economy's structure}. Section
+\ref{sec:struct_determinants} shows which features of the structure enter the exchange-rate correction that remains
+after targeting Rubbo's index: imported-input shares, the production network (through inherited exposure), and price
+stickiness, together with the mix of shocks. Section \ref{sec:structure} tests this one feature at a time, by jointly
+optimizing the policy rule on calibrations to real national input--output data (Chile, South Korea, Czechia) and
+measuring the value of an explicit exchange-rate term. The answer is that the value is modest but systematically
+structure-dependent. Against real shocks it rises with network density, from 0.4\% of the loss with no network to
+12\% at one and a half times Chile's density; against financial shocks it is about 11\% whatever the network; and
+it falls by 30--50\% when imported inputs or heterogeneous stickiness are removed. Accounting for the network is
+therefore not a refinement: it changes how much exchange-rate stabilization is worth, and it raises the loss of a
+near-optimal rule by 60--80\%. At shock sizes taken from Chilean data the value is lower (1.5--4\% in the benchmark
+case) but rises with density in the same way.
+
+The regime comparison is the other half of the answer. At a common conventional baseline rule, a managed float ---
+a Taylor rule augmented with a response to the exchange rate --- beats a free float in every calibration, and a hard
+peg is by a wide margin the worst regime; but the managed-float-over-float margin is mostly a statement about a weak
+baseline float rule (3--6\% once both rules are optimized), whereas the peg's disadvantage is not (16--20 times
+worse than an optimized rule). The mechanism is different from the classical one: decomposing each regime's loss by
+shock and by component shows that the peg's loss is driven overwhelmingly by a purely financial shock --- a
+debt-elastic risk premium on the net foreign asset position, in the tradition of Schmitt-Groh\'e and Uribe's (2003)
+closing device --- and not by the terms-of-trade channel emphasized by the classical open-economy literature
+(Fleming, 1962; Mundell, 1963; Gal\'i and Monacelli, 2005). I confront directly that this rests on the risk
+premium's volatility, which the data bracket between 0.1\% (the sovereign spread) and 1.1--1.4\% (matching the exchange
+rate's volatility), so that the peg is between about 2 and 14 times worse than a float at the latter.
 
 The theoretical contribution of this paper sits between two literatures that, until very recently,
 had not been brought together. The first is the closed-economy production-network literature
@@ -155,28 +139,14 @@ foreign assets) that this paper builds around, and that turns out to drive the e
 result. Section \ref{sec:litreview} discusses this relationship, and the surrounding literature, in
 detail.
 
-Given how much of the headline result rests on two specific, judgment-call calibration parameters
-(the risk-premium shock's standard deviation and its debt-elasticity coefficient), a substantial part
-of this paper --- comprising roughly 350 additional Dynare solves beyond the three headline
-calibrations --- is devoted to systematically stress-testing it. I vary: the density and the
-\emph{shape} of the domestic production network (a stylized triangular network scaled continuously
-from zero to double density, plus two alternative topologies --- a hub-and-spoke network with
-Manufacturing as the central node, and a one-directional supply chain); uniform and Services-specific
-price rigidity; the debt-elasticity coefficient of the risk-premium process, on its own, jointly with
-network density, and jointly with the risk-premium shock's own volatility; and the exact design of the
-monetary policy rule, including strict domestic- and consumer-price-inflation targeting and a
-coarse grid search over the Taylor rule's own coefficients. The central qualitative conclusion ---
-that, at the common baseline rule, Managed float beats Float, which beats Peg, in every single one of
-these variations --- is remarkably stable. Two secondary findings from this exercise are, I think, worth flagging on their own
-terms: first, that a sufficiently aggressive plain inflation-targeting rule, with no explicit
-exchange-rate response at all, can rival the managed float's performance; and second, that once
-policy is that aggressive, targeting domestic (producer) price inflation outperforms targeting the
-theoretically privileged divine-coincidence index, reversing the ranking found under more moderate
-policy coefficients. These two findings were first flagged as preliminary, since neither had been
-checked against a fully re-optimized managed-float rule at the same aggressiveness; Section
-\ref{sec:optrule} does exactly that, and confirms the first (once both rules are optimized the
-managed float's advantage over the float is only 3--6\%) while showing that the optimized rule is close
-to strict targeting of the divine-coincidence index.
+A set of further exercises stress-tests the results. Roughly 350 additional model solves vary the density and shape
+of the production network, uniform and sector-specific price rigidity, the debt-elasticity of the risk-premium
+process, and the design of the policy rule (Section \ref{sec:robustness}); re-solving at each country's full native
+input--output resolution (12, 33 and 81 sectors) leaves the ranking intact, with the peg's loss invariant to
+resolution and the float losses falling as many small sectoral shocks diversify (Section \ref{sec:fullres}); and
+replacing the one-percent shocks by estimates from Chilean and world data preserves the ranking in all 24 scenarios
+examined, while the model reproduces inflation volatility but overstates the co-movement of the exchange rate and
+prices (Section \ref{sec:empirical}).
 
 The remainder of the paper proceeds as follows. Section \ref{sec:litreview} reviews the related
 literature in three strands: closed-economy production networks, open-economy monetary policy, and
@@ -185,12 +155,11 @@ parameters. Section \ref{sec:model} lays out the small open economy model. Secti
 \ref{sec:theory} derives the modified sectoral Phillips curve, states and proves the divine-coincidence
 breakdown result, and derives the welfare function used throughout the quantitative analysis.
 Section \ref{sec:data} describes the data and calibration strategy for the three country
-calibrations. Section \ref{sec:results} presents the headline quantitative results: the welfare
-ranking, its shock decomposition, a mechanism analysis of why the stickiest, least import-exposed
-sector (``Services'') nonetheless bears the largest share of the welfare cost, and cross-country
-robustness, the full-resolution calibrations and the optimal-rule exercise. Section
-\ref{sec:robustness} presents the full robustness campaign. Section \ref{sec:empirical} disciplines
-the shock process with data and compares the model's moments with those of Chile. Section
+calibrations. Section \ref{sec:results} compares the three regimes at a common baseline rule and decomposes each regime's loss by
+shock and by component. Section \ref{sec:structure} is the core of the paper: it asks how the value of exchange-rate
+stabilization depends on the economy's structure, at one-percent and at data-based shock sizes. Section
+\ref{sec:robustness} presents the robustness campaign and Section \ref{sec:empirical} disciplines the shock process
+with data and compares the model's moments with those of Chile. Section
 \ref{sec:discussion} discusses policy implications and the paper's remaining limitations. Section
 \ref{sec:conclusion} concludes. Appendix \ref{app:proofs} collects the detailed, step-by-step proofs
 of all lemmas and propositions stated in the main text, Appendix \ref{app:model} states the complete equilibrium
@@ -637,6 +606,43 @@ expenditure-switching term proportional to the trade elasticity; the latter is t
 extension as the dominant-currency-pricing extension discussed in Section \ref{sec:discussion}.
 \end{remark}
 
+\subsection{What Structure Determines the Exchange-Rate Correction}
+\label{sec:struct_determinants}
+
+Proposition \ref{prop:dc_breakdown} has a constructive reading that organizes the quantitative sections.
+Suppose the central bank targets the closed-economy divine-coincidence index $\pi^{DC}_t=\bm\phi^{DC\top}\bm\pi_t$.
+Rubbo's argument still removes the productivity cost-push, and what is left in the index's Phillips curve is
+the single term $\bm\phi^{DC\top}\Gamma\,\Delta e_t$, to be traded off against the output-gap loading
+$\bm\phi^{DC\top}\mathcal B(\gamma+\varphi)$. How much an explicit response to the exchange rate is
+worth therefore depends on two things: how large the leftover loading $\bm\phi^{DC\top}\Gamma$ is relative to the
+output-gap loading (up to the factor $\gamma+\varphi$), which I denote $\xi\equiv\bm\phi^{DC\top}\Gamma/\bm\phi^{DC\top}\mathcal B$, and how much of
+the variance of the policy-relevant variables is driven by shocks that move $e_t$ independently of the
+real economy. Both are properties of the economy's structure, and the pass-through vector
+\eqref{eq:gamma_def} shows which features enter:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{Imported inputs, $\bm\Omega^F$.} $\Gamma$ is proportional to $\bm\Omega^F$: with no imported
+inputs there is no exchange-rate cost-push and nothing to correct.
+\item \emph{The production network, $\Omega^H$.} Through $\tilde A=\Delta(I-\Omega^H\Delta)^{-1}$, a denser
+network raises each sector's \emph{inherited} import exposure, so $\xi$ rises with network density even
+if no import share changes. This is the channel by which the network, and not just openness, matters for FX policy.
+\item \emph{Price stickiness, $\Delta$.} It enters both through $\tilde A$ (a rigid supplier passes cost
+changes on slowly) and through the divine-coincidence weights $\bm\phi^{DC}\propto\bm\lambda_D(1-\hat\delta)/\hat\delta$,
+which load the index on the stickiest sectors. The correction is largest when import exposure, direct or
+inherited, sits in the sectors that the index weights most.
+\item \emph{The shock mix.} A risk-premium (UIP) shock moves $e_t$ directly, whatever the structure, so the
+exchange rate is a first-order source of fluctuations for that shock even when $\xi$ is small. For real shocks
+(productivity, import and export prices) the exchange rate moves only endogenously, and the leftover term
+matters only to the extent that $\xi$ is large.
+\end{itemize}
+
+This gives the paper's organizing hypothesis. The \emph{value} of an explicit exchange-rate response, and the
+regime that is appropriate, depend on the economy's structure through $(\bm\Omega^F,\Omega^H,\Delta)$ and on the
+mix of shocks it faces; and since the network enters $\Gamma$, ignoring it mis-measures the exchange-rate
+exposure and hence the value of leaning against the exchange rate. Section \ref{sec:structure} tests this
+hypothesis quantitatively, one structural feature at a time. The statement is an interpretation of the
+formulas, not a further theorem: the numerical sections are what establish how large the effects are.
+
 \subsection{Welfare}
 
 \begin{proposition}[Welfare, open economy]
@@ -760,9 +766,15 @@ a calibration choice whose consequences for the headline result are the subject 
 robustness analysis in Section \ref{sec:robustness}.
 
 %======================================================================
-\section{Quantitative Results}
+\section{Quantitative Results: The Regimes at a Baseline Rule}
 \label{sec:results}
 %======================================================================
+
+This section establishes the baseline facts on which the paper's main question is built. It compares the three
+exchange-rate regimes at one common, conventional policy rule, decomposes each regime's welfare loss by shock and
+by component, and examines where in the network the loss falls. These are the corner cases. The paper's main
+question, how the \emph{optimal degree} of exchange-rate stabilization depends on the economy's structure, is
+taken up in Section \ref{sec:structure}, once this baseline is in place.
 
 \subsection{Headline Welfare Ranking}
 
@@ -1134,7 +1146,23 @@ aggregation of the 2018 table, so some of the Chile gap may reflect structural c
 resolution; the Korea and Czechia comparisons, both from contemporaneous tables for both
 resolutions, show the same pattern.
 
-\subsection{The Optimal Exchange-Rate Response, With and Without the Network}
+\section{Economic Structure and the Value of FX Stabilization}
+\label{sec:structure}
+%======================================================================
+
+The theory of Section \ref{sec:struct_determinants} says that how much an explicit response to the exchange rate is
+worth depends on the economy's structure --- imported-input shares, the production network, price stickiness --- and
+on the mix of shocks it faces. This section tests that hypothesis, one structural feature at a time. For each
+structural scenario I jointly optimize the monetary rule and ask how much welfare is gained by an explicit
+exchange-rate term. The measure throughout is the \emph{value of the exchange-rate term}: the percentage reduction in
+the welfare loss from choosing the best exchange-rate weight $\phi_s$ rather than $\phi_s=0$, on a near-optimal plain
+rule. Because the loss is nearly flat in $\phi_s$ around its optimum, $\phi_s^*$ itself is weakly identified and the
+value is the better-identified object. Section \ref{sec:optrule} varies the network and the shock type; Section
+\ref{sec:ablations} varies imported inputs, stickiness and where exposure sits; Section \ref{sec:struct_data} repeats the
+exercise at shock sizes taken from the data; Section \ref{sec:struct_summary} summarizes which features are crucial; and
+Section \ref{sec:struct_regimes} draws the implication for the regime ranking.
+
+\subsection{The Optimal Rule and the Network}
 \label{sec:optrule}
 
 The regime comparison above fixes the rule's inflation and output coefficients at $\phi_\pi=1.5$ and
@@ -1189,7 +1217,10 @@ Optimized loss, baseline shocks & 3.68 & 4.58 & 6.26 & 9.50 & & & & \\
 \end{tabular}
 \end{table}
 
-\paragraph{Ablations.} Removing one ingredient at a time at $\rho=1$ and baseline shocks, the value of the
+\subsection{Other Structural Features: Imported Inputs, Stickiness and Where Exposure Sits}
+\label{sec:ablations}
+
+Removing one ingredient at a time at $\rho=1$ and baseline shocks, the value of the
 exchange-rate term falls from 5.9\% to 4.2\% with uniform price stickiness, to 3.6\% with no imported inputs, and
 moves only moderately when the import-heavy role is moved between sectors (5.0\% on Resource, 6.6\% on Services) and is little changed by
 the debt elasticity $\Psi$ (5.7\% at 0.005, 5.2\% at 0.1). A fully ``flat'' economy with uniform stickiness,
@@ -1198,7 +1229,114 @@ sector, Services, raises the optimized loss by about 12\% relative to the data a
 point that exposure is costliest where prices are most rigid, though the effect is modest in this calibration
 because the data allocation already puts little direct import exposure on Services.
 
-\paragraph{Implication for the regime ranking.} Figure \ref{fig:optrule_regimes} compares regimes at the
+\subsection{Do the Results Survive Data-Based Shock Sizes?}
+\label{sec:struct_data}
+
+Sections \ref{sec:optrule} and \ref{sec:ablations} use equal one-percent shocks. Section \ref{sec:empirical} shows that
+real shocks in the Chilean data are several times larger and brackets the risk premium between 0.1\% (the sovereign
+spread) and 1.1--1.4\% (matching the exchange rate's volatility). I therefore repeat the exercise for the three
+real-shock sets of that section (baseline, ``half'' and ``full'' productivity volatility, with the import- and
+export-price shocks at their data-based sizes) crossed with three risk-premium sizes (off, the spread value, and the
+volatility-matched value, at persistence 0.90) and four network densities: 40 scenarios in all. Table
+\ref{tab:optrule_data} reports the value of the exchange-rate term.
+
+\begin{table}[H]
+\centering
+\caption{Value of the exchange-rate term (\% of loss, optimal $\phi_s$ in parentheses) at data-based shock sizes; $\phi_\pi=20$, $\phi_y=1$, $\rho_{RP}=0.90$}
+\label{tab:optrule_data}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{3.3cm}p{2.5cm}cccc}
+\toprule
+Real shocks & Risk premium s.d. & $\rho=0$ & $\rho=0.5$ & $\rho=1$ & $\rho=1.5$ \\
+\midrule
+Baseline (all 1\%) & off & 0.4 (0.10) & 1.7 (0.30) & 5.3 (0.50) & 12.3 (1.00) \\
+ & 0.10\% (spread) & 0.5 (0.10) & 1.7 (0.30) & 5.1 (0.50) & 11.6 (1.00) \\
+ & 1.42\% (matched) & 6.7 (0.10) & 6.9 (0.10) & 6.8 (0.20) & 7.7 (0.20) \\
+\addlinespace
+Data-based, ``half productivity & off & 0.1 (0.05) & 0.4 (0.10) & 1.3 (0.20) & 3.8 (0.30) \\
+ & 0.10\% (spread) & 0.1 (0.05) & 0.4 (0.10) & 1.3 (0.20) & 3.8 (0.30) \\
+ & 1.23\% (matched) & 1.5 (0.10) & 2.0 (0.10) & 2.5 (0.10) & 4.0 (0.20) \\
+\addlinespace
+Data-based, ``full productivity & off & 0.4 (0.10) & 1.6 (0.30) & 4.8 (0.50) & 10.7 (1.00) \\
+ & 0.10\% (spread) & 0.4 (0.10) & 1.6 (0.30) & 4.8 (0.50) & 10.7 (1.00) \\
+ & 1.11\% (matched) & 0.8 (0.10) & 1.8 (0.20) & 3.9 (0.30) & 8.1 (0.50) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Structure-dependence survives.} Against real shocks (risk premium off or at the spread value, which makes no
+difference) the value of the exchange-rate term rises steeply with network density in every shock set: from 0.4\% to
+12.3\% in the baseline set, from 0.4\% to 10.7\% with ``full'' productivity shocks, and from 0.1\% to 3.8\% with
+``half''. With the volatility-matched risk premium it rises from 1.5\% to 4.0\% (``half'') and from 0.8\% to 8.1\%
+(``full''); only in the baseline-sized real-shock set, where the financial shock dominates, is it flat in density
+(6.7--7.7\%), as in Section \ref{sec:optrule}. Accounting for the network also matters for the level of the loss of a
+near-optimal rule: going from no network to the Chilean density raises that loss by 62\% (baseline set), 77\% (``half'')
+and 77\% (``full'') at the matched risk premium (4.2 to 6.8, 12.2 to 21.6 and 43.0 to 76.3).
+
+\emph{But the level of the value is modest and depends on the shock mix.} At Chilean density and the matched
+risk premium the exchange-rate term is worth 6.8\%, 2.5\% and 3.9\% in the three sets, against 5.9\% at the
+one-percent baseline of Section \ref{sec:optrule}. The values differ across real-shock sets because the value is a
+ratio that depends on the size of the shocks that load on the exchange rate relative to the rest; I do not
+decompose it further.
+
+\emph{The value is much larger when the inflation response is weaker.} On a less aggressive plain rule
+($\phi_\pi=5$, $\phi_y=1$) the exchange-rate term is worth 11--15\% without a network, 22--28\% at Chilean density and
+27--35\% at density 1.5 at the matched risk premium, and the dependence on the network is as strong in relative terms. A
+central bank that cannot respond forcefully to the divine-coincidence index therefore gains much more from leaning
+against the exchange rate, and the structure determines by how much.
+
+\emph{Ablations at data-based sizes.} At Chilean density, the ``half'' set and the matched risk premium, the value is 2.5\%.
+It falls to 1.4\% with uniform stickiness, to 1.2\% with no imported inputs, to 1.4\% in a ``flat'' economy that
+keeps the network but has uniform stickiness and uniform import shares, and to 0.7\% in a flat economy with no network.
+On the less aggressive rule the value is 21.5\%, and falls to 18.0\% with uniform stickiness, to 4.9\% with no imported
+inputs, and to 9.9\% in a flat economy without a network: imported inputs are the necessary condition, and the network
+and heterogeneous stickiness scale the effect.
+
+\subsection{Which Structure Is Crucial?}
+\label{sec:struct_summary}
+
+Table \ref{tab:struct_summary} collects the value of the exchange-rate term across the structural features examined,
+at the one-percent baseline shocks and at the data-based ``half'' shock set with the matched risk premium, on the
+near-optimal rule, and at the data-based set on the less aggressive rule.
+
+\begin{table}[H]
+\centering
+\caption{Value of the exchange-rate term (\% of loss) by structural feature (Chile calibration, three sectors)}
+\label{tab:struct_summary}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{p{5.6cm}ccc}
+\toprule
+ & \multicolumn{2}{c}{$\phi_\pi=20,\ \phi_y=1$} & $\phi_\pi=5,\ \phi_y=1$ \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-4}
+Structure & Baseline shocks & Data-based shocks & Data-based shocks \\
+\midrule
+Reference (Chile data, $\rho=1$) & 5.9 & 2.5 & 21.5 \\
+No network ($\rho=0$) & 3.3 & 1.5 & 11.4 \\
+Dense network ($\rho=1.5$) & 8.4 & 4.0 & 27.3 \\
+Uniform stickiness & 4.2 & 1.4 & 18.0 \\
+No imported inputs & 3.6 & 1.2 & 4.9 \\
+Flat economy (uniform stickiness and imports, no network) & 1.7 & 0.7 & 9.9 \\
+Risk premium off (real shocks only) & 5.3 & 1.3 & 22.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Four features stand out. \emph{Imported inputs} are the necessary condition: without them the value falls by 40\%
+at baseline, by 52\% at data-based sizes and by 77\% on the less aggressive rule. \emph{The network} is the feature
+that scales it: moving from no network to 1.5 times Chile's density multiplies the value by about 2.5 in all
+three columns, and, separately, raises the loss of a near-optimal rule by 60--80\% at Chilean density.
+\emph{Heterogeneous stickiness} is of second order (a reduction of 16--44\% when removed). \emph{The shock mix} matters:
+financial shocks make the exchange-rate term valuable whatever the network, whereas the value for real shocks depends on
+the network. Against this, the effects are modest in welfare terms: the exchange-rate term is a correction worth
+1--12\% of the loss of a near-optimal rule at the near-optimal inflation response, not a first-order determinant
+of welfare. What is first order is the regime choice, taken up next.
+
+\subsection{Implication for the Regime Ranking}
+\label{sec:struct_regimes}
+
+Figure \ref{fig:optrule_regimes} compares regimes at the
 baseline rule and at optimized rules. The headline ``Managed beats Float by a factor of 2.5'' compares a weak
 float rule with a managed rule whose exchange-rate term partly substitutes for the missing inflation response:
 once both are optimized, Managed beats Float by only 3\% (no network) to 6\% (Chile). What survives is that Peg is
@@ -1226,9 +1364,9 @@ baseline shocks, without ($\rho=0$) and with ($\rho=1$) the production network.}
 \label{fig:optrule_network}
 \end{figure}
 
-These results come from the three-sector Chile calibration with equal one-percent shock volatilities; the same
-exercise at full native resolution, with an estimated risk-premium process, is the natural next step. The
-optimized rule also assumes the central bank observes the divine-coincidence index $\pi^{DC}_t$.
+These results come from the three-sector Chile calibration. The data-based shock sizes are moment-based, not
+estimated (Section \ref{sec:empirical}); the same exercise at full native resolution and for Korea and Czechia is
+not done here, and the optimized rule assumes the central bank observes the divine-coincidence index $\pi^{DC}_t$.
 
 %======================================================================
 \section{Robustness Analysis}
@@ -1652,7 +1790,8 @@ premium is as volatile as the exchange rate implies (47--94\% of Peg's loss); if
 the sovereign spread, the peg is only 10--190\% worse than a float. The qualitative statement that the
 peg is the worst regime is therefore robust, but ``ten times worse'' is an outcome of the baseline
 shock sizes and should be read as a range, from about 2 to about 14 times a float at the
-volatility-matching risk premium.
+volatility-matching risk premium. The value of an explicit exchange-rate term at these shock sizes, and its
+dependence on the economy's structure, is examined in Section \ref{sec:struct_data}.
 
 \subsection{Validation against Chilean moments}
 
@@ -1713,20 +1852,25 @@ financial shock. I flag this as a limitation in Section \ref{sec:discussion} and
 
 \subsection{Policy Implications}
 
-Three practical implications follow from this paper's results, with appropriate caveats attached to
-each. First, for a small open economy with a production network resembling this paper's calibrations,
-a hard peg is by a wide margin the worst regime, whereas a rule that responds aggressively to
-(divine-coincidence-index) inflation, with or without a small exchange-rate term, performs almost
-equally well: once both rules are optimized the managed float beats the float by only 3--6\% (Section
-\ref{sec:optrule}). The peg's disadvantage, unlike the managed-over-float margin, appears robust to
-essentially every dimension of model misspecification examined in Section \ref{sec:robustness}. Second, the specific mechanism
-generating this ranking --- a financial risk-premium/UIP channel, not the terms-of-trade channel
-emphasized by the classical literature --- means that policies aimed at reducing exposure to the
+Four practical implications follow from this paper's results, with appropriate caveats attached to
+each. First, how much a central bank should lean against the exchange rate depends on the economy's structure,
+and the production network is part of it: with imported inputs, a denser network raises the value of an explicit
+exchange-rate term against real shocks by a factor of about 2.5 between no network and 1.5 times Chile's density,
+raises the loss of a near-optimal rule by 60--80\%, and makes accurate measurement of inherited exchange-rate
+exposure a matter of welfare and not only of forecasting (Section \ref{sec:structure}). The value remains modest,
+1--12\% of the loss of a near-optimal rule, unless the inflation response is weak, when it is several times larger.
+Second, a hard peg is by a wide margin the worst regime, whereas a rule that responds aggressively to
+(divine-coincidence-index) inflation, with or without a small exchange-rate term, performs almost equally well: once
+both rules are optimized the managed float beats the float by only 3--6\% (Section \ref{sec:struct_regimes}). The peg's
+disadvantage, unlike the managed-over-float margin, appears robust to essentially every dimension of model
+misspecification examined in Section \ref{sec:robustness}, though its size depends on the risk premium's volatility.
+Third, the specific mechanism generating the peg result --- a financial risk-premium/UIP channel, not the
+terms-of-trade channel emphasized by the classical literature --- means that policies aimed at reducing exposure to the
 risk-premium channel specifically (for example, reserve accumulation along the lines of Fanelli and
 Straub, 2021, or policies reducing the debt-elasticity of the country's risk premium) may be a more
 direct lever on welfare than exchange-rate policy design per se, a possibility this paper's model is
 not currently equipped to evaluate directly since $\Psi$ and $\sigma_{RP}$ are treated as exogenous
-primitives rather than policy-influenced objects. Third, Section \ref{rob:regime_variants}'s finding
+primitives rather than policy-influenced objects. Fourth, Section \ref{rob:regime_variants}'s finding
 that policy aggressiveness, not merely the choice of price index, is a first-order determinant of
 welfare --- and that the theoretically privileged divine-coincidence index is not obviously the best
 practical target once policy is aggressive --- suggests that calibrating how hard a central bank
@@ -1780,38 +1924,39 @@ above, is the extension most likely to improve the model's empirical fit.
 \label{sec:conclusion}
 %======================================================================
 
-This paper extends Rubbo's (2024) closed-economy theory of production networks and monetary policy to
-a small open economy, and shows that her central divine-coincidence result --- the existence of a
-single inflation index whose targeting simultaneously closes the output gap --- generically breaks
-down once the exchange rate is introduced as a second, independent cost-push channel alongside
-sectoral productivity. Quantitatively, calibrating the model to three real national input--output
-datasets, I find that a hard peg is by far the worst regime, that a managed float beats a free float
-at a common baseline rule (by only 3--6\% once both rules are optimized), and that the peg's
-disadvantage is driven overwhelmingly by a financial risk-premium/uncovered-interest-parity channel rather
-than the terms-of-trade mechanism emphasized by the classical open-economy literature. An extensive
-robustness campaign --- spanning network density and shape, price rigidity, the calibration of the
-risk-premium process, and alternative monetary policy rules --- confirms this qualitative ranking is
-remarkably stable, while surfacing two further, more nuanced findings about policy aggressiveness and
-price-index choice that merit further, more careful investigation before being treated as settled.
-Jointly optimizing the rule shows that the optimal policy is close to strict targeting of the divine-coincidence index with a small exchange-rate correction, whose value rises with network density against real shocks but is network-independent against risk-premium shocks, and that the managed float's advantage over a float falls to 3--6\% once both are optimized (Section \ref{sec:optrule}). Re-solving the model at full native IO resolution (12, 33 and 81 sectors) leaves the ranking intact,
-shows that the peg's loss is invariant to sectoral resolution, and shows that the float regimes' losses
-are not: they fall as many small independent sectoral shocks diversify, so the margin of the peg's
-disadvantage is a joint product of the risk-premium process and the sectoral shock normalization, neither
-of which is pinned down by the national input--output tables. Replacing the 1\% shock sizes with
-estimates from Chilean and world data (Section \ref{sec:empirical}) preserves the ranking in all 24
-scenarios examined, but changes the magnitudes: the peg is between about 1.1 and 14 times worse than
-a float depending on the size of the risk premium (0.1\% from the sovereign spread, 1.1--1.4\% from the
-volatility of the exchange rate), and the level of the float losses rises two- to eight-fold with
-data-sized productivity and commodity shocks. The model reproduces Chilean inflation volatility but
-overstates the correlation between the exchange rate and prices (0.63 against 0.35) and the impact
-pass-through (0.12 against 0.065), which points to dominant-currency invoicing as the extension most
-likely to improve the fit.
-The paper's relationship to the contemporaneous and independent work of Qiu, Wang, Xu and Zanetti
-(2026) is, I have argued, one of corroboration and natural extension rather than redundancy: their own
-stated top-priority direction for future research --- relaxing the assumption of financial autarky ---
-is precisely the machinery this paper's contribution is built around, and precisely the channel this
-paper's quantitative analysis identifies as the true driver of the exchange-rate-regime welfare
-ranking.
+This paper asks how the optimal degree of exchange-rate stabilization depends on an economy's structure. It
+extends Rubbo's (2024) closed-economy theory of production networks and monetary policy to a small open economy, and
+shows that her divine-coincidence result --- a single inflation index whose targeting also closes the output gap ---
+generically breaks down once the exchange rate is a second, independent cost-push channel. What remains after targeting
+her index is an exchange-rate correction whose size is set by imported-input shares, the production network (through
+inherited exposure) and price stickiness, and I measure it by the value of an explicit exchange-rate term in the policy
+rule. On calibrations to real input--output data, that value is modest but systematically structure-dependent: it
+rises with network density against real shocks (from 0.4\% of the loss with no network to 12\% at one and a half
+times Chile's density), is about 11\% against financial shocks whatever the network, falls by 30--50\% when
+imported inputs or heterogeneous stickiness are removed, and is several times larger when the inflation response is
+weak. At shock sizes taken from Chilean and world data it is lower in level (1.5--4\% in the benchmark case) and
+still rises with density; and accounting for the network raises the loss of a near-optimal rule by 60--80\%.
+Imported inputs are the necessary condition and the network is what scales the effect, so ignoring the network
+understates both the exchange-rate exposure and the welfare stakes.
+
+Across regimes, a hard peg is by far the worst, 16--20 times worse than an optimized rule, because of the financial
+risk-premium/uncovered-interest-parity channel rather than the terms-of-trade mechanism emphasized by the classical
+literature. A managed float beats a free float at a conventional baseline rule, but only by 3--6\% once both rules are
+optimized. The peg's disadvantage is robust in sign across the robustness campaign (network density and shape, price
+rigidity, the risk-premium process, policy-rule design, a second-order solution), across three real-data
+calibrations, and at full native resolution (12, 33 and 81 sectors), where the peg's loss is invariant to resolution
+and the float losses fall as many small sectoral shocks diversify; but its size, from about 2 to 14 times a float, is
+a joint product of the risk premium's volatility (0.1\% from the sovereign spread, 1.1--1.4\% from the volatility of
+the exchange rate) and of the sectoral shock normalization, which the national input--output tables do not pin
+down. The model reproduces Chilean inflation volatility but overstates the correlation between the exchange rate and
+prices (0.63 against 0.35) and the impact pass-through (0.12 against 0.065), which points to dominant-currency
+invoicing as the extension most likely to improve the fit.
+
+The paper's relationship to the contemporaneous and independent work of Qiu, Wang, Xu and Zanetti (2026) is, I have
+argued, one of corroboration and natural extension rather than redundancy: their own stated top-priority direction for
+future research --- relaxing the assumption of financial autarky --- is precisely the machinery this paper's
+contribution is built around, and precisely the channel this paper's quantitative analysis identifies as the driver
+of the regime ranking.
 
 %======================================================================
 \newpage

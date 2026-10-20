@@ -1,0 +1,37 @@
+\subsection{What Structure Determines the Exchange-Rate Correction}
+\label{sec:struct_determinants}
+
+Proposition \ref{prop:dc_breakdown} has a constructive reading that organizes the quantitative sections.
+Suppose the central bank targets the closed-economy divine-coincidence index $\pi^{DC}_t=\bm\phi^{DC\top}\bm\pi_t$.
+Rubbo's argument still removes the productivity cost-push, and what is left in the index's Phillips curve is
+the single term $\bm\phi^{DC\top}\Gamma\,\Delta e_t$, to be traded off against the output-gap loading
+$\bm\phi^{DC\top}\mathcal B(\gamma+\varphi)$. How much an explicit response to the exchange rate is
+worth therefore depends on two things: how large the leftover loading $\bm\phi^{DC\top}\Gamma$ is relative to the
+output-gap loading (up to the factor $\gamma+\varphi$), which I denote $\xi\equiv\bm\phi^{DC\top}\Gamma/\bm\phi^{DC\top}\mathcal B$, and how much of
+the variance of the policy-relevant variables is driven by shocks that move $e_t$ independently of the
+real economy. Both are properties of the economy's structure, and the pass-through vector
+\eqref{eq:gamma_def} shows which features enter:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{Imported inputs, $\bm\Omega^F$.} $\Gamma$ is proportional to $\bm\Omega^F$: with no imported
+inputs there is no exchange-rate cost-push and nothing to correct.
+\item \emph{The production network, $\Omega^H$.} Through $\tilde A=\Delta(I-\Omega^H\Delta)^{-1}$, a denser
+network raises each sector's \emph{inherited} import exposure, so $\xi$ rises with network density even
+if no import share changes. This is the channel by which the network, and not just openness, matters for FX policy.
+\item \emph{Price stickiness, $\Delta$.} It enters both through $\tilde A$ (a rigid supplier passes cost
+changes on slowly) and through the divine-coincidence weights $\bm\phi^{DC}\propto\bm\lambda_D(1-\hat\delta)/\hat\delta$,
+which load the index on the stickiest sectors. The correction is largest when import exposure, direct or
+inherited, sits in the sectors that the index weights most.
+\item \emph{The shock mix.} A risk-premium (UIP) shock moves $e_t$ directly, whatever the structure, so the
+exchange rate is a first-order source of fluctuations for that shock even when $\xi$ is small. For real shocks
+(productivity, import and export prices) the exchange rate moves only endogenously, and the leftover term
+matters only to the extent that $\xi$ is large.
+\end{itemize}
+
+This gives the paper's organizing hypothesis. The \emph{value} of an explicit exchange-rate response, and the
+regime that is appropriate, depend on the economy's structure through $(\bm\Omega^F,\Omega^H,\Delta)$ and on the
+mix of shocks it faces; and since the network enters $\Gamma$, ignoring it mis-measures the exchange-rate
+exposure and hence the value of leaning against the exchange rate. Section \ref{sec:structure} tests this
+hypothesis quantitatively, one structural feature at a time. The statement is an interpretation of the
+formulas, not a further theorem: the numerical sections are what establish how large the effects are.
+
