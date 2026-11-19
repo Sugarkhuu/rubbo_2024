@@ -1,5 +1,82 @@
 # Speech Notes — "Exchange Rate and Production Network"
 
+## >>> Bonn internal seminar, 2 Dec 2026 — 45 min slot (read this first) <<<
+
+**Audience:** three supervisors plus other faculty and students, so not everyone has seen
+the July talk. **Plan:** a 33–35 minute talk with about 10 minutes for questions.
+**Deck:** 24 main slides, then a "Backup slides" divider and 17 backup slides.
+The previous 40-slide deck is in git commit 4a553d8a.
+The per-slide scripts further down still apply; this run sheet sets the order and the time budget.
+
+| # | Slide | Time | One-line job |
+|---|---|---|---|
+| 1 | Title | 0:20 | |
+| 2 | Motivation | 1:30 | Open economies are networked; FX moves costs |
+| 3 | This Paper | 1:30 | **Thesis: the value of FX stabilization depends on structure; the network is part of it** |
+| 4 | Production Network | 1:15 | Ω^H: row = buyer, column = supplier |
+| 5 | Price Setting (PC) | 2:00 | Γ = Ã Ω^F: inherited exposure; DC breaks except in a knife-edge case |
+| 6 | Foreign Sector | 1:00 | UIP + debt-elastic risk premium |
+| 7 | Regimes | 0:45 | Float / Managed (φ_s) / Peg |
+| 8 | Calibration: Chile | 1:00 | 3 sectors; Services sticky, low direct imports |
+| 9 | **Shocks (NEW)** | 1:15 | Demand vs. cost-push; units; ratios not levels |
+| 10 | Why Services? | 1:30 | Christian's point: inherited exposure (41% indirect) |
+| 11 | Which channel drives Services | 1:00 | Real, but risk premium is bigger |
+| 12 | Welfare Ranking (baseline rule) | 1:30 | Peg ≫ Float > Managed **at a weak baseline rule** |
+| 13 | What Drives Each Regime's Loss | 1:30 | Peg = 75% risk premium; Float = sectoral TFP |
+| 14 | Peg vs. risk-premium size | 1:15 | Off → Peg ≈ Float; bracketed by data later |
+| 15 | Optimal FX Weight: with vs. without network | 2:00 | **Core result:** 0.4% → 12% with density (real shocks); ~11% for financial shocks |
+| 16 | Regimes at Optimized Rules | 1:15 | Managed vs. Float only 3–6%; Peg 16–20× worse |
+| 17 | Which Structure Is Crucial | 1:30 | Ablations: no imports / uniform stickiness / flat economy |
+| 18 | Disciplining the Shock Process | 1:15 | RP 0.1% (spread) to 1.1–1.4% (FX vol) |
+| 19 | Ranking at Data-Based Sizes | 1:00 | Same ranking in all 24 scenarios |
+| 20 | Structure-dependence at data sizes | 1:15 | Level 1.5–4%, still rises with density |
+| 21 | Full Native Resolution | 1:00 | 12/33/81 sectors: same ranking; Peg's loss unchanged |
+| 22 | Validation (Chile) | 1:15 | Inflation volatility matched; too much FX–price co-movement → DCP |
+| 23 | Conclusion | 1:30 | |
+| 24 | Limitations & Next Steps | 0:45 | Ask for their priority |
+| | **Total** | **≈30:30** | Leaves ~4 min of slack for interruptions plus ~10 min Q&A |
+
+**If you run long:** shorten slides 11, 19 and 21 to one sentence each. Never cut 3, 5, 15, 16 or 17.
+**Benny's order** (mechanics → intuition → welfare) is how the main deck now runs: slides 4–9, then 10–11, then 12 onward.
+
+### Script for the new slide 9: Shocks — Which Are Demand, Which Are Cost-Push
+"Before any welfare number, here is what hits the economy. There are seven shocks. Productivity
+and imported-input prices are cost-push, as in Rubbo: they move marginal cost, and closing the
+output gap cannot undo them. Foreign demand and the export price would be harmless demand shocks
+in Rubbo's closed economy. Here they are not, because under a float they move the exchange rate,
+and the exchange rate is a cost-push channel. The risk premium is a financial shock: it acts only
+through UIP, so everything it does runs through the exchange rate. All of them start at 1%. Later
+I replace the sizes with data. One thing on units: losses are in units of 10⁻⁴ of consumption, and
+because levels scale with shock variances, please read ratios, not levels."
+
+### Hard questions: short answers to rehearse
+1. **"1–4% is tiny. Why should I care?"** — The regime choice is first-order: a peg is 16–20 times
+   worse than a good rule. The FX term is a correction, and its size is *predictable from
+   structure*: zero with no imported inputs, rising with network density for real shocks. For
+   real shocks the value is 0.4% with no network and 5.3% at Chile's density. Accounting for the
+   network also raises the loss of a near-optimal rule by 60–80%.
+2. **"Your peg result is just the risk-premium shock."** — Yes, and that is the finding: the cost
+   of a peg in this model is financial, not terms of trade. With the shock off, Peg ≈ a weak float.
+   I bracket its size with data: 1.1–2.9× Float at the spread-based lower bound, 2–14× at the size
+   that matches Chile's exchange-rate volatility.
+3. **"The loss levels depend on how you normalize sectoral shock volatility."** — Agreed. No IO
+   table disciplines it. That is why I report ratios and the *value* of the FX term. Rescaling TFP
+   to match 3-sector aggregate variance raises Float/Managed several-fold but leaves the ranking intact.
+4. **"Producer-currency pricing gives too much pass-through."** — The validation shows it: impact
+   pass-through 0.12 vs. 0.065, FX–price correlation 0.63 vs. 0.35. Dominant-currency pricing
+   lowers Γ, the direct pass-through of the exchange rate into costs. How that moves the welfare
+   ranking is not established yet, and it is the first model change on my list.
+5. **"Is the model over-identified (PC + LOP + UIP)?"** — No. The PC takes marginal cost as given,
+   the law of one price sets the import cost given e, and UIP plus the rule determine e (or i under
+   the peg). There is one equation per unknown (paper §3.5).
+6. **"Where is the Chile table from?"** — An earlier vintage of the Central Bank IO table. The
+   archived 2008 table gives the same ranking, with levels within 12%. I plan to rebuild on one archived table.
+7. **"Why not Ramsey-optimal policy?"** — The question is about implementable rules with an FX term.
+   Ramsey is the benchmark I plan next. The optimized rule (φπ≈20–50, φy≈1) is already near strict
+   targeting of Rubbo's index.
+8. **"What about upstream vs. downstream?"** — Moving the import-heavy role onto Services (stickiest,
+   downstream) raises the optimized loss by about 12%. The topology sweep (chain worst) is in backup.
+
 Session: **1 hour**. Target: **~30 min prepared talk**, leaving ~30 min for
 discussion/Q&A. Script below runs ~23 minutes read at a natural pace; the
 extra ~7 minutes is slack for pauses, pointing at figures, and the audience
@@ -321,24 +398,20 @@ plainly rather than buried. The last slide showed risk-premium driving
 seventy-five percent of Peg's loss. That shock is calibrated at one
 percent standard deviation — same as every other shock in the model. So
 the natural question is: how much is that one number doing? [point] If I
-switch the risk-premium shock off entirely, Peg is not the worst regime
-— it's essentially tied with Float, fractionally better if anything. The
-entire 'Peg is dominated' result you've seen all talk rests on this one
-shock existing at roughly this size. Turn it on at half strength and Peg
-is already worse than Float; at the calibrated size, three-and-a-half
-times worse; at three times calibrated, fourteen times worse. Managed
-stays cheapest the whole way through and barely notices, which is
-itself informative — it's precisely the regime designed to absorb this
-channel. Now, why I don't think this is cherry-picked: one percent is
-the same size I gave every other shock in the model, not something I
-tuned to get this result, and there's real empirical literature —
-Broda, Edwards and Levy-Yeyati, Céspedes-Chang-Velasco — documenting
-risk-premium volatility of about this order for pegged emerging-market
-regimes. But I want to be honest: the *margin* of the result is very
-sensitive to this one calibration choice, and if this were going into a
-journal submission, that standard deviation needs to be independently
-estimated, not assumed equal to everything else. Right now it's a
-reasonable default, not a validated number."
+switch the risk-premium shock off entirely, Peg is only 1.08 times
+Float, so it is essentially a weak float. The peg's large disadvantage
+rests on this one shock. At half strength Peg is about twice Float's
+loss; at the baseline, four times; at three times the baseline,
+seventeen times. Managed stays cheapest the whole way and its ratio to
+Float hardly moves. So how big is the shock really? I take that to the
+data in a few slides: the sovereign spread gives a lower bound of 0.1%,
+and matching Chile's exchange-rate volatility gives 1.1 to 1.4%. The
+ranking survives across that range; the margin is what the data have to
+pin down."
+
+[Figure on this slide is from `figs/make_rp_vol_current.py`, on the
+paper's model; the older figure was on the sector-specific-export variant
+and showed 0.95 / 1.7 / 3.6 / 14.5×.]
 
 ---
 

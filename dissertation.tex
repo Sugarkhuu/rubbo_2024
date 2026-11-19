@@ -93,7 +93,7 @@ satisfy only in a non-generic, measure-zero case. Divine coincidence in the open
 knife-edge property, not a generic one.
 
 The paper's question is therefore not only whether a central bank should float or peg, but \emph{how much it
-should lean against the exchange rate, and how that depends on the economy's structure}. Section
+should lean against the exchange rate, and how that depends on the economy's structure}. Two shock types matter throughout, and Section \ref{sec:shocks_units} defines them before any welfare number appears: cost-push shocks (sectoral productivity, imported-input prices), which create a policy trade-off even in Rubbo's model, and demand-type shocks (foreign demand, export prices), which create one only once the exchange rate is endogenous; the financial risk-premium shock acts through the exchange rate. Section
 \ref{sec:struct_determinants} shows which features of the structure enter the exchange-rate correction that remains
 after targeting Rubbo's index: imported-input shares, the production network (through inherited exposure), and price
 stickiness, together with the mix of shocks. Section \ref{sec:structure} tests this one feature at a time, by jointly
@@ -438,6 +438,39 @@ with $\phi_s>0$ a partial FX-stabilization weight. Section \ref{sec:robustness} 
 considers strict domestic (PPI) and consumer-price (CPI) inflation targeting, and a coarser grid
 search over $(\phi_\pi,\phi_y)$ themselves, as further regime-rule variants.
 
+\subsection{Shocks, Units and Conventions}
+\label{sec:shocks_units}
+
+Since every result below is a statement about how the economy responds to shocks, I fix the shock structure here, before any welfare number appears.
+
+\paragraph{The seven shocks.} Each shock is an independent AR(1) in logs. Table \ref{tab:shocks} lists them, their baseline calibration (a one-percent innovation, to be replaced by data-based sizes in Sections \ref{sec:struct_data} and \ref{sec:empirical}), and how each enters the model.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Exogenous shocks and their role}
+\label{tab:shocks}
+\begin{tabular}{p{3.5cm}cclp{4.6cm}}
+\toprule
+Shock & $\rho$ & s.d. & Type & Enters through \\
+\midrule
+Sectoral TFP $A_{it}$ (3 shocks) & 0.90 & 1\% & cost-push & marginal cost, $\bm\chi_t$ in \eqref{eq:pc_open} \\
+Imported-input price $P^F_t$ & 0.85 & 1\% & cost-push & marginal cost, via $\bm\Omega^F$ \\
+Risk premium $\mathrm{RP}_t$ & 0.80 & 1\% & financial & UIP \eqref{eq:uip_main}; moves $e_t$, hence cost-push via $\Gamma$ \\
+Foreign demand $D^*_t$ & 0.80 & 1\% & demand & exports $EX_t$ \\
+Export price $P^X_t$ & 0.85 & 1\% & demand (terms of trade) & exports $EX_t$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Demand versus cost-push shocks.} Following Rubbo (2024), a shock is \emph{cost-push} if it enters the sectoral Phillips curve \eqref{eq:pc_open} through $\bm\chi_t$ or $\Gamma\Delta e_t$, so that it moves marginal costs and cannot be fully offset by closing the output gap; it is a \emph{demand} shock if it only shifts the natural allocation. Sectoral productivity and imported-input prices are cost-push. Foreign demand and the export price are demand shocks \emph{in the closed-economy sense}, but not once the exchange rate is endogenous: under a float they move $e_t$ (through the balance of payments and UIP), and $e_t$ is itself a cost-push channel. This is why a shock that looks like pure demand can still create a policy trade-off in the open economy, and why the regime matters for it. The risk-premium shock is financial: it enters only through UIP, and its real effects arrive entirely through $e_t$ and the interest rate. Section \ref{sec:shock_decomp} reports every welfare number split by shock.
+
+\paragraph{Units.} All welfare losses are the second-order loss $\mathbb W$ of equation \eqref{eq:welfare_main}, computed from the unconditional variances of the order-one solution. They are per-period losses expressed as a fraction of steady-state consumption and reported in units of $10^{-4}$, that is, in basis points of consumption (a value of $10$ is $0.1\%$ of consumption). Levels scale with the squared shock sizes, so ratios across regimes or rules are the interpretable object and levels should be read with the shock calibration in mind. The tables state what is held fixed in each comparison: unless a row says otherwise, only the named dial changes (network density, stickiness, an import share, the rule) and everything else, including the shock sizes, stays at its Table \ref{tab:chile_calib} baseline value, and the steady state is recomputed only when the dial changes primitives that enter it.
+
+\paragraph{Index conventions.} $\Omega^H_{ij}$ is the share of sector $i$'s costs spent on goods from sector $j$ (row = buyer, column = supplier), so marginal cost in \eqref{eq:mc_main} is $\Omega^H$ applied to the vector of supplier prices. Cost shocks therefore travel \emph{downstream}, and they enter as a column object, $\tilde A\,\bm\Omega^F$: the Leontief inverse is applied from the left to the vector of direct import shares, so row $i$ of $\Gamma$ sums exposure over $i$'s suppliers. Sales and Domar weights travel \emph{upstream} and are row objects, $\bm\lambda^\top=(\bm\beta^H)^\top(I-\Omega^H)^{-1}$, where the same inverse is applied from the right to the final-demand vector. The two objects are not interchangeable: exposure to the exchange rate is set by who supplies a sector, its weight in welfare by who buys from it.
+
+\paragraph{Is the model over-identified?} The Phillips curve \eqref{eq:pc_open}, the law of one price for imports (which sets the import term in marginal cost), and UIP \eqref{eq:uip_main} do not impose competing restrictions on the same variable. The Phillips curve is derived from price-setting given the path of marginal cost; the law of one price fixes the domestic price of the imported input given $e_t$; and UIP, together with the regime's rule, determines $e_t$ itself (under a float or managed float) or the interest rate (under a peg, $e_t\equiv0$). There is one equation for each of $\pi_t$, $e_t$ and $i_t$ in each regime, so the system is exactly identified. The exchange rate affects prices only through marginal cost, and prices affect the exchange rate only through the policy rule and the balance of payments.
+
 \subsection{Equilibrium}
 
 An equilibrium is a sequence of prices and quantities such that: households optimize subject to their
@@ -540,6 +573,8 @@ inherits exposure from every supplier, weighted by how quickly that supplier res
 A sector that imports nothing directly but buys heavily from an import-intensive supplier can be
 substantially exposed to the exchange rate purely through the network --- the mechanism examined in
 detail in Section \ref{sec:results}'s ``Why Services?'' analysis.
+
+\paragraph{A two-sector illustration.} Consider an economy with a sticky ``real'' sector 1 with no direct imports, and a sector 2 that imports and has perfectly flexible prices. Sector 1 spends 30 on labor and 55 on goods from sector 2. Without the input--output table one would conclude that a depreciation leaves sector 1's markup untouched, since it imports nothing. With the table, a depreciation that raises sector 2's price by $0.1$ raises sector 1's marginal cost by $0.1\times 55/(30+55)=0.065$, and because sector 1 cannot reprice, the whole increase turns into a markup gap and hence price dispersion. Sector 1's exposure, $\Gamma_1\propto\tilde A_{12}\Omega^F_2\neq0$, is entirely inherited. The example has the two ingredients that the quantitative sections turn on: exposure depends on who a sector buys from, and the cost of that exposure depends on how sticky the exposed sector is. It is also the mechanism behind one of the Chilean results: Services, the stickiest sector and the one with the lowest direct import share, still inherits 41\% of its total import exposure through the network. Section \ref{sec:why_services} shows that this channel is real but secondary there (2--22\% of Services' output-gap variance), the risk-premium shock being larger.
 
 \subsection{Breakdown of the Divine Coincidence}
 \label{sec:dc_breakdown}
@@ -778,8 +813,8 @@ taken up in Section \ref{sec:structure}, once this baseline is in place.
 
 \subsection{Headline Welfare Ranking}
 
-Table \ref{tab:headline} reports the model's central quantitative result: welfare loss, in units of
-$10^{-4}$ (i.e., basis points of steady-state consumption-equivalent loss times 100), for each of the
+Table \ref{tab:headline} reports the regime comparison at the baseline rule: welfare loss, in units of
+$10^{-4}$ (i.e., basis points of steady-state consumption per period, so that $25.47$ means $0.25\%$ of consumption), for each of the
 three monetary/exchange-rate regimes, computed from the order-1 (log-linear) solution's unconditional
 variances and split into the three terms of equation \eqref{eq:welfare_main}: the output-gap term, the
 within-sector (price-dispersion) term, and the cross-sector term. The bold row, the sum of the first two, is the
@@ -912,11 +947,10 @@ shock under Peg, which together are 76\% of Peg's cross-sector term), and it doe
 
 This finding is quantitatively central to the paper, and uncomfortable in one specific sense that I
 confront directly: Section \ref{sec:robustness}'s risk-premium volatility sweep shows that with the
-risk-premium shock switched off entirely, Peg is not dominated at all --- it is essentially tied with
-Float, fractionally \emph{better}. The entire ``Peg is worst'' headline result therefore depends on
-the risk-premium shock existing at roughly its calibrated size, a calibration choice (equal standard
-deviation to every other shock, for lack of an independently estimated target) rather than an
-externally disciplined one. I return to this in Section \ref{sec:robustness}, where I show the
+risk-premium shock switched off entirely, Peg is barely worse than Float (a ratio of 1.08), essentially
+a weak float. The size of the peg's disadvantage therefore depends on the risk-premium shock existing at
+roughly its calibrated size. At this point that size is a calibration choice (the same standard deviation
+as every other shock); Section \ref{sec:empirical} disciplines it with data. I return to this in Section \ref{sec:robustness}, where I show the
 qualitative ranking survives even substantial variation in both the shock's size and the closing
 device's debt-elasticity coefficient, while being explicit that the \emph{margin} of Peg's dominance
 is highly sensitive to both.
@@ -1407,15 +1441,21 @@ it exactly right.
 \label{rob:rp_vol}
 
 Scaling the risk-premium shock's standard deviation from zero to three times its calibrated value,
-holding every other shock and parameter fixed, shows that with the shock switched off entirely, Peg is
-not dominated at all --- it is fractionally \emph{better} than Float (a ratio of 0.95). Half of the
-calibrated shock size already flips this to Peg being 1.7 times worse than Float; the full calibrated
-size gives the headline 3.6$\times$; and three times the calibrated size gives 14.5$\times$. This is
+holding every other shock and parameter fixed (baseline rule, risk-premium persistence 0.80;
+\texttt{results/rp\_est\_grid.csv}), shows that with the shock switched off entirely, Peg is barely
+worse than Float (a ratio of 1.08), essentially a weak float. Half of the calibrated shock size already
+makes Peg 1.9 times worse than Float; the full calibrated size gives the headline 4.0$\times$ (Table
+\ref{tab:headline}); and three times the calibrated size gives 16.9$\times$. Managed's advantage over
+Float hardly moves along the way (a ratio of 2.5--2.6). An earlier version of this sweep, run on the
+sector-specific-export variant of Section \ref{sec:robustness}, gave 0.95, 1.7, 3.6 and 14.5$\times$:
+the same pattern at slightly different levels. This is
 the single most important robustness finding in the paper in the sense that it directly qualifies the
 headline result: the ``Peg is dominated'' conclusion is not an artifact of an implausible shock size
 (even a modest fraction of the calibrated size already produces the qualitative ranking), but its
-\emph{margin} is highly sensitive to a shock size that is, honestly, an assumed-equal-to-every-other-
-shock convention rather than an externally estimated moment.
+\emph{margin} is highly sensitive to the shock's size. Section \ref{sec:empirical} disciplines that size
+with Chilean data: between 0.1\% (the sovereign spread) and 1.1--1.4\% (the value that matches the
+exchange rate's volatility), where the peg is 1.1--2.9 and 2--14 times as costly as the float,
+respectively.
 
 \subsection{$\psi$-Sensitivity, on Its Own and Jointly with Network Density and Shock Size}
 \label{rob:psi}
@@ -1628,7 +1668,7 @@ regimes, not a risk-adjusted-steady-state effect specific to any one of them.
 \subsection{Summary of the Robustness Campaign}
 
 Table \ref{tab:robustness_summary} collects the qualitative conclusion of every exercise in this
-section. The headline ranking Managed $<$ Float $\ll$ Peg is, without a single exception across
+section. All exercises here use the baseline rule of Section \ref{sec:results} and, unless a row says otherwise, the baseline one-percent shock sizes, so their levels are comparable with Table \ref{tab:headline} rather than with the data-based sizes of Section \ref{sec:empirical} (Section \ref{sec:struct_regimes} shows that the Managed-over-Float margin shrinks to 3--6\% once both rules are optimized, while the Peg's disadvantage does not). The baseline-rule ranking Managed $<$ Float $\ll$ Peg is, without a single exception across
 roughly 350 additional model solves spanning network density, network topology, uniform and
 sector-specific price rigidity, the risk-premium shock's size and closing-device elasticity (on their
 own and jointly, and jointly with network density), and a range of alternative policy-rule designs,
@@ -1641,7 +1681,7 @@ Xu and Zanetti's (2026) static open economy.
 \begin{table}[H]
 \centering
 \small
-\caption{Robustness campaign summary: does Managed $<$ Float $\ll$ Peg survive?}
+\caption{Robustness campaign summary: does the baseline-rule ranking Managed $<$ Float $\ll$ Peg survive?}
 \label{tab:robustness_summary}
 \begin{tabular}{p{4.3cm}lp{6.3cm}}
 \toprule
@@ -1649,7 +1689,7 @@ Exercise & Ranking survives? & Key additional finding \\
 \midrule
 Network density ($\rho\in[0,2]$) & Yes & Network premium roughly triples Float/Peg gap \\
 Optimal $\phi_s$ vs.\ density & --- & $\phi_s^*$: 0.15 $\to$ 0.20 $\to$ 0.30 as $\rho$ rises \\
-Risk-premium volatility & Yes (mostly) & Off entirely: Peg $\approx$ tied with Float \\
+Risk-premium volatility & Yes & Off entirely: Peg $\approx$ Float ($1.08\times$) \\
 $\psi$ sensitivity & Yes & Peg/Float ratio: 5.4$\times \to$ 2.7$\times$ across grid \\
 $\psi\times$ network density & Yes & Interaction is negligible \\
 $\psi\times\sigma_{RP}$ joint & Yes & Genuine reinforcing interaction ($\approx-0.16$) \\

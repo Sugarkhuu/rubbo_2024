@@ -12,7 +12,7 @@ model, theory with proofs, calibration, results incl. full-resolution and optima
 robustness, discussion, appendix). A first complete draft, not referee-ready — see its §8.2
 ("Limitations and Directions for Future Work"). **Read `dissertation.tex` first** for a from-scratch
 orientation; it is more complete and current than any individual `docs_notes/` file.
-Other deliverables: `soe_fx_presentation.tex/pdf` (deck, 40 pp.), `speech_notes.md` (script + Q&A),
+Other deliverables: `soe_fx_presentation.tex/pdf` (deck: 24 main slides + 17 backup, cut 2026-11-19 for the 45-min Bonn seminar on 2026-12-02; old 40-slide order in git commit 4a553d8a; run sheet + hard Q&A at the top of `speech_notes.md`), `cover_note.tex/pdf` (2-p. note to supervisors: thesis, non-claims, feedback→section map), `speech_notes.md` (script + Q&A),
 `framework_anatomy.tex/pdf` (6 pp.: what each model piece does, ablations, claim-conditions table,
 audience crib sheet).
 

@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry,booktabs,array,enumitem}
+\geometry{margin=1in}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+
+\textbf{Draft: Networks, Phillips Curves, and Exchange Rate Policy (extension of Rubbo 2024) --- cover note}
+
+\textbf{What this is.} A complete first draft of one chapter. It is long (85 pages with appendices), so a short reading route: Section 1 (intro), 4.3--4.4 (theory), 7 (core results), 11 (conclusion). Section 10.2 states the limitations.
+
+\textbf{The claim in three sentences.}
+(1) Once the exchange rate is a second cost-push channel, Rubbo's divine coincidence breaks except in a knife-edge case; what remains after targeting her index is an exchange-rate correction set by imported-input shares, the network, and price stickiness.
+(2) How much an explicit FX term is worth in a near-optimal rule is modest but structure-dependent: it rises with network density for real shocks, is roughly independent of the network for financial shocks, and falls when imported inputs or heterogeneous stickiness are removed.
+(3) Among regimes, the hard peg is far the worst (16--20 times an optimized rule), mainly because of the financial risk-premium shock rather than the terms-of-trade channel; ``managed beats float'' is only a statement about a weak baseline float rule (3--6\% once both are optimized).
+
+\textbf{What I deliberately do \emph{not} claim.} That a managed float dominates; that the loss \emph{levels} are pinned down (they depend on shock volatilities no data table fixes); that the peg's disadvantage has a precise size (2--14 times a float depending on the risk-premium volatility, which I bracket with data).
+
+\textbf{Your comments from the July presentation and where they are addressed.}
+
+\begin{tabular}{p{5.4cm}p{6.3cm}c}
+\toprule
+Comment & Where / what & Status \\
+\midrule
+Christian: services sticky, low direct imports, but buy from import-heavy manufacturing; compare with and without the network & Two-sector illustration in 4.2; Sec.\ 6.4 (``Why Services?''); Sec.\ 7.1--7.2 (network dial, ablations) & done \\
+Christian: how the optimal regime/weight changes with the network & Sec.\ 7.1, 7.5 & done \\
+Christian, Adam: between-sector loss & Third welfare term (Sec.\ 4.5); decomposition in headline table and Sec.\ 6.2 & done \\
+Adam: demand vs.\ cost-push shocks early & Intro, Sec.\ 3.5 & done \\
+Adam: optimal weight on the exchange rate, and how it changes with the network & Sec.\ 7.1 & done \\
+Adam: units of welfare; what is recalibrated in each comparison & Sec.\ 3.5 (units; ``only the named dial changes'') & done \\
+Adam: $\Omega^H$/$\Omega^F$ left vs.\ right multiplication & Sec.\ 3.5 (index conventions) & done \\
+Adam: is the model over-identified? & Sec.\ 3.5 & done \\
+Adam: shock processes before results & Sec.\ 3.5 and Table 1 (baseline); Sec.\ 9 (data-based) & done \\
+Adam: volatility of the exchange-rate processes & Sec.\ 8.2, Sec.\ 9.1 & done \\
+Adam: clearer decompositions & Sec.\ 6.2 (by shock and component) & improved \\
+Adam: upstream vs.\ downstream sectors & Import role moved to Services (Sec.\ 7.2); topology sweep (Sec.\ 8.5) & partial \\
+Benny: mechanics $\to$ intuition $\to$ welfare & Order of Secs.\ 3--7; deck follows it & done \\
+\bottomrule
+\end{tabular}
+
+\textbf{Where I expect disagreement.} (i) The value of the FX term is only 1--4\% at data-sized shocks: I argue the regime is the first-order choice and the FX term is a correction whose size depends on structure. (ii) The peg result depends on the risk-premium shock. (iii) The model overstates exchange-rate/price co-movement (correlation 0.63 against 0.35 in the data), which points to dominant-currency pricing as the next extension. (iv) The Chile 3-sector primitives come from an earlier table vintage; the archived 2008 table gives the same ranking with levels within 12\%.
+
+\textbf{What would make the next version better.} A cross-border input--output calibration (WIOD/ICIO); structural estimation of the shock processes; dominant-currency pricing; the optimal-rule exercise at full native resolution. I would rather have your view on which of these matters most than add all of them.
+
+\end{document}

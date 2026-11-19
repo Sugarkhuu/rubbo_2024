@@ -281,6 +281,12 @@ unchanged**, new totals 26.31/11.03/106.62 ×10⁻⁴. Full derivation in
 `rubbo_proofs_and_extension.tex`. See `decisions.md` for the approximation caveat.
 
 ### Adam — how much does Peg's loss depend on the risk-premium shock? (important, uncomfortable)
+**UPDATE 2026-11-19 — numbers on the paper's model (aggregate export block), now used in paper §8.2
+and on the deck:** from `results/rp_est_grid.csv` (ρ_RP=0.80, baseline rule), Peg/Float = 1.08× (RP
+off), 1.86× (half), 4.01× (1×, = headline table), 16.9× (3×); Float/Managed 2.5–2.6× throughout.
+Figure: `figs/make_rp_vol_current.py` → `figs/risk_premium_volatility_current.pdf`. The numbers
+below (0.95/1.7/3.6/14.5) are from the sector-specific-export variant and are superseded. σ_RP is
+now bracketed by data (paper §9).
 `code/sweep_risk_premium_chile.m` (scales sd(ε^RP), real Chile calibration). **With the
 risk-premium shock switched off entirely, Peg is not dominated — essentially tied with Float
 (0.95×), fractionally better.** The entire "Peg is worst" headline depends on this one shock existing
