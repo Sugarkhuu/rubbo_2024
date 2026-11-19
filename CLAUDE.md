@@ -187,6 +187,11 @@ before starting work rather than relying on memory of past sessions:
 https://github.com/Sugarkhuu/rubbo_2024
 
 ## Preferences
+- **Title and framing (user instruction 2026-11-19):** the paper is "Exchange Rates and Production Networks", an
+  independent dissertation chapter that BUILDS ON Rubbo (2024); never present it as "an extension of Rubbo" or call
+  objects "Rubbo's index/gap". Use "the closed-economy divine-coincidence index", "the closed-economy (productivity-based)
+  gap", and cite Rubbo (2024) as the closed-economy benchmark. Avoid naive/self-referential tone ("I confront directly",
+  "honestly", "350 solves", "uncomfortable").
 - Don't ask before taking actions, just do them.
 - For math: write to a `.tex` file and compile rather than showing raw LaTeX in chat.
 - VS Code has MiKTeX + LaTeX Workshop installed (Ctrl+Alt+B builds, Ctrl+Alt+V opens preview).

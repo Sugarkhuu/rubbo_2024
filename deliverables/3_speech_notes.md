@@ -1,4 +1,4 @@
-# Speech Notes — "Exchange Rate and Production Network"
+# Speech Notes — "Exchange Rates and Production Networks"
 
 ## >>> Bonn internal seminar, 2 Dec 2026 — 45 min slot (read this first) <<<
 
@@ -40,7 +40,7 @@ The per-slide scripts further down still apply; this run sheet sets the order an
 **If you run long:** shorten slides 11, 20 and 22 to one sentence each. Never cut 3, 5, 15, 16 or 17.
 
 ### Script for the new slide 16: Measuring the Gap Correctly
-"So far I measured the output gap the way Rubbo does: output against productivity. In an open
+"So far I measured the output gap the closed-economy way: output against productivity. In an open
 economy that is not the right benchmark. With flexible prices, the exchange rate would still move
 when foreign demand or the export price moves, and those movements are efficient. So I solve a
 flexible-price twin of the model and measure the gap against it. Two things happen. Against real
@@ -54,9 +54,9 @@ only inefficient exchange-rate movements create a trade-off. The network decides
 
 ### Script for the new slide 9: Shocks — Which Are Demand, Which Are Cost-Push
 "Before any welfare number, here is what hits the economy. There are seven shocks. Productivity
-and imported-input prices are cost-push, as in Rubbo: they move marginal cost, and closing the
+and imported-input prices are cost-push, as in a closed network economy: they move marginal cost, and closing the
 output gap cannot undo them. Foreign demand and the export price would be harmless demand shocks
-in Rubbo's closed economy. Here they are not, because under a float they move the exchange rate,
+in a closed economy. Here they are not, because under a float they move the exchange rate,
 and the exchange rate is a cost-push channel. The risk premium is a financial shock: it acts only
 through UIP, so everything it does runs through the exchange rate. All of them start at 1%. Later
 I replace the sizes with data. One thing on units: losses are in units of 10⁻⁴ of consumption, and
@@ -87,7 +87,7 @@ because levels scale with shock variances, please read ratios, not levels."
    archived 2008 table gives the same ranking, with levels within 12%. I plan to rebuild on one archived table.
 7. **"Why not Ramsey-optimal policy?"** — The question is about implementable rules with an FX term.
    Ramsey is the benchmark I plan next. The optimized rule (φπ≈20–50, φy≈1) is already near strict
-   targeting of Rubbo's index.
+   targeting of the divine-coincidence index.
 8. **"Itskhoki–Mukhin: pegging lowers the UIP shock (Mussa puzzle). Doesn't that kill your peg result?"**
    — It shrinks the Peg-vs-Float margin, not the ranking. If the shock is half as big under a peg,
    Peg is 1.7× Float; at a quarter, 1.2×. Against a managed float the peg stays 3–4× worse,
@@ -102,7 +102,7 @@ because levels scale with shock variances, please read ratios, not levels."
 10. **"Why no FX intervention?"** — My managed float is the single-instrument case: an interest-rate
    response to the exchange rate. With FX intervention as a second tool (Fanelli–Straub,
    Itskhoki–Mukhin) the UIP shock could be offset directly, so my value of the FX term is a lower bound.
-11. **"Your output gap is Rubbo's closed-economy gap."** — Correct, and I now also measure it against
+11. **"Your output gap is the closed-economy gap."** — Correct, and I now also measure it against
    the flexible-price allocation. Ranking unchanged; Peg 3.7× Float, 7.6× Managed (was 4.0×, 10×);
    Managed's advantage over Float falls from 2.5× to 2.1×.
 12. **"You overstate pass-through — why DCP and not distribution costs?"** — Both lower it. Errico
@@ -138,9 +138,9 @@ levels differ slightly — if someone compares across slides, that is why.
 ---
 
 ## Title (0:20)
-"Thanks for having me. This is my project extending Rubbo's 2024
-Econometrica paper, 'Networks, Phillips Curves, and Monetary Policy,' to a
-small open economy with an explicit exchange-rate policy choice. I'll take
+"Thanks for having me. This paper is about exchange rates and production
+networks: how much a central bank in a small open economy should lean against
+the exchange rate when firms buy inputs from each other and from abroad. I'll take
 about thirty minutes, then I'd love to hear your questions."
 
 ---
@@ -150,7 +150,8 @@ about thirty minutes, then I'd love to hear your questions."
 diagram] Firms don't just hire labor — they buy inputs from other domestic
 firms. A cost shock to one sector mechanically hits everyone downstream of
 it, and then everyone downstream of *them*. That's the production-network
-idea, and it's the heart of Rubbo's paper.
+idea, and the closed-economy literature has shown how much it matters for
+monetary policy (Rubbo; La'O and Tahbaz-Salehi).
 
 Now add one more fact. Imported inputs are the norm, not the exception — in
 Chile's data, Manufacturing spends up to almost twenty percent of its costs
@@ -185,9 +186,10 @@ do."
 "Here is the thesis, and the rest of the talk is the evidence. How much
 exchange-rate stabilization is worth depends on the economy's structure —
 its imported inputs, its production network, its price stickiness, and the
-mix of shocks it faces. Why? Because once the exchange rate is a second
-cost-push channel, Rubbo's single index that closes the output gap no longer
-exists — divine coincidence breaks. What is left after targeting her index
+mix of shocks it faces. Why? Because once inefficient exchange-rate movements
+are a second cost-push channel, the single index that closes the output gap in
+a closed network economy no longer does — divine coincidence breaks. What is
+left after targeting that index
 is a correction proportional to the exchange-rate pass-through vector, which
 is the network amplifier times the import shares: direct plus inherited
 imports. So the question is: which structure is crucial, and is the network
