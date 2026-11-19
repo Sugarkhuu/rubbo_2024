@@ -61,3 +61,54 @@ policy-regime comparison — lower competitive risk.
 QWXZ entry, as the closest empirical precedent for a Chile-calibrated network pass-through
 framework — noted as a cross-check candidate for the Γ vector's Chile magnitudes. Not added to the
 presentation slides (empirical/positive paper, lower priority for the talk itself).
+
+---
+
+## Literature check 2026-11-19 (before the Dec 2 Bonn seminar)
+
+### Substantive (may change claims, not just citations)
+1. **Itskhoki & Mukhin, "Optimal Exchange Rate Policy"** (NBER WP 31933, Dec 2023; revised draft dated
+   July 2026, itskhoki.com/papers/ERpolicy.pdf). Their "open-economy divine coincidence": if the natural
+   real exchange rate is stable, fixing the exchange rate achieves both output-gap stabilization and UIP.
+   UIP deviations (financial shocks) are what create the policy trade-off, and the efficient allocation
+   needs a second instrument (FX interventions); optimal policy = managed float / crawling peg plus FXI.
+   Companion work ("Exchange Rate Puzzles and Policies"; Mussa puzzle): the UIP-shock volatility is
+   ENDOGENOUS to the regime (falls under a peg). Our model holds sigma_RP fixed across regimes, which
+   probably OVERSTATES Peg's loss. Must discuss; possible robustness: lower sigma_RP under Peg.
+2. **Output-gap definition / DC breakdown.** Our Lemma 1 and ytilde (App. B) use Rubbo's CLOSED-economy
+   natural output (TFP only). In the open economy, flexible-price output and e also respond to P^F, D*,
+   P^X. Under PCP (Gali-Monacelli) efficient terms-of-trade movements belong in the natural allocation, so
+   part of Gamma*De is not a true cost-push relative to the efficient allocation. QWXZ define the open-economy
+   natural allocation and find closing THAT gap is near-optimal. Risk: Prop. "DC breaks generically" is
+   partly an artifact of the gap definition for real foreign shocks; it is robust for UIP/risk-premium
+   shocks (inefficient wedge, consistent with Itskhoki-Mukhin). Check: build a flex-price twin of the model
+   and define the gap as y - y_flex. Also: welfare loss is the closed-economy form; open-economy losses
+   carry a currency-misalignment / demand-imbalance term (Corsetti-Dedola-Leduc 2010; Engel 2011).
+3. **Errico, "Domestic Wedges and the (In)Sensitivity of CPI to Exchange Rates"** (Feb 2025; Chile,
+   180x180 product-level IO table). Domestic wedges cut CPI sensitivity to FX by ~60% (distribution costs
+   alone 35%) and weaken IO amplification. Same country, same channel; offers an ALTERNATIVE to DCP as the
+   fix for our overstated pass-through (0.12 vs 0.065): distribution margins (Burstein-Neves-Rebelo 2003).
+
+### Citations to add (no change to claims)
+- Kalemli-Ozcan, Soylu & Yildirim (2025), "Global Networks, Monetary Policy and Trade", NBER WP 33686 /
+  CEPR DP 20168: multi-country NK with IO networks and sector-specific stickiness (tariffs, FX).
+- Casas, Diez, Gopinath & Gourinchas (2017), "Dominant Currency Paradigm: A New Model for Small Open
+  Economies" (IMF WP 17/264): DCP + imported inputs; no divine coincidence under DCP.
+- Gopinath et al. (2020, AER) "Dominant Currency Paradigm"; Engel (2011, AER) currency misalignments;
+  Egorov & Mukhin (2023, AER) optimal policy under dollar pricing.
+- Basu, Boz, Gopinath, Roch & Unsal (2020/2023) Integrated Policy Framework.
+- Wei & Xie (2020, JIE) "Monetary Policy in an Era of Global Supply Chains" (closest older precedent:
+  imported inputs along the chain -> optimal weights on PPI/CPI).
+- Afrouzi & Bhattarai, "Inflation and GDP Dynamics in Production Networks: A Sufficient Statistics
+  Approach" (network Phillips curves).
+- Drechsel, McLeay, Tenreyro & Turri (2026), BoE SWP 1186 / NBER 35164, "How should central banks respond to
+  commodity price shocks?": exporters should stabilize domestic prices; economies using commodities as inputs
+  should largely LOOK THROUGH their direct and indirect effects (corrected 2026-11-19; an earlier note here said
+  'peg-like response', which was wrong).
+- Burstein, Neves & Rebelo (2003, JME) distribution costs.
+Verify exact bibliographic details before adding (from search snippets only).
+
+### Done 2026-11-19
+All of the above added to dissertation.tex (lit review 2.2/2.3, references). Flexible-price gap check run
+(see CLAUDE.md update 2026-11-19): DC breakdown now scoped to inefficient (UIP-driven) FX movements; the
+real-shock FX-term value vanishes under the correct gap; regime-dependent RP table in Sec 8.3.

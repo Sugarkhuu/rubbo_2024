@@ -4,7 +4,7 @@
 
 **Audience:** three supervisors plus other faculty and students, so not everyone has seen
 the July talk. **Plan:** a 33–35 minute talk with about 10 minutes for questions.
-**Deck:** 24 main slides, then a "Backup slides" divider and 17 backup slides.
+**Deck:** 25 main slides, then a "Backup slides" divider and 17 backup slides.
 The previous 40-slide deck is in git commit 4a553d8a.
 The per-slide scripts further down still apply; this run sheet sets the order and the time budget.
 
@@ -24,19 +24,32 @@ The per-slide scripts further down still apply; this run sheet sets the order an
 | 12 | Welfare Ranking (baseline rule) | 1:30 | Peg ≫ Float > Managed **at a weak baseline rule** |
 | 13 | What Drives Each Regime's Loss | 1:30 | Peg = 75% risk premium; Float = sectoral TFP |
 | 14 | Peg vs. risk-premium size | 1:15 | Off → Peg ≈ Float; bracketed by data later |
-| 15 | Optimal FX Weight: with vs. without network | 2:00 | **Core result:** 0.4% → 12% with density (real shocks); ~11% for financial shocks |
-| 16 | Regimes at Optimized Rules | 1:15 | Managed vs. Float only 3–6%; Peg 16–20× worse |
-| 17 | Which Structure Is Crucial | 1:30 | Ablations: no imports / uniform stickiness / flat economy |
-| 18 | Disciplining the Shock Process | 1:15 | RP 0.1% (spread) to 1.1–1.4% (FX vol) |
-| 19 | Ranking at Data-Based Sizes | 1:00 | Same ranking in all 24 scenarios |
-| 20 | Structure-dependence at data sizes | 1:15 | Level 1.5–4%, still rises with density |
-| 21 | Full Native Resolution | 1:00 | 12/33/81 sectors: same ranking; Peg's loss unchanged |
-| 22 | Validation (Chile) | 1:15 | Inflation volatility matched; too much FX–price co-movement → DCP |
-| 23 | Conclusion | 1:30 | |
-| 24 | Limitations & Next Steps | 0:45 | Ask for their priority |
-| | **Total** | **≈30:30** | Leaves ~4 min of slack for interruptions plus ~10 min Q&A |
+| 15 | Optimal FX Weight (TFP-based gap) | 1:15 | Old metric: 0.4% → 12% with density for real shocks — set up the twist |
+| 16 | **Measuring the Gap Correctly (NEW)** | 1:45 | **Core result:** vs. flex-price output, FX term = 0 for real shocks; 1.2% → 4.4% with density for the financial shock; 8–22% at φπ=5 |
+| 17 | Regimes at Optimized Rules | 1:00 | Managed vs. Float only a few %; Peg 16–20× (≈50× with correct gap) |
+| 18 | Which Structure Is Crucial | 1:00 | Ablations (TFP-based gap; say so) |
+| 19 | Disciplining the Shock Process | 1:15 | RP 0.1% (spread) to 1.1–1.4% (FX vol) |
+| 20 | Ranking at Data-Based Sizes | 1:00 | Same ranking in all 24 scenarios |
+| 21 | Structure-dependence at data sizes | 1:00 | TFP-based gap; level 1.5–4% |
+| 22 | Full Native Resolution | 1:00 | 12/33/81 sectors: same ranking; Peg's loss unchanged |
+| 23 | Validation (Chile) | 1:15 | Inflation volatility matched; too much FX–price co-movement → DCP or distribution costs |
+| 24 | Conclusion | 1:30 | Efficient vs. inefficient FX moves; gap definition matters |
+| 25 | Limitations & Next Steps | 0:45 | Ask for their priority (FX intervention, endogenous risk premium) |
+| | **Total** | **≈31:00** | Leaves ~4 min of slack for interruptions plus ~10 min Q&A |
 
-**If you run long:** shorten slides 11, 19 and 21 to one sentence each. Never cut 3, 5, 15, 16 or 17.
+**If you run long:** shorten slides 11, 20 and 22 to one sentence each. Never cut 3, 5, 15, 16 or 17.
+
+### Script for the new slide 16: Measuring the Gap Correctly
+"So far I measured the output gap the way Rubbo does: output against productivity. In an open
+economy that is not the right benchmark. With flexible prices, the exchange rate would still move
+when foreign demand or the export price moves, and those movements are efficient. So I solve a
+flexible-price twin of the model and measure the gap against it. Two things happen. Against real
+shocks, the value of leaning against the exchange rate drops to zero, at every network density:
+those movements are efficient, so don't resist them. Against the financial shock, leaning still
+pays, and more so the denser the network, from 1.2 to 4.4 percent, because the network spreads
+inefficient exchange-rate movements into the sticky sectors. If the inflation response is only
+moderate, the FX term is worth 8 to 22 percent. This is exactly the line Itskhoki and Mukhin draw:
+only inefficient exchange-rate movements create a trade-off. The network decides how costly those are."
 **Benny's order** (mechanics → intuition → welfare) is how the main deck now runs: slides 4–9, then 10–11, then 12 onward.
 
 ### Script for the new slide 9: Shocks — Which Are Demand, Which Are Cost-Push
@@ -50,11 +63,12 @@ I replace the sizes with data. One thing on units: losses are in units of 10⁻�
 because levels scale with shock variances, please read ratios, not levels."
 
 ### Hard questions: short answers to rehearse
-1. **"1–4% is tiny. Why should I care?"** — The regime choice is first-order: a peg is 16–20 times
+1. **"1–4% is tiny. Why should I care?"** — The regime choice is first-order: a peg is many times
    worse than a good rule. The FX term is a correction, and its size is *predictable from
-   structure*: zero with no imported inputs, rising with network density for real shocks. For
-   real shocks the value is 0.4% with no network and 5.3% at Chile's density. Accounting for the
-   network also raises the loss of a near-optimal rule by 60–80%.
+   structure*: zero against real shocks, positive against the financial shock and rising with
+   network density (1.2% → 4.4% at optimized rules), and 8–22% when inflation policy is only
+   moderately aggressive, which is the realistic case. And it is a lower bound: with FX
+   intervention as a second instrument the financial shock could be offset directly.
 2. **"Your peg result is just the risk-premium shock."** — Yes, and that is the finding: the cost
    of a peg in this model is financial, not terms of trade. With the shock off, Peg ≈ a weak float.
    I bracket its size with data: 1.1–2.9× Float at the spread-based lower bound, 2–14× at the size
@@ -74,7 +88,27 @@ because levels scale with shock variances, please read ratios, not levels."
 7. **"Why not Ramsey-optimal policy?"** — The question is about implementable rules with an FX term.
    Ramsey is the benchmark I plan next. The optimized rule (φπ≈20–50, φy≈1) is already near strict
    targeting of Rubbo's index.
-8. **"What about upstream vs. downstream?"** — Moving the import-heavy role onto Services (stickiest,
+8. **"Itskhoki–Mukhin: pegging lowers the UIP shock (Mussa puzzle). Doesn't that kill your peg result?"**
+   — It shrinks the Peg-vs-Float margin, not the ranking. If the shock is half as big under a peg,
+   Peg is 1.7× Float; at a quarter, 1.2×. Against a managed float the peg stays 3–4× worse,
+   because the managed float's advantage comes from real shocks. A full answer makes the risk
+   premium an equilibrium object — that's on my list (paper §8, "A Regime-Dependent Risk Premium").
+9. **"Itskhoki–Mukhin have an open-economy divine coincidence. Isn't that the opposite of your result?"**
+   — It's the same result from the other side. Their coincidence holds when the natural real exchange
+   rate is stable and there are no UIP deviations. Mine breaks because of inefficient exchange-rate
+   movements, and in my model those come from the UIP shock. I checked this by measuring the gap
+   against flexible-price output: the risk premium's contribution barely changes, while foreign-demand
+   and export-price shocks mostly disappear, because they move the exchange rate efficiently.
+10. **"Why no FX intervention?"** — My managed float is the single-instrument case: an interest-rate
+   response to the exchange rate. With FX intervention as a second tool (Fanelli–Straub,
+   Itskhoki–Mukhin) the UIP shock could be offset directly, so my value of the FX term is a lower bound.
+11. **"Your output gap is Rubbo's closed-economy gap."** — Correct, and I now also measure it against
+   the flexible-price allocation. Ranking unchanged; Peg 3.7× Float, 7.6× Managed (was 4.0×, 10×);
+   Managed's advantage over Float falls from 2.5× to 2.1×.
+12. **"You overstate pass-through — why DCP and not distribution costs?"** — Both lower it. Errico
+   (2025), on Chilean data, finds distribution costs alone cut CPI sensitivity to the exchange rate by
+   about a third. Either is the next model change.
+13. **"What about upstream vs. downstream?"** — Moving the import-heavy role onto Services (stickiest,
    downstream) raises the optimized loss by about 12%. The topology sweep (chain worst) is in backup.
 
 Session: **1 hour**. Target: **~30 min prepared talk**, leaving ~30 min for

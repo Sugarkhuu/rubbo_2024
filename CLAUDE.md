@@ -96,7 +96,33 @@ rule 62/77/77%; at phi_pi=5 the value is 11-15% (no network), 22-28% (Chile), 27
 the first-order choice is the regime (peg 16-20x worse). Deck: 40 pp., new slides 'Does Structure-Dependence Survive
 Data-Based Shocks?' and 'Which Structure Is Crucial?'; speech notes updated.
 
+## Update 2026-11-19: literature check + flexible-price output gap (CHANGES THE CORE RESULT)
+Literature (docs_notes/literature_notes.md, last section): Itskhoki-Mukhin (Optimal Exchange Rate Policy, NBER 31933
+rev. 2026; Mussa Puzzle Redux, ECMA 2025), QWXZ now JME 159 (2026) 103918, Errico 2025 (Chile pass-through, distribution
+costs), Kalemli-Ozcan et al. 2025, Drechsel-McLeay-Tenreyro-Turri 2026 (BoE 1186), DCP papers; all added to the paper.
+**Flexible-price gap check** (`code/flex_gap_point.m`, `code/drive_flex_gap.sh`, `code/analysis_flex_gap.py`;
+`code/flexgap_rule_point.m`, `code/drive_flexgap_rule.sh`, `code/analysis_flexgap_rule.py`;
+`results/flex_gap*.csv`, `results/flexgap_rule_*.csv`): the model's y_gap is Rubbo's TFP-only gap; the welfare-relevant
+open-economy gap is y - y_flex (twin with all Calvo reset probs 0.999; flex allocation regime-invariant, checked).
+- Baseline rule (x1e-4): Float 29.86, Managed 14.46, Peg 110.30 (was 25.47/10.17/102.05); ranking unchanged;
+  risk-premium gap contribution ~unchanged (inefficient), foreign-demand/export-price contributions vanish (efficient),
+  TFP gap was understated.
+- Optimal rule: value of FX term vs REAL shocks = 0 at every rho (old 0.4->12.3% was an artifact of the gap);
+  vs baseline shocks (financial) best managed beats best plain by 1.2/1.6/2.6/4.4% for rho 0/.5/1/1.5;
+  at phi_pi=5: 8->22% rising with rho. Optimum ~ strict DC-index targeting (phi_pi=50 grid edge, phi_y=0, phi_s 0-0.2),
+  optimized loss ~2.2 => Peg ~50x an optimized rule (was 16-20x).
+- Regime-dependent risk premium (Mussa): Peg/Float 4.0/1.7/1.2 if Peg's RP s.d. is 1/0.5/0.25 of Float's; Peg/Managed 10/4.4/3.0.
+Paper: new Remark (efficient vs inefficient FX moves) after the DC proposition, Sec 6.3 (flex gap at baseline rule),
+Sec 7.6 (optimal rule with flex gap), Sec 8.3 (regime-dependent RP), lit review paragraphs, abstract/intro/conclusion/
+policy implications rewritten. **Thesis now: the network determines how costly INEFFICIENT (financially driven) FX
+movements are; don't lean against efficient ones.** NOT yet redone with the flex gap: ablations (7.2), data-based sizes
+(7.3), Korea/Czechia, full resolution. Deck: new slide 16 'Measuring the Gap Correctly'; cover note updated.
+The "Project summary" bullets 3-4 above are under the OLD (TFP-based) gap.
+
 ## TO DO (what is left, in priority order)
+0. **Redo ablations (7.2) and data-based shock sizes (7.3) with the flexible-price gap** (pattern: `code/flexgap_rule_point.m`;
+   one flex solve per structural scenario). Then decide whether to make the flex-price gap the paper's baseline throughout.
+   Also: equilibrium risk premium + FX intervention as second instrument (Itskhoki-Mukhin) is now the top model extension.
 1. ~~Reframe the headline~~ DONE 2026-10-20 (structure-dependence thesis; see update above). Remaining polish: the
    Robustness section (Sec 8) and Sec 6 still carry some older framing sentences; read them once for consistency.
    Possible extension to strengthen the thesis: repeat the value-of-the-FX-term exercise for Korea and Czechia and at
