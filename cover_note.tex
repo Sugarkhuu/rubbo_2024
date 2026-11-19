@@ -1,47 +1,78 @@
 \documentclass[11pt]{article}
 \usepackage[utf8]{inputenc}
-\usepackage{geometry,booktabs,array,enumitem}
+\usepackage{geometry,booktabs,enumitem}
 \geometry{margin=1in}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{itemsep=2pt,topsep=2pt}
 \begin{document}
 
-\textbf{Draft: Networks, Phillips Curves, and Exchange Rate Policy (extension of Rubbo 2024) --- cover note}
+{\large\textbf{Networks, Phillips Curves, and Exchange Rate Policy}}\\
+\textit{Summary of the draft: question, theory, mechanism, results}
 
-\textbf{What this is.} A complete first draft of one chapter. It is long (93 pages with appendices), so a short reading route: Section 1 (intro), 4.3--4.4 (theory), 6.3 and 7.6 (the output-gap check), 7 (core results), 11 (conclusion). Section 10.2 states the limitations.
+\textbf{Question.} How much should a central bank in a small open economy lean against the exchange rate, and how
+does the answer depend on the economy's structure? In particular, does the production network, the web of
+firms buying inputs from each other, change the answer?
 
-\textbf{The claim in three sentences.}
-(1) Once \emph{inefficient} exchange-rate movements (here driven by the UIP/risk-premium shock) are a second cost-push channel, Rubbo's divine coincidence breaks except in a knife-edge case; what remains after targeting her index is an exchange-rate correction set by imported-input shares, the network, and price stickiness.
-(2) Measured against the flexible-price allocation, an explicit FX term is worth nothing against real shocks (their exchange-rate movements are efficient) and something against the financial shock, more so the denser the network (1.2\% to 4.4\% of the loss of an optimized rule; 8--22\% with a moderate inflation response).
-(3) Among regimes, the hard peg is far the worst, mainly because of the financial shock rather than the terms of trade; ``managed beats float'' is only a statement about a weak baseline float rule.
+\textbf{Starting point.} Rubbo (2024) shows that in a closed economy with many sectors, an input--output network and
+different degrees of price stickiness, there is one inflation index whose stabilization also closes the output gap,
+a ``divine coincidence''. The index puts more weight on sectors that are sticky and that sell a lot to others. I add
+what matters for an open economy: imported inputs, an exchange rate set by uncovered interest parity with a
+risk premium, and a choice of exchange-rate regime (float, managed float, peg). The model is calibrated to the
+national input--output tables of Chile, and checked on Korea and Czechia.
 
-\textbf{New since the last version (recent literature).} Itskhoki and Mukhin (2023, 2025) and Qiu, Wang, Xu and Zanetti (2026, JME) imply that only inefficient exchange-rate movements create a trade-off and that the output gap should be measured against the open-economy flexible-price allocation. I now do that (Sections 6.3, 7.6). The regime ranking survives; the earlier finding that the FX term's value against \emph{real} shocks rises with the network does not, and I report that openly. I also let the risk-premium shock be smaller under a peg, as their Mussa-puzzle work suggests (Section 8.3), and cite Errico (2025) on Chilean pass-through.
+\textbf{Theory.}
+\begin{itemize}
+\item Imported inputs make the exchange rate a second source of cost pressure in every sector's Phillips curve.
+A sector's exposure is not just its own import share: it also inherits exposure from its domestic suppliers, weighted
+by how quickly they reprice. A sticky sector that imports nothing can still be hit hard if it buys from an
+import-heavy sector.
+\item Rubbo's index is pinned down by neutralizing productivity-driven cost pressure. It cannot also neutralize the
+exchange rate, except in a knife-edge case, so the divine coincidence breaks.
+\item The qualification that matters: only \emph{inefficient} exchange-rate movements break it. Movements that would
+also happen with flexible prices (after a change in foreign demand or export prices, say) are efficient and should not be
+resisted. Inefficient movements come from financial (risk-premium) shocks. This matches the recent work of Itskhoki
+and Mukhin, where only deviations from interest parity create a policy trade-off.
+\end{itemize}
 
-\textbf{What I deliberately do \emph{not} claim.} That a managed float dominates; that the loss \emph{levels} are pinned down (they depend on shock volatilities no data table fixes); that the peg's disadvantage has a precise size (2--14 times a float at data-based shocks, less if pegging lowers the risk premium).
+\textbf{Mechanism.} A risk-premium shock moves the exchange rate without any change in fundamentals. The movement
+raises imported-input costs, travels down the supply chain, and lands in sticky sectors such as services, where it
+becomes price dispersion and an output gap. The denser the network, the further it travels. Under a peg the central
+bank cannot absorb the shock with the exchange rate, so the interest rate must move instead, and the whole
+economy pays through output.
 
-\textbf{Your comments from the July presentation and where they are addressed.}
+\textbf{Results} (three-sector Chile, welfare loss measured against the flexible-price economy).
+\begin{itemize}
+\item \textbf{Regimes.} A hard peg is by far the worst: about 4 times the loss of a float and 8 times a managed float
+at a conventional rule, and about 50 times an optimized rule. The reason is the financial shock, not the terms of
+trade. With that shock switched off, a peg is about as bad as a float. The ranking holds across three countries, at
+full input--output resolution (up to 81 sectors), and at shock sizes taken from Chilean data.
+\item \textbf{How much to lean against the exchange rate.} Against real shocks, not at all: an explicit exchange-rate
+term in a good rule is worth nothing, at any network density. Against the financial shock it helps, and more so the
+denser the network: the best managed float beats the best plain rule by 1.2\% of the loss with no network, 2.6\% at
+Chile's network and 4.4\% at a denser one. If inflation policy is only moderately aggressive, the exchange-rate term is
+worth 8--22\% of the loss, again rising with the network.
+\item \textbf{The best rule} is close to strict targeting of Rubbo's inflation index. A managed float beats a float by
+only a few per cent once both are well designed; the larger gap at a conventional rule mostly reflects a weak float rule.
+\item \textbf{A methodological point.} Measured against Rubbo's closed-economy benchmark, which ignores efficient
+exchange-rate movements, the network seems to matter most for real shocks. Measured correctly, it matters for
+financial shocks. In an open economy the choice of output-gap benchmark changes the answer.
+\end{itemize}
 
-\begin{tabular}{p{5.4cm}p{6.3cm}c}
-\toprule
-Comment & Where / what & Status \\
-\midrule
-Christian: services sticky, low direct imports, but buy from import-heavy manufacturing; compare with and without the network & Two-sector illustration in 4.2; Sec.\ 6.4 (``Why Services?''); Sec.\ 7.1--7.2 (network dial, ablations) & done \\
-Christian: how the optimal regime/weight changes with the network & Sec.\ 7.1, 7.5, 7.6 & done \\
-Christian, Adam: between-sector loss & Third welfare term (Sec.\ 4.5); decomposition in headline table and Sec.\ 6.2 & done \\
-Adam: demand vs.\ cost-push shocks early & Intro, Sec.\ 3.5 & done \\
-Adam: optimal weight on the exchange rate, and how it changes with the network & Sec.\ 7.1, 7.6 & done \\
-Adam: units of welfare; what is recalibrated in each comparison & Sec.\ 3.5 (units; ``only the named dial changes'') & done \\
-Adam: $\Omega^H$/$\Omega^F$ left vs.\ right multiplication & Sec.\ 3.5 (index conventions) & done \\
-Adam: is the model over-identified? & Sec.\ 3.5 & done \\
-Adam: shock processes before results & Sec.\ 3.5 and Table 1 (baseline); Sec.\ 9 (data-based) & done \\
-Adam: volatility of the exchange-rate processes & Sec.\ 8.2--8.3, Sec.\ 9.1 & done \\
-Adam: clearer decompositions & Sec.\ 6.2 (by shock and component) & improved \\
-Adam: upstream vs.\ downstream sectors & Import role moved to Services (Sec.\ 7.2); topology sweep (Sec.\ 8.6) & partial \\
-Benny: mechanics $\to$ intuition $\to$ welfare & Order of Secs.\ 3--7; deck follows it & done \\
-\bottomrule
-\end{tabular}
+\textbf{Main message.} Don't lean against exchange-rate movements caused by fundamentals; do lean against financially
+driven ones. The production network sets how costly the latter are, and a peg is costly because it gives up the
+exchange rate as a shock absorber against exactly those shocks.
 
-\textbf{Where I expect disagreement.} (i) The value of the FX term is a few per cent of the loss at an optimized rule: I argue the regime is the first-order choice and the FX term is a correction whose size depends on structure, and that it is a lower bound because the model has no FX intervention. (ii) The peg result depends on the risk-premium shock, which is exogenous here. (iii) The model overstates exchange-rate/price co-movement (correlation 0.63 against 0.35 in the data), which points to dominant-currency pricing or distribution costs. (iv) The ablations (7.2) and the data-based exercise (7.3) still use the productivity-based gap and need to be redone with the flexible-price gap. (v) The Chile 3-sector primitives come from an earlier table vintage; the archived 2008 table gives the same ranking with levels within 12\%.
-
-\textbf{What would make the next version better.} An equilibrium risk premium and FX intervention as a second instrument (following Itskhoki--Mukhin); a cross-border input--output calibration (WIOD/ICIO); structural estimation of the shock processes; dominant-currency pricing or distribution margins. I would rather have your view on which of these matters most than add all of them.
+\textbf{Caveats and next steps.}
+\begin{itemize}
+\item The size of the peg's disadvantage depends on how volatile the risk premium is (2--14 times a float in the range
+the data support), and it is smaller if pegging itself calms that premium, as Itskhoki and Mukhin argue. The peg
+remains 3--10 times worse than a managed float.
+\item The model has one instrument. With FX intervention as a second tool, financial shocks could be offset directly,
+so the gains reported here are a lower bound.
+\item The model overstates how strongly prices follow the exchange rate. Dominant-currency invoicing or domestic
+distribution costs would fix this and are the next model change.
+\item Two exercises (removing model ingredients one at a time, and data-based shock sizes) still use the older output-gap
+benchmark and will be redone.
+\end{itemize}
 
 \end{document}
