@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[utf8]{inputenc}
 \usepackage{geometry,booktabs,enumitem}
-\geometry{margin=1in}
+\geometry{margin=0.8in,top=0.7in,bottom=0.8in}
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
 \setlist{itemsep=2pt,topsep=2pt}
 \begin{document}
@@ -73,17 +73,28 @@ financial shocks. In an open economy the choice of output-gap benchmark changes 
 driven ones. The production network sets how costly the latter are, and a peg is costly because it gives up the
 exchange rate as a shock absorber against exactly those shocks.
 
-\textbf{Caveats and next steps.}
+\textbf{What is new since the July presentation.}
 \begin{itemize}
-\item The size of the peg's disadvantage depends on how volatile the risk premium is (2--14 times a float in the range
-the data support), and it is smaller if pegging itself calms that premium, as Itskhoki and Mukhin argue. The peg
-remains 3--10 times worse than a managed float.
-\item The model has one instrument. With FX intervention as a second tool, financial shocks could be offset directly,
-so the gains reported here are a lower bound.
-\item The model overstates how strongly prices follow the exchange rate. Dominant-currency invoicing or domestic
-distribution costs would fix this and are the next model change.
-\item Two exercises (removing model ingredients one at a time, and data-based shock sizes) still use the older output-gap
-benchmark and will be redone.
+\item \emph{With and without the network.} A network-density dial run through every exercise; the case of a sticky
+sector exposed only through its suppliers; price dispersion \emph{between} sectors added to the welfare loss.
+\item \emph{Optimal exchange-rate weight.} The policy rule is optimized jointly over inflation, output and exchange-rate
+responses, with and without the network, which separates the value of leaning against the exchange rate from the
+weakness of a conventional rule.
+\item \emph{Which structure matters.} Removing one ingredient at a time (imported inputs, heterogeneous stickiness, the
+network, where import exposure sits) and a theory section on which structural objects drive the exchange-rate correction.
+\item \emph{The right output-gap benchmark.} Welfare measured against the flexible-price economy, prompted by recent
+work (Itskhoki and Mukhin; Qiu, Wang, Xu and Zanetti), which separates efficient from inefficient exchange-rate movements
+and reshaped the main result.
+\item \emph{Data discipline.} Risk-premium volatility from the Chile--US spread and from Chile's exchange-rate
+volatility; sectoral productivity, copper and import-price shocks from data; a comparison of model and Chilean moments.
+\item \emph{Robustness and write-up.} Full input--output resolution (12, 33, 81 sectors), Korea and Czechia, and the
+main modelling choices; a full chapter with proofs, the model as solved, and data and replication appendices.
 \end{itemize}
+
+\textbf{Caveats and next steps.} The peg's disadvantage over a float (2--14 times in the range the data support)
+shrinks if pegging calms the risk premium, though it stays 3--10 times worse than a managed float. With FX intervention
+as a second instrument the gains reported here would be larger. The model overstates exchange-rate pass-through;
+dominant-currency invoicing or distribution costs are the next model change. The ablations and the data-based exercise
+are still to be redone with the flexible-price benchmark.
 
 \end{document}
