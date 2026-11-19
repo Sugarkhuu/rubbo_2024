@@ -48,17 +48,19 @@ shocks, the value of leaning against the exchange rate drops to zero, at every n
 those movements are efficient, so don't resist them. Against the financial shock, leaning still
 pays, and more so the denser the network, from 1.2 to 4.4 percent, because the network spreads
 inefficient exchange-rate movements into the sticky sectors. If the inflation response is only
-moderate, the FX term is worth 8 to 22 percent. This is exactly the line Itskhoki and Mukhin draw:
-only inefficient exchange-rate movements create a trade-off. The network decides how costly those are."
+moderate, the FX term is worth 8 to 22 percent against any shock — then it is standing in for
+the missing inflation response. This is the line Itskhoki and Mukhin draw: inefficient
+exchange-rate movements are what create a trade-off. The network decides how costly those are."
+
 **Benny's order** (mechanics → intuition → welfare) is how the main deck now runs: slides 4–9, then 10–11, then 12 onward.
 
 ### Script for the new slide 9: Shocks — Which Are Demand, Which Are Cost-Push
 "Before any welfare number, here is what hits the economy. There are seven shocks. Productivity
 and imported-input prices are cost-push, as in a closed network economy: they move marginal cost, and closing the
-output gap cannot undo them. Foreign demand and the export price would be harmless demand shocks
-in a closed economy. Here they are not, because under a float they move the exchange rate,
-and the exchange rate is a cost-push channel. The risk premium is a financial shock: it acts only
-through UIP, so everything it does runs through the exchange rate. All of them start at 1%. Later
+output gap cannot undo them. Foreign demand and the export price are demand shocks; they also
+move the exchange rate, but mostly in the way a flexible-price economy would, so — as I'll show —
+they create little trade-off. The risk premium is a financial shock: it acts only through UIP,
+and the exchange-rate movements it causes are the inefficient ones. All of them start at 1%. Later
 I replace the sizes with data. One thing on units: losses are in units of 10⁻⁴ of consumption, and
 because levels scale with shock variances, please read ratios, not levels."
 
@@ -66,8 +68,8 @@ because levels scale with shock variances, please read ratios, not levels."
 1. **"1–4% is tiny. Why should I care?"** — The regime choice is first-order: a peg is many times
    worse than a good rule. The FX term is a correction, and its size is *predictable from
    structure*: zero against real shocks, positive against the financial shock and rising with
-   network density (1.2% → 4.4% at optimized rules), and 8–22% when inflation policy is only
-   moderately aggressive, which is the realistic case. And it is a lower bound: with FX
+   network density (1.2% → 4.4% at optimized rules); and when inflation policy is only
+   moderately aggressive, the realistic case, it is worth 8–22% against any shock. And it is a lower bound: with FX
    intervention as a second instrument the financial shock could be offset directly.
 2. **"Your peg result is just the risk-premium shock."** — Yes, and that is the finding: the cost
    of a peg in this model is financial, not terms of trade. With the shock off, Peg ≈ a weak float.

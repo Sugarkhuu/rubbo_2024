@@ -49,7 +49,8 @@ Quantitatively, with the output gap measured against the flexible-price allocati
 is worth nothing against real shocks, whose exchange-rate movements are largely efficient, but is worth something
 against the financial shock, and the network raises that value: the best managed rule beats the best plain rule by
 1.2\% of the loss with no network, 2.6\% at Chile's density and 4.4\% at one and a half times it. With a moderate
-inflation response the exchange-rate term is worth 8--22\% of the loss, again rising with density. Measured with
+inflation response the exchange-rate term is worth 8--22\% of the loss against real and financial shocks alike,
+because it partly substitutes for the missing inflation response; this value also rises with density. Measured with
 the closed-economy, productivity-based gap instead, the value against real shocks appears to rise with density (0.4\% to 12\%);
 I show this reflects the gap definition. Across regimes, a hard peg is by far the worst, because of the financial
 risk-premium shock rather than the terms-of-trade channel; a managed float beats a float at a conventional baseline
@@ -93,7 +94,7 @@ breakdown comes from inefficient movements, which in this model are driven mainl
 quantitatively (Section \ref{sec:flexgap}).
 
 The paper's question is therefore not only whether a central bank should float or peg, but \emph{how much it
-should lean against the exchange rate, and how that depends on the economy's structure}. Two shock types matter throughout, and Section \ref{sec:shocks_units} defines them before any welfare number appears: cost-push shocks (sectoral productivity, imported-input prices), which create a policy trade-off even in a closed network economy, and demand-type shocks (foreign demand, export prices), which create one only once the exchange rate is endogenous; the financial risk-premium shock acts through the exchange rate. Section
+should lean against the exchange rate, and how that depends on the economy's structure}. Two shock types matter throughout, and Section \ref{sec:shocks_units} defines them before any welfare number appears: cost-push shocks (sectoral productivity, imported-input prices), which create a policy trade-off even in a closed network economy, demand-type shocks (foreign demand, export prices), which move the exchange rate mostly efficiently, and the financial risk-premium shock, whose exchange-rate movements are the inefficient ones. Section
 \ref{sec:struct_determinants} shows which features of the structure enter the exchange-rate correction that remains
 after targeting the closed-economy divine-coincidence index: imported-input shares, the production network (through inherited exposure), and price
 stickiness, together with the mix of shocks. Section \ref{sec:structure} tests this one feature at a time, by jointly
@@ -103,7 +104,8 @@ Against the flexible-price allocation, which is the welfare-relevant benchmark i
 term is worth nothing against real shocks, because the exchange-rate movements they cause are largely efficient,
 and it is worth something against the financial (risk-premium) shock, more so the denser the network: the best
 managed rule beats the best plain rule by 1.2\% of the loss with no network, 2.6\% at Chile's density and 4.4\%
-at one and a half times it. When the inflation response is moderate, the term is worth 8--22\%, again rising with
+at one and a half times it. When the inflation response is moderate, the term is worth 8--22\% against either kind of shock, because it partly
+substitutes for the missing inflation response, and this value again rises with
 density. The network therefore matters for how costly inefficient, financially driven exchange-rate movements
 are, not for whether to resist efficient ones. Measured with the closed-economy, productivity-based gap, the same exercise
 suggests the opposite (a real-shock value rising from 0.4\% to 12\% with density); Section \ref{sec:struct_flexgap}
@@ -507,7 +509,7 @@ Export price $P^X_t$ & 0.85 & 1\% & demand (terms of trade) & exports $EX_t$ \\
 \end{tabular}
 \end{table}
 
-\paragraph{Demand versus cost-push shocks.} Following Rubbo (2024), a shock is \emph{cost-push} if it enters the sectoral Phillips curve \eqref{eq:pc_open} through $\bm\chi_t$ or $\Gamma\Delta e_t$, so that it moves marginal costs and cannot be fully offset by closing the output gap; it is a \emph{demand} shock if it only shifts the natural allocation. Sectoral productivity and imported-input prices are cost-push. Foreign demand and the export price are demand shocks \emph{in the closed-economy sense}, but not once the exchange rate is endogenous: under a float they move $e_t$ (through the balance of payments and UIP), and $e_t$ is itself a cost-push channel. This is why a shock that looks like pure demand can still create a policy trade-off in the open economy, and why the regime matters for it. The risk-premium shock is financial: it enters only through UIP, and its real effects arrive entirely through $e_t$ and the interest rate. Section \ref{sec:shock_decomp} reports every welfare number split by shock.
+\paragraph{Demand versus cost-push shocks.} Following Rubbo (2024), a shock is \emph{cost-push} if it enters the sectoral Phillips curve \eqref{eq:pc_open} through $\bm\chi_t$ or $\Gamma\Delta e_t$, so that it moves marginal costs and cannot be fully offset by closing the output gap; it is a \emph{demand} shock if it only shifts the natural allocation. Sectoral productivity and imported-input prices are cost-push. Foreign demand and the export price are demand shocks, but under a float they also move $e_t$ (through the balance of payments and UIP), and $e_t$ enters the Phillips curve. Whether that creates a policy trade-off depends on whether the movement is efficient, that is, whether the flexible-price economy would show it too; Section \ref{sec:flexgap} shows that for these two shocks it largely is, so they create little trade-off under a float, while a peg, which prevents the movement, turns them into a cost. The risk-premium shock is financial: it enters only through UIP, and its real effects arrive entirely through $e_t$ and the interest rate. Section \ref{sec:shock_decomp} reports every welfare number split by shock.
 
 \paragraph{Units.} All welfare losses are the second-order loss $\mathbb W$ of equation \eqref{eq:welfare_main}, computed from the unconditional variances of the order-one solution. They are per-period losses expressed as a fraction of steady-state consumption and reported in units of $10^{-4}$, that is, in basis points of consumption (a value of $10$ is $0.1\%$ of consumption). Levels scale with the squared shock sizes, so ratios across regimes or rules are the interpretable object and levels should be read with the shock calibration in mind. The tables state what is held fixed in each comparison: unless a row says otherwise, only the named dial changes (network density, stickiness, an import share, the rule) and everything else, including the shock sizes, stays at its Table \ref{tab:chile_calib} baseline value, and the steady state is recomputed only when the dial changes primitives that enter it.
 
@@ -2112,8 +2114,8 @@ each. First, how much a central bank should lean against the exchange rate depen
 and the production network is part of it. The relevant distinction is between efficient and inefficient
 exchange-rate movements: a central bank should not resist the movements real shocks cause, but it gains from
 leaning against financially driven ones, and a denser network raises that gain (from 1.2\% to 4.4\% of the loss of
-an optimized rule, Section \ref{sec:struct_flexgap}). The gain is modest when inflation policy is aggressive and
-several times larger (8--22\%) when it is not. Since the efficient tool against UIP shocks is FX intervention
+an optimized rule, Section \ref{sec:struct_flexgap}). When inflation policy is only moderately aggressive, an exchange-rate term is worth more (8--22\%) against any
+shock, because it partly substitutes for the inflation response. Since the efficient tool against UIP shocks is FX intervention
 (Fanelli and Straub, 2021; Itskhoki and Mukhin, 2023), these interest-rate-rule numbers are a lower bound on what
 a central bank with both instruments could achieve.
 Second, a hard peg is by a wide margin the worst regime, whereas a rule that responds aggressively to
@@ -2199,8 +2201,8 @@ correction whose size is set by imported-input shares, the production network (t
 stickiness, and I measure it by the value of an explicit exchange-rate term in the policy rule. Measured against the
 flexible-price allocation, that value is zero against real shocks, whose exchange-rate movements are largely efficient,
 and positive against the financial shock, rising with network density (from 1.2\% of the loss of an optimized rule
-with no network to 4.4\% at one and a half times Chile's density); with a moderate inflation response it is 8--22\%,
-again rising with density. Measured against the closed-economy, productivity-based gap, the same exercise suggests a large
+with no network to 4.4\% at one and a half times Chile's density); with a moderate inflation response it is 8--22\%
+against any shock, because it partly substitutes for the inflation response, again rising with density. Measured against the closed-economy, productivity-based gap, the same exercise suggests a large
 real-shock value that rises with density (0.4\% to 12\%); the comparison shows how much the choice of gap matters in
 an open economy. Imported inputs are the necessary condition and the network is what scales the cost of inefficient
 exchange-rate movements.
