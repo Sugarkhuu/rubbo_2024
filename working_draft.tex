@@ -93,7 +93,7 @@ risk-premium shock; the terms-of-trade shock accounts for about 1\%. Without the
 costly as the float (1.1 times).
 \item \emph{The best rule is close to strict targeting of the divine-coincidence index, and leaning against the
 exchange rate adds little to it.} An explicit exchange-rate term adds nothing against real shocks. With the financial
-shock it reduces the loss by 1.2\% (no network), 2.6\% (Chile) and 4.4\% (network 1.5 times as dense) at an
+shock the best rule without it has a loss 1.2\% (no network), 2.6\% (Chile) and 4.4\% (network 1.5 times as dense) higher at an
 inflation coefficient of 50, and by 0.1--1.0\% at a coefficient of 1000.
 \item \emph{With a moderate inflation response the exchange-rate term is worth much more}: 8--22\% of the loss at
 $\phi_\pi=5$, rising with network density, because it partly substitutes for the missing inflation response. This
@@ -237,7 +237,9 @@ $Y_{it}=\beta^H_i(P^H_t/P_{it})(C^H_t+EX_t)+\text{(intermediate demand)}$.
 Two simplifications in the financial block. NFA earn the domestic rate deflated by CPI inflation (by UIP, the foreign
 return plus expected depreciation and the premium). And while $\mathrm{RP}_t$ multiplies the return on foreign bonds in
 the household's problem (and hence appears in UIP), the premium payments do not appear in the balance of payments: the
-premium changes the return investors require, but not the resources the country pays abroad.
+premium changes the return investors require, but not the resources the country pays abroad. The shock therefore
+reaches the real economy through the interest rate and the exchange rate (via UIP), in the sticky-price economy and in
+its flexible-price twin alike.
 
 \paragraph{Steady state.} Zero inflation, $I=1/\rho$, net foreign assets at their target $\bar B^*=0$ and balanced trade.
 Steady-state markups are offset by subsidies; the terms-of-trade motive of a small open economy is not offset.
@@ -255,7 +257,9 @@ the rate. \emph{Peg}: $S_t\equiv1$, the limit $\phi_s\to\infty$; the interest ra
 is the closed-economy divine-coincidence inflation index (defined in Section~\ref{sec:theory}) and $\tilde y_t$ the
 closed-economy output gap. The rule responds to the closed-economy gap because that is the gap in the closed-economy
 benchmark; welfare, below, is measured with the open-economy flexible-price gap. In the optimized rules of
-Section~\ref{sec:value} the response to $\tilde y_t$ is zero, so this choice does not drive those results; a rule that
+Section~\ref{sec:value} the response to $\tilde y_t$ is zero, so this choice does not drive those results. It does
+matter for the moderate rule ($\phi_\pi=5$), where I use the conventional $\phi_y=1$; Table~\ref{tab:byrule} shows the
+value of the exchange-rate term for $\phi_y=0$ and 0.5 as well (it is largest, 34\%, at $\phi_y=0$). A rule that
 responds to the flexible-price gap directly is not computed. The \emph{baseline rule} is $\phi_\pi=1.5$, $\phi_y=0.5$ and $\phi_s=0.3$ for the managed
 float. The only instrument is the interest rate; there is no FX intervention.
 
@@ -386,7 +390,9 @@ closed, and numerically very close to it here --- removes all sector-specific co
 \[ \bm\phi^\top\big(-\mathcal V\bm p_{t-1}-\mathcal V^A\log\mathbf A_t+\Gamma s_t\big)=\tilde m\,\big(s_t-\bm\beta^{H\top}\bm p_{t-1}\big)-m\,\bm\lambda^\top\log\mathbf A_t,
 \qquad \tilde m=1-\omega_c(1-m). \]
 Explicitly, $\bm\phi^\top=\bm\lambda^\top(\Delta^{-1}-I)+\tilde m\,\bm\beta^{H\top}$: the closed-economy DC weights
-$\lambda_i(1-\hat\delta_i)/\hat\delta_i$ plus a small term proportional to consumption shares.
+$\lambda_i(1-\hat\delta_i)/\hat\delta_i$ plus a small term proportional to consumption shares. (Applied to the
+forward-looking term, $\bm\phi^\top(I-\mathcal V)=\bm\lambda^\top(\Delta^{-1}-I)$, the closed-economy DC weights; the
+index's own Phillips curve, in terms of the flexible-price gap, is stated directly in Proposition~\ref{prop:flex}.)
 \end{proposition}
 
 \emph{Proof sketch.} (a) Write $\mathcal V=-\mathcal M^{-1}\Delta G$ with $G=\omega_c\bm\alpha\bm\beta^{H\top}+\Omega^H-I$ and
@@ -415,7 +421,8 @@ $\tilde y_t=\sum_i\lambda_i[\log(Y_{it}/\bar Y_i)-\log A_{it}]$. In an open econ
 moves with import prices, foreign demand, the export price and the risk premium. The welfare-relevant benchmark is the
 same open economy with flexible prices, giving the gap $x_t=y_t-y^{\mathrm{flex}}_t$. Here aggregate output is
 $y_t\equiv\sum_i\lambda_i\log(Y_{it}/\bar Y_i)$, the Domar-weighted measure used in the closed-economy benchmark (so
-$\tilde y_t=y_t-\bm\lambda^\top\log\mathbf A_t$), and $y^{\mathrm{flex}}_t$ is the same measure in the flexible-price
+$\tilde y_t=y_t-\frac{1+\varphi}{\gamma+\varphi}\bm\lambda^\top\log\mathbf A_t$, which is $y_t-\bm\lambda^\top\log\mathbf A_t$ with
+$\gamma=1$), and $y^{\mathrm{flex}}_t$ is the same measure in the flexible-price
 economy.
 
 After a fall in foreign demand or the export price, the real exchange rate would move even with flexible prices: the
@@ -649,8 +656,10 @@ Risk premium & 1.32 & 1.04 & 0.28 & 0.43 & 64.78 & 66.85 \\
 \end{tabular}
 \end{table}
 
-Three things. The risk-premium contribution is about the same under both definitions: its exchange-rate movements are
-inefficient. The foreign-demand and export-price contributions are small under the float with either gap, and nearly
+Three things. The risk-premium contribution is about the same under both definitions: measuring against the
+flexible-price economy removes none of it, which is what one expects if its exchange-rate movements are
+inefficient. (This is indirect evidence: the deviation $q_t-q^{\mathrm{flex}}_t$ itself is not computed shock by
+shock.) The foreign-demand and export-price contributions are small under the float with either gap, and nearly
 vanish under the managed float (0.27 to 0.01): their movements are largely efficient (under the peg, which blocks those movements, they still cost 1.8). And the
 closed-economy gap understates the gap after productivity shocks, because with imported inputs flexible-price output
 responds to productivity differently from the closed-economy formula. The import-price shock is a cost-push shock
@@ -715,7 +724,7 @@ Loss of baseline managed / float rule & 10.2 / 19.3 & 11.6 / 23.1 & 14.5 / 29.9 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.9\textwidth]{figs/flexgap_value_network.pdf}
-\caption{Value of the exchange-rate term by network density. Left: optimized rule (dashed: same comparison with the
+\caption{Value of the exchange-rate term by network density $d$ (labelled $\rho$ on the figure's axis). Left: optimized rule (dashed: same comparison with the
 closed-economy gap, real shocks only). Right: moderate inflation response.}
 \end{figure}
 
@@ -937,7 +946,9 @@ RP s.d.\ under the peg (float: 1\%) & Peg loss & Peg/Float & Peg/Managed \\
 \end{tabular}
 \end{table}
 
-If pegging removes most of the financial shock, the peg is about as good as the baseline float. A proper treatment needs
+Here the float keeps its 1\% risk-premium shock, so the last row (1.0) differs from the 1.08 in the summary table,
+where the shock is off in both regimes. If pegging removes most of the financial shock, the peg is about as good as the
+baseline float. A proper treatment needs
 an equilibrium risk premium; this only bounds the effect.
 
 \subsection{Other countries and full resolution}
