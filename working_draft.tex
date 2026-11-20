@@ -1,4 +1,4 @@
-\documentclass[11pt]{article}
+\documentclass[12pt]{article}
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath, amssymb, amsthm}
 \usepackage{geometry}
@@ -10,320 +10,1010 @@
 \usepackage{enumitem}
 \usepackage{float}
 \geometry{margin=1in}
+\linespread{1.15}
 \hypersetup{colorlinks=true, linkcolor=blue!50!black, citecolor=blue!50!black, urlcolor=blue!50!black}
 \setlist{itemsep=2pt,topsep=3pt}
 
 \newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
 % notes to supervisors / open points
 \newcommand{\open}[1]{\par\smallskip\noindent\colorbox{orange!12}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{Open:} #1}}\par\smallskip}
 \newcommand{\status}[1]{\par\noindent{\small\color{gray}\emph{Status: #1}}\par\smallskip}
 
-\title{Exchange Rates and Production Networks\\[4pt] \large Working draft: ideas, model and results so far}
+\title{Exchange Rates and Production Networks\\[4pt] \large Working draft}
 \author{Sugarkhuu}
-\date{Draft of \today. For discussion with supervisors; not for circulation.}
+\date{Draft of \today. For discussion with supervisors.}
 
 \begin{document}
 \maketitle
 
 \noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep}{\small
-\textbf{What this document is.} A short working version of the chapter: the question, the model in compact form,
-the main theoretical results (proofs only sketched), and the main numbers. Orange boxes mark points I am not sure
-about or that are not finished, and Section~\ref{sec:questions} lists the questions where I would most like your
-view. The long version (\texttt{dissertation.pdf}) has full proofs, all robustness tables, the calibration
-details and the data appendix.}}
+\textbf{About this draft.} This is the working version of the chapter: the idea, the model, the main theoretical
+results with proof sketches, and the main quantitative results. It is not polished. Orange boxes mark points that are
+unfinished or where I am unsure, and Section~\ref{sec:questions} lists the questions on which I would most like your
+view. A longer version with full proofs, every robustness table, the complete equation system and the data appendix
+exists and I can send it if useful.}}
 
-\section{The question and the main idea}
+\tableofcontents
+\newpage
 
-Inflation-targeting central banks in small open economies say they float, but many lean against large
-exchange-rate moves, and some peg. The one-sector open-economy NK model (Gal\'i--Monacelli 2005) says: stabilize
-domestic inflation, let the exchange rate float, because exchange-rate moves are part of efficient adjustment.
+%======================================================================
+\section{Introduction}
+%======================================================================
 
-\textbf{Question:} how much should a central bank lean against the exchange rate, and how does the answer depend on the
-economy's production structure --- imported inputs, the domestic input--output network, and different price
-stickiness across sectors?
+\paragraph{The question.} Central banks in small open economies are regularly asked whether, and how much, they
+should respond to the exchange rate. Most inflation targeters say they float, yet many lean against large
+movements in practice, and some peg. The textbook answer from the one-sector open-economy New Keynesian model
+(Gal\'i and Monacelli, 2005) is clear: stabilize domestic inflation and let the exchange rate float, because
+exchange-rate movements are part of the efficient adjustment to shocks.
 
-\textbf{Idea.} A depreciation raises the cost of imported inputs for direct importers; they pass it on to their
-domestic customers, and so on down the supply chain. Where the cost lands matters, because sectors reprice at very
-different speeds (commodities almost every quarter, services every year and a half). A cost shock landing in a sticky
-sector becomes a markup gap and price dispersion. A one-sector model cannot see this.
+This chapter asks whether that answer survives once the production side of the economy is taken seriously:
+\emph{how much should a central bank lean against the exchange rate, and how does the answer depend on the economy's
+structure} --- the share of imported inputs in each sector's costs, the domestic input--output network that links
+sectors, and the different degrees of price stickiness across sectors?
 
-\textbf{What I do.} An $N$-sector NK small open economy with an IO network, imported inputs, exports and UIP with a
-risk premium; calibrated to Chile (3 sectors), checked on Korea and Czechia and at full IO resolution (12/33/81
-sectors). It builds on the closed-economy network NK model of Rubbo (2024) and La'O--Tahbaz-Salehi (2022), which is
-the benchmark throughout.
+\paragraph{Why production structure could matter.} Small open economies import a large share of their intermediate
+inputs, and their firms buy from each other along domestic supply chains. An exchange-rate movement therefore does
+not stop at the border. A depreciation raises the cost of imported inputs for the firms that import directly; those
+firms raise their prices; their domestic customers face higher input costs; and so on down the chain, until the cost
+increase reaches sectors that import nothing themselves. Where the cost increase lands matters, because sectors
+reprice at very different speeds. A commodity sector reprices almost every quarter; a service sector may keep its
+prices fixed for more than a year. When a cost increase hits a sticky sector, it cannot be passed on and shows up as
+a gap between that sector's price and its cost --- a relative-price distortion that is costly for welfare. A
+one-sector model cannot represent any of this, because it has no supply chain and no differences in stickiness.
 
-\paragraph{Main findings so far (in one paragraph each).}
-\begin{enumerate}[leftmargin=1.5em]
-\item \textbf{Theory.} With imported inputs the import price (in pesos) enters every sector's Phillips curve as a cost
-shock, and through the network sectors inherit exposure from suppliers. The closed-economy divine coincidence then
-breaks: no inflation index is free of cost-push once the economy imports inputs. Against the flexible-price
-allocation, the closed-economy DC index has exactly one extra term --- the gap between the real import price and its
-flexible-price value, scaled by total import intensity, which the network raises.
-\item \textbf{Which FX moves matter.} Only \emph{inefficient} FX moves (ones the flexible-price economy would not show)
-create a trade-off. In the model these come from the risk-premium (UIP) shock; FX moves after foreign-demand and
-export-price shocks are largely efficient.
-\item \textbf{Regimes at a standard rule.} Peg is by far the worst (3.7$\times$ float, 7.6$\times$ managed). About 71\%
-of the peg's loss is the risk-premium shock; the terms-of-trade shock is about 1\%. Without the risk-premium shock a
-peg is roughly a float.
-\item \textbf{Optimal rule.} The best rule is close to strict targeting of the DC index. An explicit FX term then adds
-little: zero against real shocks; with the financial shock a few per cent of the loss at $\phi_\pi=50$
-(1.2\%$\to$4.4\% as network density goes 0$\to$1.5), below 1\% with a near-strict inflation response. With a moderate
-inflation response ($\phi_\pi=5$) it is worth 8--22\%, rising with network density.
-\item \textbf{Structure.} Imported inputs are necessary for the FX term to be worth anything; the network and
-heterogeneous stickiness scale its value.
+\paragraph{What I do.} I build a multi-sector New Keynesian model of a small open economy. Each of $N$ sectors
+produces with labor, domestic intermediate inputs from every other sector and imported inputs, and sets prices with
+a sector-specific Calvo frequency. Households consume domestic and imported goods; exports respond to foreign demand,
+a world export price and relative prices. The exchange rate is determined by uncovered interest parity (UIP) with a
+risk premium that rises with foreign debt and is subject to exogenous shocks. The central bank either floats (an
+interest-rate rule on inflation and the output gap), runs a managed float (the same rule plus a response to the
+exchange rate) or pegs. I calibrate the model to Chile's input--output tables at three sectors (Resource,
+Manufacturing, Services), and check the results on South Korea and Czechia and at each country's full input--output
+resolution (12, 33 and 81 sectors). The closed-economy network New Keynesian model of Rubbo (2024) and La'O and
+Tahbaz-Salehi (2022) is the benchmark throughout; the new elements are imported inputs, exports, the exchange rate and
+the financial side.
+
+\paragraph{Main findings so far.}
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
+\item \emph{The exchange rate is a second cost-push shock, and the network spreads it.} With imported inputs, the
+domestic-currency import price enters every sector's Phillips curve. A sector's exposure is its own import share plus
+the exposure it inherits from its suppliers. In the Chile calibration, Services --- the stickiest sector, with the
+lowest direct import share --- inherits 41\% of its long-run import-cost exposure through the network.
+\item \emph{The closed-economy divine coincidence breaks.} In the closed network economy one inflation index
+(weighted by sales and stickiness) is free of cost-push, so stabilizing it closes the output gap. With imported inputs
+no such index exists. Measured against the flexible-price allocation, the closed-economy index's Phillips curve has
+exactly one extra term: the gap between the real import price and its flexible-price value, scaled by the economy's
+total import intensity, which the network raises.
+\item \emph{Only inefficient exchange-rate movements matter, and in the model they come from financial shocks.}
+Exchange-rate movements that the flexible-price economy would also show are efficient. Risk-premium (UIP) shocks
+create inefficient movements; the movements after foreign-demand and export-price shocks are largely efficient.
+\item \emph{A hard peg is by far the worst regime, because of the financial shock.} At a conventional rule the peg's
+loss is 3.7 times the float's and 7.6 times the managed float's. About 71\% of the peg's loss comes from the
+risk-premium shock; the terms-of-trade shock accounts for about 1\%. Without the risk-premium shock a peg is about as
+costly as the float (1.1 times).
+\item \emph{The best rule is close to strict targeting of the divine-coincidence index, and leaning against the
+exchange rate adds little to it.} An explicit exchange-rate term adds nothing against real shocks. With the financial
+shock it reduces the loss by 1.2\% (no network), 2.6\% (Chile) and 4.4\% (network 1.5 times as dense) at an
+inflation coefficient of 50, and by 0.1--1.0\% at a coefficient of 1000.
+\item \emph{With a moderate inflation response the exchange-rate term is worth much more}: 8--22\% of the loss at
+$\phi_\pi=5$, rising with network density, because it partly substitutes for the missing inflation response.
+\item \emph{Which structure matters.} Imported inputs are necessary for the exchange-rate term to be worth anything;
+the network and heterogeneous stickiness scale its value.
+\item \emph{The output-gap benchmark matters.} With the closed-economy (productivity-only) gap the same exercise
+suggests leaning against exchange-rate movements caused by real shocks (worth 0.9--14\% of the loss). This is an
+artifact: those movements are efficient.
 \end{enumerate}
 
-\textbf{One-line thesis:} the production network determines how costly inefficient (financially driven) exchange-rate
-movements are; a central bank should not lean against efficient ones.
+\noindent In one sentence: \emph{the production network determines how costly inefficient, financially driven
+exchange-rate movements are, and the central bank should not lean against efficient ones.}
 
-\open{Whether the ``optimal-rule'' framing or the ``regime choice'' framing should lead. The robust,
-large number is the peg's cost; the network result is small in a fully optimized rule and large only at a moderate
-inflation response. I currently lead with structure-dependence but am not sure that is the right emphasis.}
+\paragraph{The mechanism in one example.} Suppose the risk premium foreign investors demand on Chilean assets rises,
+with no change in productivity, demand or world prices. Under a float, the peso depreciates. Imported inputs become
+more expensive, mostly for Manufacturing; Manufacturing raises its prices, which raises costs in Services; Services
+cannot reprice quickly, so its markup falls and relative prices are distorted. None of this would happen with
+flexible prices, so it is a genuine loss, and a central bank that leans against the depreciation reduces it --- more
+so when the network carries more of the cost to sticky sectors. Under a peg, the central bank instead raises the
+interest rate to hold the exchange rate, and the whole economy absorbs the shock through lower output. Contrast a
+fall in the world copper price: the peso depreciates too, but the flexible-price economy would show the same
+depreciation, so there is little to correct, and resisting it (as a peg does) is costly.
 
-\section{Where this sits in the literature (short)}
+\paragraph{How to read the numbers.} (i) Welfare losses are second-order losses per quarter as a fraction of
+steady-state consumption, in units of $10^{-4}$ (basis points; a loss of 10 is 0.1\% of consumption). (ii) In the
+baseline every shock has a 1\% standard deviation, so \emph{ratios} across regimes and rules are the meaningful
+objects; Section~\ref{sec:data_shocks} uses data-based sizes. (iii) The welfare-relevant output gap is output relative
+to the flexible-price allocation of the same open economy. The robustness, cross-country and full-resolution results
+(Section~\ref{sec:robustness}) were computed with the older closed-economy gap and are labeled.
+
+\open{Framing. The large and robust result is the peg's cost (driven by the financial shock). The network result is
+real but small in a fully optimized rule, and large only at a moderate inflation response. I currently lead with
+``structure-dependence of FX policy''. I am not sure this is the right emphasis versus leading with the regime result.}
+
+%======================================================================
+\section{Related literature}
+%======================================================================
+
+\paragraph{Production networks and monetary policy (closed economy).} Rubbo (2024) shows that in an $N$-sector
+economy with Calvo pricing and heterogeneous stickiness, sectoral inflation follows a vector Phillips curve whose
+cost-push matrix has rows summing to zero (only relative productivity shocks create cost-push), and that there is a
+unique inflation index --- weights proportional to Domar weight times a stickiness multiplier --- whose stabilization
+closes the output gap. La'O and Tahbaz-Salehi (2022) reach a related conclusion with a sufficient-statistics approach:
+optimal policy stabilizes a price index that puts more weight on large, sticky, upstream sectors. Pasten, Schoenle and
+Weber (2020) and Ghassibe (2021) show empirically and quantitatively that the network shapes the transmission of
+monetary shocks; Baqaee and Farhi (2019, 2020) give the general-equilibrium accounting behind it, and Hulten (1978),
+Acemoglu et al.\ (2012) and Gabaix (2011) show when sectoral shocks matter in the aggregate. None of these papers has
+an exchange rate.
+
+\paragraph{Exchange-rate policy in the open economy.} Gal\'i and Monacelli (2005) give the benchmark: with producer
+currency pricing and one domestic sector, stabilizing domestic inflation is optimal and the exchange rate floats.
+Corsetti, Dedola and Leduc (2010) and Engel (2011) show how currency misalignments and local-currency pricing change
+this; Egorov and Mukhin (2023) study dollar pricing. Itskhoki and Mukhin (2021, 2023, 2025) argue that UIP deviations,
+not fundamentals, drive exchange rates and create the policy trade-off, and that pegging can calm the risk premium
+itself. Fanelli and Straub (2021) show that FX intervention, a second instrument, is the efficient response to UIP
+shocks. Schmitt-Groh\'e and Uribe (2016) and the integrated-policy-framework literature (Basu et al., 2020) study pegs
+and capital-flow shocks. Drechsel, McLeay, Tenreyro and Turri (2026) study commodity-price shocks in commodity-exposed
+economies. These papers mostly have one domestic sector.
+
+\paragraph{Networks and international pass-through.} Auer, Levchenko and Saur\'e (2019), Bems and Johnson (2017) and
+di Giovanni, Levchenko and M\'ejean (2018) document that input--output linkages carry foreign price shocks and
+business cycles across borders; Amiti, Itskhoki and Konings (2014) show that import intensity shapes exchange-rate
+pass-through at the firm level. Silva (2024) decomposes Chilean and UK inflation in a disaggregated small open
+economy and finds that network-inherited import exposure matters; Errico (2025) finds domestic distribution wedges
+important for the low CPI sensitivity to the exchange rate in Chile. Kalemli-\"Ozcan, Soylu and Yildirim (2025)
+study monetary policy with global networks.
+
+\paragraph{Closest paper.} Qiu, Wang, Xu and Zanetti (2026) combine the Gal\'i--Monacelli trade block with a
+multi-sector network and derive an open-economy divine-coincidence index whose output-gap weights include CPI,
+expenditure-switching and profit channels. Their economy is static with balanced trade: no UIP, no net foreign assets,
+no regime choice. The differences matter for my question. Here the exchange rate is pinned down by a dynamic UIP
+condition with a risk premium, so it moves with financial shocks that have no counterpart in sectoral markups; that is
+what generates the inefficient exchange-rate movements behind both the cost of a peg and the value of leaning against
+the exchange rate. Their finding that output-gap targeting is close to optimal is consistent with my finding that the
+optimal rule is close to strict targeting of the divine-coincidence index.
+
+\paragraph{What I add.} Relative to the closed-economy network literature: imported inputs, exports and a financial
+side, the open-economy sectoral Phillips curve, and when and why the divine coincidence breaks. Relative to the
+open-economy literature: a production network with heterogeneous stickiness, and a measure of how much it scales the
+cost of inefficient exchange-rate movements. Relative to Qiu et al.: dynamics, a financial account, regime choice.
+
+%======================================================================
+\section{Model}
+\label{sec:model}
+%======================================================================
+
+The model has five blocks: households, firms in $N$ sectors linked by an input--output network, a foreign sector with
+UIP and a risk premium, monetary policy under three regimes, and seven exogenous shocks. If imported inputs, imported
+consumption, exports and capital flows are all shut down, it reduces to the closed-economy network model.
+
+\subsection{Households}
+A representative household maximizes $\mathbb E_0\sum_t\rho^t\big[C_t^{1-\gamma}/(1-\gamma)-L_t^{1+\varphi}/(1+\varphi)\big]$
+subject to
+\[ P^C_tC_t+B_{t+1}+\mathcal E_tB^*_{t+1}\le W_tL_t+\Pi_t-T_t+(1+i_t)B_t+\mathcal E_t(1+i^*_t)\mathrm{RP}_tB^*_t, \]
+where $\mathcal E_t$ is the nominal exchange rate (pesos per dollar; an increase is a depreciation), $B^*_t$ net
+foreign assets and $\mathrm{RP}_t$ a risk-premium wedge. Consumption is a CES aggregate of a domestic bundle $C^H_t$
+(Cobb--Douglas across sectors with shares $\bm\beta^H$) and one imported good $C^F_t$:
+\[ C_t=\Big[\omega^{1/\eta}(C^H_t)^{\frac{\eta-1}{\eta}}+(1-\omega)^{1/\eta}(C^F_t)^{\frac{\eta-1}{\eta}}\Big]^{\frac{\eta}{\eta-1}}. \]
+Optimality gives the labor-supply condition $W_t/P^C_t=C_t^\gamma L_t^\varphi$, the Euler equation and, from the
+foreign bond, UIP. The steady-state share of domestic goods in consumption is $\omega_c=0.9$.
+
+\subsection{Firms and the production network}
+Sector $i$ has a continuum of monopolistically competitive firms producing with
+\[ Y_{it}=A_{it}\,L_{it}^{\alpha_i}\prod_{j=1}^NX_{ijt}^{\Omega^H_{ij}}\,M_{it}^{\Omega^F_i},\qquad
+\alpha_i+\textstyle\sum_j\Omega^H_{ij}+\Omega^F_i=1. \]
+$\Omega^H$ is the domestic input--output matrix (row $i$ buys from column $j$); $\bm\Omega^F$ is the vector of
+imported-input cost shares, the main new object. Imports are priced at $P^F_t=\mathcal E_tP^*_t$: with one foreign
+currency, producer-currency pricing of imports is dollar pricing at the border. A fraction $\delta_i$ of firms resets
+its price each quarter (Calvo). Cost minimization gives log marginal cost
+\[ mc_{it}=\alpha_iw_t+\sum_j\Omega^H_{ij}p_{jt}+\Omega^F_i\,s_t-\log A_{it},\qquad s_t\equiv e_t+p^*_t, \]
+so the domestic-currency import price $s_t$ enters each sector's cost in proportion to its import share, just as
+productivity does but with the opposite sign. With discounting, the relevant pass-through parameter is the effective
+reset probability $\hat\delta_i=\delta_i(1-\rho(1-\delta_i))/(1-\rho\delta_i(1-\delta_i))$.
+
+Two facts about direction help in what follows. Cost shocks travel \emph{downstream}: row $i$ of
+$(I-\Omega^H)^{-1}\bm\Omega^F$ sums the imports embodied in everything sector $i$ buys. Sales and welfare weights
+travel \emph{upstream}: Domar weights $\bm\lambda^\top=\bm\beta^{H\top}(I-\Omega^H)^{-1}$ count how much of final demand
+a sector's output ends up in. Exposure to the exchange rate is set by who supplies a sector; its weight in welfare
+by who buys from it. Domar weights are computed from domestic final demand, so exports do not raise a sector's welfare
+weight (Resource exports 60\% of its output but has a Domar weight of 0.07).
+
+\subsection{Foreign sector, UIP and the risk premium}
+Foreign prices, demand and interest rates are exogenous. UIP with a debt-elastic premium (Schmitt-Groh\'e and Uribe,
+2003) reads
+\[ 1+i_t=(1+i^*_t)\big(1-\Psi(B^*_t-\bar B^*)\big)\,\mathrm{RP}_t\,\frac{\mathbb E_t\mathcal E_{t+1}}{\mathcal E_t},
+\qquad \log\mathrm{RP}_t=\rho_{RP}\log\mathrm{RP}_{t-1}+\varepsilon^{RP}_t, \]
+with $\Psi=0.02$. Net foreign assets (in consumption units) follow the balance of payments,
+$B^*_t=(I_{t-1}/\Pi^C_t)B^*_{t-1}+(P^H_tEX_t-P^{FH}_tIM_t)/P^C_t$. Exports are
+$EX_t=\kappa_{EX}D^*_tP^X_t(P^H_t/P^{FH}_t)^{-\theta^*}$, driven by foreign demand $D^*_t$, an export-price
+(terms-of-trade) shifter $P^X_t$ and relative prices.
+
+Two simplifications: NFA earn the domestic rate deflated by CPI inflation (by UIP, the foreign return plus expected
+depreciation and the premium), and the premium is a wedge in the return required by foreign investors whose income
+effect on the country is not modeled.
+
+\open{The risk premium is an exogenous process. Itskhoki and Mukhin make it an equilibrium object that depends on the
+regime. I only approximate this (Section~\ref{sec:robustness}). Making it endogenous, together with FX intervention as a
+second instrument, is the main model extension I see.}
+
+\subsection{Monetary policy}
+The three regimes are points on one line:
+\[ \log(I_t/I^*)=\phi_\pi\,\pi^{DC}_t+\phi_y\,\tilde y_t+\phi_s\log S_t . \]
+\emph{Float}: $\phi_s=0$. \emph{Managed float}: $\phi_s>0$ --- when the currency depreciates, the central bank raises
+the rate. \emph{Peg}: $S_t\equiv1$, the limit $\phi_s\to\infty$; the interest rate is whatever UIP requires. $\pi^{DC}_t$
+is the closed-economy divine-coincidence inflation index (defined in Section~\ref{sec:theory}) and $\tilde y_t$ the
+closed-economy output gap. The \emph{baseline rule} is $\phi_\pi=1.5$, $\phi_y=0.5$ and $\phi_s=0.3$ for the managed
+float. The only instrument is the interest rate; there is no FX intervention.
+
+\subsection{Shocks}
+\begin{table}[H]
+\centering\small
+\caption{Exogenous shocks (AR(1) in logs)}
+\begin{tabular}{lccll}
+\toprule
+Shock & Persist. & S.d. & Type & Enters through \\
+\midrule
+Sectoral TFP $A_{it}$ (3 shocks) & 0.90 & 1\% & cost-push & marginal cost \\
+Imported-input price $P^*_t$ & 0.85 & 1\% & cost-push & marginal cost via $\bm\Omega^F$ \\
+Risk premium $\mathrm{RP}_t$ & 0.80 & 1\% & financial & UIP $\to$ exchange rate \\
+Foreign demand $D^*_t$ & 0.80 & 1\% & demand & exports \\
+Export price $P^X_t$ & 0.85 & 1\% & terms of trade & exports \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Productivity and import prices are cost-push shocks. Foreign demand and the export price are demand shocks,
+but under a float they move the exchange rate, which enters the Phillips curve; whether that creates a trade-off
+depends on whether the movement is efficient (Section~\ref{sec:efficient}). The risk-premium shock is financial: its
+real effects arrive only through the exchange rate and the interest rate.
+
+\paragraph{Equilibrium.} Households and firms optimize, goods markets clear sector by sector
+($Y_{it}=C^H_{it}+\sum_jX_{jit}+EX_{it}$), the labor market clears, UIP holds in every regime and the interest rate
+follows the regime's rule (replaced by $S_t\equiv1$ under the peg). The model is solved to first order in Dynare.
+
+%======================================================================
+\section{Theory}
+\label{sec:theory}
+%======================================================================
+
+The argument has five steps. (1) In the closed network economy one inflation index is immune to productivity
+cost-push; stabilizing it closes the gap. (2) With imported inputs, the import price enters every sector's Phillips
+curve, with a loading that includes inherited exposure. (3) The index from (1) cannot also be immune to the import
+price, so the divine coincidence breaks. (4) Only the inefficient part of the import-price movement creates a
+trade-off, which requires measuring the gap against the flexible-price allocation. (5) Welfare is a weighted sum of the
+output-gap variance and sectoral inflation variances, with the largest weights on large, sticky sectors.
+
+\paragraph{Notation.} $\Delta=\mathrm{diag}(\hat\delta_i)$; $\tilde A=\Delta(I-\Omega^H\Delta)^{-1}$ (the
+rigidity-adjusted Leontief inverse); $\bm\lambda^\top=\bm\beta^{H\top}(I-\Omega^H)^{-1}$ (Domar weights);
+$\tilde y_t$ = closed-economy gap; $x_t=y_t-y^{\mathrm{flex}}_t$ = flexible-price gap.
+
+\subsection{Closed-economy benchmark}
+In the closed economy (Rubbo, 2024), natural output is Domar-weighted productivity,
+$y^{\mathrm{nat}}_t=\frac{1+\varphi}{\gamma+\varphi}\bm\lambda^\top\log\mathbf A_t$, and sectoral inflation follows
+\[ \bm\pi_t=\rho(I-\mathcal V)\mathbb E\bm\pi_{t+1}+\mathcal B(\gamma+\varphi)\tilde y_t-\mathcal V\bm\chi_t,
+\qquad \mathcal V\mathbf 1=\mathbf 0 . \]
+Because only relative productivity creates cost-push ($\mathcal V\mathbf 1=\mathbf 0$), $\mathcal V$ is singular and
+has a left null vector: the index $\pi^{DC}_t=\sum_iw^{DC}_i\pi_{it}$ with
+$w^{DC}_i\propto\lambda_i(1-\hat\delta_i)/\hat\delta_i$ satisfies $\pi^{DC}_t=\rho\mathbb E\pi^{DC}_{t+1}+\kappa_{DC}\tilde y_t$.
+Stabilizing it closes the gap. A sector gets more weight the larger and the stickier it is; in the Chile calibration
+Services gets 93\%.
+
+\subsection{The open-economy Phillips curve}
+Two things change: marginal cost contains $s_t$ with loading $\bm\Omega^F$, and the real wage is deflated by a CPI that
+includes imported consumption (share $1-\omega_c$), so $s_t$ also affects wages.
+
+\begin{proposition}[Sectoral Phillips curve, open economy]
+\label{prop:pc}
+Writing labor supply in terms of the closed-economy gap (maintained approximation),
+\[ \bm\pi_t=\rho(I-\mathcal V)\mathbb E\bm\pi_{t+1}+\mathcal B(\gamma+\varphi)\tilde y_t-\mathcal V\bm\chi_t+\Gamma s_t,
+\qquad \bm\chi_t=(I-\Omega^H)^{-1}\log\mathbf A_t+\bm p_{t-1}, \]
+with $\mathcal M=I-\Delta\Omega^H-\omega_c\Delta\bm\alpha\bm\beta^{H\top}$,
+$\mathcal V=-\mathcal M^{-1}\Delta(\omega_c\bm\alpha\bm\beta^{H\top}+\Omega^H-I)$, $\mathcal B=\mathcal M^{-1}\Delta\bm\alpha$, and
+\[ \Gamma=\mathcal M^{-1}\Delta\big(\bm\Omega^F+(1-\omega_c)\bm\alpha\big)=\mathcal V\mathbf 1
+=\tilde A\big(\bm\Omega^F+(1-\omega_c)\bm\alpha\big)+\mathcal B\,\omega_c\bm\beta^{H\top}\tilde A\big(\bm\Omega^F+(1-\omega_c)\bm\alpha\big). \]
+\end{proposition}
+
+\emph{Proof sketch.} Combine the Calvo pricing equation $\bm\pi_t=\Delta(\bm{mc}_t-\bm p_{t-1})+\rho(I-\Delta)\mathbb E\bm\pi_{t+1}$
+with marginal cost and the labor-supply condition, in which the real wage is now $w_t-\omega_c\bm\beta^{H\top}\bm p_t-(1-\omega_c)s_t$.
+Solving the resulting linear system for $\bm\pi_t$ gives $\mathcal M$; the identity $\Gamma=\mathcal V\mathbf 1$ follows
+because in the open economy cost shares of domestic inputs and labor no longer sum to one. All identities are checked
+numerically in \texttt{code/check\_open\_pc.py}.
+
+\paragraph{What it says.} (a) The import price is a cost shock in every sector, with loading $\Gamma_i$. Because
+$\bm\chi_t$ contains lagged prices, the cost shock is really the import price relative to lagged domestic prices; under
+a peg foreign import-price shocks remain cost-push even though $e_t$ is fixed. (b) Openness breaks the zero row sums:
+$\mathcal V\mathbf 1=\Gamma\neq0$, since a uniform rise in domestic prices is now a change relative to import prices.
+(c) The network spreads exposure: $\tilde A\bm\Omega^F$ counts own imports and suppliers' imports, weighted by how
+quickly suppliers pass costs on within the quarter. In the long run a 1\% rise in $s_t$ raises sector $i$'s marginal
+cost by its total import centrality $M_i=[(I-\Omega^H)^{-1}\bm\Omega^F]_i$. In the Chile calibration
+$\Gamma=(0.13,\ 0.032,\ 0.004)$ on impact; most of Services' inherited exposure arrives in later quarters, through
+$\bm p_{t-1}$, because Manufacturing passes costs on slowly ($\hat\delta_2=0.12$).
+
+\paragraph{Two-sector example.} Sector 1 is sticky and imports nothing; sector 2 imports and is flexible. Sector 1
+spends 30 on labor and 55 on goods from sector 2. A depreciation that raises sector 2's price by 0.1 raises sector 1's
+marginal cost by $0.1\times55/85=0.065$. Sector 1 cannot reprice, so this becomes a markup gap and price dispersion.
+Its exposure is entirely inherited. Exposure depends on who a sector buys from; the cost of that exposure depends on
+how sticky the sector is.
+
+\subsection{Breakdown of the divine coincidence}
+
+\begin{proposition}[Breakdown of the divine coincidence]
+\label{prop:breakdown}
+(a) An index $\bm\phi^\top\bm\pi_t$ with no cost-push ($\bm\phi^\top\mathcal V=\mathbf 0^\top$) exists if and only if
+$\omega_c=1$ and $m\equiv\bm\lambda^\top\bm\Omega^F=0$. With imported inputs, no inflation index is free of cost-push.
+(b) The index $\bm\phi^\top=\bm\lambda^\top\Delta^{-1}\mathcal M$ --- the closed-economy DC index when the economy is
+closed, and numerically very close to it here --- removes all sector-specific cost-push and leaves one scalar term:
+\[ \bm\phi^\top(-\mathcal V\bm\chi_t+\Gamma s_t)=\tilde m\,\big(s_t-\bm\beta^{H\top}\bm p_{t-1}-\bm\lambda^\top\log\mathbf A_t\big),
+\qquad \tilde m=1-\omega_c(1-m). \]
+\end{proposition}
+
+\emph{Proof sketch.} (a) Write $\mathcal V=-\mathcal M^{-1}\Delta G$ with $G=\omega_c\bm\alpha\bm\beta^{H\top}+\Omega^H-I$ and
+let $\bm\psi^\top=\bm\phi^\top\mathcal M^{-1}\Delta$. Then $\bm\phi^\top\mathcal V=0$ iff $\bm\psi^\top G=0$, i.e.
+$\bm\psi^\top(I-\Omega^H)=\omega_c(\bm\psi^\top\bm\alpha)\bm\beta^{H\top}$, so $\bm\psi^\top=c\,\bm\lambda^\top$ with
+$c=\omega_c(\bm\psi^\top\bm\alpha)=c\,\omega_c\bm\lambda^\top\bm\alpha$. A non-zero solution needs
+$\omega_c\bm\lambda^\top\bm\alpha=\omega_c(1-m)=1$, i.e.\ $\omega_c=1$ and $m=0$ (using $\bm\lambda^\top\bm\alpha=1-m$). In
+the closed economy this holds, and $\bm\phi^\top=\bm\lambda^\top\Delta^{-1}\mathcal M$ is the DC index. (b) Apply the same
+$\bm\phi$ in the open economy: $\bm\phi^\top\mathcal V=-\bm\lambda^\top G$ and $\bm\phi^\top\Gamma=\bm\lambda^\top(\bm\Omega^F+(1-\omega_c)\bm\alpha)$;
+multiplying out gives the stated residual.
+
+\paragraph{Intuition.} Relative productivity shocks raise some sectors' costs and lower others', so a weighted average
+can net them out. The import price raises costs everywhere at once ($\Gamma\ge0$), so no positively weighted average
+nets it out. Part (b) says what is left after targeting the closest analogue of the closed-economy index: one term,
+proportional to total import intensity. The network enters through $m$: holding each sector's own import share fixed,
+a denser network raises the imports embodied in final demand. In the calibration $m=0.130$ with no network, $0.158$ at
+Chile's network and $0.179$ at 1.5 times its density ($\tilde m=0.217,\ 0.242,\ 0.261$).
+
+\subsection{Efficient and inefficient exchange-rate movements}
+\label{sec:efficient}
+
+Proposition~\ref{prop:breakdown} uses the closed-economy gap, which measures output against productivity only:
+$\tilde y_t=\sum_i\lambda_i[\log(Y_{it}/\bar Y_i)-\log A_{it}]$. In an open economy the flexible-price allocation also
+moves with import prices, foreign demand, the export price and the risk premium. The welfare-relevant benchmark is the
+same open economy with flexible prices, giving the gap $x_t=y_t-y^{\mathrm{flex}}_t$.
+
+After a fall in foreign demand or the export price, the real exchange rate would move even with flexible prices: the
+economy needs a relative-price adjustment and the exchange rate delivers it. Such movements are \emph{efficient}, and a
+gap measured against the flexible-price allocation absorbs them. A risk-premium shock changes the return investors
+require with no change in fundamentals and moves the exchange rate for financial reasons. Those movements are
+\emph{inefficient} in the sense below and create a genuine trade-off.
+
+\begin{proposition}[The DC index against the flexible-price gap]
+\label{prop:flex}
+Let $q_t=s_t-\bm\beta^{H\top}\bm p_t$ be the real import price and $q^{\mathrm{flex}}_t$ its flexible-price value. Under the
+maintained approximation,
+\[ \pi^{DC}_t=\rho\,\mathbb E_t\pi^{DC}_{t+1}+\kappa_x\,x_t+\kappa_q\,(q_t-q^{\mathrm{flex}}_t), \]
+\[ \kappa_x=\frac{(1-m)(\gamma+\varphi)}{K},\quad \kappa_q=\frac{\tilde m}{K},\quad K=\sum_i\lambda_i\frac{1-\hat\delta_i}{\hat\delta_i}. \]
+Stabilizing $\pi^{DC}_t$ closes $x_t$ if and only if $q_t=q^{\mathrm{flex}}_t$.
+\end{proposition}
+
+\emph{Proof sketch.} Subtract the flexible-price economy (zero markup gaps) from the actual one. The price block gives
+$(I-\Omega^H)\tilde{\bm p}_t=\bm\alpha\tilde w_t+\bm\Omega^F\tilde s_t+\bm\mu_t$. Pre-multiplying by
+$\bm\beta^{H\top}(I-\Omega^H)^{-1}$ and using $\bm\lambda^\top\bm\alpha=1-m$:
+$\bm\beta^{H\top}\tilde{\bm p}_t=(1-m)\tilde w_t+m\tilde s_t+\bm\lambda^\top\bm\mu_t$. Labor supply gives
+$\tilde w_t-\omega_c\bm\beta^{H\top}\tilde{\bm p}_t-(1-\omega_c)\tilde s_t=(\gamma+\varphi)x_t$. Eliminating the wage,
+$(1-m)(\gamma+\varphi)x_t=-\bm\lambda^\top\bm\mu_t-\tilde m(q_t-q^{\mathrm{flex}}_t)$, and the Calvo identity
+$\mu_{it}=-\frac{1-\hat\delta_i}{\hat\delta_i}(\pi_{it}-\rho\mathbb E_t\pi_{it+1})$ turns $-\bm\lambda^\top\bm\mu_t$ into
+$K(\pi^{DC}_t-\rho\mathbb E_t\pi^{DC}_{t+1})$.
+
+\paragraph{What it says.} In the closed economy ($\tilde m=0$) this is the divine coincidence. In the open economy there
+is exactly one extra term, the gap between the real import price and its flexible-price value, scaled by $\tilde m$,
+which the network raises. A shock that keeps $q_t$ at $q^{\mathrm{flex}}_t$ creates no trade-off; a shock that moves it
+away does. In Gal\'i--Monacelli, where the terms of trade move one-for-one with the output gap, the extra term is
+absorbed and the divine coincidence survives; with a network and heterogeneous stickiness it generally does not. I
+call a movement \emph{efficient} if it leaves $q_t\approx q^{\mathrm{flex}}_t$. This is relative to the flexible-price
+benchmark, which is the one monetary policy can deliver, not a statement about first-best efficiency.
+
+\paragraph{How $y^{\mathrm{flex}}$ is computed.} A twin of the model with all Calvo reset probabilities set to 0.999.
+Monetary policy cannot affect the flexible-price allocation, so the same path serves every regime and rule (the twin's
+output variance is identical across regimes to three digits). With independent shocks and a first-order solution, the
+variance of $x_t$ is the sum over shocks and horizons of the squared differences between the two models' impulse
+responses (1,500 quarters).
+
+\subsection{What structure determines the exchange-rate correction}
+If the central bank targets $\pi^{DC}$, what remains is $\kappa_q(q_t-q^{\mathrm{flex}}_t)$, traded off against
+$\kappa_x$. An explicit exchange-rate response leans against movements of $q_t$ away from $q^{\mathrm{flex}}_t$. Its
+value depends on:
 \begin{itemize}[leftmargin=1.5em]
-\item \emph{Closed-economy networks and monetary policy:} Rubbo (2024), La'O--Tahbaz-Salehi (2022), Pasten--Schoenle--Weber
-(2020), Baqaee--Farhi (2019, 2020). No exchange rate.
-\item \emph{Open-economy NK and FX policy:} Gal\'i and Monacelli (2005), Corsetti--Dedola--Leduc (2010), Itskhoki--Mukhin
-(2023, 2025), Fanelli--Straub (2021). Mostly one domestic sector. Itskhoki--Mukhin: UIP deviations, not fundamentals,
-create the FX-policy trade-off --- my results are consistent with this; I add how the production structure scales it.
-\item \emph{Closest paper:} Qiu, Wang, Xu, Zanetti (JME 2026): static multi-sector open economy, balanced trade, no
-UIP / financial account / regime choice. My dynamic financial side is what generates the inefficient FX moves.
-\item \emph{Empirics:} Silva (2024) on network-inherited import exposure in Chilean inflation; Errico (2025) on Chilean
-pass-through.
+\item \emph{imported inputs} $\bm\Omega^F$: the source of the cost-push; $\kappa_q/\kappa_x$ rises with $m$;
+\item \emph{the network} $\Omega^H$: raises $m$ and carries the cost-push to the sectors that buy from importers;
+\item \emph{stickiness} $\Delta$: decides where the cost-push becomes price dispersion; welfare weights are largest for
+sticky sectors;
+\item \emph{the shock mix}: how much of the exchange-rate movement is inefficient (mainly the risk premium).
 \end{itemize}
+These are an interpretation of the formulas; the numerical sections measure the sizes.
 
-\section{Model (compact)}
+\subsection{Welfare}
+I use the closed-economy second-order loss (assuming an efficient steady state) with the open-economy benchmark
+substituted for the gap:
+\[ \mathbb W=\tfrac12\mathbb E\Big[(\gamma+\varphi)x_t^2+\sum_i\kappa_i\pi_{it}^2+\text{cross-sector term}\Big],\qquad
+\kappa_i=\lambda_i\,\varepsilon\,\frac{1-\hat\delta_i}{\hat\delta_i}. \]
+The within-sector term penalizes price dispersion inside each sector; its weight is large for large, sticky sectors,
+so Services inflation is by far the most costly. The cross-sector term (relative-price distortions between sectors) is
+small: it adds 2.5--5.5\% to each regime's loss and does not change rankings, so the results below use the first two
+terms.
 
-\begin{itemize}[leftmargin=1.5em]
-\item \textbf{Households:} CRRA ($\gamma=1$), labor disutility ($\varphi=2$); consumption = CES ($\eta=1.5$, home bias
-$\omega_c=0.9$) of a Cobb--Douglas domestic bundle (shares $\bm\beta^H$) and one imported good; domestic and foreign
-bonds.
-\item \textbf{Firms:} sector $i$ produces with labor, domestic inputs from all sectors and an imported input,
-\[ Y_i = A_i L_i^{\alpha_i}\prod_j X_{ij}^{\Omega^H_{ij}} M_i^{\Omega^F_i},\qquad \alpha_i+\textstyle\sum_j\Omega^H_{ij}+\Omega^F_i=1, \]
-Calvo reset probability $\delta_i$. Imports priced at $\mathcal E_tP^*_t$ (one foreign currency, so dollar pricing),
-hence marginal cost
-\[ mc_{it} = \alpha_i w_t + \textstyle\sum_j\Omega^H_{ij}p_{jt} + \Omega^F_i\,s_t - \log A_{it},\qquad s_t\equiv e_t+p^*_t. \]
-\item \textbf{Foreign side:} UIP with debt-elastic premium and an exogenous risk-premium shock,
-\[ 1+i_t = (1+i^*_t)\big(1-\Psi(B^*_t-\bar B^*)\big)\,\mathrm{RP}_t\,\mathbb E_t\mathcal E_{t+1}/\mathcal E_t ,\qquad \Psi=0.02. \]
-Exports $EX_t=\kappa D^*_tP^X_t(P^H_t/P^{FH}_t)^{-\theta^*}$; NFA from the balance of payments.
-\item \textbf{Policy:} $\log(I_t/I^*)=\phi_\pi\pi^{DC}_t+\phi_y\tilde y_t+\phi_s\log S_t$. Float: $\phi_s=0$; managed:
-$\phi_s>0$; peg: $S_t\equiv1$. Baseline rule $\phi_\pi=1.5,\ \phi_y=0.5,\ \phi_s=0.3$. Only instrument is the interest
-rate (no FX intervention).
-\item \textbf{Shocks} (AR(1), 1\% s.d. in the baseline): 3 sectoral TFP (0.9), import price (0.85), risk premium (0.8),
-foreign demand (0.8), export price (0.85).
-\end{itemize}
+\open{This welfare function is an approximation. A full second-order loss for a small open economy with incomplete
+markets (Corsetti, Dedola and Leduc, 2010; De Paoli, 2009) also has terms in the real exchange rate and in the
+consumption--output gap created by trade imbalances. They would add a direct cost of exchange-rate and NFA volatility,
+probably raising the value of leaning against the exchange rate. Deriving the full loss is my main theory to-do.
+Related: the Phillips curve writes labor supply with the closed-economy gap (ignoring the consumption--output wedge
+from trade imbalances). Is that acceptable as a maintained approximation for this chapter?}
 
-\paragraph{Chile, 3 sectors.}
-\begin{center}\small
+%======================================================================
+\section{Calibration}
+\label{sec:calibration}
+%======================================================================
+
+Chile is the main calibration, aggregated to three sectors from the national input--output table.
+
+\begin{table}[H]
+\centering\small
+\caption{Chile, three sectors: primitives and derived network objects}
 \begin{tabular}{lccc}
 \toprule
  & Resource & Manufacturing & Services \\
 \midrule
-Import share $\Omega^F_i$ & 0.08 & 0.19 & 0.07 \\
-Consumption share $\beta^H_i$ & 0.03 & 0.23 & 0.74 \\
-Calvo reset prob.\ $\delta_i$ & 0.90 & 0.31 & 0.16 \\
-Domar weight $\lambda_i$ & 0.07 & 0.38 & 1.11 \\
-Total import centrality $M_i=[(I-\Omega^H)^{-1}\Omega^F]_i$ & 0.15 & 0.28 & 0.12 \\
-DC index weight & 0.000 & 0.07 & 0.93 \\
+Labor share $\alpha_i$ & 0.50 & 0.36 & 0.60 \\
+Import share $\Omega^F_i$ & 0.077 & 0.195 & 0.070 \\
+Consumption share $\beta^H_i$ & 0.027 & 0.229 & 0.744 \\
+Export share of own output & 0.60 & 0.18 & 0.04 \\
+Calvo reset probability $\delta_i$ & 0.90 & 0.31 & 0.16 \\
+\midrule
+Domar weight $\lambda_i$ & 0.072 & 0.382 & 1.108 \\
+Total import centrality $M_i$ & 0.155 & 0.285 & 0.119 \\
+Effective reset probability $\hat\delta_i$ & 0.890 & 0.125 & 0.031 \\
+DC index weight $w^{DC}_i$ & 0.000 & 0.072 & 0.928 \\
 \bottomrule
 \end{tabular}
-\end{center}
-Manufacturing is the importer; Services is large, sticky, imports little directly but buys from Manufacturing (41\% of
-its long-run import exposure is inherited). A dial $\rho$ scales all off-diagonal IO entries: $\rho=0$ no network,
-$\rho=1$ data, $\rho=1.5$ denser.
+\end{table}
 
-\open{The Chile 3-sector IO numbers come from an earlier table vintage whose raw file is not in the repo. Re-running
-on the archived 2008 table gives the same ranking and levels within 12\%, but I should rebuild everything on one
-archived table. Calvo frequencies and $\Psi$, $\eta$, $\theta^*$ are literature values, not estimated.}
+\noindent Domestic IO matrix (rows buy from columns): $\Omega^H=\begin{pmatrix}0.075&0.153&0.193\\0.099&0.202&0.145\\0.002&0.058&0.266\end{pmatrix}$.
 
-\section{Theory}
+\paragraph{Reading the calibration.} Manufacturing is the importer (19\% of its costs). Services is large (three
+quarters of consumption, Domar weight above one because it is also a heavily used input) and sticky (about six
+quarters' average price duration), so it gets 93\% of the DC-index weight and dominates welfare. Services imports
+little directly (7\%) but buys from Manufacturing, so a large part of its exposure (41\% of $M_3$) is inherited.
 
-Notation: $\Delta=\mathrm{diag}(\hat\delta_i)$ (effective reset probabilities), $\tilde A=\Delta(I-\Omega^H\Delta)^{-1}$,
-$\bm\lambda^\top=\bm\beta^{H\top}(I-\Omega^H)^{-1}$ (Domar weights), $\tilde y_t$ = closed-economy (productivity-only)
-gap, $x_t=y_t-y^{\mathrm{flex}}_t$ = flexible-price gap.
+\paragraph{Network density dial.} Several exercises scale every off-diagonal entry of $\Omega^H$ by $\rho$: $\rho=0$
+no links between sectors, $\rho=1$ the data, $\rho=1.5$ a network half as dense again. The diagonal is held fixed and
+the labor share absorbs the change; Domar weights, welfare weights and DC weights are recomputed at each $\rho$.
 
-\begin{proposition}[Open-economy sectoral Phillips curve]
-Writing labor supply with the closed-economy gap (maintained approximation),
-\[ \bm\pi_t = \rho(I-\mathcal V)\mathbb E\bm\pi_{t+1} + \mathcal B(\gamma+\varphi)\tilde y_t - \mathcal V\bm\chi_t + \Gamma s_t,
-\qquad \bm\chi_t=(I-\Omega^H)^{-1}\log\mathbf A_t+\bm p_{t-1}, \]
-\[ \Gamma = \mathcal M^{-1}\Delta\big(\bm\Omega^F+(1-\omega_c)\bm\alpha\big)=\mathcal V\mathbf 1
-= \tilde A\big(\bm\Omega^F+(1-\omega_c)\bm\alpha\big)+(\text{GE wage feedback}). \]
-\end{proposition}
-\emph{Sketch.} Same steps as the closed economy (Calvo + cost minimization + labor supply), with $s_t$ in marginal
-cost and imported consumption in the CPI. Key difference: in the closed economy rows of $\mathcal V$ sum to zero
-(only relative productivity matters); here $\mathcal V\mathbf 1=\Gamma\neq0$, because a uniform rise in domestic prices
-is a change relative to import prices. $\tilde A\bm\Omega^F$ is the network part: own imports plus suppliers' imports.
-In Chile $\Gamma=(0.13,\ 0.032,\ 0.004)$ on impact; the inherited part arrives over later quarters through
-$\bm p_{t-1}$ in $\bm\chi_t$. Identities checked numerically in \texttt{code/check\_open\_pc.py}.
+\paragraph{Other parameters.} Calvo frequencies are from the price-setting literature (Dhyne et al., 2005; Nakamura and
+Steinsson, 2008): 0.90, 0.31, 0.16 (durations of about 1.1, 3.2 and 6.3 quarters). $\gamma=1$, $\varphi=2$,
+$\varepsilon=8$, discount factor 0.99, $\eta=1.5$, $\theta^*=2$, $\Psi=0.02$. These are literature defaults, not
+estimates.
 
-\begin{proposition}[Breakdown of the divine coincidence]
-(a) An index $\bm\phi^\top\bm\pi_t$ with no cost-push exists iff $\omega_c=1$ and $m\equiv\bm\lambda^\top\bm\Omega^F=0$.
-(b) The index $\bm\phi^\top=\bm\lambda^\top\Delta^{-1}\mathcal M$ (= the closed-economy DC index when closed; numerically
-very close to it here) leaves one scalar cost-push term,
-\[ \tilde m\,\big(s_t-\bm\beta^{H\top}\bm p_{t-1}-\bm\lambda^\top\log\mathbf A_t\big),\qquad \tilde m=1-\omega_c(1-m). \]
-\end{proposition}
-Intuition: relative productivity shocks push some sectors up and others down, so a weighted average can cancel them.
-The import price pushes \emph{all} sectors up, so no positively weighted average cancels it. Network: $m$ = 0.130 /
-0.158 / 0.179 for $\rho$ = 0 / 1 / 1.5.
+\open{(1) The Chile three-sector IO numbers come from an earlier table vintage whose raw file is not in the repository.
+Rebuilding on the archived 2008 table gives the same ranking and levels within 12\%, but everything should be re-run
+on one archived table. (2) Calvo frequencies, $\Psi$, $\eta$ and $\theta^*$ are not estimated. (3) Three sectors is
+coarse; the full-resolution checks (Section~\ref{sec:robustness}) use 12--81 sectors, but only for the regime
+comparison, not for the optimal-rule exercise.}
 
-\begin{proposition}[DC index against the flexible-price gap]
-With $q_t=s_t-\bm\beta^{H\top}\bm p_t$ (real import price) and $K=\sum_i\lambda_i(1-\hat\delta_i)/\hat\delta_i$,
-\[ \pi^{DC}_t=\rho\,\mathbb E_t\pi^{DC}_{t+1}+\frac{(1-m)(\gamma+\varphi)}{K}\,x_t+\frac{\tilde m}{K}\big(q_t-q^{\mathrm{flex}}_t\big). \]
-So targeting $\pi^{DC}$ closes $x_t$ iff $q_t=q^{\mathrm{flex}}_t$.
-\end{proposition}
-\emph{Sketch.} Subtract the flexible-price economy from the actual one; aggregate the price block with $\bm\lambda$;
-eliminate the wage with labor supply; Calvo turns $-\bm\lambda^\top\bm\mu_t$ into $K(\pi^{DC}_t-\rho\mathbb E\pi^{DC}_{t+1})$.
+%======================================================================
+\section{Regimes at a baseline rule}
+\label{sec:regimes}
+%======================================================================
 
-This is what I mean by ``efficient'' FX moves: those that keep $q_t\approx q^{\mathrm{flex}}_t$. It is relative to the
-flexible-price benchmark, not first best.
+This section compares float, managed float and peg at one conventional rule ($\phi_\pi=1.5$, $\phi_y=0.5$, $\phi_s=0.3$),
+three-sector Chile, all shocks 1\%, flexible-price gap.
 
-\paragraph{Welfare.} I use the closed-economy second-order loss with the flexible-price gap substituted,
-\[ \mathbb W=\tfrac12\mathbb E\Big[(\gamma+\varphi)x_t^2+\textstyle\sum_i\kappa_i\pi_{it}^2+\text{(small cross-sector term)}\Big],
-\qquad \kappa_i=\lambda_i\varepsilon\frac{1-\hat\delta_i}{\hat\delta_i}. \]
-Services dominates (large and sticky). $y^{\mathrm{flex}}$ comes from a twin model with all $\delta_i=0.999$.
-
-\open{This welfare function is an approximation. A proper open-economy second-order loss (Corsetti--Dedola--Leduc
-2010; De Paoli 2009) has real-exchange-rate and consumption--output (trade-imbalance) terms that are missing here.
-They would probably raise the value of leaning against the exchange rate. Deriving it is the main theory to-do. Also:
-the Phillips curve uses labor supply written with the closed-economy gap --- is that acceptable as a maintained
-approximation, or does it need to go?}
-
-\section{Results}
-
-All numbers: 3-sector Chile, welfare loss in $10^{-4}$ of steady-state consumption per quarter (basis points), output
-gap against the flexible-price allocation unless stated. With 1\% shocks, \emph{ratios} are the meaningful objects.
-
-\subsection{Regimes at the baseline rule}
-\begin{center}\small
+\subsection{Headline ranking}
+\begin{table}[H]
+\centering\small
+\caption{Welfare loss by regime at the baseline rule ($\times10^{-4}$)}
 \begin{tabular}{lccc}
 \toprule
  & Float & Managed & Peg \\
 \midrule
-Output-gap term & 5.8 & 5.9 & 87.8 \\
-Price-dispersion term & 24.1 & 8.6 & 22.5 \\
-\textbf{Loss} & \textbf{29.9} & \textbf{14.5} & \textbf{110.3} \\
-Share from risk-premium shock & 6\% & 7\% & 71\% \\
-Share from Services TFP & 77\% & 69\% & 15\% \\
+Output-gap term (flexible-price gap) & 5.81 & 5.91 & 87.79 \\
+Within-sector (price dispersion) & 24.05 & 8.56 & 22.51 \\
+\textbf{Loss} & \textbf{29.86} & \textbf{14.46} & \textbf{110.30} \\
+Relative to Managed & 2.1$\times$ & 1 & 7.6$\times$ \\
+\midrule
+Loss with the closed-economy gap (for comparison) & 25.47 & 10.17 & 102.05 \\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
+
 \begin{itemize}[leftmargin=1.5em]
-\item Peg is worst; its loss is an output-gap loss, mostly from the risk-premium shock: the interest rate must move
-one-for-one with the premium to hold the peg. Export-price (ToT) shock: 1.3\% of the peg's loss. Risk premium off:
-peg/float = 1.1.
-\item Managed $\approx$ half of float \emph{at this rule}, but that is because $\phi_\pi=1.5$ is weak and the FX term
-acts as an extra inflation response. Disappears once rules are optimized (next subsection).
-\item Flex gap vs closed gap: risk-premium contribution unchanged (inefficient moves); foreign demand / export price
-contributions vanish (efficient); closed gap understated the TFP part. Ranking unchanged.
+\item \emph{The peg is by far the worst.} Its loss is mostly an output-gap loss (88 of 110); the floats' losses are
+mostly price dispersion. The peg gives up the interest rate as a stabilization tool, so shocks show up in output.
+\item \emph{The managed float beats the float at this rule, but that is mostly about the rule.} With a weak inflation
+response ($\phi_\pi=1.5$), the exchange-rate term acts as an extra, indirect response to inflation. Once both rules are
+optimized the gap between them shrinks to a few per cent (Section~\ref{sec:value}).
+\item \emph{The gap definition does not change the ranking.}
 \end{itemize}
 
-\subsection{Optimal rule and the network}
-Grid over $(\phi_\pi,\phi_y,\phi_s)$; two measures of the FX term's value: (i) best managed vs best plain rule,
-(ii) at a moderate rule $\phi_\pi=5,\phi_y=1$.
+\subsection{Which shock drives which loss}
+\begin{table}[H]
+\centering\small
+\caption{Share of each regime's loss by shock (\%), flexible-price gap}
+\begin{tabular}{lccc}
+\toprule
+Shock & Float & Managed & Peg \\
+\midrule
+TFP, Resource & 0.9 & 0.6 & 0.0 \\
+TFP, Manufacturing & 15.1 & 16.2 & 2.2 \\
+TFP, Services & 77.1 & 69.3 & 15.1 \\
+Import price & 0.2 & 6.9 & 8.9 \\
+Foreign demand & 0.2 & 0.2 & 1.0 \\
+Export price (terms of trade) & 0.4 & 0.2 & 1.3 \\
+\textbf{Risk premium (UIP)} & 6.2 & 6.6 & \textbf{71.4} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\begin{center}\small
+Under the peg, the risk-premium shock accounts for 71\% of the loss; the terms-of-trade shock, the channel emphasized
+by the classical argument against pegs, for 1.3\%. Under the float, sectoral productivity accounts for 93\% (Services
+alone 77\%).
+
+\paragraph{Why the financial shock is so costly under a peg.} Under a float, a higher risk premium is absorbed mainly by
+a depreciation, which affects output only through imported-input costs. Under a peg the exchange rate cannot move, so
+the interest rate must rise one-for-one with the premium to satisfy UIP. The higher real rate depresses demand across
+the economy, and the gap is large because the shock is persistent ($\rho_{RP}=0.8$). With the risk-premium shock
+switched off, the peg is barely worse than the float (31.4 against 28.1, 1.1 times): it is then essentially a float with
+a weak response to shocks. The size of the peg's disadvantage therefore depends on how volatile the risk premium is
+(Section~\ref{sec:robustness}).
+
+\subsection{What the choice of output gap changes}
+\begin{table}[H]
+\centering\small
+\caption{Output-gap term under the two gap definitions, by shock ($\times10^{-4}$)}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{Float} & \multicolumn{2}{c}{Managed} & \multicolumn{2}{c}{Peg} \\
+Shock & closed & flex & closed & flex & closed & flex \\
+\midrule
+Sectoral TFP & 0.02 & 4.68 & 0.56 & 4.99 & 4.74 & 12.27 \\
+Import price & 0.04 & 0.03 & 0.51 & 0.48 & 7.02 & 6.88 \\
+Foreign demand + export price & 0.03 & 0.06 & 0.27 & 0.01 & 2.99 & 1.79 \\
+Risk premium & 1.32 & 1.04 & 0.28 & 0.43 & 64.78 & 66.85 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three things. The risk-premium contribution is about the same under both definitions: its exchange-rate movements are
+inefficient. The foreign-demand and export-price contributions nearly vanish under the managed float (0.27 to 0.01):
+their movements are largely efficient (under the peg, which blocks those movements, they still cost 1.8). And the
+closed-economy gap understates the gap after productivity shocks, because with imported inputs flexible-price output
+responds to productivity differently from the closed-economy formula. For the ranking the gap definition is
+second-order; for how much to lean against the exchange rate it is first-order (Section~\ref{sec:gapmatters}).
+
+\subsection{Why Services?}
+Services is the least import-exposed sector directly, yet it carries most of the loss in every regime. Three reasons
+compound. (i) Size: its Domar weight is 1.11, more than twice the next sector's, and 92\% of it exists even without the
+network. (ii) Stickiness: $\hat\delta_3=0.031$, so cost shocks become markup gaps rather than price changes. (iii)
+Inherited exposure: 41\% of its import centrality comes through suppliers, mainly Manufacturing. A variance
+decomposition (closed-economy gap) shows that the import/network channel explains 2--22\% of Services' output-gap
+variance depending on the regime, while the risk-premium shock explains 63\% (float) to 78\% (peg). Size decides where
+an aggregate shock lands, stickiness turns it into welfare cost, and the network amplifies an already large sector's
+exposure.
+
+%======================================================================
+\section{How much is leaning against the exchange rate worth?}
+\label{sec:value}
+%======================================================================
+
+This is the core of the chapter. For each scenario I evaluate the rule
+$\log(I_t/I^*)=\phi_\pi\pi^{DC}_t+\phi_y\tilde y_t+\phi_s\log S_t$ on a grid of 240 rules
+($\phi_\pi\in\{1.5,3,5,10,20,50\}$, $\phi_y\in\{0,0.5,1,2\}$, ten values of $\phi_s$ from 0 to 2). A rule with
+$\phi_s=0$ is a plain (float) rule. Welfare uses the flexible-price gap; one flexible-price twin per scenario.
+
+\paragraph{Two measures.} (i) \emph{Value in the optimized rule}: how much the best plain rule's loss exceeds the best
+rule overall --- what an exchange-rate term adds for a central bank that sets its inflation and output responses
+freely. (ii) \emph{Value at a moderate inflation response}: the loss reduction from the best $\phi_s$ versus $\phi_s=0$
+at $\phi_\pi=5$, $\phi_y=1$ --- what it adds for a central bank that, for reasons outside the model, does not respond
+very aggressively to inflation.
+
+\subsection{The optimal rule and the network}
+\begin{table}[H]
+\centering\small
+\caption{Value of the exchange-rate term (\% of the loss) by network density; 1\% shocks}
 \begin{tabular}{lcccc}
 \toprule
 Network density $\rho$ & 0 & 0.5 & 1 (Chile) & 1.5 \\
 \midrule
-\emph{Real shocks only:} value in optimized rule (\%) & 0.0 & 0.0 & 0.0 & 0.0 \\
-\quad value at $\phi_\pi=5$ (\%) & 8.1 & 12.4 & 17.7 & 21.8 \\
-\emph{All shocks:} value in optimized rule, $\phi_\pi\le50$ (\%) & 1.2 & 1.6 & 2.6 & 4.4 \\
-\quad same, $\phi_\pi=1000$ (\%) & 0.1 & 0.2 & 0.4 & 1.0 \\
-\quad value at $\phi_\pi=5$ (\%) & 7.9 & 12.1 & 16.9 & 21.5 \\
-Optimized loss (all shocks) & 1.96 & 2.04 & 2.22 & 2.62 \\
+\multicolumn{5}{l}{\emph{Real shocks only (risk premium off)}} \\
+\quad Value in optimized rule & 0.0 & 0.0 & 0.0 & 0.0 \\
+\quad Value at $\phi_\pi=5,\phi_y=1$ & 8.1 & 12.4 & 17.7 & 21.8 \\
+\multicolumn{5}{l}{\emph{All shocks}} \\
+\quad Value in optimized rule ($\phi_\pi\le50$) & 1.2 & 1.6 & 2.6 & 4.4 \\
+\quad Value with $\phi_\pi=1000$, $\phi_y=0$ & 0.1 & 0.2 & 0.4 & 1.0 \\
+\quad Value at $\phi_\pi=5,\phi_y=1$ & 7.9 & 12.1 & 16.9 & 21.5 \\
+\quad Best $\phi_s$ in optimized rule & 0.1 & 0.1 & 0.2 & 0.2 \\
+\midrule
+Loss of the optimized rule & 1.96 & 2.04 & 2.22 & 2.62 \\
+Loss of baseline managed / float rule & 10.2 / 19.3 & 11.6 / 23.1 & 14.5 / 29.9 & 20.6 / 42.3 \\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\textwidth]{figs/flexgap_value_network.pdf}
-\caption{Value of the FX term by network density. Left: optimized rule; right: $\phi_\pi=5$.}
+\includegraphics[width=0.9\textwidth]{figs/flexgap_value_network.pdf}
+\caption{Value of the exchange-rate term by network density. Left: optimized rule (dashed: same comparison with the
+closed-economy gap, real shocks only). Right: moderate inflation response.}
 \end{figure}
 
 \begin{itemize}[leftmargin=1.5em]
-\item Optimum: $\phi_\pi$ at the grid edge, $\phi_y=0$, $\phi_s\approx0.1$--0.2. Most of the gain from good policy
-(29.9 $\to$ 2.2) is responding strongly to the right index, not the FX term. Peg $\approx$ 50$\times$ the optimized loss.
-\item The FX term is worth nothing against real shocks (their FX moves are efficient), something against the
-financial shock, rising with the network.
-\item The optimized-rule value shrinks as $\phi_\pi$ grows: at $\phi_\pi=1000$ it is below 1\%. So ``1.2--4.4\%'' is
-partly a grid-edge number.
-\item With the closed-economy gap the same exercise says the network makes it worth leaning against FX moves from
-\emph{real} shocks (0.9$\to$14\%) --- an artifact of the wrong benchmark.
+\item \emph{The optimum is close to strict DC-index targeting}: the largest $\phi_\pi$ on the grid, $\phi_y=0$, and a
+small $\phi_s$ (0 with real shocks only, 0.1--0.2 with the financial shock). The loss falls from 29.9 (baseline float
+rule) to 2.2: most of the gain from good policy comes from responding strongly to the right inflation index, not from
+the exchange-rate term.
+\item \emph{Against real shocks the exchange-rate term adds nothing} in the optimized rule, at any density: their
+exchange-rate movements are largely efficient.
+\item \emph{Against the financial shock it adds something, more so the denser the network}: the network passes the cost
+of an inefficient depreciation to the sticky sectors and raises $m$ (0.130 to 0.179), so dampening the exchange rate is
+worth more.
+\item \emph{At a moderate inflation response it is worth much more} (8\% to 22\%), with either shock set. Here the
+exchange-rate term substitutes for the missing inflation response: a depreciation signals future cost-push in the
+sticky sectors, and responding to it is responding to that inflation early.
+\item \emph{The network also raises the loss of good policy}: 1.96 to 2.22 (13\%) to 2.62.
 \end{itemize}
 
-\open{The large numbers (8--22\%) need a moderate inflation response. Is $\phi_\pi=5$ a reasonable description of a
-real central bank, or should I motivate a constrained rule more carefully (e.g.\ estimated Taylor rule for Chile)? In
-a fully optimized rule the network result is real but small.}
-
-\subsection{Which structure matters}
-Value of the FX term (\%), Chile network, 1\% shocks:
-\begin{center}\small
-\begin{tabular}{lcc}
+\paragraph{How the value depends on the rest of the rule.}
+\begin{table}[H]
+\centering\small
+\caption{Value of the exchange-rate term (\%) by inflation and output coefficient; Chile, all shocks}
+\begin{tabular}{lcccc}
 \toprule
- & Optimized rule & $\phi_\pi=5$ \\
+ & $\phi_\pi=5$ & $\phi_\pi=10$ & $\phi_\pi=20$ & $\phi_\pi=50$ \\
 \midrule
-Reference & 2.6 & 16.9 \\
-No network & 1.2 & 7.9 \\
-Denser network ($\rho=1.5$) & 4.4 & 21.5 \\
-Uniform stickiness & 0.8 & 16.7 \\
-No imported inputs & 0.4 & 1.9 \\
-Flat economy (uniform stickiness \& import shares), no network & 0.2 & 7.9 \\
-Import-heavy role on Services (stickiest) & 1.4 & 23.7 \\
+$\phi_y=0$ & 33.9 & 19.6 & 8.2 & 2.5 \\
+$\phi_y=0.5$ & 8.4 & 1.3 & 0.8 & 0.6 \\
+$\phi_y=1$ & 16.9 & 1.2 & 0.0 & 0.0 \\
+\midrule
+Loss of plain rule, $\phi_y=0$ & 7.84 & 3.68 & 2.61 & 2.28 \\
 \bottomrule
 \end{tabular}
-\end{center}
-Imported inputs are necessary; the network and heterogeneous stickiness scale the value. At data-based shock sizes
-(larger real shocks) the same ordering holds, but the optimized-rule value drops to $\le$1\% (``half'' TFP volatility)
-or $<$0.1\% (``full''); the $\phi_\pi=5$ value stays 7--9\% $\to$ 22--25\% across densities.
+\end{table}
+The stronger the response to the DC index, the less is left for the exchange rate to do. With a positive response to
+the measured gap the value is smaller; a likely reason is that the closed-economy gap itself moves with the import
+price, so a rule with large $\phi_y$ already responds to the exchange rate indirectly.
 
-\subsection{Robustness, cross-country, data (summary)}
-\status{these were computed with the closed-economy gap; not yet redone with the flexible-price gap.}
+\paragraph{Beyond the grid edge.} The best rule sits at the edge of the grid ($\phi_\pi=50$), and the loss still falls
+between 20 and 50. Extending to $\phi_\pi\in\{100,200,500,1000\}$ ($\phi_y=0$, $\phi_s$ up to 40), the loss keeps falling
+slowly (to 2.18 at Chile's network) and the value of the exchange-rate term keeps shrinking: 0.1/0.2/0.4/1.0\% at
+$\phi_\pi=1000$ for $\rho=0/0.5/1/1.5$. The pattern (zero against real shocks, rising with density with the financial
+shock) holds, but in a fully optimized rule the size is below 1\%.
+
+\open{The large numbers (8--22\%) require a moderate inflation response. Is $\phi_\pi=5$ a reasonable stand-in for a real
+central bank, or should I motivate a constrained rule more carefully --- for instance an estimated Taylor rule for
+Chile, or a penalty on interest-rate volatility (the model's policy rate is already twice as volatile as in the
+data)? With a fully optimized rule the network result is real but small.}
+
+\subsection{Which structural features matter}
+\begin{table}[H]
+\centering\small
+\caption{Value of the exchange-rate term (\%) when one feature is changed; Chile network, 1\% shocks}
+\begin{tabular}{p{7.4cm}ccc}
+\toprule
+Structure & Optimized & $\phi_\pi=5,\phi_y=1$ & Opt.\ loss \\
+\midrule
+Reference (Chile, $\rho=1$) & 2.6 & 16.9 & 2.22 \\
+No network ($\rho=0$) & 1.2 & 7.9 & 1.96 \\
+Denser network ($\rho=1.5$) & 4.4 & 21.5 & 2.62 \\
+Uniform stickiness & 0.8 & 16.7 & 2.60 \\
+No imported inputs & 0.4 & 1.9 & 2.15 \\
+Flat economy (uniform stickiness and import shares), with network & 0.5 & 16.7 & 2.53 \\
+Flat economy, no network & 0.2 & 7.9 & 2.26 \\
+Import-heavy role on Resource (most flexible) & 1.4 & 13.3 & 2.16 \\
+Import-heavy role on Manufacturing (as in data) & 2.6 & 17.4 & 2.21 \\
+Import-heavy role on Services (stickiest) & 1.4 & 23.7 & 2.26 \\
+Debt elasticity $\Psi=0.005$ & 2.9 & 14.1 & 2.27 \\
+Debt elasticity $\Psi=0.1$ & 1.8 & 20.5 & 2.18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \begin{itemize}[leftmargin=1.5em]
-\item Ranking Managed $<$ Float $<$ Peg survives network density/topology, stickiness, $\psi$, $\sigma_{RP}$, rule
-variants, second-order solution, Korea and Czechia.
-\item Full IO resolution (12/33/81 sectors): same ranking. Peg's loss is unchanged; float/managed losses fall
-(many small independent sectoral shocks diversify --- Gabaix 2011). The level of float/managed losses depends on how
-sectoral shock volatility is normalized, which IO tables do not pin down.
-\item Peg's margin depends a lot on the risk premium: Peg/Float 2--14 at the volatility-matched premium, 1.1--2.9 at the
-size implied by the Chile--US sovereign spread. If pegging calms the premium (Itskhoki--Mukhin), Peg/Float falls to
-1.7 / 1.2 with half / a quarter of the volatility.
-\item Validation vs Chilean data: inflation volatility matched; FX--price co-movement too high (corr .63 vs .35),
-impact pass-through too high (.12 vs .065), policy-rate volatility about 2$\times$ the data.
+\item \emph{Imported inputs are necessary.} Without them the value falls to 0.4\% (optimized) and 1.9\% (moderate rule);
+the remainder comes from imported consumption, which still moves the CPI and wages.
+\item \emph{The network scales the value}: removing it halves the value; a denser network raises it.
+\item \emph{Heterogeneous stickiness matters for the optimized rule} (2.6\% to 0.8\% with uniform stickiness) but hardly
+at the moderate rule. With heterogeneous stickiness the cost-push carried by the network ends up in Services, where even
+strong inflation targeting cannot fully offset it.
+\item \emph{Where import exposure sits} matters mainly at a moderate inflation response: putting the import-heavy role
+on Services raises the moderate-rule value to 23.7\%. In the optimized rule the effect is not monotone and small.
 \end{itemize}
 
-\open{Pass-through is too high. With one foreign currency, producer-currency pricing of imports is already dollar
-pricing, so the fix is import prices sticky in pesos or distribution margins, not DCP as such. Which is more worth
-adding first?}
+\subsection{Data-based shock sizes}
+\label{sec:data_shocks}
+The 1\% shocks are a normalization. From Chilean data (Section~\ref{sec:robustness}), real shocks are several times
+larger, and the risk premium is between 0.1\% (sovereign spread) and 1.1--1.4\% (the value that matches exchange-rate
+volatility). I repeat the exercise with two real-shock sets --- ``half'' (productivity volatility at half the
+labor-productivity-implied value; import and export price shocks at data sizes) and ``full'' --- crossed with the risk
+premium off or matched, at four network densities.
 
-\section{What is missing / next steps}
-\begin{enumerate}[leftmargin=1.5em]
-\item Redo robustness, cross-country, full resolution and the data-based regime comparison with the flexible-price gap
-(one welfare measure throughout).
-\item Derive the full open-economy second-order loss (RER and trade-imbalance terms).
-\item FX intervention as a second instrument and an equilibrium (not exogenous) risk premium (Itskhoki--Mukhin,
-Fanelli--Straub). My FX-term values are a lower bound relative to a central bank with both tools.
-\item Lower pass-through: sticky import prices in local currency or distribution margins.
-\item Estimate the shock processes (Bayesian, Chile quarterly) rather than moment matching; proper sectoral TFP data.
-\item Multi-country IO (WIOD / OECD ICIO) for import shares, export destinations and foreign sectoral shocks.
-\item Rebuild the Chile 3-sector calibration on one archived IO table.
+\begin{table}[H]
+\centering\small
+\caption{Value of the exchange-rate term (\%) at data-based shock sizes; risk-premium persistence 0.9}
+\begin{tabular}{llcccc}
+\toprule
+Real shocks & Risk premium & $\rho=0$ & $0.5$ & $1$ & $1.5$ \\
+\midrule
+\multicolumn{6}{l}{\emph{Optimized rule}} \\
+Half & off & 0.0 & 0.0 & 0.0 & 0.0 \\
+Half & matched (1.23\%) & 0.4 & 0.5 & 0.7 & 1.1 \\
+Full & matched (1.11\%) & 0.05 & 0.07 & 0.07 & 0.05 \\
+\multicolumn{6}{l}{\emph{Moderate rule ($\phi_\pi=5,\phi_y=1$)}} \\
+Half & off & 9.0 & 13.7 & 18.8 & 23.5 \\
+Half & matched & 7.1 & 11.2 & 16.6 & 21.7 \\
+Full & matched & 7.3 & 12.5 & 18.3 & 23.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The pattern survives, but in the optimized rule the value is smaller than with 1\% shocks: larger real shocks dilute
+the financial shock's share of the loss. With ``full'' productivity volatility it is below 0.1\%. At the moderate rule
+the value still rises steeply with density (7--9\% to 22--25\%). The network raises the optimized loss by about a
+quarter. Ablations at these sizes give the same ordering (imports necessary; network and stickiness scale).
+
+\subsection{Why the closed-economy gap gives a different answer}
+\label{sec:gapmatters}
+\begin{table}[H]
+\centering\small
+\caption{Value of the exchange-rate term (\%) in the optimized rule under the two gap definitions}
+\begin{tabular}{lcccc}
+\toprule
+Network density $\rho$ & 0 & 0.5 & 1 & 1.5 \\
+\midrule
+Real shocks only, closed-economy gap & 0.9 & 2.4 & 6.4 & 14.0 \\
+Real shocks only, flexible-price gap & 0.0 & 0.0 & 0.0 & 0.0 \\
+All shocks, closed-economy gap & 2.0 & 2.5 & 3.9 & 9.5 \\
+All shocks, flexible-price gap & 1.2 & 1.6 & 2.6 & 4.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+The closed-economy gap measures output against productivity only. After a fall in the export price or foreign demand,
+flexible-price output falls and the peso depreciates efficiently; the closed-economy gap counts both as costs, so
+leaning against the depreciation appears to help, and more so when the network spreads it. Against the flexible-price
+allocation those movements are not costs. With the wrong gap the network seems to matter for the response to real
+shocks; with the right one it matters for the response to financial shocks. (An earlier version of this project
+reported the closed-gap numbers as a main result.)
+
+\subsection{Implication for the regime ranking}
+Optimizing the rule changes the regime comparison in two ways. The managed float's advantage over the float largely
+disappears (2.6\% on the main grid, 0.4\% with near-strict targeting, against a factor 2 at the baseline rule). The peg's
+disadvantage grows: the peg has nothing to optimize, and its loss (110.3) is about 50 times the optimized rule's (2.2);
+with the risk-premium shock off it is still about 15 times as large, because it also gives up the response to real
+shocks. The regime conclusion is about the cost of a peg and about when an exchange-rate term is worth adding to a good
+rule --- not that a managed float dominates a well-designed float.
+
+%======================================================================
+\section{Robustness and comparison with data}
+\label{sec:robustness}
+%======================================================================
+
+\status{Everything in this section uses the baseline rule and the closed-economy gap. It tests the regime ranking (for
+which the gap definition is second-order), not the optimal-rule results. Redoing it with the flexible-price gap is on the
+to-do list.}
+
+\subsection{Summary of robustness checks}
+\begin{table}[H]
+\centering\small
+\caption{Does the ranking Managed $<$ Float $\ll$ Peg (baseline rule) survive?}
+\begin{tabular}{p{5.2cm}lp{6.6cm}}
+\toprule
+Exercise & Survives? & Additional finding \\
+\midrule
+Network density $\rho\in[0,2]$ & Yes & network roughly triples the Float/Peg gap \\
+Risk-premium volatility & Yes (if RP on) & RP off: Peg $\approx$ Float (1.08$\times$) \\
+Debt elasticity $\Psi$ & Yes & Peg/Float 5.4$\times$ to 2.7$\times$ across the grid \\
+$\Psi\times$ network density & Yes & interaction negligible \\
+Uniform / Services-only rigidity $\times$ density & Yes & Peg monotone; Float/Managed not \\
+Network topology & Yes & chain worst \\
+Strict CPI/PPI targeting & --- & at $\phi_\pi=5$: PPI $<$ DC index $<$ CPI \\
+Sector-specific exports & Yes & peg loss falls 11\% \\
+Second-order solution & Yes & losses rise $\le$2\% \\
+Korea, Czechia & Yes & Float/Managed higher than Chile \\
+Full native resolution (12/33/81 sectors) & Yes & Peg unchanged; Float falls 37--67\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The risk premium and the peg's margin}
+The ranking is robust; the \emph{margin} is not. Scaling the risk-premium s.d.\ from 0 to 3 times the baseline, Peg/Float
+goes from 1.08 to 1.9 (half), 4.0 (baseline) and 16.9 (three times). The debt elasticity $\Psi$ moves it between 5.4 and
+2.7.
+
+\paragraph{Regime-dependent risk premium.} Itskhoki and Mukhin (2025) argue that pegging calms the risk premium itself.
+Letting the peg's risk-premium s.d.\ be a fraction of the float's:
+
+\begin{table}[H]
+\centering\small
+\caption{Peg loss when its risk-premium shock is smaller than under the float ($\times10^{-4}$)}
+\begin{tabular}{lccc}
+\toprule
+RP s.d.\ under the peg (float: 1\%) & Peg loss & Peg/Float & Peg/Managed \\
+\midrule
+1\% & 102.05 & 4.0 & 10.0 \\
+0.5\% & 44.42 & 1.7 & 4.4 \\
+0.25\% & 30.02 & 1.2 & 3.0 \\
+0 & 25.21 & 1.0 & 2.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+If pegging removes most of the financial shock, the peg is about as good as the baseline float. A proper treatment needs
+an equilibrium risk premium; this only bounds the effect.
+
+\subsection{Other countries and full resolution}
+\begin{table}[H]
+\centering\small
+\caption{Welfare loss by regime, three sectors vs full native resolution ($\times10^{-4}$; closed-economy gap)}
+\begin{tabular}{llcccc}
+\toprule
+ & & Float & Managed & Peg & Peg/Float \\
+\midrule
+Chile & $N=3$ & 25.47 & 10.17 & 102.05 & 4.0 \\
+ & $N=12$ & 15.93 & 9.35 & 108.33 & 6.8 \\
+Korea & $N=3$ & 38.91 & 14.43 & 133.81 & 3.4 \\
+ & $N=33$ & 12.96 & 9.41 & 133.31 & 10.3 \\
+Czechia & $N=3$ & 32.20 & 11.82 & 84.03 & 2.6 \\
+ & $N=81$ & 11.69 & 8.18 & 82.05 & 7.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ranking holds in every case. At full resolution the peg's loss is unchanged, while the float's and managed float's
+fall. The reason: the risk premium is one aggregate shock, invariant to $N$; the floats' losses are mostly driven by
+sectoral productivity, and many small independent sectoral shocks diversify (the sum of squared Domar weights falls to
+11--28\% of its three-sector value; Gabaix, 2011). Rescaling sectoral TFP volatility to restore the three-sector aggregate
+variance sends the float losses up several-fold and moves the peg's output-gap term by at most 7\%. So the \emph{level} of
+the float losses depends on how sectoral shock volatility is normalized, which no IO table pins down. At $N\ge33$
+Dynare's analytic moments fail (an eigenvalue numerically on the unit circle), so these use simulated moments.
+
+\subsection{Data-based shock sizes and the regime ranking}
+Three measures bracket the risk-premium process (Chile, quarterly from 2004Q3): the 10-year Chile--US sovereign spread
+(persistence 0.90, innovation s.d.\ 0.10\%, a lower bound); the ex-post UIP wedge (s.d.\ 4.8\%, essentially the
+exchange rate's own volatility, an upper bound); and the value at which the float model reproduces the observed 5.1\%
+s.d.\ of quarterly depreciation (1.1--1.4\%, the one I use). For real shocks: GGDC sectoral labor productivity implies
+quarterly TFP innovations of 8.0/3.8/3.2\% (an upper bound; labor productivity overstates TFP volatility), US import
+prices 2.8--3.0\%, copper prices 12\% (scaled to 6\%).
+
+\begin{table}[H]
+\centering\small
+\caption{Regimes at data-based shock sizes ($\times10^{-4}$; baseline rule, closed-economy gap, RP persistence 0.9)}
+\begin{tabular}{llccccc}
+\toprule
+Real shocks & Risk premium & Float & Managed & Peg & Peg/Float & RP share of Peg \\
+\midrule
+Baseline & matched (1.42\%) & 33.1 & 18.0 & 446.3 & 13.5 & 94\% \\
+Baseline & spread (0.10\%) & 23.4 & 9.4 & 27.3 & 1.2 & 8\% \\
+Half & matched (1.23\%) & 78.0 & 46.0 & 521.8 & 6.7 & 61\% \\
+Half & spread & 70.6 & 39.5 & 204.3 & 2.9 & 1\% \\
+Full & matched (1.11\%) & 275.0 & 115.6 & 561.0 & 2.0 & 47\% \\
+Full & spread & 268.9 & 110.3 & 301.0 & 1.1 & 1\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ordering holds in all 24 scenarios run. Peg/Float is 2--14 at the matched risk premium and 1.1--2.9 at the
+spread value; the float losses rise two- to eight-fold with data-sized real shocks.
+
+\subsection{Comparison with Chilean moments}
+\begin{table}[H]
+\centering\small
+\caption{Data and model moments (Chile 2004Q3--2023Q4; model: ``half'' shocks, matched RP)}
+\begin{tabular}{lccc}
+\toprule
+ & Data & Float & Managed \\
+\midrule
+S.d.\ CPI inflation & 0.96\% & 0.94\% & 0.61\% \\
+S.d.\ depreciation & 5.1\% & 5.1\% (targeted) & 4.2\% \\
+S.d.\ policy rate & 0.65\% & 1.34\% & 1.24\% \\
+Corr(inflation, depreciation) & 0.35 & 0.63 & 0.46 \\
+Impact pass-through $PT(0)$ & 0.065 & 0.116 & 0.066 \\
+$PT(8)$ & 0.004 & 0.193 & $-0.015$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+The model matches inflation volatility (not targeted) but overstates the co-movement of the exchange rate and prices
+and the policy rate's volatility. The data show more disconnect between the exchange rate and prices than the model.
+
+\open{Pass-through is too high. With one foreign currency, imports are already priced in dollars at the border, so
+``adding DCP'' is not the fix. The candidates are import prices that are sticky in pesos after arrival (local-currency
+stickiness) or domestic distribution margins (Burstein, Neves and Rebelo, 2003; Errico, 2025). Either would lower
+$\Gamma$ and probably the value of the exchange-rate term. Which would you add first?}
+
+%======================================================================
+\section{Discussion}
+%======================================================================
+
+\subsection{Policy implications (tentative)}
+\begin{enumerate}[leftmargin=1.6em]
+\item Target the right inflation index. Most of the welfare gain comes from responding strongly to an index that weights
+large, sticky sectors (here mainly Services).
+\item Do not lean against efficient exchange-rate movements --- those driven by foreign demand, the terms of trade or
+productivity.
+\item Leaning against financially driven movements is worth something, and more in economies whose network carries
+imported-input costs to sticky sectors. In a well-designed rule the gain is small; in a rule with a moderate inflation
+response it is substantial.
+\item Pegging is costly mainly because of financial shocks, not terms-of-trade shocks. Its cost depends on how
+volatile the risk premium is, and possibly on whether pegging itself calms the premium.
+\item Measure the output gap against the open-economy flexible-price allocation; the productivity-only gap gives the
+wrong advice about the exchange rate.
+\end{enumerate}
+
+\subsection{Limitations}
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Welfare function}: closed-economy loss with the open-economy benchmark, not a full open-economy derivation.
+\item \emph{One instrument}: no FX intervention; my values are a lower bound for a central bank with both tools.
+\item \emph{Exogenous risk premium}, literature $\Psi$, size bracketed but not estimated.
+\item \emph{Pass-through too high} (producer-currency pricing, no distribution margins).
+\item \emph{Two gap measures in the paper}: Sections~\ref{sec:regimes}--\ref{sec:value} use the flexible-price gap;
+Section~\ref{sec:robustness} still uses the closed-economy gap.
+\item \emph{Three sectors} for the optimal-rule exercise; no estimation of shock processes.
+\item \emph{Calibration vintage} of the Chile three-sector table.
+\end{itemize}
+
+\section{Next steps}
+\begin{enumerate}[leftmargin=1.6em]
+\item Redo the robustness, cross-country, full-resolution and data-based regime comparisons with the flexible-price gap
+(one flexible-price twin each), so one welfare measure is used throughout.
+\item Derive the full open-economy second-order loss (real-exchange-rate and trade-imbalance terms).
+\item Add FX intervention as a second instrument and an equilibrium risk premium.
+\item Lower pass-through: local-currency stickiness of import prices or distribution margins.
+\item Estimate the shock processes (Bayesian, Chilean quarterly data), including $\Psi$ and the risk-premium process;
+sectoral TFP volatility from a proper TFP source.
+\item Multi-country input--output data (WIOD / OECD ICIO) for import shares, export destinations and foreign sectoral
+shocks.
+\item Optimal-rule exercise at full resolution and for Korea and Czechia.
+\item Rebuild the Chile three-sector calibration on one archived table.
 \end{enumerate}
 
 \section{Questions where I would like your view}
 \label{sec:questions}
-\begin{enumerate}[leftmargin=1.5em]
-\item \textbf{Framing.} Lead with structure-dependence of FX policy (the network result, small in a fully optimized
-rule), or with the regime result (peg's cost comes from financial shocks, large and robust)?
-\item \textbf{Welfare.} Is the closed-economy loss with the flexible-price gap acceptable for a dissertation chapter if
-clearly labeled as an approximation, or is deriving the full open-economy loss a must before submission?
-\item \textbf{Benchmark rule.} Is a moderate-inflation-response rule ($\phi_\pi=5$) a defensible place to report the
-value of the FX term, alongside the optimized rule?
-\item \textbf{Scope.} Should FX intervention be in this chapter, or a separate one?
-\item \textbf{Risk premium.} Exogenous with a debt-elastic term and literature $\Psi$. Is bracketing its size with the
-sovereign spread and FX-volatility matching enough, or do I need to estimate it?
-\item \textbf{Length.} The long version is over 100 pages; which parts would you cut or move to appendices?
+\begin{enumerate}[leftmargin=1.6em,itemsep=4pt]
+\item \textbf{Framing.} Should the chapter lead with the structure-dependence of FX policy (the network result, small in
+a fully optimized rule) or with the regime result (the peg's cost comes from financial shocks; large and robust)?
+\item \textbf{Welfare.} Is the closed-economy loss with the flexible-price gap acceptable for a dissertation chapter if it
+is clearly labeled as an approximation, or is the full open-economy loss necessary first?
+\item \textbf{Benchmark rule.} Is reporting the value of the exchange-rate term at a moderate inflation response
+($\phi_\pi=5$) defensible alongside the optimized rule? How would you motivate the constraint?
+\item \textbf{Scope.} Should FX intervention and an endogenous risk premium be in this chapter, or in a follow-up?
+\item \textbf{Risk premium.} Is bracketing its size with the sovereign spread and FX-volatility matching enough, or do I
+need to estimate it?
+\item \textbf{Model change.} For pass-through: local-currency stickiness of import prices or distribution margins?
+\item \textbf{Length.} The long version is over 100 pages. Which parts would you cut or move to appendices?
 \end{enumerate}
+
+%======================================================================
+\section*{References}
+%======================================================================
+\begin{list}{}{\leftmargin=1.5em \itemindent=-1.5em \itemsep=0.2em}\small
+\item Acemoglu, D., Carvalho, V. M., Ozdaglar, A. and Tahbaz-Salehi, A. (2012). The Network Origins of Aggregate Fluctuations. \textit{Econometrica}, 80(5), 1977--2016.
+\item Amiti, M., Itskhoki, O. and Konings, J. (2014). Importers, Exporters, and Exchange Rate Disconnect. \textit{American Economic Review}, 104(7), 1942--1978.
+\item Auer, R., Levchenko, A. A. and Saur\'e, P. (2019). International Inflation Spillovers Through Input-Output Linkages. \textit{Review of Economics and Statistics}, 101(3), 507--521.
+\item Baqaee, D. R. and Farhi, E. (2019). The Macroeconomic Impact of Microeconomic Shocks: Beyond Hulten's Theorem. \textit{Econometrica}, 87(4), 1155--1203.
+\item Baqaee, D. R. and Farhi, E. (2020). Productivity and Misallocation in General Equilibrium. \textit{Quarterly Journal of Economics}, 135(1), 105--163.
+\item Basu, S. S., Boz, E., Gopinath, G., Roch, F. and Unsal, F. D. (2020). A Conceptual Model for the Integrated Policy Framework. IMF Working Paper 20/121.
+\item Bems, R. and Johnson, R. C. (2017). Demand for Value Added and Value-Added Exchange Rates. \textit{American Economic Journal: Macroeconomics}, 9(4), 45--90.
+\item Burstein, A. T., Neves, J. C. and Rebelo, S. (2003). Distribution Costs and Real Exchange Rate Dynamics during Exchange-Rate-Based Stabilizations. \textit{Journal of Monetary Economics}, 50(6), 1189--1214.
+\item Corsetti, G., Dedola, L. and Leduc, S. (2010). Optimal Monetary Policy in Open Economies. In \textit{Handbook of Monetary Economics}, Vol.\ 3B. Elsevier.
+\item De Paoli, B. (2009). Monetary Policy and Welfare in a Small Open Economy. \textit{Journal of International Economics}, 77(1), 11--22.
+\item Dhyne, E. et al.\ (2005). Price Setting in the Euro Area: Some Stylized Facts from Individual Consumer Price Data. ECB Working Paper 524.
+\item di Giovanni, J., Levchenko, A. A. and M\'ejean, I. (2018). The Micro Origins of International Business Cycle Comovement. \textit{American Economic Review}, 108(1), 82--108.
+\item Drechsel, T., McLeay, M., Tenreyro, S. and Turri, E. D. (2026). How Should Central Banks Respond to Commodity Price Shocks? Bank of England Staff Working Paper 1186.
+\item Egorov, K. and Mukhin, D. (2023). Optimal Policy under Dollar Pricing. \textit{American Economic Review}, 113(7), 1783--1824.
+\item Engel, C. (2011). Currency Misalignments and Optimal Monetary Policy: A Reexamination. \textit{American Economic Review}, 101(6), 2796--2822.
+\item Errico, M. (2025). Domestic Wedges and the (In)Sensitivity of CPI to Exchange Rates. Working paper, Boston College.
+\item Fanelli, S. and Straub, L. (2021). A Theory of Foreign Exchange Interventions. \textit{Review of Economic Studies}, 88(6), 2857--2885.
+\item Gabaix, X. (2011). The Granular Origins of Aggregate Fluctuations. \textit{Econometrica}, 79(3), 733--772.
+\item Gal\'i, J. and Monacelli, T. (2005). Monetary Policy and Exchange Rate Volatility in a Small Open Economy. \textit{Review of Economic Studies}, 72(3), 707--734.
+\item Ghassibe, M. (2021). Monetary Policy and Production Networks: An Empirical Investigation. \textit{Journal of Monetary Economics}, 119, 21--39.
+\item Hulten, C. R. (1978). Growth Accounting with Intermediate Inputs. \textit{Review of Economic Studies}, 45(3), 511--518.
+\item Itskhoki, O. and Mukhin, D. (2021). Exchange Rate Disconnect in General Equilibrium. \textit{Journal of Political Economy}, 129(8), 2183--2232.
+\item Itskhoki, O. and Mukhin, D. (2023). Optimal Exchange Rate Policy. NBER Working Paper 31933 (revised 2026).
+\item Itskhoki, O. and Mukhin, D. (2025). Mussa Puzzle Redux. \textit{Econometrica}, 93(1), 1--39.
+\item Kalemli-\"Ozcan, \c{S}., Soylu, C. and Yildirim, M. A. (2025). Global Networks, Monetary Policy and Trade. NBER Working Paper 33686.
+\item La'O, J. and Tahbaz-Salehi, A. (2022). Optimal Monetary Policy in Production Networks. \textit{Econometrica}, 90(3), 1295--1336.
+\item Nakamura, E. and Steinsson, J. (2008). Five Facts about Prices: A Reevaluation of Menu Cost Models. \textit{Quarterly Journal of Economics}, 123(4), 1415--1464.
+\item Pasten, E., Schoenle, R. and Weber, M. (2020). The Propagation of Monetary Policy Shocks in a Heterogeneous Production Economy. \textit{Journal of Monetary Economics}, 116, 37--52.
+\item Qiu, Z., Wang, Y., Xu, L. and Zanetti, F. (2026). Monetary Policy in Open Economies with Production Networks. \textit{Journal of Monetary Economics}, 159, 103918.
+\item Rubbo, E. (2024). Networks, Phillips Curves, and Monetary Policy. \textit{Econometrica}, 92(5), 1373--1408.
+\item Schmitt-Groh\'e, S. and Uribe, M. (2003). Closing Small Open Economy Models. \textit{Journal of International Economics}, 61(1), 163--185.
+\item Schmitt-Groh\'e, S. and Uribe, M. (2016). Downward Nominal Wage Rigidity, Currency Pegs, and Involuntary Unemployment. \textit{Journal of Political Economy}, 124(5), 1466--1514.
+\item Silva, A. (2024). Inflation in Disaggregated Small Open Economies. Federal Reserve Bank of Boston Working Paper 24-12.
+\end{list}
 
 \end{document}
