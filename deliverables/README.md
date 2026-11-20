@@ -3,6 +3,7 @@
 | File | What it is |
 |---|---|
 | `1_paper.pdf` | The paper (draft for supervisors). Self-contained: the introduction has the question, main findings, a results-at-a-glance table and a "how to read the numbers" guide, so no separate cover note is needed. |
+| `1b_working_draft_short.pdf` | Short, rough working draft (7 pp.): idea, compact model, propositions with proof sketches, key tables, open points (orange boxes) and questions for supervisors. Source: `working_draft.tex`. |
 | `2_presentation_Dec2.pdf` | Slides for the Bonn internal seminar, 2 Dec 2026 (main slides + backup) |
 | `3_speech_notes.md` | Run sheet with timings, talk script, hard-question answers |
 | `4_framework_anatomy.pdf` | 6-page "what each model piece does" crib sheet |
