@@ -45,5 +45,13 @@ for wc in [1.0, 0.9]:
     print('phi Gamma = mtilde   :', np.isclose(phi @ Gam, mt), '| phi B = wc*lambda.alpha:', np.isclose(phi @ B, 1 - mt))
     xi = (phi @ Gam) / (phi @ B)
     print('xi = phi Gamma / phi B =', round(xi, 4))
+    # productivity term: labor supply w = ... + lambda'a puts (alpha lambda' - I) a in marginal cost, so the
+    # Phillips-curve productivity loading is -V^A with V^A = -M^{-1} Delta (alpha lambda' - I). It equals
+    # V (I-OH)^{-1} (the closed-economy chi form) only when wc = 1.
+    VA = -Mi @ D @ (np.outer(alpha, lam) - I)
+    m = lam @ OF
+    print('V^A = V (I-OH)^{-1}  :', np.allclose(VA, V @ np.linalg.inv(I - OH)))
+    print('phi (-V^A) = -m lambda:', np.allclose(-phi @ VA, -m * lam))
+    print('phi = lambda(D^-1 - I) + mtilde beta:', np.allclose(phi, lam @ (np.linalg.inv(D) - I) + mt * beta))
     # indirect share of Services' import exposure in Gamma (A~ OF part) vs direct
     print('Services: direct share of (A~ OF)_3 =', round((D @ OF)[2] / (At @ OF)[2], 3))
