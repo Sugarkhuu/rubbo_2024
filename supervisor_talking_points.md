@@ -21,3 +21,33 @@ These were the "open" notes in the working draft. Raise them in conversation.
    - a penalty on interest-rate volatility (the model's policy rate is already about 2× as volatile as in the data).
 
 6. **Pass-through is too high.** With one foreign currency, imports are already priced in dollars at the border, so "adding DCP" is not the fix. The candidates are import prices that stay sticky in pesos after arrival, or distribution margins (Burstein–Neves–Rebelo 2003; Errico 2025). Either would lower Γ, and probably the value of the FX term. Which first?
+
+## Also removed from the working draft (2026-11-20): limitations, next steps, questions
+
+**Limitations:**
+- welfare function is an approximation;
+- one instrument (no FX intervention), so the values are a lower bound;
+- exogenous risk premium with literature Ψ;
+- pass-through too high;
+- robustness section still on the closed-economy gap;
+- optimal rule solved for 3 sectors only, and no estimation;
+- Chile table vintage.
+
+**Next steps:**
+1. Redo robustness, cross-country, full-resolution and data-based regime comparisons with the flexible-price gap.
+2. Derive the full open-economy second-order loss.
+3. Add FX intervention and an equilibrium risk premium.
+4. Lower pass-through.
+5. Estimate the shock processes.
+6. Add multi-country IO (WIOD/ICIO).
+7. Run the optimal rule at full resolution and for Korea/Czechia.
+8. Rebuild the Chile calibration on one archived table.
+
+**Questions for supervisors:**
+- Should the chapter lead with framing or with the regime result?
+- Is the approximate welfare function OK if labeled?
+- Is φπ=5 defensible as a benchmark?
+- Should FX intervention go in this chapter or the next?
+- Is bracketing the risk premium enough, or estimate it?
+- Which pass-through fix comes first?
+- What to cut from the 100+ page version?
