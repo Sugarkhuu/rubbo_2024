@@ -7,6 +7,9 @@ revisions (Christian/Benny/Adam feedback) → robustness campaign (2026-07-30/31
 → mechanism for the full-resolution margin (2026-09-30) → joint optimal-FX-rule exercise with and
 without the network + framework anatomy (2026-10-01).
 
+**Two paper versions (2026-11-20):** `dissertation.tex` (full, polished, ~109 pp.) and `working_draft.tex` (7-pp. rough
+working draft for supervisors: compact model, propositions with sketches, key tables, orange "Open:" boxes, questions
+for supervisors). Keep the numbers in both in sync when results change.
 **One-stop folder: `deliverables/`** (paper, Dec-2 deck, speech notes, cover note, framework anatomy) holds COPIES;
 after editing any source, run `bash update_deliverables.sh` (recompiles + recopies).
 
