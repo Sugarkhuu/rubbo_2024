@@ -119,9 +119,41 @@ movements are; don't lean against efficient ones.** NOT yet redone with the flex
 (7.3), Korea/Czechia, full resolution. Deck: new slide 16 'Measuring the Gap Correctly'; cover note updated.
 The "Project summary" bullets 3-4 above are under the OLD (TFP-based) gap.
 
+## Update 2026-11-20: paper made self-contained; theory corrected; Section 7 on the flex gap
+- **Cover note retired** (user: supervisors read the paper itself). Intro now has: question, numbered main findings,
+  "Main results at a glance" table, "How to read the numbers" (units, shock sizes, which gap where), contribution,
+  what the paper does not do. `deliverables/` no longer contains the cover note (framework anatomy is now 4_).
+- **Theory corrected** (supervisor-review agents found the old proof's shortcut invalid): open PC is
+  pi = rho(I-V)Epi' + B(g+f)ytilde - V chi + Gamma s_t, s_t = e_t + p*_t (import price in pesos, LEVEL),
+  chi = (I-OH)^-1 logA + p_{t-1}, Gamma = M^-1 Delta (OF + (1-wc) alpha) = V*1 (openness breaks zero row sums),
+  Gamma = A~z + B*(wc beta' A~ z). DC breakdown is UNIVERSAL once lambda'OF>0 (no knife-edge); the index
+  phi'=lambda'Delta^-1 M (~closed DC weights) leaves m~(s - beta'p_{-1} - lambda'logA), m~ = 1 - wc lambda'alpha
+  (total import intensity; m = lambda'OF rises 0.130/0.158/0.179 with network rho 0/1/1.5). Verified in
+  `code/check_open_pc.py`. Maintained approximation: labor supply written with the closed-economy gap. Welfare
+  prop stated with a generic gap g_t (= x_t flex gap) + explicit "approximation" status (missing RER/demand-imbalance
+  terms, CDL 2010 / De Paoli 2009). Gamma values: (0.13, 0.032, 0.004).
+- **Section 6 headline now flex gap** (29.86/14.46/110.30; RP share of peg 71%; flex shock decomposition table).
+- **Section 7 fully on the flex gap** (`code/flexgap_struct_point.m`, `code/drive_flexgap_struct.sh`,
+  `code/analysis_flexgap_struct.py`, `results/flexgap_struct_grid.csv`, `_summary.csv`; fig `figs/make_flexgap_value_fig.py`):
+  two measures = value in optimized rule (best managed vs best plain) and value at phi_pi=5,phi_y=1.
+  Ablations (rho=1, 1% shocks; opt / pi5): ref 2.6/16.9, no network 1.2/7.9, dense 4.4/21.5, uniform stickiness 0.8/16.7,
+  no imported inputs 0.4/1.9, flat 0.5/16.7, flat no network 0.2/7.9, Psi .005 2.9, Psi .1 1.8; import role on Services 1.4/23.7.
+  Data-based (half/full, matched RP, rho 0..1.5): optimized-rule value 0.4->1.1 (half), <0.1 (full); real-only 0;
+  pi5 value 7-9% -> 22-25%. Network raises optimized loss ~25%. Value by phi_pi at phi_y=0: 34/20/8/2.5% (5/10/20/50).
+  Closed-gap comparison (Sec 7.6): real-only optimized value 0.9->14% (artifact).
+- **Extended grid** (`code/drive_flexgap_gridx.sh`, `results/flexgap_gridx.csv`; phi_pi up to 1000, phi_y=0): the
+  optimized-rule value 1.2/1.6/2.6/4.4% (phi_pi<=50) is partly a grid-edge effect; at phi_pi=1000 it is 0.1/0.2/0.4/1.0%
+  (real-only 0.1%); optimized loss 2.18 at Chile. Paper now states both ("below 1% with near-strict targeting").
+- New Prop (open-economy DC, flex gap): pi^DC = rho E pi^DC' + kx x + kq (q - q^flex), kq = m~/K, q = s - beta'p
+  (real import price). "Efficient" := q = q^flex. Second-round reviewers (theory, quant) both said "yes, good-quality draft".
+- Robustness (Sec 8), cross-country, full-res, data-based regime comparison remain on the closed-economy gap, labeled.
+- Pass-through fix: with one foreign currency PCP imports = dollar pricing; lower pass-through needs LCP-sticky import
+  prices or distribution margins (not "DCP"). Deck slide 5 + speech notes updated accordingly.
+
 ## TO DO (what is left, in priority order)
-0. **Redo ablations (7.2) and data-based shock sizes (7.3) with the flexible-price gap** (pattern: `code/flexgap_rule_point.m`;
-   one flex solve per structural scenario). Then decide whether to make the flex-price gap the paper's baseline throughout.
+0. ~~Redo ablations (7.2) and data-based sizes (7.3) with the flex gap~~ DONE 2026-11-20. Remaining: redo Sec 8 robustness,
+   cross-country, full-res and Sec 9 regime comparison with the flex gap (one flex twin each), so one welfare measure is used
+   throughout; derive the full open-economy second-order loss (RER / demand-imbalance terms).
    Also: equilibrium risk premium + FX intervention as second instrument (Itskhoki-Mukhin) is now the top model extension.
 1. ~~Reframe the headline~~ DONE 2026-10-20 (structure-dependence thesis; see update above). Remaining polish: the
    Robustness section (Sec 8) and Sec 6 still carry some older framing sentences; read them once for consistency.

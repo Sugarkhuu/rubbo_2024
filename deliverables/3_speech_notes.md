@@ -14,7 +14,7 @@ The per-slide scripts further down still apply; this run sheet sets the order an
 | 2 | Motivation | 1:30 | Open economies are networked; FX moves costs |
 | 3 | This Paper | 1:30 | **Thesis: the value of FX stabilization depends on structure; the network is part of it** |
 | 4 | Production Network | 1:15 | Ω^H: row = buyer, column = supplier |
-| 5 | Price Setting (PC) | 2:00 | Γ = Ã Ω^F: inherited exposure; DC breaks except in a knife-edge case |
+| 5 | Price Setting (PC) | 2:00 | Γ = V·1: import price is cost-push in every sector; no index nets it out (DC breaks whenever imported inputs are used) |
 | 6 | Foreign Sector | 1:00 | UIP + debt-elastic risk premium |
 | 7 | Regimes | 0:45 | Float / Managed (φ_s) / Peg |
 | 8 | Calibration: Chile | 1:00 | 3 sectors; Services sticky, low direct imports |
@@ -25,7 +25,7 @@ The per-slide scripts further down still apply; this run sheet sets the order an
 | 13 | What Drives Each Regime's Loss | 1:30 | Peg = 75% risk premium; Float = sectoral TFP |
 | 14 | Peg vs. risk-premium size | 1:15 | Off → Peg ≈ Float; bracketed by data later |
 | 15 | Optimal FX Weight (TFP-based gap) | 1:15 | Old metric: 0.4% → 12% with density for real shocks — set up the twist |
-| 16 | **Measuring the Gap Correctly (NEW)** | 1:45 | **Core result:** vs. flex-price output, FX term = 0 for real shocks; 1.2% → 4.4% with density for the financial shock; 8–22% at φπ=5 |
+| 16 | **Measuring the Gap Correctly (NEW)** | 1:45 | **Core result:** vs. flex-price output, FX term = 0 for real shocks; 1.2% → 4.4% with density for the financial shock (φπ≤50; <1% near strict targeting); 8–22% at φπ=5 |
 | 17 | Regimes at Optimized Rules | 1:00 | Managed vs. Float only a few %; Peg 16–20× (≈50× with correct gap) |
 | 18 | Which Structure Is Crucial | 1:00 | Ablations (TFP-based gap; say so) |
 | 19 | Disciplining the Shock Process | 1:15 | RP 0.1% (spread) to 1.1–1.4% (FX vol) |
@@ -46,7 +46,7 @@ when foreign demand or the export price moves, and those movements are efficient
 flexible-price twin of the model and measure the gap against it. Two things happen. Against real
 shocks, the value of leaning against the exchange rate drops to zero, at every network density:
 those movements are efficient, so don't resist them. Against the financial shock, leaning still
-pays, and more so the denser the network, from 1.2 to 4.4 percent, because the network spreads
+pays, and more so the denser the network, from 1.2 to 4.4 percent at an inflation coefficient of 50 — and below one percent if the inflation response is near-strict — because the network spreads
 inefficient exchange-rate movements into the sticky sectors. If the inflation response is only
 moderate, the FX term is worth 8 to 22 percent against any shock — then it is standing in for
 the missing inflation response. This is the line Itskhoki and Mukhin draw: inefficient
@@ -68,7 +68,7 @@ because levels scale with shock variances, please read ratios, not levels."
 1. **"1–4% is tiny. Why should I care?"** — The regime choice is first-order: a peg is many times
    worse than a good rule. The FX term is a correction, and its size is *predictable from
    structure*: zero against real shocks, positive against the financial shock and rising with
-   network density (1.2% → 4.4% at optimized rules); and when inflation policy is only
+   network density (1.2% → 4.4% at φπ=50; under 1% with near-strict targeting); and when inflation policy is only
    moderately aggressive, the realistic case, it is worth 8–22% against any shock. And it is a lower bound: with FX
    intervention as a second instrument the financial shock could be offset directly.
 2. **"Your peg result is just the risk-premium shock."** — Yes, and that is the finding: the cost
@@ -79,8 +79,9 @@ because levels scale with shock variances, please read ratios, not levels."
    table disciplines it. That is why I report ratios and the *value* of the FX term. Rescaling TFP
    to match 3-sector aggregate variance raises Float/Managed several-fold but leaves the ranking intact.
 4. **"Producer-currency pricing gives too much pass-through."** — The validation shows it: impact
-   pass-through 0.12 vs. 0.065, FX–price correlation 0.63 vs. 0.35. Dominant-currency pricing
-   lowers Γ, the direct pass-through of the exchange rate into costs. How that moves the welfare
+   pass-through 0.12 vs. 0.065, FX–price correlation 0.63 vs. 0.35. With one foreign currency,
+   imports are already dollar-priced at the border; lower pass-through needs import prices sticky in
+   pesos or distribution margins (Errico 2025). How that moves the welfare
    ranking is not established yet, and it is the first model change on my list.
 5. **"Is the model over-identified (PC + LOP + UIP)?"** — No. The PC takes marginal cost as given,
    the law of one price sets the import cost given e, and UIP plus the rule determine e (or i under
@@ -107,9 +108,11 @@ because levels scale with shock variances, please read ratios, not levels."
 11. **"Your output gap is the closed-economy gap."** — Correct, and I now also measure it against
    the flexible-price allocation. Ranking unchanged; Peg 3.7× Float, 7.6× Managed (was 4.0×, 10×);
    Managed's advantage over Float falls from 2.5× to 2.1×.
-12. **"You overstate pass-through — why DCP and not distribution costs?"** — Both lower it. Errico
-   (2025), on Chilean data, finds distribution costs alone cut CPI sensitivity to the exchange rate by
-   about a third. Either is the next model change.
+12. **"You overstate pass-through — why not DCP?"** — In a one-foreign-currency SOE, producer-currency
+   pricing of imports *is* dollar pricing, so border pass-through is already complete; DCP mainly changes
+   exports. What lowers consumer-price pass-through is import prices sticky in pesos or distribution
+   margins. Errico (2025), on Chilean data, finds distribution costs alone cut CPI sensitivity to the
+   exchange rate by about a third. That is the next model change.
 13. **"What about upstream vs. downstream?"** — Moving the import-heavy role onto Services (stickiest,
    downstream) raises the optimized loss by about 12%. The topology sweep (chain worst) is in backup.
 
@@ -192,9 +195,8 @@ mix of shocks it faces. Why? Because once inefficient exchange-rate movements
 are a second cost-push channel, the single index that closes the output gap in
 a closed network economy no longer does — divine coincidence breaks. What is
 left after targeting that index
-is a correction proportional to the exchange-rate pass-through vector, which
-is the network amplifier times the import shares: direct plus inherited
-imports. So the question is: which structure is crucial, and is the network
+is a single import-price term, scaled by the economy's total import
+intensity: direct plus inherited imports, so the network raises it. So the question is: which structure is crucial, and is the network
 one of them? I measure it by the value of an explicit exchange-rate term in
 a near-optimal policy rule. Result one: that value rises with network density
 against real shocks, from under half a percent to twelve percent; it is about
@@ -236,14 +238,17 @@ collapsed from Chile's twelve-sector national accounts."
 ## Firms: Price Setting (1:15)
 "Calvo pricing through this network delivers a vector Phillips curve — one
 inflation equation per sector, linked to each other through the network.
-Here's the one idea to take away from this slide: the two slope
-coefficients, $\mathcal B$ for the output gap and $\Gamma$ for the exchange
-rate, are the *exact same* rigidity-adjusted network operator, just applied
-to two different things — labor share for $\mathcal B$, import share for
-$\Gamma$. Same amplifier, two shocks. That single fact is doing most of the
-theoretical work in this paper: whatever the network does to productivity
-shocks, it does to exchange-rate shocks too, because they travel through
-literally the same channel."
+Here's the one idea to take away from this slide. In the closed economy
+only *relative* productivity shocks are cost-push: the rows of the cost-push
+matrix sum to zero, and that is why one weighted index can net them out. With
+imported inputs the rows no longer sum to zero, and the missing row sum is
+exactly the exchange-rate loading, Gamma. The import price raises costs in
+every sector at once, so no positively weighted index can net it out: the
+divine coincidence breaks whenever firms use imported inputs. Gamma itself is
+the network amplifier applied to the import shares — direct plus inherited
+imports — plus a wage channel. And if you target the closest analogue of the
+closed-economy index, what is left is one term: the economy's total import
+intensity, which the network raises, times the real price of imports."
 
 ---
 
@@ -805,8 +810,8 @@ and the policy rate is twice as volatile as in the data. The Managed regime
 matches impact pass-through but understates the volatilities; neither is
 meant to be Chile's actual rule. My reading: the data show more disconnect
 between the exchange rate and prices than my model, which is what
-dominant-currency invoicing would give — lower pass-through, a smaller
-Gamma, and so a smaller value for an explicit exchange-rate term. That is the
+import prices sticky in pesos or distribution margins would give — lower
+pass-through, and so a smaller value for an explicit exchange-rate term. That is the
 first extension I would do.
 
 Q&A: "Does this overturn the ranking?" No — the validation is of moments,
@@ -862,7 +867,7 @@ the float's falls with diversification.
 
 Five: against Chilean data the model matches inflation volatility but
 overstates the link between the exchange rate and prices — so
-dominant-currency pricing is next.
+sticky import prices or distribution margins are next.
 
 Thank you — happy to take questions."
 
@@ -872,8 +877,8 @@ Thank you — happy to take questions."
 "Where this stands, honestly. The shocks are disciplined by moments, not
 estimated; a structural estimation is next. The network is domestic only —
 a cross-border multi-sector calibration, like Qiu and coauthors' WIOD one, is
-the other big step. Pricing is producer-currency; the validation points
-to dominant-currency pricing first. And the optimal-rule exercise should be
+the other big step. Border pass-through is complete; the validation points
+to import prices sticky in pesos or distribution margins first. And the optimal-rule exercise should be
 redone at full resolution and under the estimated shocks, and ideally with
 fully optimal policy. One data note: the Chile three-sector numbers come from
 an earlier table vintage; with the archived 2008 table the ranking is

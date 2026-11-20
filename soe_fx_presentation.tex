@@ -136,9 +136,9 @@
 \item Multi-sector NK small open economy: production network, sector-specific stickiness, imported inputs, UIP with debt-elastic premium; calibrated to IO tables of Chile, Korea, Czechia
 \item \textbf{Gap}: network only; open economy only; network $+$ open economy but no regime choice --- \textbf{first to put all three together}
 \item \textbf{Thesis}: how much FX stabilization is worth depends on the economy's \emph{structure} --- imported inputs, the production network, price stickiness, the shock mix
-\item \textbf{Why}: \emph{inefficient} exchange-rate movements (here: the UIP shock) are a second cost-push channel, so no single index closes the output gap; what is left after targeting the closed-economy DC index is a correction $\propto\Gamma=\tilde A\,\Omega^F$, $\tilde A=\Delta(I-\Omega^H\Delta)^{-1}$ (direct $+$ inherited imports)
+\item \textbf{Why}: \emph{inefficient} exchange-rate movements (here: the UIP shock) are a second cost-push channel, so no single index closes the output gap; what is left after targeting a DC-type index is a single import-price term scaled by total import intensity (direct $+$ inherited imports)
 \item \textbf{Ask}: which structure is crucial --- is the network one of them? Measure: the \textbf{value of an explicit FX term} in a near-optimal rule
-\item \textbf{Result 1} (gap vs.\ flexible-price output): FX term worth \textbf{0 against real shocks} (efficient FX moves), \textbf{positive against the financial shock and rising with the network} ($1.2\%\to4.4\%$); with a moderate inflation response, $8$--$22\%$ against \emph{any} shock
+\item \textbf{Result 1} (gap vs.\ flexible-price output): FX term worth \textbf{0 against real shocks} (efficient FX moves), \textbf{small but positive against the financial shock and rising with the network} ($1.2\%\to4.4\%$ at $\phi_\pi=50$; $<1\%$ near strict targeting); with a moderate inflation response, $8$--$22\%$ against \emph{any} shock
 \item \textbf{Result 2}: a peg is far the worst ($16$--$20\times$ an optimized rule; $\approx50\times$ with the correct gap) because of the financial shock; Managed beats Float by only a few \% once both are optimized
 \end{itemize}}
 
@@ -190,18 +190,16 @@ Calvo pricing through the network delivers the (vector) Phillips curve:
 
 \vspace{6pt}
 \[
-\bm\pi_t=\rho(I-\mathcal V)\mathbb E_t\bm\pi_{t+1}+\mathcal B(\gamma+\varphi)\tilde y_t-\mathcal V\bm\chi_t+\Gamma\Delta e_t
+\bm\pi_t=\rho(I-\mathcal V)\mathbb E_t\bm\pi_{t+1}+\mathcal B(\gamma+\varphi)\tilde y_t-\mathcal V\bm\chi_t+\Gamma s_t,\qquad s_t=e_t+p^*_t
 \]
 \vspace{6pt}
 
-\textbf{Same amplifier, two shocks:} $\mathcal B,\Gamma$ are the \emph{same} rigidity-adjusted operator $\tilde A\equiv\Delta(I-\Omega^H\Delta)^{-1}$, applied to labor share $\bm\alpha$ vs.\ import share $\bm\omega_F$:
-
-\vspace{6pt}
+\textbf{Openness breaks the zero row sums:} closed economy $\mathcal V\mathbf 1=\mathbf 0$ (only \emph{relative} TFP is cost-push); open economy
 \[
-\mathcal B=\frac{\tilde A\bm\alpha}{\kappa},
-\qquad
-\Gamma=\frac{\tilde A\bm\omega_F}{\kappa}
+\Gamma=\mathcal V\mathbf 1=\underbrace{\tilde A\,\bm\omega_F}_{\text{direct + inherited imports}}+\;\text{(wage channel)}+\mathcal B\cdot(\text{GE term}),\qquad \tilde A\equiv\Delta(I-\Omega^H\Delta)^{-1}
 \]
+\vspace{2pt}
+Import price raises costs in \emph{every} sector $\Rightarrow$ no index nets it out; DC-type index leaves $\tilde m\,(s_t-p_{t-1}-\lambda'a_t)$, $\tilde m$ = total import intensity (network raises it)
 
 
 \vspace{10pt}
@@ -211,7 +209,7 @@ Calvo pricing through the network delivers the (vector) Phillips curve:
 {\scriptsize
 \renewcommand{\arraystretch}{1.4}
 \begin{tabular}{@{}llll@{}}
-$\bm\pi_t,\tilde y_t$: infl., gap & $\bm\chi_t$: TFP cost-push & $\Delta e_t$: exch.\ rate chg.\ & $\kappa$: GE scalar \\
+$\bm\pi_t,\tilde y_t$: infl., gap & $\bm\chi_t$: TFP + lagged prices & $s_t$: import price (pesos) & \\
 $\mathcal B,\Gamma$: PC slope, FX pass-thru\ & $\mathcal V$: TFP cost-push matrix & \multicolumn{2}{l}{$\tilde A$: rigidity-adj.\ Leontief} \\
 \end{tabular}}
 
@@ -362,7 +360,7 @@ Export price $P^X_t$ & 0.85 & 1\% & demand (terms of trade) \\
 \end{center}
 
 \begin{itemize}\setlength{\itemsep}{4pt}
-\item \textbf{Cost-push} = enters the Phillips curve through $\bm\chi_t$ or $\Gamma\Delta e_t$: closing the output gap cannot offset it
+\item \textbf{Cost-push} = enters the Phillips curve through $\bm\chi_t$ or $\Gamma s_t$: closing the output gap cannot offset it
 \item \textbf{Demand} shocks also move $e_t$, but mostly \emph{efficiently} (as with flexible prices): little trade-off under a float, a cost under a peg
 \item Data-based sizes replace the 1\% baseline later (risk premium bracketed $0.1\%$--$1.4\%$)
 \item \textbf{Units}: welfare loss in $10^{-4}$ = basis points of steady-state consumption per period; compare \textbf{ratios} (levels scale with shock variances)
@@ -531,7 +529,8 @@ Value of FX term (\% of loss) \quad $\rho=$ & 0 & 0.5 & 1 & 1.5 \\
 \midrule
 Real shocks, TFP-based gap ($\phi_\pi{=}20,\phi_y{=}1$) & 0.4 & 1.7 & 5.3 & 12.3 \\
 Real shocks, \textbf{flex-price gap}, best rule & \textbf{0} & \textbf{0} & \textbf{0} & \textbf{0} \\
-Baseline shocks, \textbf{flex-price gap}, best rule & \textbf{1.2} & \textbf{1.6} & \textbf{2.6} & \textbf{4.4} \\
+Baseline shocks, \textbf{flex-price gap}, best rule ($\phi_\pi\le50$) & \textbf{1.2} & \textbf{1.6} & \textbf{2.6} & \textbf{4.4} \\
+\quad same, near-strict targeting ($\phi_\pi=1000$) & 0.1 & 0.2 & 0.4 & 1.0 \\
 Flex-price gap, moderate $\phi_\pi{=}5$ & 8.1 & 12.4 & 17.7 & 21.8 \\
 \bottomrule
 \end{tabular}}
@@ -748,7 +747,7 @@ $PT(4)$ & 0.032 (0.116) & 0.167 & 0.009 \\
 \begin{itemize}\setlength{\itemsep}{3pt}
 \item \textbf{Passes}: inflation volatility (not targeted) --- supports data-sized real shocks over the 1\% baseline
 \item \textbf{Fails}: too much exchange-rate/price \emph{co-movement}; policy rate $2\times$ too volatile
-\item Reading: the data show more ``disconnect'' than the model $\Rightarrow$ \textbf{dominant-currency pricing} is the next extension (lower $\Gamma$, so lower value of an FX term)
+\item Reading: the data show more ``disconnect'' than the model $\Rightarrow$ \textbf{import prices sticky in pesos or distribution margins} next (lower pass-through)
 \end{itemize}}
 
 \end{frame}
@@ -761,11 +760,11 @@ $PT(4)$ & 0.032 (0.116) & 0.167 & 0.009 \\
 
 {\footnotesize
 \begin{itemize}\setlength{\itemsep}{6pt}
-\item \textbf{Efficient vs.\ inefficient FX moves}: don't lean against FX moves caused by real shocks; lean against financially driven ones --- \textbf{the network raises that value} ($1.2\%\to4.4\%$ at optimized rules); with a moderate inflation response the FX term is worth $8$--$22\%$ against any shock
+\item \textbf{Efficient vs.\ inefficient FX moves}: don't lean against FX moves caused by real shocks; lean against financially driven ones --- \textbf{the network raises that value} ($1.2\%\to4.4\%$ at $\phi_\pi=50$, $<1\%$ near strict targeting); with a moderate inflation response the FX term is worth $8$--$22\%$ against any shock
 \item \textbf{The gap definition matters}: Rubbo's TFP-based gap makes real-shock FX moves look costly ($0.4\%\to12\%$); against flexible-price output that value is zero
 \item \textbf{Regimes}: a \textbf{peg is far worse} (financial UIP shock, not terms of trade); $2$--$14\times$ a float at data-based shocks, less if pegging lowers the shock (Itskhoki--Mukhin), still $3$--$10\times$ a managed float; Managed beats Float by only a few \% once both are optimized
 \item \textbf{Robust} across three real-data calibrations, a second-order solution, and full native resolution ($N=12,33,81$; Peg's loss invariant, Float's falls with diversification of sectoral shocks)
-\item \textbf{Validation} (Chile): matches inflation volatility, overstates FX--price co-movement $\Rightarrow$ dominant-currency pricing next
+\item \textbf{Validation} (Chile): matches inflation volatility, overstates FX--price co-movement $\Rightarrow$ sticky import prices / distribution margins next
 \end{itemize}}
 
 \end{frame}
@@ -777,7 +776,7 @@ $PT(4)$ & 0.032 (0.116) & 0.167 & 0.009 \\
 \begin{itemize}\setlength{\itemsep}{6pt}
 \item \textbf{Shock process is disciplined by moments, not estimated}: structural (Bayesian) estimation of the risk premium, $\psi$ and sectoral TFP volatility on Chilean data
 \item \textbf{Domestic network only}: no foreign production network; cross-border multi-sector calibration (WIOD / OECD TiVA, as in Qiu et al.\ 2026)
-\item \textbf{Producer-currency pricing}: the validation points to \textbf{dominant-currency pricing} (lower pass-through $\Gamma$) as the first extension
+\item \textbf{Producer-currency pricing}: border pass-through is complete; the validation points to \textbf{import prices sticky in pesos or distribution margins} (lower pass-through) as the first extension
 \item \textbf{Financial side}: make the risk premium an equilibrium object (Itskhoki--Mukhin) and add \textbf{FX intervention} as a second instrument; repeat ablations and data-based exercise with the flexible-price gap
 \item \textbf{Policy}: optimal rule at full native resolution and under the estimated shocks; fully optimal (Ramsey) policy
 \item \textbf{Data note}: the Chile 3-sector primitives come from an earlier table vintage; re-solving with the archived 2008 table gives the same ranking (levels within 12\%)
