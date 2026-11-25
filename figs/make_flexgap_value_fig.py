@@ -25,14 +25,17 @@ b.plot(base.rho, base.value_pi5_new, '-o', color=BLUE, lw=2, ms=6, label='with t
 b.plot(real.rho, real.value_pi5_new, '-o', color=ORANGE, lw=2, ms=6, label='real shocks only')
 b.set_title(r'Moderate inflation response ($\phi_\pi=5$, $\phi_y=1$)', fontsize=10)
 
+import sys
+DIAL = sys.argv[1] if len(sys.argv) > 1 else r'\rho'   # 'd' -> version for the working draft and slides
 for x in ax:
-    x.set_xlabel(r'network density $\rho$ (1 = Chile)')
+    x.set_xlabel(r'network density $%s$ (1 = Chile)' % DIAL)
     x.set_xticks([0, 0.5, 1, 1.5])
     x.grid(axis='y', color='#e5e4e0', lw=0.8)
     x.set_ylim(bottom=-0.5)
 ax[0].legend(frameon=False, fontsize=8.5, loc='upper left')
 ax[1].legend(frameon=False, fontsize=8.5, loc='upper left')
 fig.tight_layout()
-fig.savefig(os.path.join(HERE, 'flexgap_value_network.pdf'))
-fig.savefig(os.path.join(HERE, 'flexgap_value_network.png'), dpi=200)
+suffix = '_d' if DIAL == 'd' else ''
+fig.savefig(os.path.join(HERE, f'flexgap_value_network{suffix}.pdf'))
+fig.savefig(os.path.join(HERE, f'flexgap_value_network{suffix}.png'), dpi=200)
 print('saved')
