@@ -3,7 +3,7 @@
 | File | What it is |
 |---|---|
 | `1_paper.pdf` | The paper (draft for supervisors). Self-contained: the introduction has the question, main findings, a results-at-a-glance table and a "how to read the numbers" guide, so no separate cover note is needed. |
-| `1b_working_draft_short.pdf` | Working draft (32 pp. incl. references): intro, literature, model, theory with proof sketches, calibration, results, robustness, data comparison, limitations and questions for supervisors. Less polished than the full paper. Source: `working_draft.tex`. |
+| `ExchangeRates_ProductionNetworks_draft.pdf` | Working draft (32 pp. incl. references): intro, literature, model, theory with proof sketches, calibration, results, robustness, data comparison, limitations and questions for supervisors. Less polished than the full paper. Source: `working_draft.tex`. |
 | `2_presentation_Dec2.pdf` | Slides for the Bonn internal seminar, 2 Dec 2026 (main slides + backup) |
 | `3_speech_notes.md` | Run sheet with timings, talk script, hard-question answers |
 | `3b_supervisor_talking_points.md` | Open points to raise with supervisors in person (removed from the working draft) |
