@@ -1,0 +1,54 @@
+PRESENTATION STRUCTURE - Bonn Macro Internal Seminar, 2 December 2026
+Deck: ExchangeRates_ProductionNetworks_slides.pdf (source: draft_slides.tex)
+
+List the structure you want below (one line per slide or section, in order).
+Notes per slide can go on indented lines underneath.
+
+=== MY STRUCTURE ===
+
+
+
+
+=== CURRENT DECK (restructured 2026-11-27; 26 main slides + title, 8 backup) ===
+
+Introduction
+  1. Question
+  2. Why production structure could matter
+  3. What I do and what I find
+  4. Related literature
+Model
+  5. Model overview
+  6. Firms and the production network
+  7. Monetary policy: three regimes on one rule
+  8. Calibration: Chile, three sectors
+Theory
+  9. Benchmark: divine coincidence in the closed network economy
+ 10. Proposition 1: the exchange rate enters every sector's Phillips curve (incl. Services' 41% inherited exposure)
+ 11. Two output gaps: efficient vs inefficient exchange-rate moves
+ 12. Proposition 2: the divine coincidence breaks - and what remains
+ 13. Welfare
+Results I: regimes
+ 14. Regimes at the baseline rule
+ 15. Which shock drives which loss?
+ 16. The mechanism: a 1% risk-premium shock
+ 17. The peg's margin depends on the risk premium; the ranking does not
+Results II: value of FX stabilization
+ 18. The exercise: how much is an exchange-rate term worth?
+ 19. Optimized rule: the FX term adds little      <- title depends on the open framing decision
+ 20. Moderate rule: the FX term is worth much more
+ 21. Which structural features matter?
+ 22. Upstream or downstream: where imported inputs enter
+ 23. The wrong output gap gives the wrong advice
+ 24. Implication for the regime ranking
+Conclusion
+ 25. Conclusion and policy implications
+ 26. Next steps
+Backup
+ B1. Why Services? Who bears the loss, who prefers which regime
+ B2. How the value of the FX term depends on the rest of the rule
+ B3. The ranking across countries, resolution and model variants
+ B4. Policy implications in detail
+ B5. The network spreads exchange-rate exposure - an example
+ B6. What the structure determines
+ B7. Data-based shock sizes
+ B8. Comparison with Chilean data
