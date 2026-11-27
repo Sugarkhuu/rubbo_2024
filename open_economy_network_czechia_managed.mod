@@ -153,7 +153,7 @@ OF3     = 0.1009;    // Services
 BH1     = 0.0312;
 BH2     = 0.3144;
 BH3     = 0.6544;
-BF_TOT  = 0.10;
+BF_TOT  = 0.1525;  // DATA: imported share of household consumption, Eurostat 2022 SIOT (data_calibration/czechia_consumption_import_share.py)
 OMEGA   = 1 - BF_TOT;   // home bias weight in the outer CES nest
 ETA     = 1.50;         // home/foreign substitution elasticity (Gali-Monacelli 2005)
 

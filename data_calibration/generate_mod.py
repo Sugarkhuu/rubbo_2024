@@ -29,7 +29,8 @@ BETA = 0.99
 GAMMA = 1.00
 VARPHI = 2.00
 EPS = 8.00
-BF_TOT = 0.10
+BF_TOT = 0.10  # default (Korea: assumed; raw table not available)
+BF_BY_COUNTRY = {"chile": 0.2236, "czechia": 0.1525}  # imported share of household consumption from each IO table
 ETA = 1.50
 PSI = 0.020
 THETA_S = 2.00
@@ -106,7 +107,7 @@ def generate(calib, regime, country_tag):
         lines.append(f"OF{i} = {OmegaF[i-1]:.8f};")
     for i in idx:
         lines.append(f"BH{i} = {betaH[i-1]:.8f};")
-    lines.append(f"BF_TOT = {BF_TOT};\nOMEGA = 1 - BF_TOT;\nETA = {ETA};")
+    lines.append(f"BF_TOT = {BF_BY_COUNTRY.get(country_tag, BF_TOT)};\nOMEGA = 1 - BF_TOT;\nETA = {ETA};")
     lines.append(f"PSI = {PSI};\nTHETA_S = {THETA_S};\nKAPEX_SCALE = {KAPEX_SCALE};\nBSTARBAR = {BSTARBAR};")
     lines.append(f"PHI_PI = {PHI_PI};\nPHI_Y = {PHI_Y};\nPHI_S = {PHI_S};")
     lines.append(f"RHO_A = {RHO_A};\nRHO_PF = {RHO_PF};\nRHO_D = {RHO_D};\nRHO_PX = {RHO_PX};\nRHO_RP = {RHO_RP};")

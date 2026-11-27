@@ -135,8 +135,8 @@ costly as a float. The export-price (terms-of-trade) shock, the focus of the cla
 accounts for about 2\% of the peg's loss. This result assumes that the risk premium is equally volatile under every
 regime. If, as Itskhoki and Mukhin (2025) argue, pegging calms the risk premium, the peg's disadvantage relative to a
 float shrinks (to 1.4--1.8 times if its risk-premium shock is a quarter to a half as large; Section \ref{rob:rp_regime}),
-and at the volatility of the Chilean sovereign spread the peg is only 1.1--2.9 times as costly as a float (Section
-\ref{sec:empirical}, at the baseline rule and with the closed-economy gap).
+and at the volatility of the Chilean sovereign spread the peg is only 1.4--3.2 times as costly as a float (Section
+\ref{sec:empirical}, at the baseline rule).
 
 \item \emph{The best rule is close to strict targeting of the divine-coincidence index, and leaning against the
 exchange rate adds little (Section \ref{sec:structure}).} Optimizing all three coefficients of the rule (on inflation,
@@ -193,7 +193,7 @@ Value of an exchange-rate term in the optimized rule: real shocks only & 0 at ev
 \quad same, with a near-strict inflation response ($\phi_\pi=1000$) & 0.1 / 0.2 / 0.3 / 0.7\% of the loss & \ref{sec:optrule} \\
 \quad at a moderate inflation response ($\phi_\pi=5$), density 0 to 1.5 & 6 to 17\% of the loss & \ref{sec:optrule} \\
 Same value with the closed-economy gap, real shocks only & 0.7 to 12\% (an artifact) & \ref{sec:gap_matters} \\
-Peg relative to float at data-based shock sizes & 2 to 14 (matched risk premium), 1.1 to 2.9 (spread value); closed-economy gap & \ref{sec:empirical} \\
+Peg relative to float at data-based shock sizes & 2.2 to 11 (matched risk premium), 1.4 to 3.2 (spread value) & \ref{sec:empirical} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -218,14 +218,10 @@ squared shock sizes, \emph{ratios} across regimes and rules are the interpretabl
 output gap is output relative to the flexible-price allocation of the same open economy, $y_t-y_t^{\mathrm{flex}}$
 (Section \ref{sec:efficient_fx}). The closed-economy benchmark instead measures output against productivity only. The
 policy rule responds to the closed-economy measure, as in the closed-economy benchmark (at the optimum it puts no
-weight on it), but all welfare numbers in Sections \ref{sec:results} and \ref{sec:structure} use the
-welfare-relevant gap. The robustness exercises of Section \ref{sec:robustness}, the cross-country and
-full-resolution results and the data-based regime comparison of Section \ref{sec:empirical} were computed with the
-closed-economy gap and with an earlier, assumed imported share of household consumption of 0.10 (the data value,
-used everywhere else, is 0.224); at the baseline rule the two gap measures give the same regime ranking, the peg's loss differs by
-18\% and the float's and managed float's by 13\% and 43\% (Table \ref{tab:headline}), so those results are informative
-about the regime ranking and the peg's disadvantage, less so about the float-versus-managed comparison, and they are
-labeled where they appear.
+weight on it), but all welfare numbers use the welfare-relevant gap, including the robustness, cross-country,
+full-resolution and data-based comparisons; the closed-economy gap is reported alongside for comparison where it
+helps. (iv) \emph{Calibration.} The imported share of household consumption, 22.4\% for Chile, comes from the same
+input--output table as the network; the only exception is Korea (an assumed 10\%), whose raw table is not archived.
 
 \paragraph{Contribution relative to the literature.} The paper connects two literatures. The closed-economy
 production-network literature (Rubbo, 2024; La'O and Tahbaz-Salehi, 2022; Pasten, Schoenle and Weber, 2020; Baqaee
@@ -1109,8 +1105,8 @@ elasticity of substitution between any pair of their arguments is exactly one, a
 terms $\Phi_C,\Phi_s$ collapse to a weighted variance of the markup-gap vector, with only the outer
 consumption nest (home versus foreign consumption, $\eta=1.5$) contributing a genuine
 non-unitary elasticity. Numerically (Appendix \ref{app:proofs}, Remark \ref{rem:cross_sector_numeric}),
-this cross-sector term adds a modest 2.5--5.5\% to the output-gap-plus-within-sector total with the
-flexible-price gap (3.0--7.9\% with the closed-economy gap), depending on the regime (computed with the earlier imported consumption share of 0.10), without affecting the regime ranking; the headline welfare numbers reported
+this cross-sector term adds a modest 2.7--5.7\% to the output-gap-plus-within-sector total with the
+flexible-price gap (3.0--8.1\% with the closed-economy gap), depending on the regime, without affecting the regime ranking; the headline welfare numbers reported
 in Section \ref{sec:results} use the output-gap-plus-within-sector total (equation
 \eqref{eq:welfare_main}'s first two terms) as the primary object of comparison, consistent with how
 every robustness exercise in Section \ref{sec:robustness} is computed, and the text states wherever
@@ -1134,9 +1130,8 @@ numbers are best read as a simplified version.
 
 For each country, I take the national supply-and-use (or, for Chile, Cuadro de Origen y Recursos,
 CdeR) tables and collapse the native sectoral classification (12 sectors for Chile; the three-sector
-parameterization follows Banco Central de Chile's 2018 CdeR tables at 2023 reference prices, whereas the
-full-resolution run of Section \ref{sec:fullres} uses the archived 2008-base-year table, see Appendix
-\ref{app:calibration} for the vintages and for a check that they give the same ranking) to three broad sectors --- Resource,
+parameterization and the full-resolution run of Section \ref{sec:fullres} both use Banco Central de Chile's 2018 CdeR
+tables at 2023 reference prices; Appendix \ref{app:calibration} compares them with the 2008-base table used earlier) to three broad sectors --- Resource,
 Manufacturing, and Services --- chosen to span a wide range of import intensity and price stickiness
 while keeping the calibrated model computationally tractable for the robustness exercises in
 Section \ref{sec:robustness}. From each country's IO table I compute: the domestic IO matrix
@@ -1280,8 +1275,9 @@ exchange-rate term in the managed rule acts as an additional, indirect response 
 managed-over-float margin in Table \ref{tab:headline} should not be read as a general ranking of the two regimes. The
 peg's disadvantage, by contrast, grows when the rules are optimized.
 
-\paragraph{The cross-sector term is small.} It adds 2.5--5.5\% to each regime's loss and does not change the ranking
-(computed with the earlier imported consumption share of 0.10; it is not recomputed here). Unless
+\paragraph{The cross-sector term is small.} It adds 2.7\% (float), 5.7\% (managed float) and 5.5\% (peg) to the
+losses in Table \ref{tab:headline} (0.79, 0.85 and 5.57) and does not change
+the ranking. Unless
 stated otherwise, the rest of the paper uses the output-gap-plus-within-sector total, as the robustness exercises do
 (they do not recompute the cross-sector term at every grid point).
 
@@ -1347,9 +1343,8 @@ Risk premium (UIP) & 7.6 & 6.7 & 62.1 \\
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figs/shock_welfare_decomp.pdf}
-\caption{Welfare loss by shock and component ($\times10^{-4}$), with the output-gap term measured by the
-closed-economy gap and the earlier imported consumption share of 0.10 (the flexible-price version at the data share is Table \ref{tab:shock_decomp}; the pattern across shocks is the
-same, see Section \ref{sec:flexgap}). TFP-R/M/S: Resource, Manufacturing, Services productivity; Imp.\ price:
+\caption{Welfare loss by shock and component ($\times10^{-4}$; flexible-price gap, baseline rule), including the
+cross-sector term, which Table \ref{tab:shock_decomp} omits. TFP-R/M/S: Resource, Manufacturing, Services productivity; Imp.\ price:
 import-price shock; For.\ dem.: foreign demand; Exp.\ price: export price (terms of trade); Risk prem.: risk
 premium.}
 \label{fig:shock_welfare}
@@ -1434,8 +1429,8 @@ the least import-exposed sector in the calibration (Table \ref{tab:chile_calib},
 $\Omega^F_i$) and, on that basis alone, the sector one might expect to be most insulated from
 exchange-rate-driven welfare costs --- in fact absorbs the largest share of welfare loss in every
 regime. There are three candidate explanations, and all three are real and compounding rather than
-competing. (This subsection measures the output gap with the closed-economy gap and uses the earlier imported consumption share of 0.10; under the flexible-price gap productivity shocks account for most of Services'
-contribution to the gap, Table \ref{tab:shock_decomp}.)
+competing. (The variance shares below are for Services' contribution to the closed-economy gap,
+$\lambda_3[\log(Y_3/\bar Y_3)-\log A_3]$, at the baseline rule; welfare numbers use the flexible-price gap.)
 
 \textbf{Indirect exposure via the network.} Total import centrality $M_i$ (equation
 \eqref{eq:gamma_def}'s numerator, up to normalization) splits into a direct part ($\Omega^F_i$, imports
@@ -1446,14 +1441,15 @@ Services' total exposure being the smallest of the three sectors in levels. Conc
 exchange-rate cost-push hits Manufacturing directly is inherited by Services through this single
 supply link, and because Services cannot reprice quickly (its effective reset probability
 $\hat\delta_3=0.031$ is an order of magnitude lower than Resource's), whatever cost-push it inherits
-this way does not clear within a quarter --- it lingers, making Services' inflation the single most
-persistent series in the model (autocorrelation around 0.82).
+this way does not clear within a quarter --- it lingers, making Services' inflation the most persistent of the
+three sectoral inflation series (after a 1\% risk-premium shock under the float it stays positive for several
+years).
 
-\textbf{Which channel actually dominates Services' own variance?} Dynare's own variance decomposition
-of Services' output gap shows the import-price/network channel just described is real but
-\emph{secondary} --- explaining only 2--22\% of Services' output-gap variance depending on the regime
---- while the purely aggregate, non-import risk-premium shock dominates: 63\% under Float, 78\% under
-Peg.
+\textbf{Which channel actually dominates Services' own variance?} A shock-by-shock decomposition of Services'
+output-gap variance shows the import-price/network channel just described is real but \emph{secondary} ---
+2\% of the variance under the float, 17\% under the peg and 30\% under the managed float --- while the purely
+aggregate, non-import risk-premium shock dominates under the two corner regimes: 72\% under the float and 65\% under
+the peg (6\% under the managed float, which damps the exchange-rate response to it).
 
 \textbf{Why does a non-import shock land so heavily on Services specifically?} Because of its Domar
 weight, $\lambda_{D,3}=1.108$ --- more than double the next-largest sector's --- which reconciles the
@@ -1476,39 +1472,38 @@ dominated by the upstream sector. This relocated-adjustment cost for Resource un
 direct exchange-rate cost-push it avoids, so Resource, despite having the largest $\Gamma_i$, nets out
 \emph{preferring float} between the two corner regimes. Services, furthest from the border
 and the stickiest sector, is doubly insulated from the peg's relocated-adjustment burden;
-its inflation variance falls by nearly half under a peg relative to float, and because Services'
+its within-sector loss falls by about a quarter under a peg relative to the float (15.3 against 20.6), and because Services'
 welfare weight $\kappa_3$ dwarfs the other two sectors', its own preference for the peg (conditional
 on the two corner regimes only) dominates the \emph{within-sector} (price-dispersion) comparison between
 Float and Peg (23.71 against 20.44); the peg's much larger total loss comes from the output gap. At the
-baseline rule the managed float is best for \emph{every} sector simultaneously, precisely because it damps the exchange rate's
+baseline rule the managed float is best (or, for Resource, tied with the float) for \emph{every} sector, precisely because it damps the exchange rate's
 contribution to inflation variance without fully re-imposing the peg's relative-price-relocation
 cost --- it need not pick a sectoral winner to improve on both corner regimes at once.
 
 \subsection{Cross-Country Robustness: Korea and Czechia}
 \label{sec:crosscountry}
 
-\noindent\emph{Note: this subsection and the next use the closed-economy gap $\tilde y_t$ in the welfare
-function. At the baseline rule this leaves the ranking unchanged and moves the losses by 4--8 units
-(Table \ref{tab:headline}), so the comparisons are informative about the ranking and about the size of the
-peg's disadvantage, but the levels are not directly comparable with the flexible-price numbers above.}
-
-Table \ref{tab:crosscountry} repeats the headline welfare comparison using independently constructed
-national IO calibrations for South Korea and Czechia. The baseline-rule ranking --- Managed float best, Peg
-worst by a wide margin --- replicates in both, so the result is not specific to Chile. Float and
-managed-float losses are higher in both countries than in Chile, consistent with their denser domestic
-networks and higher import exposure; the peg's loss is higher in Korea and lower in Czechia.
+Table \ref{tab:crosscountry} repeats the headline welfare comparison using independently constructed national IO
+calibrations for South Korea (Bank of Korea, 2022) and Czechia (Eurostat symmetric table, 2022), each solved with its
+own flexible-price twin. The imported share of household consumption is taken
+from each table where available: 22.4\% for Chile and 15.3\% for Czechia; the Korean raw table is not archived with the
+project, so Korea keeps the assumed 10\%. The baseline-rule ranking --- managed float best, peg worst by a wide margin
+--- replicates in both countries, so the result is not specific to Chile. Float and managed-float losses are higher in
+both countries than in Chile, consistent with their denser domestic networks; the peg's loss is higher in Korea and
+lower in Czechia, so the peg's relative disadvantage is smaller in both (2.7 and 2.2 times the float, against 3.4).
 
 \begin{table}[H]
 \centering
-\caption{Cross-country welfare loss by regime ($\times10^{-4}$; baseline rule, closed-economy gap)}
+\caption{Cross-country welfare loss by regime ($\times10^{-4}$; baseline rule, flexible-price gap; closed-economy
+gap in brackets)}
 \label{tab:crosscountry}
 \begin{tabular}{lccc}
 \toprule
  & Float & Managed Float & Peg \\
 \midrule
-Chile & 25.47 & 10.17 & 102.05 \\
-South Korea & 38.91 & 14.43 & 133.81 \\
-Czechia & 32.20 & 11.82 & 84.03 \\
+Chile & 29.5 (26.1) & 14.8 (10.4) & 100.4 (85.1) \\
+South Korea & 51.8 (38.9) & 23.4 (14.4) & 138.1 (133.8) \\
+Czechia & 39.3 (31.5) & 17.8 (11.9) & 85.5 (79.8) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1528,134 +1523,124 @@ this pattern with statistical power beyond nine observations.
 \subsection{Full Native-Resolution Calibration}
 \label{sec:fullres}
 
-Everything above collapses each country's native sectoral classification to three macro-sectors. I
-now remove that step: the model is re-solved at each country's \emph{full} native IO resolution ---
-$N=12$ for Chile (Banco Central de Chile's 2008-vintage CdeR table), $N=33$ for Korea, and $N=81$ for
-Czechia (the 2022 national table, after dropping eight leaf codes with zero or undefined gross
-output). Domestic IO matrices, imported-input shares, labor shares, consumption shares and export
-intensities are all taken at native resolution; the only sector-level object not identified from IO
-data, the Calvo reset probability $\delta_i$, is still assigned from the three-way
-Resource/Manufacturing/Services literature values according to each native sector's category. Every
-other parameter and shock (including the common one-percent standard deviation for all $N+4$ shocks)
-is unchanged. At these dimensions Dynare's analytic unconditional-moment formulas return \texttt{NaN}
-even though the Blanchard--Kahn conditions hold (one generalized eigenvalue lies numerically on the
-unit circle), so welfare is computed from 20,000-period simulated moments with a fixed seed.
+Everything above collapses each country's native sectoral classification to three macro-sectors. I now remove that
+step: the model is re-solved at each country's \emph{full} native IO resolution --- $N=12$ for Chile (the same
+2023-reference Banco Central de Chile table as the three-sector calibration, \texttt{data\_calibration/build\_chile2023\_full.py};
+aggregating its 12-sector primitives reproduces the three-sector ones exactly), $N=33$ for Korea, and $N=81$ for
+Czechia (the 2022 national table, after dropping eight leaf codes with zero or undefined gross output). Domestic IO
+matrices, imported-input shares, labor shares, consumption shares and export intensities are all taken at native
+resolution; the Calvo reset probability $\delta_i$, not identified from IO data, is assigned from the three-way
+Resource/Manufacturing/Services values according to each native sector's category. The imported share of household
+consumption is the country's data value (Chile 22.4\%, Czechia 15.3\%; Korea the assumed 10\%). Every other parameter
+and shock (including the common one-percent standard deviation of all $N+4$ shocks) is unchanged. Each model is solved
+with its own flexible-price twin; welfare is computed from impulse responses (\texttt{code/nsector\_regime\_point.m}),
+which avoids Dynare's analytic moments (they return \texttt{NaN} at $N\ge33$ because one eigenvalue lies numerically
+on the unit circle) and agrees with the earlier simulated-moment computation where both apply.
 
 \begin{table}[H]
 \centering
-\caption{Welfare loss by regime at full native resolution vs.\ the three-sector aggregation
-($\times10^{-4}$; baseline rule, closed-economy gap)}
+\caption{Welfare loss by regime at full native resolution vs.\ the three-sector aggregation ($\times10^{-4}$; baseline
+rule, flexible-price gap; closed-economy gap in brackets)}
 \label{tab:fullres}
 \begin{tabular}{llcccc}
 \toprule
  & & Float & Managed & Peg & Peg/Float \\
 \midrule
-Chile & $N=3$ & 25.47 & 10.17 & 102.05 & 4.0$\times$ \\
-      & $N=12$ & 15.93 & 9.35 & 108.33 & 6.8$\times$ \\
+Chile & $N=3$ & 29.5 (26.1) & 14.8 (10.4) & 100.4 (85.1) & 3.4$\times$ \\
+      & $N=12$ & 13.3 (13.4) & 9.4 (8.6) & 89.2 (80.9) & 6.7$\times$ \\
 \addlinespace
-South Korea & $N=3$ & 38.91 & 14.43 & 133.81 & 3.4$\times$ \\
-      & $N=33$ & 12.96 & 9.41 & 133.31 & 10.3$\times$ \\
+South Korea & $N=3$ & 51.8 (38.9) & 23.4 (14.4) & 138.1 (133.8) & 2.7$\times$ \\
+      & $N=33$ & 15.6 (12.8) & 10.1 (9.4) & 124.0 (132.5) & 7.9$\times$ \\
 \addlinespace
-Czechia & $N=3$ & 32.20 & 11.82 & 84.03 & 2.6$\times$ \\
-      & $N=81$ & 11.69 & 8.18 & 82.05 & 7.0$\times$ \\
+Czechia & $N=3$ & 39.3 (31.5) & 17.8 (11.9) & 85.5 (79.8) & 2.2$\times$ \\
+      & $N=81$ & 12.6 (11.6) & 8.5 (8.3) & 74.6 (76.6) & 5.9$\times$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The ranking Managed $<$ Float $\ll$ Peg is unchanged in all three countries --- there is no reversal.
-What changes is the \emph{margin}, and the change has a specific source: Peg's loss is essentially the same at full resolution as in
-the three-sector case (Chile $+6\%$, Korea $-0.4\%$, Czechia $-2\%$), whereas Float's loss falls by
-37--67\% and Managed's by 8--35\%. Peg's larger \emph{relative} penalty is thus not a new,
-resolution-induced Peg channel; it is Float and Managed becoming cheaper.
+The ranking Managed $<$ Float $\ll$ Peg is unchanged in all three countries --- there is no reversal. What changes
+is the \emph{margin}, and the change has a specific source: the peg's loss changes little at full resolution
+(Chile $-11\%$, Korea $-10\%$, Czechia $-13\%$), whereas the float's loss falls by 55--70\% and the managed float's by
+36--57\%. The peg's larger \emph{relative} penalty is thus not a new, resolution-induced peg channel; it is the float
+and the managed float becoming cheaper.
 
-\paragraph{Shock decomposition at full resolution.} Isolating each shock group by zeroing all others'
-variances and re-simulating the already-solved decision rule (the shocks are independent at order one,
-and the isolated variances sum to within 0.5--2.5\% of the all-shocks variance in every cell, which
-validates the method), Table \ref{tab:fullres_decomp} reports each group's share of $\mathrm{Var}(\tilde y_t)$. The
-risk-premium shock remains the dominant driver of the output gap under Float and Peg in all three
-countries, and it is not swamped by the $N$ sectoral productivity shocks, which jointly account for
-under 2.2\% of output-gap variance in every Float and Peg cell. Its absolute contribution under Peg is 25--51 times
-its contribution under Float. Under Managed, the risk-premium share collapses (9--16\%) and the
-import-price shock becomes the largest single contributor, consistent with the exchange-rate term in
-the rule damping the UIP channel. (These shares are for the closed-economy gap; Table \ref{tab:flexgap}
-shows that under the flexible-price gap productivity shocks account for most of the float's output-gap
-term in the three-sector model.)
+\paragraph{Shock decomposition at full resolution.} Because the shocks are independent at first order, each shock's
+contribution is exact. Table \ref{tab:fullres_decomp} reports each group's share of the output-gap term. Under the peg
+the risk-premium shock dominates in all three countries (74--82\%), and the $N$ sectoral productivity shocks together
+account for at most 4\%. Under the float the risk premium is still the largest single source in Korea and Czechia, but
+productivity shocks now matter (21--60\%), because the flexible-price gap counts the gap between actual and
+flexible-price output after productivity shocks that the closed-economy gap misses (Section \ref{sec:flexgap}; with the
+closed-economy gap the risk premium accounts for 95\% under the float in all three countries). Under the managed float
+the risk-premium share is small (4--16\%) and productivity and import-price shocks dominate, consistent with the
+exchange-rate term damping the UIP channel.
 
 \begin{table}[H]
 \centering
-\caption{Share of $\mathrm{Var}(\tilde y_t)$ by shock group, full resolution (\%)}
+\caption{Share of the output-gap term by shock group, full resolution (\%; flexible-price gap)}
 \label{tab:fullres_decomp}
 \begin{tabular}{llccccc}
 \toprule
  & & TFP (all $N$) & Import price & Foreign demand & Export price & \textbf{Risk premium} \\
 \midrule
-Chile & Float & 1.5 & 2.6 & 1.0 & 0.9 & \textbf{94.0} \\
-      & Managed & 22.9 & 40.6 & 10.1 & 13.2 & 13.2 \\
-      & Peg & 2.1 & 10.7 & 2.1 & 2.7 & \textbf{82.4} \\
-Korea & Float & 0.4 & 2.6 & 1.0 & 1.0 & \textbf{94.9} \\
-      & Managed & 10.7 & 45.5 & 12.0 & 16.0 & 15.7 \\
-      & Peg & 0.9 & 11.1 & 2.3 & 2.9 & \textbf{82.8} \\
-Czechia & Float & 0.3 & 2.6 & 1.1 & 1.1 & \textbf{95.0} \\
-      & Managed & 6.7 & 50.3 & 14.6 & 19.3 & 9.1 \\
-      & Peg & 1.0 & 13.9 & 3.2 & 4.0 & \textbf{77.9} \\
+Chile & Float & 60.2 & 0.8 & 1.4 & 2.2 & 35.4 \\
+      & Managed & 59.6 & 24.2 & 0.3 & 0.4 & 15.6 \\
+      & Peg & 4.1 & 15.3 & 1.9 & 2.2 & \textbf{76.5} \\
+Korea & Float & 28.7 & 1.9 & 2.3 & 3.5 & \textbf{63.6} \\
+      & Managed & 58.2 & 37.0 & 0.2 & 0.2 & 4.4 \\
+      & Peg & 2.4 & 12.6 & 1.3 & 1.6 & \textbf{82.1} \\
+Czechia & Float & 20.9 & 1.9 & 3.1 & 4.7 & \textbf{69.4} \\
+      & Managed & 44.2 & 46.5 & 0.2 & 0.3 & 8.8 \\
+      & Peg & 2.7 & 18.6 & 1.9 & 2.4 & \textbf{74.4} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Why the margin grows: a diversification mechanism.} Two facts explain Table
-\ref{tab:fullres}. First, the risk-premium shock is a single \emph{aggregate} financial shock: it
-enters through the UIP condition once, irrespective of how finely the real side is disaggregated, and
-under Peg it passes through to the nominal rate one-for-one. Its contribution to Peg's loss, which
-is 78--83\% of output-gap variance in every country, is therefore invariant to $N$. Second, Float's
-and Managed's losses are dominated by the \emph{price-dispersion} term, and 81--92\% of that term
-comes from sectoral productivity shocks (Chile 92\%, Korea and Czechia 81--86\%). With every
-one of the $N$ productivity shocks given the same one-percent standard deviation, moving from
-three macro-sectors to $N$ native sectors replaces three large, highly correlated shocks by many small
-independent ones. The sum of squared Domar weights $\sum_i\lambda_{D,i}^2$, which governs the variance
-of aggregate productivity, falls to 28\% (Chile), 11\% (Korea) and 14\% (Czechia) of its
-three-sector value: the granular-diversification logic of Gabaix (2011) and Acemoglu et al. (2012). Sectoral
-prices, which average many independent input-cost shocks through the network, become less volatile
-and so does the welfare-relevant dispersion.
+\paragraph{Why the margin grows: a diversification mechanism.} Two facts explain Table \ref{tab:fullres}. First, the
+risk-premium shock is a single \emph{aggregate} financial shock: it enters through the UIP condition once,
+irrespective of how finely the real side is disaggregated, and under the peg it passes through to the nominal rate
+one-for-one. Its contribution to the peg's loss is therefore close to invariant to $N$. Second, the float's and the
+managed float's losses are dominated by the \emph{price-dispersion} term, and 82--86\% of that term comes from
+sectoral productivity shocks. With every one of the $N$ productivity shocks given the same one-percent standard
+deviation, moving from three macro-sectors to $N$ native sectors replaces three large shocks by many small
+independent ones. The sum of squared Domar weights $\sum_i\lambda_{D,i}^2$, which governs the variance of aggregate
+productivity, falls to 22\% (Chile), 11\% (Korea) and 14\% (Czechia) of its three-sector value: the
+granular-diversification logic of Gabaix (2011) and Acemoglu et al.\ (2012). Sectoral prices, which average many
+independent input-cost shocks through the network, become less volatile and so does the welfare-relevant dispersion.
 
 A direct test rescales the standard deviation of every sectoral productivity shock at full resolution by
-$\sqrt{\sum_i\lambda_{D,i}^2|_{N=3}/\sum_i\lambda_{D,i}^2|_{N}}$ (to 1.89\%, 3.02\% and 2.72\% for
-Chile, Korea and Czechia), which restores the aggregate-productivity variance of the three-sector case
-and leaves everything else untouched. Table \ref{tab:scaled_tfp} shows the prediction is borne out in
-its central respect: Float and Managed losses rise several-fold, while the \emph{output-gap} component
-of Peg's loss --- the risk-premium-driven part --- moves by only 5--7\%. (Peg's total rises because its
-price-dispersion term, too, has a productivity-driven part.) The rescaling over-corrects: because the
-price-dispersion term is linear in the Domar weights rather than quadratic, matching the
-sum of \emph{squared} weights overstates the required variance, and the Float and Managed losses land above their
-three-sector counterparts (compare Table \ref{tab:fullres}). This test therefore isolates the mechanism
-and bounds the effect, but should not be read as a calibrated counterfactual.
+$\sqrt{\sum_i\lambda_{D,i}^2|_{N=3}/\sum_i\lambda_{D,i}^2|_{N}}$ (to 2.14\%, 3.02\% and 2.72\% for Chile, Korea and
+Czechia), which restores the aggregate-productivity variance of the three-sector case and leaves everything else
+untouched. Table \ref{tab:scaled_tfp} shows the prediction is borne out in its central respect: the float's and the
+managed float's losses rise several-fold, while the \emph{output-gap} component of the peg's loss --- mostly
+risk-premium-driven --- rises by 15--19\%. (The peg's total rises more because its price-dispersion term, too, has a
+productivity-driven part.) The rescaling over-corrects: because the price-dispersion term is linear in the Domar
+weights rather than quadratic, matching the sum of \emph{squared} weights overstates the required variance, and the
+float and managed-float losses land above their three-sector counterparts. This test isolates the mechanism and bounds
+the effect, but should not be read as a calibrated counterfactual.
 
 \begin{table}[H]
 \centering
-\caption{Full-resolution welfare with sectoral TFP volatility rescaled to match three-sector aggregate
-TFP variance ($\times10^{-4}$; baseline full-resolution total in parentheses)}
+\caption{Full-resolution welfare with sectoral TFP volatility rescaled to match three-sector aggregate TFP variance
+($\times10^{-4}$, flexible-price gap; baseline full-resolution value in parentheses)}
 \label{tab:scaled_tfp}
 \begin{tabular}{lcccc}
 \toprule
  & Float & Managed & Peg & Peg output-gap term \\
 \midrule
-Chile ($N=12$) & 49.40 (15.93) & 27.82 (9.35) & 129.03 (108.33) & 92.01 (87.45) \\
-Korea ($N=33$) & 88.87 (12.96) & 65.73 (9.41) & 193.73 (133.31) & 121.40 (113.67) \\
-Czechia ($N=81$) & 60.90 (11.69) & 46.02 (8.18) & 122.07 (82.05) & 70.15 (66.06) \\
+Chile ($N=12$) & 51.9 (13.3) & 35.5 (9.4) & 119.8 (89.2) & 79.3 (69.0) \\
+Korea ($N=33$) & 102.3 (15.6) & 75.5 (10.1) & 197.0 (124.0) & 124.6 (104.4) \\
+Czechia ($N=81$) & 65.5 (12.6) & 50.3 (8.5) & 120.9 (74.6) & 69.1 (58.9) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The practical implication is a caution as much as a finding. The \emph{level} of the Float and Managed
-losses is governed by how the sectoral shock volatility is normalized as the sector count changes, an
-assumption no IO table disciplines; only the Peg loss and the shape of the ranking are invariant to it.
-The robust statements are (i) the ranking, (ii) the identity of the dominant shock, and (iii) the
-approximate invariance of Peg's loss to sectoral resolution. The precise Peg-to-Float ratio is a joint
-product of the risk-premium volatility (Section \ref{sec:robustness}) and of the sectoral shock
-normalization, and neither is estimated here. A caveat on the Chile comparison specifically: the
-$N=12$ table is a 2008-vintage table, whereas the $N=3$ calibration used the 2023-price-level
-aggregation of the 2018 table, so some of the Chile gap may reflect structural change rather than
-resolution; the Korea and Czechia comparisons, both from contemporaneous tables for both
-resolutions, show the same pattern.
+The practical implication is a caution as much as a finding. The \emph{level} of the float and managed-float losses is
+governed by how the sectoral shock volatility is normalized as the sector count changes, an assumption no IO table
+disciplines; the peg's loss and the shape of the ranking are much less sensitive to it. The robust statements are (i)
+the ranking, (ii) the identity of the dominant shock under the peg, and (iii) the approximate invariance of the peg's
+loss to sectoral resolution. The precise peg-to-float ratio is a joint product of the risk-premium volatility
+(Section \ref{sec:robustness}) and of the sectoral shock normalization, and neither is estimated here. The Chile
+comparison now uses the same table at both resolutions, so its gap reflects resolution only.
 
 \section{Economic Structure and the Value of FX Stabilization}
 \label{sec:structure}
@@ -2144,40 +2129,47 @@ $\sigma_{RP}$ and the debt-elasticity coefficient $\Psi$ --- these get the most 
 network, price rigidity, the policy rule, exports and the solution method are also varied.
 
 \paragraph{What these exercises measure.} All exercises in this section use the baseline rule of
-Section \ref{sec:results} ($\phi_\pi=1.5$, $\phi_y=0.5$, $\phi_s=0.3$ for the managed float), the
-baseline 1\% shocks unless stated, and the \emph{closed-economy gap} $\tilde y_t$ in the welfare
-function (recomputing each with the flexible-price gap would need its own flexible-price twin), and, unless stated
-otherwise, the earlier assumed imported consumption share of 0.10. They therefore test the \emph{regime ranking at the
-baseline rule}, for which the gap definition is of second order (Table \ref{tab:headline}: same ranking), and their
-levels are comparable with the closed-economy losses of that earlier calibration (Float 25.47, Managed 10.17, Peg
-102.05; at the data share the closed-economy row of Table \ref{tab:headline} is 26.05, 10.39 and 85.10). They are not a test of the optimal-rule
-results of Section \ref{sec:structure}, which have their own robustness checks there. Where a result here
-concerns the managed float's advantage over the float, recall that this advantage is specific to the
-baseline rule (Section \ref{sec:struct_regimes}). Throughout, all real-Chile-calibration exercises
-hold the sector count, Calvo frequencies, and all shock processes other than the one(s) explicitly
-varied fixed at their Table \ref{tab:chile_calib} baseline values, and network-density exercises use a
-continuous scaling dial $\rho\in[0,2]$ applied to the off-diagonal entries of $\Omega^H$ ($\rho=0$: no
-domestic cross-sector network, each sector uses only labor and imports; $\rho=1$: the real Chile
-calibration; $\rho=2$: double density), with the diagonal (own-sector reuse) held fixed and the labor
-share $\alpha_i$ absorbing the freed or additionally consumed cost share so that cost shares continue
-to sum to one at every $\rho$.
+Section \ref{sec:results} ($\phi_\pi=1.5$, $\phi_y=0.5$, $\phi_s=0.3$ for the managed float), the baseline 1\% shocks
+unless stated, the data share of imported consumption, and the flexible-price gap in the welfare function: every
+scenario is solved with its own flexible-price twin (the code is listed in Appendix \ref{app:replication}). Because the solution is first
+order and the shocks are independent, each scenario is solved once with all shocks at 1\% and every loss is recorded
+shock by shock, so changes in shock sizes are exact rescalings. Levels are comparable with Table \ref{tab:headline}
+(the float, evaluated as the managed rule with $\phi_s=0$, is 29.50 rather than 29.41 there; peg 100.40 against
+100.31). The exercises test the \emph{regime ranking at the baseline rule}, not the optimal-rule results of Section
+\ref{sec:structure}, which have their own robustness checks there; where a result concerns the managed float's
+advantage over the float, recall that this advantage is specific to the baseline rule (Section
+\ref{sec:struct_regimes}). Network-density exercises scale the off-diagonal entries of the Chilean $\Omega^H$ by
+$\rho\in[0,2]$ ($\rho=0$: no links between sectors; $\rho=1$: the data; $\rho=2$: double density), with the diagonal
+held fixed and the labor share absorbing the change.
 
 \subsection{Network Density and the Optimal Managed-Float Response}
 
-Does the network itself matter for welfare, beyond simply being ``an open economy''? Scaling network
-density $\rho$ continuously on a stylized triangular network calibrated to match the real Chile
-economy's total off-diagonal cost-share mass, the network premium --- the gap between welfare loss
-with the network at its real density versus none at all --- roughly triples the Float/Peg welfare gap
-as density rises, and reallocates \emph{which} sector bears the cost by regime. Does the
-\emph{optimal} managed-float FX-response weight $\phi_s^*$ itself shift with network density, or is
-the network-density result purely a level effect? A twelve-point grid search over $\phi_s$ at each of
-three network densities ($\rho=0,1,2$) shows the optimum shifts: $\phi_s^*=0.15$ at
-$\rho=0$, rising to $0.20$ at the real Chile density, and to $0.30$ at double density: at the baseline
-rule and with the closed-economy gap, denser networks call for a somewhat stronger exchange-rate
-response. (With the flexible-price gap and optimized rules, Section \ref{sec:optrule} finds the same
-direction, $\phi_s^*$ from 0.1 to 0.2, but only once the financial shock is present.) The welfare curve is flat within roughly 2--3\% of each
-optimum across a wide neighborhood of $\phi_s$, so getting $\phi_s$ within about $\pm0.1$ of correct matters far more than getting
-it exactly right.
+\begin{table}[H]
+\centering
+\caption{Welfare loss by network density at the baseline rule ($\times10^{-4}$, flexible-price gap)}
+\label{tab:rob_density}
+\begin{tabular}{lcccccc}
+\toprule
+ & $\rho=0$ & 0.5 & 1 (Chile) & 1.5 & 2 & no network at all \\
+\midrule
+Float & 19.7 & 23.2 & 29.5 & 41.1 & 64.8 & 10.0 \\
+Managed & 10.2 & 11.8 & 14.8 & 21.3 & 36.5 & 5.3 \\
+Peg & 68.9 & 81.0 & 100.4 & 132.7 & 189.9 & 32.9 \\
+Peg / Float & 3.5 & 3.5 & 3.4 & 3.2 & 2.9 & 3.3 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}\footnotesize The last column also removes own-sector input use (the diagonal of $\Omega^H$), Section \ref{rob:network_premium}.
+\end{table}
+
+Denser networks raise every regime's loss steeply (Table \ref{tab:rob_density}): from $\rho=0$ to $\rho=2$ the
+float's loss rises 3.3-fold and the peg's 2.8-fold, so the absolute gap between peg and float widens from 49 to 125
+while the ratio falls from 3.5 to 2.9. The ranking Managed $<$ Float $<$ Peg holds at every density. The best
+exchange-rate weight at the baseline rule also shifts with the network: a twelve-point grid over $\phi_s$ gives
+$\phi_s^*=0.2$ at $\rho=0$, 0.3 at the Chilean density and 0.4 at double density, so denser networks call for a
+somewhat stronger exchange-rate response at this rule. The loss is flat near the optimum (within 3\% of it for
+$\phi_s$ between 0.15 and 0.2, 0.2 and 0.3, and 0.3 and 0.5, respectively). Section \ref{sec:optrule} finds the
+same direction in optimized rules, but only once the financial shock is present.
 
 \subsection{Risk-Premium Volatility}
 \label{rob:rp_vol}
@@ -2197,8 +2189,7 @@ qualifies the regime comparison: the peg's disadvantage is not an artifact of an
 (even a modest fraction of the calibrated size already produces the qualitative ranking), but its
 \emph{margin} is highly sensitive to the shock's size. Section \ref{sec:empirical} disciplines that size
 with Chilean data: between 0.1\% (the sovereign spread) and the value that matches the exchange rate's volatility
-(1.4--1.8\% at the data share, 1.1--1.4\% in the earlier calibration); in the earlier calibration and with the
-closed-economy gap the peg is 1.1--2.9 and 2--14 times as costly as the float at these two values.
+(1.4--1.8\%), where the peg is 1.4--3.2 and 2.2--11.0 times as costly as the float, respectively.
 
 \subsection{A Regime-Dependent Risk Premium}
 \label{rob:rp_regime}
@@ -2240,101 +2231,100 @@ scaling it by hand; this table only bounds the effect.
 \subsection{$\psi$-Sensitivity, on Its Own and Jointly with Network Density and Shock Size}
 \label{rob:psi}
 
-The debt-elastic risk-premium coefficient $\Psi$ (baseline 0.020) is itself a literature default with
-a known numerical pitfall: values too close to zero can generate a near-unit-root, knife-edge blowup
-in net-foreign-asset dynamics that is a linearization artifact rather than real economics. Scaling
-$\Psi$ from 0.25$\times$ to 4$\times$ its baseline (0.005 to 0.080) shows the qualitative ranking (Peg
-worst) is robust across the entire grid, but the \emph{margin} is not constant: the Peg/Float welfare
-ratio shrinks from 5.4$\times$ at the lowest $\Psi$ to 2.7$\times$ at the highest, and the risk-premium
-shock's share of Peg's total loss (75\% at baseline $\Psi=0.020$ with this measure) ranges from 83\%
-at the lowest $\Psi$ down to 58\% at the highest --- risk-premium/UIP remains the single dominant
-channel throughout, but the exact share (75\% with the closed-economy gap and the cross-sector term;
-71\% in Table \ref{tab:shock_shares}) depends on a calibration choice that is not well disciplined.
+The debt-elastic risk-premium coefficient $\Psi$ (baseline 0.020) is a literature default; values too close to zero
+create a near-unit root in net foreign assets, a linearization artifact. Scaling $\Psi$ from 0.25$\times$ to
+4$\times$ its baseline (0.005 to 0.080) leaves the peg the worst regime everywhere, but the margin moves: the Peg/Float
+ratio falls from 4.3 at the lowest $\Psi$ to 2.5 at the highest, and the risk-premium shock's share of the peg's loss
+from 73\% to 42\% (62\% at the baseline). A larger $\Psi$ ties the risk premium more tightly to net foreign assets,
+which damps the exchange-rate and interest-rate swings that a given risk-premium shock causes.
 
-Crossing this $\psi$-sensitivity check with network density (five $\Psi$ values $\times$ three densities
-$\times$ three regimes) shows the pattern found on the real Chile calibration
-generalizes essentially unchanged: the Peg/Float ratio moves from roughly 5.3--5.5$\times$ at the
-lowest $\Psi$ to 2.7--2.8$\times$ at the highest, at \emph{every} network density from zero to double
---- $\psi$-sensitivity and network density are essentially orthogonal margins of the model.
+Crossing $\Psi$ with network density (five values of $\Psi$ $\times$ $\rho\in\{0,1,2\}$) gives the same pattern at
+every density: Peg/Float falls from 4.2 to 2.6 with no network and from 3.8 to 2.2 at double density. $\Psi$ and
+network density are close to orthogonal margins of the model.
 
-A separate, nine-point joint grid (scaling $\Psi$ and the risk-premium shock's own volatility
-$\sigma_{RP}$ simultaneously, Peg regime only) tests whether the two calibration choices flagged above
-reinforce or offset one another. A log-log regression of Peg's welfare loss on both scale factors
-finds an elasticity with respect to $\sigma_{RP}$ of approximately $+1.44$ (dominant and convex ---
-doubling the shock's size more than doubles the loss) against an elasticity with respect to $\Psi$ of
-approximately $-0.24$ (real but secondary), with a non-trivial interaction term of approximately
-$-0.16$: $\Psi$'s dampening effect on Peg's loss is \emph{stronger}, not weaker, when the risk-premium
-shock itself is larger (the ratio $W(\Psi{=}2\times)/W(\Psi{=}0.5\times)$ shrinks from 0.85 at low
-$\sigma_{RP}$ to 0.62 at high $\sigma_{RP}$). The two calibration choices flagged in Section
-\ref{sec:shock_decomp} reinforce, rather than offset, one another.
+A joint grid that scales $\Psi$ (0.5$\times$, 1$\times$, 2$\times$) and the risk-premium shock's volatility
+$\sigma_{RP}$ (0.5$\times$, 1$\times$, 2$\times$) together asks whether the two calibration choices reinforce or offset
+each other. A log-log regression of the peg's loss on both scale factors gives an elasticity of 1.20 with respect to
+$\sigma_{RP}$ (doubling the shock more than doubles the loss) and $-0.22$ with respect to $\Psi$, with an interaction
+of $-0.19$: $\Psi$'s damping effect on the peg's loss is stronger when the shock is larger (the ratio
+$W(\Psi{=}2\times)/W(\Psi{=}0.5\times)$ is 0.90 at low $\sigma_{RP}$ and 0.62 at high $\sigma_{RP}$). The two
+choices reinforce each other.
 
 \subsection{Price Rigidity: Uniform and Services-Specific}
 \label{rob:rigidity}
 
-Two complementary cuts test whether the ``Why Services?'' mechanism of Section \ref{sec:why_services}
-is specifically about \emph{Services'} own rigidity, or reflects aggregate rigidity more generally.
+\begin{table}[H]
+\centering
+\caption{Welfare loss by price rigidity and network density, Float / Managed / Peg ($\times10^{-4}$, flexible-price
+gap); bold where the baseline-rule ranking Managed $<$ Float $<$ Peg fails}
+\label{tab:rob_rigidity}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+ & $\rho=0$ & $\rho=1$ (Chile) & $\rho=2$ \\
+\midrule
+\multicolumn{4}{l}{\emph{Uniform rigidity: every sector's $1-\delta_i$ scaled by $k$}} \\
+$k=0.5$  & 11.0 / 3.4 / 18.9 & 21.5 / 4.9 / 23.7 & \textbf{70.9 / 12.5 / 39.0} \\
+$k=0.75$ & 21.8 / 6.5 / 37.5 & 37.7 / 9.5 / 50.5 & \textbf{96.9 / 23.5 / 89.3} \\
+$k=1$ (baseline) & 19.7 / 10.2 / 68.9 & 29.5 / 14.8 / 100.4 & 64.8 / 36.5 / 189.9 \\
+$k=1.15$ & \textbf{6.9 / 9.6 / 96.4} & \textbf{12.0 / 14.9 / 149.8} & \textbf{36.8 / 40.3 / 302.4} \\
+\midrule
+\multicolumn{4}{l}{\emph{Services' reset probability $\delta_3$ only (baseline 0.16)}} \\
+$\delta_3=0.05$ & 8.0 / 9.9 / 85.6 & \textbf{13.5 / 15.0 / 131.7} & \textbf{39.0 / 39.8 / 270.5} \\
+$\delta_3=0.10$ & 13.1 / 10.5 / 78.0 & 20.4 / 15.4 / 116.8 & 49.6 / 38.9 / 229.4 \\
+$\delta_3=0.25$ & 24.5 / 9.0 / 56.2 & 37.3 / 13.0 / 79.4 & 80.3 / 31.9 / 144.9 \\
+$\delta_3=0.40$ & 22.2 / 6.9 / 38.7 & 35.8 / 10.1 / 53.0 & 82.4 / 25.2 / 94.1 \\
+$\delta_3=0.60$ & 16.5 / 5.0 / 21.9 & 28.5 / 7.4 / 29.5 & \textbf{72.4 / 19.4 / 53.3} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\textbf{Uniform rigidity.} Scaling all three sectors' stickiness $(1-\delta_i)$ by a common
-multiplier $k\in\{0.5,0.75,1.0,1.15\}$, crossed with network density, is bounded above by a
-feasibility constraint: Services is already so sticky that a multiplier of 1.5 or above implies a
-negative reset probability. Within the feasible range, Peg's welfare loss rises monotonically and steeply in aggregate
-rigidity at every network density (for example, at double network density: 60, 104, 182, and 251,
-in units of $10^{-4}$, across the feasible $k$ grid): rigidity compounds the peg's risk-premium
-problem. Float and Managed, by contrast, are
-\emph{not} monotonic across the same grid, and the topmost feasible point ($k=1.15$) should be
-read as a stress test rather than a reliable point ($k=1.15$): at that point, Services' effective reset probability
-$\hat\delta_3$ collapses to 0.0015, an order of magnitude closer to zero than the already-small
-baseline value (0.031), right at the model's own numerical feasibility floor, and the welfare weight
-in equation \eqref{eq:welfare_main} scales like $(1-\hat\delta_i)/\hat\delta_i$, making this point
-numerically fragile by construction.
+\textbf{Uniform rigidity.} Scaling all three sectors' stickiness $(1-\delta_i)$ by a common factor
+$k\in\{0.5,0.75,1,1.15\}$ is bounded above by feasibility: Services is so sticky that $k\ge1.2$ implies a negative
+reset probability, and at $k=1.15$ Services' effective reset probability is 0.0015 (baseline 0.031), so that point is a
+stress test. The peg's loss rises monotonically and steeply with rigidity at every density (at double density: 39,
+89, 190 and 302): rigidity compounds the peg's risk-premium problem. The float's and managed float's losses are not
+monotonic. The ranking is \emph{not} robust at the ends of this range. With much more flexible prices than in the data
+($k\le0.75$) and a dense network, the peg beats the float at the baseline rule (39 against 71 at $k=0.5$, $\rho=2$),
+and at $k=0.5$, $\rho=1$ the two are close (23.7 against 21.5). At the stress-test point $k=1.15$ the float beats the
+managed float at every density.
 
-\textbf{Services-only rigidity.} Moving only Services' own Calvo reset probability
-$\delta_3\in\{0.05,0.10,0.16(\text{baseline}),0.25,0.40,0.60\}$, holding both other sectors fixed at
-their baseline calibration, produces a cleaner picture, with no near-degenerate points anywhere in the
-grid: Peg's welfare loss falls \emph{monotonically} as Services becomes more flexible, at every
-network density (for example at the real Chile density: 122.9, 113.7, 102.1, 85.0, 60.7, and 37.0, in
-units of $10^{-4}$, as $\delta_3$ rises from 0.05 to 0.60), which confirms that
-Services' own rigidity is a first-order driver of the peg's large loss, not merely a coincidental
-correlate of aggregate stickiness. Float and Managed, in contrast, are hump-shaped rather than
-monotonic in this same grid, peaking around $\delta_3\approx0.25$--$0.40$: the welfare weight
-$(1-\hat\delta_i)/\hat\delta_i$ and the Phillips-curve slope's own sensitivity to $\delta_3$ move in
-offsetting directions as rigidity falls, a genuine (if secondary) non-monotonicity rather than a
-numerical artifact, since this grid stays well clear of the feasibility floor identified in the
-uniform-rigidity cut above.
+\textbf{Services-only rigidity.} Moving only Services' reset probability $\delta_3$ over 0.05, 0.10, 0.16 (baseline),
+0.25, 0.40 and 0.60, the peg's loss falls monotonically as Services becomes more flexible at
+every density (at the Chilean density: 131.7, 116.8, 100.4, 79.4, 53.0 and 29.5), which confirms that Services' own
+rigidity is a first-order driver of the peg's loss. The float's loss is hump-shaped, peaking at $\delta_3$ around
+0.25--0.40, because the welfare weight $(1-\hat\delta_3)/\hat\delta_3$ and the Phillips-curve slope move in offsetting
+directions. Again the ranking fails at the ends: with very flexible Services ($\delta_3=0.6$, prices reset on average
+every 1.7 quarters) the peg is as costly as the float at the Chilean density (29.5 against 28.5) and less costly at
+double density, and with very sticky Services ($\delta_3=0.05$) the float beats the managed float. The peg's large
+disadvantage therefore rests on Services being sticky, which the micro evidence supports, and the managed float's
+advantage at the baseline rule on Services not being extremely sticky.
 
 \subsection{Network Topology: Beyond the Density Dial}
 \label{rob:topology}
 
-Every exercise up to this point varies only the \emph{density} of a single, fixed triangular network
-shape. This subsection asks whether the results are specific to that shape by constructing two
-alternative topologies at matched total off-diagonal cost-share mass (0.6501, identical to the
-baseline triangular network): a \textbf{hub-and-spoke} network with Manufacturing as the central node
-(Resource and Services each link only to Manufacturing, with no direct Resource--Services link), and a
-\textbf{chain} network with strictly one-directional pass-through, Resource $\to$ Manufacturing $\to$
-Services, and no back-links at all.
-
-The welfare ranking --- Peg worst, Managed best --- survives in \emph{every} topology (Table
-\ref{tab:topology}), and the chain topology, with its most concentrated pass-through structure, is
-uniformly worse than the baseline triangle for every regime, with the hub-and-spoke topology
-intermediate. The optimal managed-float FX-response weight shifts with topology as well as with
-density: $\phi_s^*=0.20$ for the triangle, but $0.30$ for both the hub-and-spoke and chain topologies,
-consistent with the density-based finding at the start of this section. Recomputing the analytical import-centrality decomposition of Section
-\ref{sec:why_services} for each topology shows Services' indirect-exposure share is not an artifact of
-the triangular shape --- if anything it strengthens under more concentrated pass-through structures,
-rising from 41\% (triangle) to 46\% (hub-and-spoke) to 63\% (chain) of Services' total import
-centrality.
+Every exercise up to this point varies only the \emph{density} of the Chilean network. This subsection asks whether the
+results are specific to its shape by constructing two alternative topologies at matched total off-diagonal cost-share
+mass (0.6501): a \textbf{hub-and-spoke} network with Manufacturing as the central node (Resource and Services each
+link only to Manufacturing), and a \textbf{chain}, Resource $\to$ Manufacturing $\to$ Services, with no back-links.
+The ranking survives in every topology (Table \ref{tab:topology}); the chain, with the most concentrated pass-through,
+raises the float's loss most (by 37\%), and the hub-and-spoke network lies in between. The best exchange-rate weight
+at the baseline rule is 0.3 in all three. Services' indirect share of its import centrality does not depend on the
+consumption-import share and strengthens with more concentrated pass-through: 41\% (data), 46\% (hub-and-spoke) and
+63\% (chain).
 
 \begin{table}[H]
 \centering
-\caption{Welfare loss by network topology and regime ($\times10^{-4}$)}
+\caption{Welfare loss by network topology and regime ($\times10^{-4}$, flexible-price gap)}
 \label{tab:topology}
 \begin{tabular}{lccc}
 \toprule
 Topology & Float & Managed & Peg \\
 \midrule
-Triangle (baseline) & 25.5 & 10.2 & 102.1 \\
-Hub-and-spoke (Manufacturing hub) & 28.9 & 11.3 & 113.5 \\
-Chain (Resource$\to$Manuf.$\to$Services) & 33.7 & 12.7 & 115.5 \\
+Data (baseline) & 29.5 & 14.8 & 100.4 \\
+Hub-and-spoke (Manufacturing hub) & 34.5 & 17.5 & 112.7 \\
+Chain (Resource$\to$Manuf.$\to$Services) & 40.5 & 19.6 & 114.2 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -2342,140 +2332,104 @@ Chain (Resource$\to$Manuf.$\to$Services) & 33.7 & 12.7 & 115.5 \\
 \subsection{Regime-Rule Variants}
 \label{rob:regime_variants}
 
-The baseline float regime targets the divine-coincidence index with conventional (non-aggressive)
-Taylor coefficients $(\phi_\pi,\phi_y)=(1.5,0.5)$. This subsection asks two further questions: does
-targeting a different price index (strict domestic/PPI or strict consumer-price/CPI inflation,
-instead of the divine-coincidence index) matter, and does the Taylor rule's own aggressiveness matter?
+The baseline float targets the divine-coincidence index with conventional coefficients $(\phi_\pi,\phi_y)=(1.5,0.5)$.
+Replacing the index by strict CPI or strict PPI (domestic-bundle) inflation makes almost no difference at these
+coefficients: 30.24 (CPI) and 29.36 (PPI) against 29.50, within 5\% of one another at every density. The managed
+float's advantage at this rule therefore comes from its exchange-rate term, which, as Section
+\ref{sec:struct_regimes} shows, works mainly as a substitute for the weak inflation response.
 
-At the baseline, non-aggressive Taylor coefficients, adding two new policy-rule variants --- strict
-CPI-inflation targeting and strict PPI (domestic-bundle)-inflation targeting, in place of the
-divine-coincidence index --- shows both variants land essentially indistinguishable from Float: 25.36 (CPI) and 25.26 (PPI) versus Float's 25.47 ($\times10^{-4}$), all
-within about one percent of one another. At these conventional coefficients, targeting the
-divine-coincidence index buys almost nothing over targeting CPI or PPI inflation. Managed float's
-$\approx$2.5$\times$ improvement at this rule therefore comes from its exchange-rate term, which, as
-Section \ref{sec:struct_regimes} shows, works mainly as a substitute for the weak inflation response.
-
-This picture changes once the Taylor rule is made aggressive. Setting $\phi_\pi=5$ (more aggressive than the baseline, though still well below the optimized
-$\phi_\pi=50$ of Section \ref{sec:structure}) and $\phi_y=0$, at the real Chile network
-density, gives a markedly different ranking among the three price-index targets: strict PPI targeting
-(10.55, $\times10^{-4}$) outperforms strict divine-coincidence targeting (12.57), which in turn
-outperforms strict CPI targeting (18.48). At this more aggressive rule, and with the closed-economy
-gap, targeting domestic (PPI) inflation does better than targeting the divine-coincidence index. The
-optimal-rule exercise of Section \ref{sec:structure} searches only over divine-coincidence-index rules,
-so whether this survives with the flexible-price gap is open. A companion coarse
-grid search over $(\phi_\pi,\phi_y)\in\{1.5,3,5\}\times\{0,0.5,1\}$ on the divine-coincidence-index
-(float) rule finds its best point in this $3\times3$ grid, $(\phi_\pi,\phi_y)=(5,0.5)$, gives a welfare
-loss of 9.55 ($\times10^{-4}$) --- essentially matching, and fractionally beating, the managed float's
-10.17 at the baseline rule (closed-economy gap), \emph{without any explicit exchange-rate response term at all}. This coarse grid,
-on the float branch only, already shows that the baseline $\phi_\pi=1.5$ undersells how well
-plain divine-coincidence-index targeting can do. Section \ref{sec:structure} settles the question with a
-joint optimization of all three coefficients for both regimes: the best plain rule comes within a few per
-cent of the best managed rule.
+With a more aggressive rule ($\phi_\pi=5$, $\phi_y=0$) the indices separate. At the Chilean density strict PPI
+targeting (9.33) does somewhat better than targeting the divine-coincidence index (10.37), and both do far better than
+strict CPI targeting (30.46); the same ordering holds at $\rho=0$ and $\rho=2$. CPI targeting does badly because the
+CPI contains the imported consumption good (22\% of consumption), whose price moves one for one with the exchange
+rate, so a CPI target makes the interest rate respond to exchange-rate movements that do not reflect domestic
+cost-push. The PPI's edge over the divine-coincidence index at this coefficient is small and need not survive at the
+optimized coefficients of Section \ref{sec:structure}, which search only over divine-coincidence-index rules. A coarse
+grid over $(\phi_\pi,\phi_y)\in\{1.5,3,5\}\times\{0,0.5,1\}$ on the plain index rule finds its best point at
+$(5,0.5)$ with a loss of 8.54, well below the managed float's 14.83 at the baseline rule, \emph{without any
+exchange-rate term}: the baseline $\phi_\pi=1.5$ undersells plain index targeting, as Section \ref{sec:structure}
+confirms with a joint optimization.
 
 \subsection{The Network Premium on the Real Calibration}
 \label{rob:network_premium}
 
-Every network-density exercise above uses a stylized triangular network to permit continuous scaling.
-As a direct check that the network channel matters on the paper's \emph{actual} headline calibration
---- not merely on an illustrative proxy --- I construct a no-network counterfactual by zeroing all
-nine entries of Chile's real, dense $\Omega^H$ matrix (including the diagonal, so each sector uses
-only labor and imports), letting the labor share $\alpha_i$ absorb the freed cost share, re-deriving
-the non-stochastic steady state, and re-simulating all three regimes. The resulting network premium is
-substantial and consistent across regimes: welfare loss with the real network in place, relative to
-the no-network counterfactual, is 213\% higher for Float (25.47 versus 8.13), 169\% higher for Peg
-(102.05 versus 37.94), and 92\% higher for Managed (10.17 versus 5.30). The production network itself
---- not simply the fact of being an open economy --- accounts for roughly half or more of the welfare loss in every
-regime on the Chilean calibration, and amplifies Float's loss proportionally more than
-Managed's.
+As a direct check that the network channel matters on the actual calibration, I zero all nine entries of Chile's
+$\Omega^H$ (including the diagonal, so each sector uses only labor and imports), let the labor share absorb the freed
+cost share, and re-solve all three regimes with their own flexible-price twin. The losses with the real network are
+195\% higher for the float (29.5 against 10.0), 205\% higher for the peg (100.4 against 32.9) and 181\% higher for the
+managed float (14.8 against 5.3). The production network itself --- not simply being an open economy --- accounts for
+about two thirds of the welfare loss in every regime.
 
 \subsection{Sector-Specific Export Demand}
 \label{rob:export}
 
-The baseline model allocates aggregate exports across sectors via household consumption shares
-$\bm\beta^H$ (heavily weighted toward Services), rather than via each sector's actual, empirically
-very different export intensity (heavily weighted toward Resource: 60\% of Resource's own output is
-exported, versus under 4\% for Services). This understates the model's ability to represent
-``the export-heavy sector is hit by a terms-of-trade shock; how does the rest of the economy feel it
-through the network,'' since under the baseline allocation the shock always spreads via consumption
-shares rather than genuine export exposure. Replacing the single aggregate export equation with three
-sector-specific export equations, recalibrated (via a damped fixed-point iteration on each sector's
-export-scale constant) so that steady-state export intensity matches the real, empirical export shares
-while keeping the aggregate trade balance and net-foreign-asset target unchanged, and re-deriving the
-steady state accordingly, shows the export-price (terms-of-trade) shock's contribution to Peg's
-welfare loss \emph{falls} substantially once exports are allocated realistically: from 2.16 to 1.17
-($\times10^{-4}$), a 46\% reduction, because the baseline consumption-share allocation was overstating
-how much export-price risk the (Services-heavy) consumption-share proxy exposes Peg to, relative to
-the true (Resource-heavy) export exposure. Peg's total welfare loss falls correspondingly, from 102.05
-to 90.45 ($\times10^{-4}$), an 11.4\% reduction, though the qualitative ranking is entirely unaffected.
-A companion network-premium check under this more realistic export allocation reproduces the Section
-\ref{rob:network_premium} finding closely (Float +190\%, Peg +169\%, Managed +88\%), and additional
-sensitivity sweeps over the export-demand elasticity and the reallocation intensity both show smooth,
-monotonic behavior with no ranking flips.
+The baseline model allocates aggregate exports across sectors by household consumption shares $\bm\beta^H$
+(heavily weighted toward Services), rather than by each sector's actual export intensity (60\% of Resource's output is
+exported, under 4\% of Services'). Replacing the aggregate export equation with three sector-specific export
+equations, with export-scale constants calibrated so that the steady-state composition of exports matches the data
+(56\% Resource, 32\% Manufacturing, 12\% Services) while total exports stay at the aggregate model's level
+(\texttt{code/calibrate\_kapex\_net.m}; with the data share of imported consumption the trade balance pins total
+exports, so the three own-output export intensities cannot all be matched), changes the peg's loss substantially and
+the floats' hardly at all. The export-price shock's contribution to the peg's loss falls from 2.19 to 1.19, but the peg's
+total loss falls by a third, from 100.4 to 68.7, and most of the fall is in the output-gap cost of the risk-premium
+shock (62 to 36) and the import-price shock (14 to 8): with exports concentrated in the commodity sector rather than
+spread like consumption, the demand effects of these shocks under a fixed exchange rate are smaller. The float (29.4) and the managed float (14.8)
+are unchanged to the first decimal, so the peg is 2.3 times as costly as the float rather than 3.4 times. The ranking
+is unaffected. The network premium under this export allocation is +148\% (float), +213\% (peg) and +162\% (managed).
 
 \subsection{Second-Order (Nonlinear) Welfare Check}
 \label{rob:second_order}
 
-All results above use the model's order-1 (log-linear) solution, evaluating the (already
-second-order) welfare functional \eqref{eq:welfare_main} at first-order-accurate equilibrium paths ---
-the standard linear-quadratic shortcut, valid whenever the first-order solution is certainty-equivalent.
-This equivalence can, in principle, fail in this specific model because of two open-economy features
-absent from the closed network economy: the debt-elastic UIP wedge is nonlinear in the net foreign asset
-position, and the net foreign asset position itself has a root close to the inverse discount factor,
-so precautionary (Jensen's-inequality) terms need not average out over any short horizon. Re-solving
-the model to a genuine order-2 (pruned) approximation and simulating 260,000 periods (rather than
-relying on Dynare's analytic higher-order moments, which require stationarity the model's own
-price-level and exchange-rate-level state variables do not satisfy under an inflation-targeting rule),
-computing $\mathbb E[X^2]$ directly from the simulated path rather than from the sample variance, and
-comparing against an identical-seed, identical-length order-1 simulation to control for Monte Carlo
-noise, shows the ranking is fully second-order-robust: every regime's loss rises by at most 2\% (Float
-+2.0\%, Managed +0.6\%, Peg +0.7\%), nowhere near enough to threaten Managed $<$ Float $<$ Peg.
-Decomposing the correction further shows the risk-adjusted mean shifts implied by the nonlinear model
-are real and economically interpretable --- Peg's risk-adjusted output gap sits roughly ten times
-larger, in absolute value, than Float's or Managed's, and net foreign assets carry a larger
-precautionary buffer exactly where the UIP/risk-premium channel is least offset by exchange-rate
-movement --- but because the welfare loss is quadratic, squaring these small mean shifts contributes
-less than half a percent of the total squared loss in every regime; essentially all of the modest
-second-order correction instead reflects a small, common variance amplification across all three
-regimes, not a risk-adjusted-steady-state effect specific to any one of them.
+All results above use the first-order solution, evaluating the (already second-order) welfare function at
+first-order-accurate paths --- the standard linear-quadratic shortcut. This can fail here because the debt-elastic UIP
+wedge is nonlinear in net foreign assets, whose own root is close to unity, so precautionary terms need not average
+out. Re-solving the model to a pruned second-order approximation and simulating 260,000 periods, computing
+$\mathbb E[X^2]$ directly from the simulated path, and comparing with an identical-seed, identical-length first-order
+simulation shows that every regime's loss changes by at most 2\% (Float $+2.0\%$, Managed $+0.6\%$, Peg $+0.7\%$), nowhere near enough to threaten the ranking. (This check uses the closed-economy gap,
+because a second-order flexible-price twin would need its own simulation; the gap definition is of second order for
+the ranking, Table \ref{tab:headline}.) The risk-adjusted mean shifts are real --- the peg's risk-adjusted output gap is
+far larger in absolute value than the floats' --- but squaring these small shifts contributes very little to the
+quadratic loss; the correction is mostly a small, common variance amplification across regimes.
 
 \subsection{Summary of the Robustness Campaign}
 
-Table \ref{tab:robustness_summary} collects the qualitative conclusion of every exercise in this
-section. All exercises here use the baseline rule of Section \ref{sec:results} and, unless a row says otherwise, the baseline one-percent shock sizes, so their levels are comparable with Table \ref{tab:headline} rather than with the data-based sizes of Section \ref{sec:empirical} (Section \ref{sec:struct_regimes} shows that the Managed-over-Float margin shrinks to a few per cent or less once both rules are optimized, while the Peg's disadvantage does not). The baseline-rule ranking Managed $<$ Float $\ll$ Peg holds in every exercise in which the risk-premium shock is present, across
-network density, network topology, uniform and
-sector-specific price rigidity, the risk-premium shock's size and closing-device elasticity (on their
-own and jointly, and jointly with network density), and a range of alternative policy-rule designs. What is \emph{not} robust to the same degree is the precise \emph{margin} of
-Peg's dominance, which is highly sensitive to the risk-premium shock's calibrated volatility and its
-interaction with the debt-elasticity coefficient $\Psi$ --- exactly the two parameters this paper's
-underlying financial-account machinery introduces relative to the closed network economy and to Qiu, Wang,
-Xu and Zanetti's (2026) static open economy.
+Table \ref{tab:robustness_summary} collects the conclusion of every exercise. All use the baseline rule and, unless a row
+says otherwise, the baseline 1\% shocks, so their levels are comparable with Table \ref{tab:headline} rather than with
+the data-based sizes of Section \ref{sec:empirical}. The baseline-rule ranking Managed $<$ Float $<$ Peg holds across
+network density and topology, the risk-premium shock's size and its debt elasticity (on their own, jointly, and
+jointly with density), sector-specific exports, the solution method and the cross-country and full-resolution
+calibrations. It fails only at the ends of the rigidity grids: with prices much more flexible than in the data
+(uniformly, or in Services alone) the peg can match or beat the float, and with Services extremely sticky the float
+beats the managed float. What is not robust is the \emph{margin} of the peg's disadvantage, which depends on the
+risk-premium shock's volatility, on $\Psi$, on how sticky Services is, and on how exports are allocated across
+sectors.
 
 \begin{table}[H]
 \centering
 \small
-\caption{Robustness summary (baseline rule, closed-economy gap): does the baseline-rule ranking Managed $<$ Float $\ll$ Peg survive?}
+\caption{Robustness summary (baseline rule, flexible-price gap): does the baseline-rule ranking Managed $<$ Float $<$ Peg survive?}
 \label{tab:robustness_summary}
-\begin{tabular}{p{4.3cm}lp{6.3cm}}
+\begin{tabular}{p{4.3cm}lp{6.6cm}}
 \toprule
 Exercise & Ranking survives? & Key additional finding \\
 \midrule
-Network density ($\rho\in[0,2]$) & Yes & Network premium roughly triples Float/Peg gap \\
-Optimal $\phi_s$ vs.\ density & --- & $\phi_s^*$: 0.15 $\to$ 0.20 $\to$ 0.30 as $\rho$ rises \\
-Risk-premium volatility & Yes (if RP on) & Off entirely: Peg $\approx$ Float ($1.08\times$) \\
-$\psi$ sensitivity & Yes & Peg/Float ratio: 5.4$\times \to$ 2.7$\times$ across grid \\
-$\psi\times$ network density & Yes & Interaction is negligible \\
-$\psi\times\sigma_{RP}$ joint & Yes & Reinforcing interaction ($\approx-0.16$) \\
-Uniform rigidity $\times$ density & Yes & Peg monotonic; Float/Managed not \\
-Services-only rigidity $\times$ density & Yes & Peg monotonic; Float/Managed hump-shaped \\
-Network topology & Yes & Chain worst; $\phi_s^*$ shifts with shape too \\
-Strict CPI/PPI targeting (baseline coeff.) & --- & All three $\approx$ indistinguishable from Float \\
-Strict CPI/PPI targeting ($\phi_\pi=5$) & --- & PPI $<$ DC-index $<$ CPI \\
-Network premium (real calibration) & --- & +213\%/+169\%/+92\% (Float/Peg/Managed) \\
-Sector-specific exports & Yes & Peg's loss falls 11.4\% under realistic exports \\
-Second-order (nonlinear) welfare & Yes & Losses rise $\le$2\% in every regime \\
-Cross-country (Korea, Czechia) & Yes & Float/Managed losses higher than Chile's \\
-Full native resolution ($N=12,33,81$) & Yes & Peg's loss unchanged ($\pm6\%$); Float falls 37--67\% \\
-TFP-volatility rescaling (full res.) & Yes & Float/Managed rise several-fold; Peg's output-gap term $\le7\%$ \\
+Network density ($\rho\in[0,2]$) & Yes & All losses rise steeply; Peg$-$Float gap 49 $\to$ 125 \\
+Optimal $\phi_s$ vs.\ density & --- & $\phi_s^*$: 0.2 $\to$ 0.3 $\to$ 0.4 as $\rho$ rises \\
+Risk-premium volatility & Yes & Off entirely: Peg/Float 1.4; three times: 12.6 \\
+Regime-dependent risk premium & Yes & Peg/Float 3.4 $\to$ 1.3 if pegging removes the premium \\
+$\Psi$ sensitivity & Yes & Peg/Float 4.3 $\to$ 2.5 across the grid \\
+$\Psi\times$ network density & Yes & Same pattern at every density \\
+$\Psi\times\sigma_{RP}$ joint & Yes & Reinforcing interaction ($-0.19$) \\
+Uniform rigidity $\times$ density & Not at the ends & Peg monotone; peg $<$ float with much more flexible prices and a dense network \\
+Services-only rigidity $\times$ density & Not at the ends & Peg monotone; peg $\le$ float if Services is very flexible \\
+Network topology & Yes & Chain worst \\
+Strict CPI/PPI targeting (baseline coeff.) & --- & All within 5\% of the index-targeting float \\
+Strict CPI/PPI targeting ($\phi_\pi=5$) & --- & PPI $\lesssim$ DC index $\ll$ CPI \\
+Network premium (real calibration) & --- & +195\%/+205\%/+181\% (Float/Peg/Managed) \\
+Sector-specific exports & Yes & Peg's loss falls by a third; floats unchanged \\
+Second-order (nonlinear) welfare & Yes & Losses rise by $\le$2\% (closed-economy gap) \\
+Cross-country (Korea, Czechia) & Yes & see Section \ref{sec:crosscountry} \\
+Full native resolution ($N=12,33,81$) & Yes & see Section \ref{sec:fullres} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -2559,15 +2513,15 @@ sets: the paper's baseline (all 1\%), a ``half'' case (productivity volatility c
 labor-productivity-implied value, with the import and export price shocks as above) and a ``full''
 case (productivity volatility at the labor-productivity-implied value). For each, the risk premium is
 set either to the volatility-matching value or to the sovereign-spread estimate. Figure
-\ref{fig:rp_regimes} shows the full grid over the risk-premium size (72 solves, 24 shock scenarios). Like
-the robustness exercises, these regime comparisons use the baseline rule, the closed-economy gap and the earlier
-imported consumption share of 0.10 (with the risk-premium sizes matched in that calibration); the value of the
-exchange-rate term at the data share, with the flexible-price gap and re-matched risk-premium sizes, is in Section
-\ref{sec:struct_data}.
+\ref{fig:rp_regimes} shows the full grid over the risk-premium size (eight sizes from 0 to 3 times 1\%, three
+real-shock sets, persistence 0.80 and 0.90). Like the robustness exercises, these comparisons use the baseline rule
+and the flexible-price gap; they follow exactly from the shock-by-shock losses of the baseline scenario
+(\texttt{code/summarize\_regime\_campaign.py}). The value of the exchange-rate term at the same shock sizes is in
+Section \ref{sec:struct_data}.
 
 \begin{table}[H]
 \centering
-\caption{Welfare loss ($\times10^{-4}$) by regime at data-disciplined shock sizes; baseline rule, closed-economy gap, earlier imported consumption share (0.10), risk-premium persistence 0.90}
+\caption{Welfare loss ($\times10^{-4}$) by regime at data-disciplined shock sizes; baseline rule, flexible-price gap, risk-premium persistence 0.90}
 \label{tab:rp_regimes}
 \small
 \setlength{\tabcolsep}{4pt}
@@ -2575,12 +2529,12 @@ exchange-rate term at the data share, with the flexible-price gap and re-matched
 \toprule
 Real shocks & Risk premium & Float & Managed & Peg & $\frac{\text{Peg}}{\text{Float}}$ & $\frac{\text{Peg}}{\text{Man.}}$ & RP share of Peg \\
 \midrule
-Baseline  & matched (1.42\%)  &  33.1 &  18.0 & 446.3 & 13.5 & 24.8 & 94\% \\
-Baseline  & spread (0.10\%)   &  23.4 &   9.4 &  27.3 &  1.2 &  2.9 &  8\% \\
-Half      & matched (1.23\%)  &  78.0 &  46.0 & 521.8 &  6.7 & 11.3 & 61\% \\
-Half      & spread (0.10\%)   &  70.6 &  39.5 & 204.3 &  2.9 &  5.2 &  1\% \\
-Full      & matched (1.11\%)  & 275.0 & 115.6 & 561.0 &  2.0 &  4.9 & 47\% \\
-Full      & spread (0.10\%)   & 268.9 & 110.3 & 301.0 &  1.1 &  2.7 &  1\% \\
+Baseline  & matched (1.83\%)  &  51.1 &  29.3 & 560.6 & 11.0 & 19.1 & 93\% \\
+Baseline  & spread (0.10\%)   &  27.3 &  13.9 &  39.6 &  1.4 &  2.8 &  4\% \\
+Half      & matched (1.51\%)  &  98.1 &  58.2 & 619.9 &  6.3 & 10.7 & 57\% \\
+Half      & spread (0.10\%)   &  82.0 &  47.8 & 265.7 &  3.2 &  5.6 &  1\% \\
+Full      & matched (1.37\%)  & 326.8 & 164.9 & 718.2 &  2.2 &  4.4 & 41\% \\
+Full      & spread (0.10\%)   & 313.5 & 156.3 & 426.9 &  1.4 &  2.7 &  0\% \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -2594,21 +2548,22 @@ shaded band: the volatility-matching range.}
 \label{fig:rp_regimes}
 \end{figure}
 
-Four conclusions follow. First, the ordering Managed $<$ Float $<$ Peg holds in every one of the 24
-scenarios, so the ranking itself is not sensitive to the calibration of the shock process. Second, the
+Four conclusions follow. First, the ordering Managed $<$ Float $<$ Peg holds at every one of the 48
+points of the grid, so the ranking itself is not sensitive to the calibration of the shock process. Second, the
 \emph{level} of the Float and Managed losses is. (Note that the baseline row differs from Table
 \ref{tab:headline} in two respects, a risk-premium persistence of 0.90 instead of 0.80 and a standard deviation of
-1.42\% instead of 1\%; the more persistent and larger financial shock is why the peg is 13.5 rather than 4 times as
+1.83\% instead of 1\%; the more persistent and larger financial shock is why the peg is 11 rather than 3.4 times as
 costly as the float there.) Moving from the paper's baseline to the
-data-disciplined shocks raises them by a factor of two to eight, because productivity and
+data-disciplined shocks raises them by a factor of three to eleven, because productivity and
 commodity-price shocks in the data are several times larger than 1\%. Third, the peg's relative
-disadvantage falls as the real shocks rise (Peg/Float of 13.5 at the baseline and 6.7 and 2.0 with the
+disadvantage falls as the real shocks rise (Peg/Float of 11.0 at the baseline and 6.3 and 2.2 with the
 larger real shocks), because the real shocks hurt every regime while the risk-premium shock hurts
 mainly the peg. Fourth, the financial shock is the main driver of the peg's loss only if the risk
-premium is as volatile as the exchange rate implies (47--94\% of Peg's loss); if it is as small as
-the sovereign spread, the peg is only 10--190\% worse than a float. The qualitative statement that the
+premium is as volatile as the exchange rate implies (41--93\% of the peg's loss); if it is as small as
+the sovereign spread, the peg is only 40--220\% worse than a float, and what remains of its disadvantage comes from the
+large commodity- and import-price shocks, which are costly when the exchange rate cannot adjust. The qualitative statement that the
 peg is the worst regime is therefore robust, but its exact multiple is an outcome of the baseline
-shock sizes and should be read as a range, from about 2 to about 14 times a float at the
+shock sizes and should be read as a range, from about 2 to about 11 times a float at the
 volatility-matching risk premium. The value of an explicit exchange-rate term at these shock sizes, and its
 dependence on the economy's structure, is examined in Section \ref{sec:struct_data}.
 
@@ -2676,7 +2631,7 @@ financial shock. Section \ref{sec:discussion} lists this among the limitations.
 The results suggest five implications for a central bank in a small open economy. Each comes with the caveat that it is
 derived in a calibrated model with one policy instrument.
 \begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
-\item \emph{Do not peg.} A hard peg is by far the worst regime in every calibration and robustness exercise, because it
+\item \emph{Do not peg.} A hard peg is by far the worst regime in every calibration and in all robustness exercises except those with prices much more flexible than in the data, because it
 leaves the economy exposed to financial (risk-premium) shocks, which then hit output directly. How much worse it is
 depends on how volatile the risk premium is and on whether pegging itself calms it (Sections \ref{rob:rp_regime} and
 \ref{sec:empirical}): from about 1.3 times a float, if pegging removes the financial shock, to an order of
@@ -2765,11 +2720,9 @@ volatility and would probably raise the value of leaning against the exchange ra
 rely on one maintained approximation (labor supply written with the closed-economy gap), whereas all numbers come
 from the full nonlinear model.
 
-\emph{The output gap in the robustness exercises.} The regime-ranking robustness exercises (Section
-\ref{sec:robustness}), the cross-country and full-resolution comparisons and the data-based regime comparison were
-computed with the closed-economy gap and the earlier imported consumption share of 0.10. At the baseline rule the gap
-definition does not change the ranking and changes the peg's loss by 18\%, but recomputing them with the flexible-price
-gap and the data share would make the paper use a single calibration and welfare measure throughout.
+\emph{Calibration gaps.} Korea's imported share of household consumption is an assumed 10\% because its raw table is
+not archived, and the second-order check of Section \ref{rob:second_order} uses the closed-economy gap (a
+second-order flexible-price twin would need its own simulation).
 
 \emph{Policy.} The optimal-rule exercise of Section \ref{sec:optrule} is restricted to the family of
 Taylor-type rules and to the three-sector Chile calibration. Repeating it at full native resolution
@@ -2823,8 +2776,9 @@ makes it worthwhile to lean against efficient exchange-rate movements caused by 
 choice of benchmark is first order for this question.
 \item The regime ranking survives the robustness checks (network density and shape, price rigidity, the risk-premium
 process, rule design, sector-specific exports, a second-order solution), calibrations to Korea and Czechia, and full
-input--output resolution (12, 33 and 81 sectors). The size of the peg's disadvantage, from about 2 to 14 times a float
-at data-based shock sizes (closed-economy gap, earlier calibration), depends on the volatility of the risk premium, and
+input--output resolution (12, 33 and 81 sectors). It fails only at the ends of the rigidity grids, with prices much more flexible than in the data.
+The size of the peg's disadvantage, from about 2 to 11 times a float
+at data-based shock sizes, depends on the volatility of the risk premium, and
 it shrinks if pegging lowers that volatility, as Itskhoki and Mukhin (2025) argue, while the peg remains 2.6--6.8 times
 worse than a managed float.
 \end{enumerate}
@@ -3250,8 +3204,8 @@ $\Phi_C(\bm\mu,\bm\mu)$ to a weighted variance of the markup-gap vector, with th
 markup identically zero under the law of one price. Only the outer CES consumption nest ($\eta=1.5$)
 contributes a genuinely non-unitary elasticity, entering as a practical stand-in for the true nested
 cross-elasticity between domestic and imported goods. Numerically, in the Chile calibration, this
-cross-sector term adds 3.0\% (Float), 7.9\% (Managed), and 5.2\% (Peg) on top of the output-gap-plus-
-within-sector total with the closed-economy gap (2.5\%, 5.5\% and 4.8\% of the flexible-price totals),
+cross-sector term adds 3.0\% (Float), 8.1\% (Managed), and 6.5\% (Peg) on top of the output-gap-plus-
+within-sector total with the closed-economy gap (2.7\%, 5.7\% and 5.5\% of the flexible-price totals),
 without affecting the regime ranking. These figures are computed on the same model and the same solution as
 the other two terms, with household consumption weights $\omega\beta^H_k$ for the domestic goods and
 $1-\omega$ for the import composite (summing to one).
@@ -3429,7 +3383,7 @@ shock variances.
 \toprule
 Country & Source & Native $N$ & Concordance to Resource / Manufacturing / Services \\
 \midrule
-Chile & Banco Central de Chile, Cuadros 12$\times$12 (supply-use tables at basic prices; the full-resolution run uses the 2008-base-year table) & 12 activities & Resource: agriculture, fishing, mining (3); Manufacturing: manufacturing, electricity-gas-water, construction (3); Services: trade-hotels-restaurants, transport and communications, financial and business services, housing services, personal services, public administration (6) \\
+Chile & Banco Central de Chile, Cuadros 12$\times$12 (supply-use tables at basic prices, 2018 base, reference year 2023) & 12 activities & Resource: agriculture, fishing, mining (3); Manufacturing: manufacturing, electricity-gas-water, construction (3); Services: trade-hotels-restaurants, transport and communications, financial and business services, housing services, personal services, public administration (6) \\
 Korea & Bank of Korea, 2022 Input-Output Tables (producer prices, large-sized, 33 sectors) & 33 activities & Resource: A, B (2); Manufacturing: C01--C14, D, E, F (17); Services: G--T (14) \\
 Czechia & Eurostat \texttt{naio\_10\_cp1700}, symmetric input-output table at basic prices, product by product, 2022 & 81 products (after dropping 8 with no output) & Resource: A01--A03, B05--B09 (8); Manufacturing: C10--C33, D, E36--E39 (excluding dropped), F41--F43 (29); Services: G--U (44) \\
 \bottomrule
@@ -3445,9 +3399,10 @@ row of shares is renormalized so that $\alpha_i+\sum_j\Omega^H_{ij}+\Omega^F_i=1
 Korean and Chilean tables rows are supplying products and columns using activities, so $\Omega^H$ is the
 transpose of the raw matrix. The export share of own output is exports divided by gross output. At full
 resolution the same shares are computed at native $N$ and the three-way classification is used \emph{only}
-to assign each activity its category's Calvo probability. The Chilean full-resolution table is a
-2008-vintage table that carries a thirteenth residual product row (margins and taxes) with no matching
-activity, which I drop rather than attribute to any sector.
+to assign each activity its category's Calvo probability. The Chilean 2023-reference table carries a
+thirteenth product row (``other goods and services'': residents' direct purchases abroad and non-residents' purchases
+in Chile) with no matching activity; it is zero in intermediate use and enters only the imported share of household
+consumption.
 
 \subsection{Three-sector primitives}
 
@@ -3511,8 +3466,9 @@ the Chile model files and used for every three-sector result in Sections \ref{se
 2026 from Banco Central de Chile's Cuadros 12$\times$12, 2018 base at 2023 reference prices, and the raw
 file is archived in \texttt{data\_calibration/raw\_chile\_2023/}: aggregating its basic-price use tables to
 the three sectors reproduces every entry of the ``as used'' row to four decimals. The same table gives the
-imported share of household consumption, $1-\omega_c=0.224$. The full-resolution run uses the 2008-base
-table instead, and the ``2008 table'' row is what the build script produces from it. The
+imported share of household consumption, $1-\omega_c=0.224$, and the full-resolution run uses the same table at its
+native 12 activities (\texttt{data\_calibration/build\_chile2023\_full.py}). The ``2008 table'' row is what the
+earlier build script produces from the 2008-base table, which an earlier version of the full-resolution run used. The
 differences are modest (for example $\Omega^F_2$ is 0.195 against 0.211). To check that nothing depends on
 the vintage I re-solved the three regimes at the baseline rule and shock sizes with the 2008 primitives
 (\texttt{code/chile2008\_point.m}). The losses ($\times10^{-4}$) are Float 28.6, Managed 11.0 and Peg
@@ -3703,14 +3659,19 @@ the shorter sample 2004Q3--2019Q4 are: s.d.\ of inflation 0.87\%, of depreciatio
 $PT(4)=-0.044\ (0.089)$ and $PT(8)=-0.016\ (0.089)$.
 
 \subsection{Replication}
+\label{app:replication}
 \sloppy
 
 All estimation scripts are in \texttt{data\_estimation/} (\texttt{est\_rp.py}, \texttt{est\_sectoral\_vol.py},
 \texttt{est\_shocks.py}, \texttt{validate.py}); the downloaded series are stored there as CSV files. The model
-runs are \texttt{code/rp\_est\_point.m} (risk-premium grid), \texttt{code/shock\_scen\_point.m} (24 shock
-scenarios of Table \ref{tab:rp_regimes} and Figure \ref{fig:rp_regimes}), \texttt{code/validation\_moments.m}
-and \texttt{code/validation\_joint.m} (model moments of Table \ref{tab:validation}), each driven by the
-corresponding \texttt{code/drive\_*.sh} script, and write to \texttt{results/}. Figure
+runs are \texttt{code/validation\_joint.m} (model moments of Table \ref{tab:validation}) and
+\texttt{code/match\_rp\_scale.m} (volatility-matched risk premium). The regime comparisons of Sections
+\ref{sec:robustness} and \ref{sec:empirical} (Table \ref{tab:rp_regimes}, Figure \ref{fig:rp_regimes}) and the
+cross-country and full-resolution results come from \texttt{code/regime\_point.m} and
+\texttt{code/nsector\_regime\_point.m}, driven by \texttt{code/drive\_regime\_campaign.sh} (scenario list
+\texttt{code/regime\_campaign\_scenarios.txt}) and \texttt{code/drive\_nsector\_campaign.sh}, and summarized by
+\texttt{code/summarize\_regime\_campaign.py}, \texttt{code/fullres\_tables.py} and
+\texttt{code/cross\_sector\_welfare\_flex.py}; all write to \texttt{results/regime\_campaign/}. Figure
 \ref{fig:rp_regimes} is produced by \texttt{figs/make\_rp\_est\_fig.py}.
 
 \end{document}

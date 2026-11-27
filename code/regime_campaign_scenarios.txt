@@ -1,0 +1,52 @@
+# scen|modes|opts  (code/regime_point.m; flex twin always run first)
+base|managed peg cpi_it ppi_it|rho=1;rhorp=0.8,0.9;fgrid=1
+dens_r0|managed peg|rho=0
+dens_r0.5|managed peg|rho=0.5
+dens_r1.5|managed peg|rho=1.5
+dens_r2|managed peg|rho=2
+dens_r0_it|cpi_it ppi_it|rho=0
+dens_r2_it|cpi_it ppi_it|rho=2
+nonet|managed peg|net=none
+psi0.005_r0|managed peg|rho=0;psi=0.005
+psi0.005_r1|managed peg|rho=1;psi=0.005
+psi0.005_r2|managed peg|rho=2;psi=0.005
+psi0.01_r0|managed peg|rho=0;psi=0.01
+psi0.01_r1|managed peg|rho=1;psi=0.01
+psi0.01_r2|managed peg|rho=2;psi=0.01
+psi0.04_r0|managed peg|rho=0;psi=0.04
+psi0.04_r1|managed peg|rho=1;psi=0.04
+psi0.04_r2|managed peg|rho=2;psi=0.04
+psi0.08_r0|managed peg|rho=0;psi=0.08
+psi0.08_r1|managed peg|rho=1;psi=0.08
+psi0.08_r2|managed peg|rho=2;psi=0.08
+rig_k0.5_r0|managed peg|rho=0;delta=k0.5
+rig_k0.5_r1|managed peg|rho=1;delta=k0.5
+rig_k0.5_r2|managed peg|rho=2;delta=k0.5
+rig_k0.75_r0|managed peg|rho=0;delta=k0.75
+rig_k0.75_r1|managed peg|rho=1;delta=k0.75
+rig_k0.75_r2|managed peg|rho=2;delta=k0.75
+rig_k1.15_r0|managed peg|rho=0;delta=k1.15
+rig_k1.15_r1|managed peg|rho=1;delta=k1.15
+rig_k1.15_r2|managed peg|rho=2;delta=k1.15
+d3_0.05_r0|managed peg|rho=0;delta=d3_0.05
+d3_0.05_r1|managed peg|rho=1;delta=d3_0.05
+d3_0.05_r2|managed peg|rho=2;delta=d3_0.05
+d3_0.10_r0|managed peg|rho=0;delta=d3_0.10
+d3_0.10_r1|managed peg|rho=1;delta=d3_0.10
+d3_0.10_r2|managed peg|rho=2;delta=d3_0.10
+d3_0.25_r0|managed peg|rho=0;delta=d3_0.25
+d3_0.25_r1|managed peg|rho=1;delta=d3_0.25
+d3_0.25_r2|managed peg|rho=2;delta=d3_0.25
+d3_0.40_r0|managed peg|rho=0;delta=d3_0.40
+d3_0.40_r1|managed peg|rho=1;delta=d3_0.40
+d3_0.40_r2|managed peg|rho=2;delta=d3_0.40
+d3_0.60_r0|managed peg|rho=0;delta=d3_0.60
+d3_0.60_r1|managed peg|rho=1;delta=d3_0.60
+d3_0.60_r2|managed peg|rho=2;delta=d3_0.60
+topo_hub|managed peg|net=hub
+topo_chain|managed peg|net=chain
+rule5_r0|managed cpi_it ppi_it|rho=0;rule=5,0;phis=0
+rule5_r1|managed cpi_it ppi_it|rho=1;rule=5,0;phis=0
+rule5_r2|managed cpi_it ppi_it|rho=2;rule=5,0;phis=0
+exp|managed peg|master=exp;kapex=0.243529,0.146505,0.048234
+exp_nonet|managed peg|master=exp;net=none;kapex=0.261031,0.146938,0.054864

@@ -1,0 +1,109 @@
+=== A. Baseline and network density (baseline rule, 1% shocks) ===
+  dens_r0                      F   19.67  M   10.20  P   68.89  P/F  3.50  P/M  6.75  F/M 1.93
+  dens_r0 (closed)             F   19.19  M    8.12  P   58.64  P/F  3.05  P/M  7.22  F/M 2.36
+  dens_r0.5                    F   23.20  M   11.76  P   80.98  P/F  3.49  P/M  6.88  F/M 1.97
+  dens_r0.5 (closed)           F   21.86  M    8.96  P   68.85  P/F  3.15  P/M  7.68  F/M 2.44
+  base                         F   29.50  M   14.83  P  100.40  P/F  3.40  P/M  6.77  F/M 1.99
+  base (closed)                F   26.12  M   10.39  P   85.11  P/F  3.26  P/M  8.19  F/M 2.51
+  dens_r1.5                    F   41.10  M   21.26  P  132.66  P/F  3.23  P/M  6.24  F/M 1.93
+  dens_r1.5 (closed)           F   32.75  M   12.87  P  111.69  P/F  3.41  P/M  8.68  F/M 2.54
+  dens_r2                      F   64.79  M   36.52  P  189.89  P/F  2.93  P/M  5.20  F/M 1.77
+  dens_r2 (closed)             F   42.95  M   17.40  P  157.23  P/F  3.66  P/M  9.04  F/M 2.47
+  nonet                        F   10.00  M    5.27  P   32.92  P/F  3.29  P/M  6.25  F/M 1.90
+  nonet (closed)               F   10.91  M    5.26  P   30.23  P/F  2.77  P/M  5.75  F/M 2.07
+  network premium (base vs no network incl. diagonal), %: float +195 managed +181 peg +205
+  phi_s* dens_r0: 0.2 (loss 9.80; within 3%: (0.15, 0.2))
+  phi_s* base: 0.3 (loss 14.83; within 3%: (0.2, 0.3))
+  phi_s* dens_r2: 0.4 (loss 36.38; within 3%: (0.3, 0.5))
+
+=== B. Risk premium: volatility and regime dependence (base) ===
+  common scale k=0/.5/1/1.5/2/3  P/F: 1.40 1.93 3.40 5.52 7.93 12.62 | F/M: 1.97 1.99 2.08
+  peg-only scale k=1/.5/.25/0  Peg: 100.40 53.65 41.96 38.07 P/F: 3.40 1.82 1.42 1.29 P/M: 6.77 3.62 2.83 2.57
+  RP share of peg loss: 0.621
+
+=== C. Psi (rho=1 unless stated) ===
+  rho=0: 0.005: P/F 4.24 (RP share 0.75) | 0.01: P/F 3.93 (RP share 0.70) | 0.02: P/F 3.50 (RP share 0.64) | 0.04: P/F 3.04 (RP share 0.55) | 0.08: P/F 2.61 (RP share 0.43)
+  rho=1: 0.005: P/F 4.32 (RP share 0.73) | 0.01: P/F 3.90 (RP share 0.68) | 0.02: P/F 3.40 (RP share 0.62) | 0.04: P/F 2.91 (RP share 0.53) | 0.08: P/F 2.47 (RP share 0.42)
+  rho=2: 0.005: P/F 3.78 (RP share 0.65) | 0.01: P/F 3.37 (RP share 0.61) | 0.02: P/F 2.93 (RP share 0.55) | 0.04: P/F 2.52 (RP share 0.46) | 0.08: P/F 2.17 (RP share 0.36)
+  joint psi x sigma_RP (peg): elast psi -0.22, sigma_RP 1.20, interaction -0.19
+  W(psi 2x)/W(psi .5x): 0.90 at low sigma_RP, 0.62 at high sigma_RP
+
+=== D. Uniform rigidity k (scale 1-delta) x rho: F / M / P ===
+  rho=0: k0.5: 11.0/3.4/18.9 | k0.75: 21.8/6.5/37.5 | k1: 19.7/10.2/68.9 | k1.15: 6.9/9.6/96.4
+  rho=1: k0.5: 21.5/4.9/23.7 | k0.75: 37.7/9.5/50.5 | k1: 29.5/14.8/100.4 | k1.15: 12.0/14.9/149.8
+  rho=2: k0.5: 70.9/12.5/39.0 | k0.75: 96.9/23.5/89.3 | k1: 64.8/36.5/189.9 | k1.15: 36.8/40.3/302.4
+  delta3 at k=1.15: 0.0340, dhat3 = 0.0015
+
+=== E. Services delta3 x rho: F / M / P ===
+  rho=0: 0.05: 8.0/9.9/85.6 | 0.10: 13.1/10.5/78.0 | 0.16: 19.7/10.2/68.9 | 0.25: 24.5/9.0/56.2 | 0.40: 22.2/6.9/38.7 | 0.60: 16.5/5.0/21.9
+  rho=1: 0.05: 13.5/15.0/131.7 | 0.10: 20.4/15.4/116.8 | 0.16: 29.5/14.8/100.4 | 0.25: 37.3/13.0/79.4 | 0.40: 35.8/10.1/53.0 | 0.60: 28.5/7.4/29.5
+  rho=2: 0.05: 39.0/39.8/270.5 | 0.10: 49.6/38.9/229.4 | 0.16: 64.8/36.5/189.9 | 0.25: 80.3/31.9/144.9 | 0.40: 82.4/25.2/94.1 | 0.60: 72.4/19.4/53.3
+
+=== F. Topology ===
+  base                         F   29.50  M   14.83  P  100.40  P/F  3.40  P/M  6.77  F/M 1.99
+    phi_s*: 0.3
+  topo_hub                     F   34.47  M   17.48  P  112.69  P/F  3.27  P/M  6.45  F/M 1.97
+    phi_s*: 0.3
+  topo_chain                   F   40.53  M   19.62  P  114.24  P/F  2.82  P/M  5.82  F/M 2.07
+    phi_s*: 0.3
+
+=== G. Regime-rule variants ===
+  baseline rule rho=0: DC float 19.67  CPI 20.63  PPI 19.16
+  baseline rule rho=1: DC float 29.50  CPI 30.24  PPI 29.36
+  baseline rule rho=2: DC float 64.79  CPI 65.28  PPI 64.80
+  phi_pi=5,phi_y=0 rho=0: DC 7.03  CPI 20.61  PPI 6.87  (closed: DC 11.27 CPI 17.50 PPI 8.85)
+  phi_pi=5,phi_y=0 rho=1: DC 10.37  CPI 30.46  PPI 9.33  (closed: DC 18.46 CPI 27.33 PPI 15.00)
+  phi_pi=5,phi_y=0 rho=2: DC 23.73  CPI 61.06  PPI 20.64  (closed: DC 46.93 CPI 62.00 PPI 44.53)
+  float coarse grid best: phi_pi=5, phi_y=0.5, loss 8.54 (managed baseline 14.83)
+
+=== H. Sector-specific exports ===
+  base                         F   29.50  M   14.83  P  100.40  P/F  3.40  P/M  6.77  F/M 1.99
+  exp                          F   29.37  M   14.80  P   68.73  P/F  2.34  P/M  4.64  F/M 1.98
+  exp_nonet                    F   11.85  M    5.65  P   21.96  P/F  1.85  P/M  3.89  F/M 2.10
+  base: export-price shock in peg loss 2.19
+  exp: export-price shock in peg loss 1.19
+  network premium under sector exports %: float +148 managed +162 peg +213
+
+=== I. Data-based shock sizes (base, rho_RP 0.9, baseline rule) ===
+  base  matched  rp 1.83: F    51.1 M    29.3 P   560.6  P/F 10.98  RP share 0.93  | closed F 54.9 M 17.8 P 472.5
+  base  spread   rp 0.10: F    27.3 M    13.9 P    39.6  P/F  1.45  RP share 0.04  | closed F 22.5 M 9.7 P 33.8
+  half  matched  rp 1.51: F    98.1 M    58.2 P   619.9  P/F  6.32  RP share 0.57  | closed F 89.6 M 48.8 P 585.2
+  half  spread   rp 0.10: F    82.0 M    47.8 P   265.7  P/F  3.24  RP share 0.01  | closed F 67.6 M 43.3 P 287.0
+  full  matched  rp 1.37: F   326.8 M   164.9 P   718.2  P/F  2.20  RP share 0.41  | closed F 275.6 M 118.1 P 630.8
+  full  spread   rp 0.10: F   313.5 M   156.3 P   426.9  P/F  1.36  RP share 0.00  | closed F 257.5 M 113.6 P 385.5
+  Managed < Float < Peg in all 48 (realset x rho_rp x rp-scale) points: True
+
+=== J. Why Services: Services output-gap variance by shock (share %), Services within-sector loss ===
+  float    RP 72.4  import price  2.0  TFP 24.8  export+demand  0.8
+  managed  RP  5.6  import price 29.5  TFP 53.8  export+demand 11.1
+  peg      RP 64.7  import price 17.3  TFP 11.4  export+demand  6.7
+  Services within-sector term F/M/P: 20.56 6.81 15.28 | peg/float 0.74
+  sector 1 within-sector term F/M/P: 0.04 0.04 0.32
+  sector 2 within-sector term F/M/P: 3.18 1.83 4.85
+  sector 3 within-sector term F/M/P: 20.56 6.81 15.28
+
+=== K. Cross-country and full resolution (baseline rule) ===
+  chile N=3                    F   29.50  M   14.83  P  100.40  P/F  3.40  P/M  6.77  F/M 1.99
+  chile N=3 (closed)           F   26.12  M   10.39  P   85.11  P/F  3.26  P/M  8.19  F/M 2.51
+  chile full                   F   13.26  M    9.44  P   89.20  P/F  6.73  P/M  9.45  F/M 1.40
+  chile full (closed)          F   13.38  M    8.55  P   80.86  P/F  6.04  P/M  9.46  F/M 1.57
+    sum lambda^2 full/3-sector = 0.22; TFP-rescaled (variance x 4.59):
+      float: total 51.87 (gap term 7.12 vs 2.25)
+      managed: total 35.51 (gap term 7.12 vs 2.27)
+      peg: total 119.77 (gap term 79.28 vs 69.02)
+  korea N=3                    F   51.77  M   23.43  P  138.08  P/F  2.67  P/M  5.89  F/M 2.21
+  korea N=3 (closed)           F   38.91  M   14.43  P  133.81  P/F  3.44  P/M  9.27  F/M 2.70
+  korea full                   F   15.62  M   10.06  P  124.03  P/F  7.94  P/M 12.33  F/M 1.55
+  korea full (closed)          F   12.80  M    9.40  P  132.49  P/F 10.35  P/M 14.10  F/M 1.36
+    sum lambda^2 full/3-sector = 0.11; TFP-rescaled (variance x 9.13):
+      float: total 102.30 (gap term 15.83 vs 4.74)
+      managed: total 75.54 (gap term 12.42 vs 2.17)
+      peg: total 196.98 (gap term 124.58 vs 104.43)
+  czechia N=3                  F   39.33  M   17.82  P   85.49  P/F  2.17  P/M  4.80  F/M 2.21
+  czechia N=3 (closed)         F   31.52  M   11.93  P   79.77  P/F  2.53  P/M  6.69  F/M 2.64
+  czechia full                 F   12.63  M    8.45  P   74.56  P/F  5.90  P/M  8.82  F/M 1.50
+  czechia full (closed)        F   11.64  M    8.28  P   76.59  P/F  6.58  P/M  9.25  F/M 1.41
+    sum lambda^2 full/3-sector = 0.14; TFP-rescaled (variance x 7.39):
+      float: total 65.49 (gap term 8.35 vs 3.57)
+      managed: total 50.27 (gap term 6.17 vs 1.61)
+      peg: total 120.86 (gap term 69.09 vs 58.94)

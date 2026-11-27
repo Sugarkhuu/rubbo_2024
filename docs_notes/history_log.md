@@ -171,3 +171,15 @@ draft (new subsection after ablations) and draft_slides (new slide after "Which 
   value large, closed-gap artifact.
 - Sections still on closed gap + old share: Sec 8 (except RP vol / regime-dependent RP), Korea/Czechia, full resolution,
   Sec 9 regime comparison, cross-sector term, why-Services / sector preferences. Labelled in the paper.
+
+## Update 2026-11-27 (evening): Sections 8-9, cross-country and full resolution on the flex gap + data share
+New point functions `code/regime_point.m` / `code/nsector_regime_point.m` record losses shock by shock (both gaps),
+so shock sizes and regime-dependent premia are exact ex-post rescalings; ~170 solves. Czechia's consumption-import share
+from Eurostat (0.1525); Korea stays at 0.10 (raw table missing). Chile full resolution rebuilt from the 2023 table.
+Sector-specific export constants recalibrated (`code/calibrate_kapex_net.m`: export composition + total, since the trade
+balance pins total exports). Findings: ranking holds except at the ends of the rigidity grids (much more flexible
+prices: peg <= float; extremely sticky Services: float < managed). Sector-specific exports cut the peg's loss by a third.
+Cross-sector term 2.7/5.7/5.5%. Second-order check +2.0/+0.6/+0.7% (closed gap). Bugs found and fixed: model files
+without any stoch_simul line are derived to order 2 by Dynare 7 (OOM at N=81, wrong at N=33); loss() dropped unmapped
+sectoral shocks (pandas NaN sum); old cross-sector script passed beta^H instead of omega*beta^H (fixed in the flex version).
+Paper, working draft and slides updated; CLAUDE.md result 11.

@@ -64,11 +64,22 @@ Quantitative (3-sector Chile, 1% shocks, x1e-4):
    impact pass-through .20 vs .065 (3x; was .12 with the 0.10 share); policy-rate s.d. 2.7x. PCP + 22% imported
    consumption = too much CPI pass-through.
 
-Still on the OLD closed-economy gap AND the old assumed 0.10 consumption-import share (labelled in the paper): Sec 8
-robustness campaign (except risk-premium volatility / regime-dependent RP, now flex), Korea/Czechia (their BF_TOT is
-also an assumed 0.10), full native resolution, data-based regime comparison (Sec 9), cross-sector welfare term, the
-"why Services" and sector-preference subsections. The regime RANKING
-(Managed < Float < Peg) survived all of them.
+11. **Robustness / cross-country / full resolution / Sec 9 (redone 2026-11-27 on the flex gap + data share):**
+   `code/regime_point.m` (3-sector, any structure; shock-by-shock losses, both gaps) + `code/nsector_regime_point.m`
+   (Korea/Czechia N=3 and full resolution); drivers `code/drive_regime_campaign.sh` (scenarios in
+   `code/regime_campaign_scenarios.txt`) and `code/drive_nsector_campaign.sh`; summary `code/summarize_regime_campaign.py`
+   -> `results/regime_campaign/summary.txt`; `code/fullres_tables.py`; cross-sector term `code/cross_sector_point.m` +
+   `code/cross_sector_welfare_flex.py` (2.7/5.7/5.5%). Shock sizes are varied ex post (`code/analysis_regime_campaign.py`).
+   Density rho 0..2: Peg/Float 3.5 -> 2.9; network premium +195/+205/+181% (F/P/M); Psi 0.005..0.08: Peg/Float 4.3 -> 2.5;
+   sector-specific exports cut the peg's loss by a third (100 -> 69); Sec 9: Peg/Float 2.2-11 (matched RP) / 1.4-3.2
+   (spread), ranking holds at all 48 grid points. Korea N=3 51.8/23.4/138.1; Czechia (BF 0.1525, Eurostat)
+   39.3/17.8/85.5; full resolution Chile N=12 (now the 2023 table, `data_calibration/build_chile2023_full.py`)
+   13.3/9.4/89.2, Korea N=33 15.6/10.1/124.0, Czechia N=81 12.6/8.5/74.6. Second-order check (closed gap) +2.0/+0.6/+0.7%.
+   **The ranking FAILS at the ends of the rigidity grids:** half the stickiness x rho=2: peg 39 < float 71; delta3=0.6:
+   peg ~ float; delta3=0.05 or k=1.15: float < managed. The paper says so (Sec 8, summary table, conclusion).
+   Korea keeps an assumed BF_TOT 0.10 (raw BoK table not in the repo).
+   Gotcha: a model file with NO stoch_simul makes the Dynare 7 preprocessor derive to order 2 (out of memory at N=81,
+   wrong results at N=33); the point functions append a light order-1 stoch_simul line.
 
 ## Open decisions / immediate next steps
 1. **Framing of the FX-term result (user to decide, raised 2026-11-25, NOT applied):** current text says the FX term
@@ -84,7 +95,8 @@ optimized-rule values are even smaller, 0.3-2.2%, which strengthens "adds little
    optionally repeat at data-based shock sizes (`realset` 'half', rp 1.51, rho_rp 0.9 in the same driver).
 4. `soe_fx_presentation` and `speech_notes.md` (old deck) still carry the pre-recalibration numbers; `draft_slides` is the
    Dec 2 deck. Korea/Czechia consumption-import shares could be taken from their IO tables the same way.
-5. Redo Sec 8 robustness, cross-country, full resolution and Sec 9 with the flex gap (one flex twin each).
+5. (Done 2026-11-27) Sec 8, cross-country, full resolution and Sec 9 are on the flex gap; only the second-order check
+   is still on the closed gap.
 6. Derive the full open-economy second-order loss (RER / trade-imbalance terms).
 7. Measure q - q^flex shock by shock (currently efficient/inefficient is inferred indirectly).
 
