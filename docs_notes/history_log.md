@@ -145,3 +145,29 @@ phi_pi=20,phi_y=0: 4.9->11.6; moderate (5,1): flat 15-17%; optimized loss 2.29/2
 rule 27.9->32.6. Added to dissertation (Sec "Upstream or Downstream?", intro, summary table, conclusion), working
 draft (new subsection after ablations) and draft_slides (new slide after "Which structural features matter?").
 
+
+## Update 2026-11-27 (later): imported consumption share calibrated from data; full flex-gap re-run
+- Data source found: the Chile 3-sector primitives come from BCCh Cuadros 12x12 (2018 base, reference year 2023,
+  basic prices); `data_calibration/cou_12x12.xlsx` on this machine is that file. Archived as
+  `data_calibration/raw_chile_2023/` with `aggregate_chile_2023.pl`, which reproduces Omega^H, Omega^F, alpha, beta^H and
+  export shares to 4 decimals.
+- Same table: imported share of household consumption 33,346/149,102 = 0.2236 (incl. residents' direct purchases
+  abroad; 0.207 excl.; 0.233 at purchasers' prices). BF_TOT 0.10 (assumed) -> 0.2236 in all Chile .mod files,
+  calibrate_kapex_chile.m, check_open_pc.py, upstream_anatomy.py, cross_sector_welfare.py.
+- Machine: Dynare 7.0 + MATLAB R2018a needs `code/compat_r2018a/sparse.m`; old baseline reproduced exactly (29.86/14.46/110.30).
+- Re-run (`code/drive_rerun_bf.sh`, then struct matched + validation with re-matched RP 1.83/1.51/1.37 from
+  `code/match_rp_scale.m`). Old CSVs in `results/archive_bf010/`. New helper scripts: `code/peg_margin_rp.py`,
+  `code/tables_flex_gap.py`, `code/tables_flexgap_rule.py`.
+- New numbers: Gamma (0.19,0.038,0.007); m~ 0.325/0.346/0.363. Regimes 29.41/14.83/100.31; RP share of peg 62%;
+  RP off Peg/Float 1.4; peg 45x optimized (18x RP off). Optimized-rule FX value 0.3/0.6/1.1/2.2% (phi_pi<=50),
+  0.1/0.2/0.3/0.7% (phi_pi=1000); moderate 5.7->17.4%; by phi_pi 36/22/10/3%. Ablations opt/pi5: ref 1.1/13.5, no network
+  0.3/5.7, denser 2.2/17.4, uniform stickiness 1.0/13.7, no imported inputs 0.7/3.4. Upstreamness: optimized value flat
+  ~1% (old 0.6->3.8 gone), phi_pi=20 6.8->13.0, optimized loss 2.29->2.70. Closed-gap artifact 0.7->12%. Peg margin now
+  on the flex gap (exact from shock decomposition). Validation: pass-through 3x data (0.20 vs 0.065), Float inflation
+  s.d. 1.36% vs 0.96%.
+- Qualitative changes: heterogeneous stickiness no longer scales the FX value; imported inputs no longer strictly
+  necessary in the optimized rule (imported consumption gives a wage channel); upstream position no longer matters for
+  the optimized-rule value. Robust: peg worst, ranking, value zero against real shocks, rises with network, moderate-rule
+  value large, closed-gap artifact.
+- Sections still on closed gap + old share: Sec 8 (except RP vol / regime-dependent RP), Korea/Czechia, full resolution,
+  Sec 9 regime comparison, cross-sector term, why-Services / sector preferences. Labelled in the paper.

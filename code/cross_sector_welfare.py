@@ -60,7 +60,7 @@ OH = np.array([[0.0750, 0.1526, 0.1932],               # OH[s,k] = sector s's co
                [0.0018, 0.0581, 0.2661]])
 OF = np.array([0.0767, 0.1945, 0.0704])                # import cost share, sector s
 BH = np.array([0.0265, 0.2294, 0.7441])                # household consumption share, domestic sector k (within C^H)
-BF_TOT = 0.10                                           # import consumption share (within total C)
+BF_TOT = 0.2236                                          # import consumption share (within total C)
 ETA = 1.50                                              # outer C^H/C^F CES elasticity
 GAMMA, VARPHI, EPS = 1.0, 2.0, 8.0
 

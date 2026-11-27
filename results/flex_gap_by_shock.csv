@@ -1,22 +1,22 @@
 regime,shock,group,W_gap_old,W_gap_new,W_within
-float,eps_a1,TFP,0.0014,0.0449,0.2191
-float,eps_a2,TFP,0.0075,0.7345,3.7044
-float,eps_a3,TFP,0.0137,3.8976,19.1772
-float,eps_pF,Import price,0.0363,0.0276,0.0311
-float,eps_D,Foreign demand,0.0137,0.0229,0.0373
-float,eps_pX,Export price,0.0125,0.0366,0.0929
-float,eps_rp,Risk premium,1.3199,1.0434,0.7891
-managed,eps_a1,TFP,0.0131,0.0266,0.0717
-managed,eps_a2,TFP,0.1267,0.6137,1.6948
-managed,eps_a3,TFP,0.4193,4.3454,5.6959
-managed,eps_pF,Import price,0.5115,0.4782,0.5402
-managed,eps_D,Foreign demand,0.1171,0.0067,0.0171
-managed,eps_pX,Export price,0.1503,0.0082,0.0251
-managed,eps_rp,Risk premium,0.2764,0.4294,0.5115
-peg,eps_a1,TFP,0.0433,0.0078,0.0485
-peg,eps_a2,TFP,0.5026,0.9063,1.4466
-peg,eps_a3,TFP,4.1892,11.3521,5.0766
-peg,eps_pF,Import price,7.0192,6.8765,3.0675
-peg,eps_D,Foreign demand,1.3339,0.7952,0.3325
-peg,eps_pX,Export price,1.6597,0.9954,0.4953
-peg,eps_rp,Risk premium,64.7832,66.8531,12.0476
+float,eps_a1,TFP,0.0013,0.0465,0.2116
+float,eps_a2,TFP,0.0067,0.7667,3.5689
+float,eps_a3,TFP,0.0184,4.0709,18.2674
+float,eps_pF,Import price,0.0597,0.0163,0.0644
+float,eps_D,Foreign demand,0.0211,0.0282,0.0236
+float,eps_pX,Export price,0.0177,0.044,0.0651
+float,eps_rp,Risk premium,2.2118,0.731,1.5088
+managed,eps_a1,TFP,0.0128,0.0279,0.0718
+managed,eps_a2,TFP,0.1201,0.6456,1.6964
+managed,eps_a3,TFP,0.3777,4.5201,5.6817
+managed,eps_pF,Import price,0.7256,0.5351,0.5889
+managed,eps_D,Foreign demand,0.1572,0.009,0.0203
+managed,eps_pX,Export price,0.1895,0.0104,0.0287
+managed,eps_rp,Risk premium,0.1243,0.4014,0.5904
+peg,eps_a1,TFP,0.0462,0.007,0.0481
+peg,eps_a2,TFP,0.5176,0.9632,1.4425
+peg,eps_a3,TFP,4.3679,12.1445,5.1097
+peg,eps_pF,Import price,11.2687,10.3825,4.0362
+peg,eps_D,Foreign demand,2.0813,1.2825,0.4472
+peg,eps_pX,Export price,2.4791,1.541,0.6462
+peg,eps_rp,Risk premium,43.9011,53.5504,8.7111

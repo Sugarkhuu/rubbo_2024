@@ -22,7 +22,7 @@ dh = delta * (1 - disc * (1 - delta)) / (1 - disc * delta * (1 - delta))
 D = np.diag(dh); I = np.eye(3); one = np.ones(3)
 lam = beta @ np.linalg.inv(I - OH)
 
-for wc in [1.0, 0.9]:
+for wc in [1.0, 1 - 0.2236]:
     M = I - D @ OH - wc * D @ np.outer(alpha, beta)
     G = wc * np.outer(alpha, beta) + OH - I
     z = OF + (1 - wc) * alpha

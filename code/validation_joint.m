@@ -30,7 +30,7 @@ options_.order = 1; options_.irf = 0; options_.periods = 0; options_.ar = H + 2;
 options_.nograph = 1; options_.nomoments = 0; options_.nodecomposition = 1;
 options_.nocorr = 1; options_.noprint = 1;
 
-sets = {'base', [1 1 1 1 1 1], 1.42; 'half', [4 1.9 1.6 3 1 6], 1.23; 'full', [8 3.8 3.2 3 1 6], 1.11};
+sets = {'base', [1 1 1 1 1 1], 1.83; 'half', [4 1.9 1.6 3 1 6], 1.51; 'full', [8 3.8 3.2 3 1 6], 1.37};
 orderx = {'eps_a1', 'eps_a2', 'eps_a3', 'eps_pF', 'eps_D', 'eps_pX'};
 rhos = 0.90;
 
@@ -69,7 +69,7 @@ for rr = rhos
       end
     catch
     end
-    fprintf(fid, '%s,%.4f,%.2f,%.8f,%.8f,%.8f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f\n', regime, sc, rr, out);
+    fprintf(fid, '%s,%s,%.4f,%.2f,%.8f,%.8f,%.8f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f\n', regime, sets{k, 1}, sc, rr, out);
   end
 end
 fclose(fid);

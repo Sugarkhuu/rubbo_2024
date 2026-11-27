@@ -8,7 +8,7 @@ Starting up an IRIS session...
 	IRIS Macroeconomic Modeling Toolbox Release 20181028
 	Copyright (c) 2007-2026 IRIS Solutions Team
 
-	IRIS Root: C:\Users\sugarkhuu\repo\myirises\IRIS_Tbx_20181028
+	IRIS Root: D:\economics\repo_later\IRIS_Tbx_20181028
 	User Config File: No user config file found
 	Default Time Series Constructor: @tseries
 	LaTeX Engine: C:\Program Files\MiKTeX\miktex\bin\x64\pdflatex.exe
@@ -16,14 +16,38 @@ Starting up an IRIS session...
 	X13-ARIMA-SEATS: Version 1.1 Build 39 (March 10, 2017)
 
 
-[Warning: This version of Dynare has only been tested on MATLAB 9.5 (R2018b) and above. Since your MATLAB version is older than that,
-Dynare may fail to run, or give unexpected results. Consider upgrading your MATLAB installation, or switch to Octave.] 
-[> In dynare (line 92)
+Starting up an IRIS session...
+
+	IRIS Macroeconomic Modeling Toolbox Release 20181028
+	Copyright (c) 2007-2026 IRIS Solutions Team
+
+	IRIS Root: D:\economics\repo_later\IRIS_Tbx_20181028
+	User Config File: No user config file found
+	Default Time Series Constructor: @tseries
+	LaTeX Engine: C:\Program Files\MiKTeX\miktex\bin\x64\pdflatex.exe
+	Ghostscript Engine: No Ghostscript engine found
+	X13-ARIMA-SEATS: Version 1.1 Build 39 (March 10, 2017)
+
+[Warning: Name is nonexistent or not a directory: C:\dynare\6.3\matlab] 
+[> In path (line 109)
+  In addpath (line 96)] 
+[Warning: Function sparse has the same name as a MATLAB builtin. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+  In addpath (line 96)] 
+[Warning: Name is nonexistent or not a directory: C:\dynare\6.3\matlab] 
+[> In path (line 109)
+  In addpath (line 96)
+  In flex_gap_point (line 16)] 
+
+[Warning: This version of Dynare has only been tested on MATLAB 9.8 (R2020a) and above. Since your MATLAB version is older than that, Dynare may fail to run, or give
+unexpected results. Consider upgrading your MATLAB installation, or switch to Octave.] 
+[> In dynare (line 90)
   In flex_gap_point (line 30)] 
 
-Starting Dynare (version 6.3).
+Starting Dynare (version 7.0).
 Calling Dynare with arguments: noclearall nolog
 Starting preprocessing of the model file ... 
+WARNING: Parameter(s) BF_TOT PHI_S DHAT1 DHAT2 DHAT3 MIMP1 MIMP2 MIMP3 M11 M12 M13 M21 M22 M23 M31 M32 M33 DETM MINV11 MINV12 MINV13 MINV21 MINV22 MINV23 MINV31 MINV32 MINV33  not used in the model 
 Found 51 equation(s). 
 Evaluating expressions... 
 Computing static model derivatives (order 1). 
@@ -113,45 +137,45 @@ Equation number 51: GDP    :       0.000000
 
 STEADY-STATE RESULTS:
 
-Y1     		 0.0690152
-Y2     		 0.392341
-Y3     		 1.16481
+Y1     		 0.0668498
+Y2     		 0.369977
+Y3     		 1.13659
 L1     		 0.0371257
 L2     		 0.148895
 L3     		 0.738681
-P1     		 1.42015
-P2     		 1.40304
-P3     		 1.39428
+P1     		 1.193
+P2     		 1.21065
+P3     		 1.16269
 PI1    		 1
 PI2    		 1
 PI3    		 1
-MC1    		 1.24263
-MC2    		 1.22766
-MC3    		 1.22
+MC1    		 1.04388
+MC2    		 1.05932
+MC3    		 1.01736
 PSTAR1 		 1
 PSTAR2 		 1
 PSTAR3 		 1
-X1_1   		 0.0604481
-X2_1   		 0.0690836
-X1_2   		 0.343639
-X2_2   		 0.39273
-X1_3   		 1.02022
-X2_3   		 1.16597
-C      		 1.00764
-CH     		 0.85913
-CF     		 0.157614
-PH     		 1.39697
-PC     		 1.34749
+X1_1   		 0.0585515
+X2_1   		 0.066916
+X1_2   		 0.324051
+X2_2   		 0.370344
+X1_3   		 0.9955
+X2_3   		 1.13771
+C      		 0.976346
+CH     		 0.717037
+CF     		 0.262791
+PH     		 1.17432
+PC     		 1.13159
 PIC    		 1
 Ltot   		 0.924701
-W      		 1.16101
+W      		 0.944705
 S      		 1
 PF     		 1
 PFH    		 1
 BSTAR  		 0
 I      		 1.0101
-EX     		 0.256211
-IM     		 0.357918
+EX     		 0.362572
+IM     		 0.425777
 DSTAR  		 1
 PX     		 1
 RP     		 1
@@ -163,14 +187,14 @@ y_gap  		 0
 y_gap1 		 0
 y_gap2 		 0
 y_gap3 		 0
-GDP    		 1.35779
+GDP    		 1.10482
 
 EIGENVALUES:
          Modulus             Real        Imaginary
-       1.815e-16        1.815e-16                0
-       1.068e-15       -1.068e-15                0
+       6.555e-17       -6.555e-17                0
+       3.448e-16        3.448e-16                0
         0.001006         0.001006                0
-        0.001213         0.001213                0
+        0.001214         0.001214                0
              0.8              0.8                0
              0.8              0.8                0
             0.85             0.85                0
@@ -178,24 +202,25 @@ EIGENVALUES:
              0.9              0.9                0
              0.9              0.9                0
              0.9              0.9                0
-          0.9189           0.9189                0
+          0.9058           0.9058                0
           0.9998           0.9998                0
-           1.099            1.099                0
+           1.115            1.115                0
              1.5              1.5                0
-           804.4            804.4                0
+           806.2            806.2                0
             1002             1002                0
-            1010             1010        3.471e-10
-            1010             1010       -3.471e-10
             1010             1010                0
-            1646             1646                0
-       2.958e+18       -2.958e+18                0
+            1010             1010                0
+            1010             1010                0
+            1755             1755                0
+       2.632e+17        2.632e+17                0
              Inf              Inf                0
              Inf              Inf                0
              Inf              Inf                0
 
-There are 12 eigenvalue(s) larger than 1 in modulus for 12 forward-looking variable(s)
-The rank condition is verified.
+There are 12 eigenvalue(s) larger than 1 in modulus for 12 forward-looking variable(s).
+The order and rank conditions are verified.
 
 Total computing time : 0h00m01s
+Note: 1 warning(s) encountered in the preprocessor
 Note: warning(s) encountered in MATLAB/Octave code
 saved results/flex_gap/float_1.mat

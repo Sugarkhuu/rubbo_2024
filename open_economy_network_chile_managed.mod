@@ -153,7 +153,7 @@ OF3     = 0.0704;    // Services
 BH1     = 0.0265;
 BH2     = 0.2294;
 BH3     = 0.7441;
-BF_TOT  = 0.10;
+BF_TOT  = 0.2236;  // DATA: imported share of household consumption, CdeR 2023 basic prices (Cuadros 20+22, incl. direct purchases abroad)
 OMEGA   = 1 - BF_TOT;   // home bias weight in the outer CES nest
 ETA     = 1.50;         // home/foreign substitution elasticity (Gali-Monacelli 2005)
 

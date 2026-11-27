@@ -120,8 +120,8 @@ exchange-rate movements.
 
 \begin{frame}{Model overview}
 \begin{itemize}\small\setlength\itemsep{5pt}
-\item \textbf{Households:} consume a domestic bundle (sector shares $\bm\beta^H$) and one imported good (home share
-$\omega_c=0.9$); supply labor; hold domestic and foreign bonds.
+\item \textbf{Households:} consume a domestic bundle (sector shares $\bm\beta^H$) and one imported good (imported share
+$1-\omega_c=0.22$, data); supply labor; hold domestic and foreign bonds.
 \item \textbf{Firms:} $N$ sectors; labor + domestic inputs (network $\Omega^H$) + imported inputs (shares
 $\bm\Omega^F$); Calvo pricing with sector-specific reset probability $\delta_i$.
 \item \textbf{Foreign sector:} import prices, export demand, interest parity with a risk premium.
@@ -183,7 +183,8 @@ DC index weight & 0.00 & 0.07 & \textbf{0.93} \\
 \vspace{6pt}
 \small
 \begin{itemize}\setlength\itemsep{4pt}
-\item IO data: Banco Central de Chile, 12 activities $\to$ 3 sectors.
+\item IO data: Banco Central de Chile, Cuadros 12$\times$12 (2023), 12 activities $\to$ 3 sectors.
+Households: 22\% of consumption imported (same table).
 \item \hl{Manufacturing} is the importer.
 \item \hl{Services} is large and sticky (6 quarters) $\Rightarrow$ dominates welfare; imports little directly but
 \textbf{41\%} of its import exposure is inherited.
@@ -221,7 +222,7 @@ inverse in which each round of pass-through is scaled by the supplier's reset pr
 \begin{itemize}\small\setlength\itemsep{4pt}
 \item The peso import price is a \hl{cost-push shock in every sector}, with loading $\Gamma_i$.
 \item \hl{Openness breaks the zero row sums}: $\mathcal V\mathbf 1=\Gamma\neq0$.
-\item Chile: $\Gamma=(0.13,\,0.032,\,0.004)$ on impact. Services imports only 7\% directly, but \hl{41\%} of its
+\item Chile: $\Gamma=(0.19,\,0.038,\,0.007)$ on impact. Services imports only 7\% directly, but \hl{41\%} of its
 import exposure comes through suppliers (mainly Manufacturing) and arrives over later quarters.
 \item Maintained approximation: labor supply written as in the closed economy (consumption = output).
 \end{itemize}
@@ -283,12 +284,10 @@ of leaning against the exchange rate.
 \toprule
 ($\times10^{-4}$) & Float & Managed & Peg \\
 \midrule
-Output-gap term & 5.8 & 5.9 & 87.8 \\
-Price dispersion & 24.1 & 8.6 & 22.5 \\
-\textbf{Loss} & \textbf{29.9} & \textbf{14.5} & \textbf{110.3} \\
-Relative to managed & 2.1$\times$ & 1 & 7.6$\times$ \\
-\midrule
-Cross-sector term & 0.8 & 0.8 & 5.3 \\
+Output-gap term & 5.7 & 6.2 & 79.9 \\
+Price dispersion & 23.7 & 8.7 & 20.4 \\
+\textbf{Loss} & \textbf{29.4} & \textbf{14.8} & \textbf{100.3} \\
+Relative to managed & 2.0$\times$ & 1 & 6.8$\times$ \\
 \bottomrule
 \end{tabular}
 
@@ -309,20 +308,20 @@ optimized (Results II).
 \toprule
 Share of loss (\%) & Float & Man. & Peg \\
 \midrule
-TFP (3 sectors) & 93.1 & 86.1 & 17.3 \\
-Import price & 0.2 & 6.9 & 8.9 \\
-Foreign demand & 0.2 & 0.2 & 1.0 \\
-Export price (ToT) & 0.4 & 0.2 & 1.3 \\
-\textbf{Risk premium} & 6.2 & 6.6 & \textbf{71.4} \\
+TFP (3 sectors) & 91.5 & 85.3 & 19.6 \\
+Import price & 0.3 & 7.6 & 14.4 \\
+Foreign demand & 0.2 & 0.2 & 1.7 \\
+Export price (ToT) & 0.4 & 0.3 & 2.2 \\
+\textbf{Risk premium} & 7.6 & 6.7 & \textbf{62.1} \\
 \bottomrule
 \end{tabular}
 \vspace{6pt}
 \small
 \begin{itemize}\setlength\itemsep{5pt}
-\item Peg: \hl{71\%} risk premium; terms of trade only 1.3\%.
+\item Peg: \hl{62\%} risk premium; terms of trade only 2.2\%.
 \item Why: under a peg the interest rate must move one-for-one with the premium (interest parity) $\Rightarrow$ demand
 falls economy-wide; the shock is persistent.
-\item Risk premium off: peg/float $=$ 1.1 --- a peg is then just a weak float.
+\item Risk premium off: peg/float $=$ 1.4 --- a peg is then just a weak float.
 \end{itemize}
 \takeaway{at these shock sizes the cost of a peg is about financial shocks, not the classical terms-of-trade argument.}
 \end{frame}
@@ -330,13 +329,13 @@ falls economy-wide; the shock is persistent.
 \begin{frame}{The mechanism: a 1\% risk-premium shock}
 \centering
 \includegraphics[height=0.66\textheight]{figs/rp_mechanism.pdf}\\[2pt]
-\scriptsize Float: peso $+2.3\%$; Resource and Manufacturing inflation jump and fade quickly; Services inflation rises
-less but stays positive for about 2.5 years.\\ Peg: the rate rises to hold the peg; output $5.3\%$ below its
+\scriptsize Float: peso $+1.9\%$; Resource and Manufacturing inflation jump and fade quickly; Services inflation rises
+less but stays positive for four years and more.\\ Peg: the rate rises to hold the peg; output $4.8\%$ below its
 flexible-price level on impact.
 \end{frame}
 
 \begin{frame}{The peg's margin depends on the risk premium; the ranking does not}
-\scriptsize\textcolor{gray}{Baseline rule, closed-economy gap (not yet redone with the flexible-price gap).}\par
+\scriptsize\textcolor{gray}{Baseline rule, flexible-price gap; exact from the shock decomposition.}\par
 \vspace{3pt}
 \small\setlength\tabcolsep{4pt}
 \textbf{Volatility of the premium} (all regimes)\\[2pt]
@@ -344,7 +343,7 @@ flexible-price level on impact.
 \toprule
 RP s.d.\ (\(\times\) baseline) & 0 & 0.5 & 1 & 3 \\
 \midrule
-Peg / Float & 1.1 & 1.9 & 4.0 & 16.9 \\
+Peg / Float & 1.4 & 1.9 & 3.4 & 12.6 \\
 \bottomrule
 \end{tabular}
 
@@ -354,16 +353,15 @@ Peg / Float & 1.1 & 1.9 & 4.0 & 16.9 \\
 \toprule
 RP s.d.\ under peg & 1\% & 0.5\% & 0.25\% & 0 \\
 \midrule
-Peg / Float & 4.0 & 1.7 & 1.2 & 1.0 \\
-Peg / Managed & 10.0 & 4.4 & 3.0 & 2.5 \\
+Peg / Float & 3.4 & 1.8 & 1.4 & 1.3 \\
+Peg / Managed & 6.8 & 3.6 & 2.8 & 2.6 \\
 \bottomrule
 \end{tabular}
 \vspace{2pt}
 \small
 \begin{itemize}\setlength\itemsep{1pt}
-\item \textbf{Chilean data}: peg/float 2--14 with the premium matched to FX volatility; 1.1--2.9 if sized by the
-sovereign spread.
-\item Debt elasticity $\Psi$ 0.005 $\to$ 0.08: peg/float 5.4 $\to$ 2.7.
+\item \textbf{Chilean data} (closed gap, earlier calibration): peg/float 2--14 with the premium matched to FX
+volatility; 1.1--2.9 if sized by the sovereign spread. Debt elasticity $\Psi$: 5.4 $\to$ 2.7.
 \item \textbf{Managed $<$ Float $\ll$ Peg} also holds for Korea, Czechia, full IO resolution (12/33/81 sectors), network
 topology, stickiness, sector-specific exports, second-order solution (backup).
 \item The size of the peg's disadvantage is a statement about \hl{financial volatility}.
@@ -400,17 +398,17 @@ At these sizes the two conventions differ by less than 0.1 point.}
 Value of FX term (\%) & $d$=0 & 0.5 & 1 & 1.5 \\
 \midrule
 Real shocks only & 0.0 & 0.0 & 0.0 & 0.0 \\
-All shocks, $\phi_\pi=1000$ & 0.1 & 0.2 & 0.4 & 1.0 \\
-All shocks, $\phi_\pi\le50$ & 1.2 & 1.6 & 2.6 & 4.4 \\
+All shocks, $\phi_\pi=1000$ & 0.1 & 0.2 & 0.3 & 0.7 \\
+All shocks, $\phi_\pi\le50$ & 0.3 & 0.6 & 1.1 & 2.2 \\
 \midrule
-Optimized loss ($\times10^{-4}$) & 1.96 & 2.04 & 2.22 & 2.62 \\
+Optimized loss ($\times10^{-4}$) & 1.95 & 2.03 & 2.21 & 2.61 \\
 \bottomrule
 \end{tabular}
 \vspace{6pt}
 \small
 \begin{itemize}\setlength\itemsep{5pt}
-\item Best rule $\approx$ \hl{strict targeting of $\pi^{DC}$} ($\phi_\pi$ very large, $\phi_y=0$, $\phi_s\approx0.1$--0.2).
-\item Loss falls from 29.9 (baseline float rule) to 2.2.
+\item Best rule $\approx$ \hl{strict targeting of $\pi^{DC}$} ($\phi_\pi$ very large, $\phi_y=0$, $\phi_s\approx0.2$).
+\item Loss falls from 29.5 (baseline float rule) to 2.2.
 \item FX term: \hl{nothing} against real shocks; \hl{below 1\%} with a near-strict response, rising with the network.
 \end{itemize}
 \takeaway{responding strongly to the right inflation index does almost all the work; the network still raises what is
@@ -422,7 +420,7 @@ left for the exchange rate.}
 \includegraphics[width=0.8\textwidth]{figs/flexgap_value_network_d.pdf}
 \small
 \begin{itemize}\setlength\itemsep{2pt}
-\item Right: at $\phi_\pi=5$ the FX term saves \hl{8 $\to$ 22\%} of the loss as density rises --- \emph{also with real shocks
+\item Right: at $\phi_\pi=5$ the FX term saves \hl{6 $\to$ 17\%} of the loss as density rises --- \emph{also with real shocks
 only}. Here it is not correcting inefficient moves: a depreciation signals future cost-push in sticky sectors, so
 responding to it substitutes for the weak inflation response.
 \item Left, dashed: the same exercise with the closed-economy gap (see ``the wrong output gap'' below).
@@ -436,13 +434,13 @@ responding to it substitutes for the weak inflation response.
 \toprule
 Value of FX term (\%) & Optimized & $\phi_\pi=5$ \\
 \midrule
-Reference (Chile) & 2.6 & 16.9 \\
-No network ($d=0$) & 1.2 & 7.9 \\
-Denser network ($d=1.5$) & 4.4 & 21.5 \\
-Uniform stickiness & 0.8 & 16.7 \\
-\textbf{No imported inputs} & \textbf{0.4} & \textbf{1.9} \\
-Flat economy, no network & 0.2 & 7.9 \\
-Import role on Services & 1.4 & 23.7 \\
+Reference (Chile) & 1.1 & 13.5 \\
+\textbf{No network ($d=0$)} & \textbf{0.3} & \textbf{5.7} \\
+Denser network ($d=1.5$) & 2.2 & 17.4 \\
+Uniform stickiness & 1.0 & 13.7 \\
+\textbf{No imported inputs} & \textbf{0.7} & \textbf{3.4} \\
+Flat economy, no network & 0.3 & 5.8 \\
+Import role on Services & 1.9 & 18.2 \\
 \bottomrule
 \end{tabular}
 
@@ -450,9 +448,10 @@ Import role on Services & 1.4 & 23.7 \\
 \vspace{6pt}
 \small
 \begin{itemize}\setlength\itemsep{5pt}
-\item \hl{Imported inputs are necessary.}
+\item \hl{Imported inputs} carry the value at $\phi_\pi=5$; the small optimized-rule remainder comes from imported
+consumption (wages).
 \item The \hl{network} scales the value in both columns.
-\item \hl{Heterogeneous stickiness} matters for the optimized rule (2.6 vs 0.8), hardly at $\phi_\pi=5$.
+\item \hl{Heterogeneous stickiness} hardly matters for the value (1.0 vs 1.1; 13.7 vs 13.5).
 \item Uniform stickiness: Calvo 0.23 everywhere. Flat: also uniform import shares (0.10).
 \end{itemize}
 \end{frame}
@@ -469,11 +468,11 @@ Labor shares absorb; each point re-solved with its own flexible-price twin and r
 \vspace{-14pt}
 \scriptsize
 \begin{itemize}\setlength\itemsep{0pt}
-\item Optimized rule: value \hl{0.6\% $\to$ 3.8\%} from all-downstream to all-upstream (0.3\% $\to$ 2.1\% with uniform
-stickiness); at $\phi_\pi=20$: 4.9\% $\to$ 11.6\%. \hl{Position matters on its own}; stickiness doubles it.
-\item Moderate rule ($\phi_\pi=5,\phi_y=1$): flat at 15--17\% --- there only total import intensity counts.
-\item Interpretation: upstream imports reach the sticky downstream sector \hl{late, through suppliers}, which an
-inflation response alone offsets less well.
+\item Optimized rule: value \hl{flat at about 1\%} for every $\theta$ --- strict index targeting absorbs position.
+\item Strong but bounded rule ($\phi_\pi=20$): \hl{6.8\% $\to$ 13.0\%} from all-downstream to all-upstream (2.8\% $\to$
+5.9\% with uniform stickiness). Moderate rule: 12--14\% throughout.
+\item Upstream imports raise the \hl{loss of good policy} (2.21 $\to$ 2.70). Likely reason: they reach the sticky
+downstream sector late, through suppliers (not yet verified with impulse responses).
 \end{itemize}
 \end{frame}
 
@@ -485,18 +484,18 @@ Output-gap term of the loss by shock ($\times10^{-4}$, baseline rule)\\[3pt]
  & \multicolumn{2}{c}{Managed} & \multicolumn{2}{c}{Peg} \\
  & closed & flex & closed & flex \\
 \midrule
-Sectoral TFP & 0.56 & 4.99 & 4.74 & 12.27 \\
-Import price & 0.51 & 0.48 & 7.02 & 6.88 \\
-Foreign dem.\ + export price & 0.27 & \textbf{0.01} & 2.99 & 1.79 \\
-Risk premium & 0.28 & 0.43 & 64.8 & \textbf{66.9} \\
+Sectoral TFP & 0.51 & 5.19 & 4.93 & 13.11 \\
+Import price & 0.73 & 0.54 & 11.27 & 10.38 \\
+Foreign dem.\ + export price & 0.35 & \textbf{0.02} & 4.56 & 2.82 \\
+Risk premium & 0.12 & 0.40 & 43.9 & \textbf{53.6} \\
 \bottomrule
 \end{tabular}
 \vspace{6pt}
 \small
 \begin{itemize}\setlength\itemsep{4pt}
-\item Risk premium: \hl{about the same} under both gaps $\Rightarrow$ its FX moves are inefficient.
+\item Risk premium: \hl{not removed} by the flexible-price gap (peg: larger) $\Rightarrow$ its FX moves are inefficient.
 \item Foreign demand, export price: nearly \hl{vanish} with the flexible-price gap $\Rightarrow$ largely efficient.
-\item Closed-economy gap: the FX term in the optimized rule seems worth \hl{0.9 $\to$ 14\%} against \emph{real} shocks as
+\item Closed-economy gap: the FX term in the optimized rule seems worth \hl{0.7 $\to$ 12\%} against \emph{real} shocks as
 density rises. Measured correctly: \hl{0}.
 \end{itemize}
 \takeaway{the productivity-only gap counts efficient depreciations as costs and would advise leaning against them.}
@@ -504,10 +503,10 @@ density rises. Measured correctly: \hl{0}.
 
 \begin{frame}{Implication for the regime ranking}
 \begin{itemize}\setlength\itemsep{8pt}
-\item \textbf{Managed vs float:} factor 2 at the baseline rule, but only a few \% (below 1\% with a near-strict
+\item \textbf{Managed vs float:} factor 2 at the baseline rule, but only about 1\% (0.3\% with a near-strict
 response) once both rules are optimized $\Rightarrow$ \hl{not a robust ranking}.
-\item \textbf{Peg:} nothing to optimize; its loss (110.3) is about \hl{50$\times$} the optimized rule's (2.2), and still
-about 15$\times$ with the risk premium off (31.4 vs 2.14) --- it also gives up the response to real shocks.
+\item \textbf{Peg:} nothing to optimize; its loss (100.3) is about \hl{45$\times$} the optimized rule's (2.2), and still
+about 18$\times$ with the risk premium off (38.1 vs 2.14) --- it also gives up the response to real shocks.
 \item The robust regime result is the \hl{cost of a peg}, not the superiority of a managed float.
 \end{itemize}
 \end{frame}
@@ -525,9 +524,9 @@ divine coincidence breaks. One wedge remains: $\tilde m\,(q_t-q^{\text{flex}}_t)
 volatile the risk premium is.
 \item \textbf{Respond strongly to the right inflation index} (large, sticky sectors; in Chile essentially services). An
 FX term then adds \hl{little}: 0 for real shocks, below 1\% with a near-strict response. With a moderate inflation
-response it adds 8--22\%, as an early signal of cost-push reaching sticky sectors.
-\item \textbf{Structure:} imported inputs are necessary; the network (and, in optimized rules, stickiness and
-\hl{upstream} placement of imports) scales the value.
+response it adds 6--17\%, as an early signal of cost-push reaching sticky sectors.
+\item \textbf{Structure:} imported inputs and the \hl{network} carry the value; stickiness hardly changes it;
+upstream imports raise the loss of good policy.
 \item \textbf{Measurement:} use the open-economy flexible-price gap --- the productivity-only gap gives the wrong advice.
 \item \textbf{One instrument only:} FX intervention could target the financial part directly $\Rightarrow$ the FX values
 are a lower bound.
@@ -567,9 +566,9 @@ chain topology).
 \vspace{6pt}
 \textbf{Sectoral preferences} (baseline rule)
 \begin{itemize}\small\setlength\itemsep{4pt}
-\item Resource has the largest $\Gamma_1=0.13$, yet prefers float to peg: a peg moves the relative-price adjustment
+\item Resource has the largest $\Gamma_1=0.19$, yet prefers float to peg: a peg moves the relative-price adjustment
 into home prices.
-\item Services' price dispersion is slightly lower under a peg (22.5 vs 24.1), but the peg's output-gap loss (87.8)
+\item Price dispersion is slightly lower under a peg (20.4 vs 23.7), but the peg's output-gap loss (79.9)
 dominates.
 \item The managed float is best for \hl{every} sector at once.
 \end{itemize}
@@ -584,9 +583,9 @@ Value of the FX term (\%), Chile, all shocks\\[3pt]
 \toprule
  & $\phi_\pi$=5 & 10 & 20 & 50 \\
 \midrule
-$\phi_y=0$ & 33.9 & 19.6 & 8.2 & 2.5 \\
-$\phi_y=0.5$ & 8.4 & 1.3 & 0.8 & 0.6 \\
-$\phi_y=1$ & 16.9 & 1.2 & 0.0 & 0.0 \\
+$\phi_y=0$ & 36.0 & 21.5 & 9.9 & 3.0 \\
+$\phi_y=0.5$ & 5.0 & 0.0 & 0.0 & 0.1 \\
+$\phi_y=1$ & 13.5 & 0.0 & 0.0 & 0.0 \\
 \bottomrule
 \end{tabular}
 \vspace{6pt}
@@ -600,7 +599,7 @@ with the import price; it raises the loss at every $\phi_s$.
 \end{frame}
 
 \begin{frame}{Backup: the ranking across countries, resolution and model variants}
-\small\textcolor{gray}{Baseline rule, closed-economy gap (not yet redone with the flexible-price gap).}
+\scriptsize\textcolor{gray}{Baseline rule, closed-economy gap, earlier imported consumption share (0.10).}\par
 \scriptsize\setlength\tabcolsep{4pt}
 \begin{tabular}{llcccc}
 \toprule
@@ -643,7 +642,7 @@ services inflation). Most of the gain comes from here.
 export price calls for a depreciation.
 \item The value of an FX response \hl{rises with financial shocks and the network}. The interest rate is a blunt tool
 for this; FX intervention could target the financial part directly $\Rightarrow$ our numbers are a lower bound.
-\item If the inflation response is \hl{constrained}, an FX response is worth 8--22\%: the exchange rate is an early
+\item If the inflation response is \hl{constrained}, an FX response is worth 6--17\%: the exchange rate is an early
 signal of cost-push that will reach the sticky sectors.
 \end{enumerate}
 \where{All derived in a calibrated model with one policy instrument.}
@@ -692,19 +691,19 @@ Real & RP & $d$=0 & 0.5 & 1 & 1.5 \\
 \midrule
 \multicolumn{6}{l}{\emph{Optimized rule}} \\
 Half & off & 0.0 & 0.0 & 0.0 & 0.0 \\
-Half & matched & 0.4 & 0.5 & 0.7 & 1.1 \\
-Full & matched & 0.05 & 0.07 & 0.07 & 0.05 \\
+Half & matched & 0.0 & 0.1 & 0.5 & 1.6 \\
+Full & matched & 0.10 & 0.12 & 0.13 & 0.12 \\
 \multicolumn{6}{l}{\emph{Moderate rule}} \\
-Half & matched & 7.1 & 11.2 & 16.6 & 21.7 \\
-Full & matched & 7.3 & 12.5 & 18.3 & 23.1 \\
+Half & matched & 3.8 & 7.2 & 10.9 & 16.2 \\
+Full & matched & 6.0 & 10.4 & 15.6 & 19.9 \\
 \bottomrule
 \end{tabular}
 \vspace{6pt}
 \small
 \begin{itemize}\setlength\itemsep{4pt}
 \item Real shocks from GGDC productivity, US import prices, copper; ``half''/``full'' TFP volatility.
-\item Risk premium matched to the 5.1\% s.d.\ of quarterly depreciation (persistence 0.9).
-\item ``Half'': pattern survives, value smaller. ``Full'': the optimized-rule value is $\approx0$ at every density --- big
+\item Risk premium matched to the 5.1\% s.d.\ of quarterly depreciation (persistence 0.9): 1.51\% (half), 1.37\% (full).
+\item ``Half'': pattern survives, value smaller. ``Full'': the optimized-rule value is $\approx0.1\%$ at every density --- big
 real shocks dilute the financial shock.
 \end{itemize}
 \end{frame}
@@ -715,12 +714,12 @@ real shocks dilute the financial shock.
 \toprule
 Quarterly, 2004--2023 & Data & Float \\
 \midrule
-S.d.\ CPI inflation & 0.96\% & 0.94\% \\
+S.d.\ CPI inflation & 0.96\% & 1.36\% \\
 S.d.\ depreciation & 5.1\% & 5.1\%$^*$ \\
-S.d.\ policy rate & 0.65\% & 1.34\% \\
-Corr(infl., depr.) & 0.35 & 0.63 \\
-Pass-through, impact & 0.065 & 0.116 \\
-Pass-through, 8 qtrs & 0.004 & 0.193 \\
+S.d.\ policy rate & 0.65\% & 1.79\% \\
+Corr(infl., depr.) & 0.35 & 0.74 \\
+Pass-through, impact & 0.065 & 0.197 \\
+Pass-through, 8 qtrs & 0.004 & 0.237 \\
 \bottomrule
 \end{tabular}
 
@@ -728,9 +727,10 @@ Pass-through, 8 qtrs & 0.004 & 0.193 \\
 \vspace{6pt}
 \small
 \begin{itemize}\setlength\itemsep{5pt}
-\item Matches inflation volatility (\hl{not targeted}).
-\item \hl{Too much pass-through}: twice the data on impact, and it \emph{does not decay} (0.19 vs $\approx0$ after 8
-quarters); policy rate twice as volatile.
+\item Inflation too volatile under the float (managed float: 1.02\%, close).
+\item \hl{Too much pass-through}: three times the data on impact, and it \emph{does not decay} (0.24 vs $\approx0$ after 8
+quarters); policy rate more than twice as volatile. With 22\% imported consumption, producer-currency pricing passes a
+depreciation straight into the CPI.
 \item Imports are already dollar-priced at the border $\Rightarrow$ the fix is peso-sticky import prices or distribution
 margins; it would lower $\Gamma$.
 \end{itemize}

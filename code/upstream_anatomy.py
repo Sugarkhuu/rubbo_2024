@@ -5,7 +5,7 @@ centrality (I-OH)^{-1} OF and its inherited share, the DC-weighted loading phi'G
 and the stickiness-weighted long-run exposure. Writes results/upstream_anatomy.csv."""
 import numpy as np, pandas as pd
 OH = np.array([[0.0750, 0.1526, 0.1932], [0.0991, 0.2022, 0.1453], [0.0018, 0.0581, 0.2661]])
-OF0 = np.array([0.0767, 0.1945, 0.0704]); beta = np.array([0.0265, 0.2294, 0.7441]); wc = 0.9
+OF0 = np.array([0.0767, 0.1945, 0.0704]); beta = np.array([0.0265, 0.2294, 0.7441]); wc = 1 - 0.2236
 I = np.eye(3); L = np.linalg.inv(I - OH); lam = beta @ L; m0 = lam @ OF0; up0 = lam[:2] @ OF0[:2]
 # upstreamness (Antras-Chor): share of output sold to firms, average distance to final demand
 Dsales = (OH.T * lam[None, :]) / lam[:, None]

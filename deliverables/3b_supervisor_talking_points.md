@@ -2,7 +2,7 @@
 
 These were the "open" notes in the working draft. Raise them in conversation.
 
-1. **Framing.** The large, robust result is the peg's cost, driven by the financial (risk-premium) shock. The network result is real but small in a fully optimized rule (below 1% at φπ=1000; 1.2→4.4% at φπ=50). It is large (8→22%) only at a moderate inflation response. The draft leads with "structure-dependence of FX policy". Is that the right emphasis, or should the regime result lead?
+1. **Framing.** The large, robust result is the peg's cost, driven by the financial (risk-premium) shock. The network result is real but small in a fully optimized rule (below 1% at φπ=1000; 0.3→2.2% at φπ≤50). It is large (6→17%) only at a moderate inflation response. The draft leads with "structure-dependence of FX policy". Is that the right emphasis, or should the regime result lead?
 
 2. **Risk premium.** It is an exogenous process. Itskhoki–Mukhin make it an equilibrium object that depends on the regime; the draft only approximates this by scaling the peg's risk-premium volatility. Making it endogenous, with FX intervention as a second instrument, is the main model extension I see.
 
@@ -16,7 +16,7 @@ These were the "open" notes in the working draft. Raise them in conversation.
    - (b) Calvo frequencies, Ψ, η and θ* are literature values, not estimates.
    - (c) The optimal-rule exercise uses 3 sectors only. The full resolution (12/33/81 sectors) is used only for the regime comparison.
 
-5. **Benchmark rule.** The 8–22% numbers need φπ=5. Is that a fair stand-in for a real central bank? Alternatives for motivating a constrained rule are:
+5. **Benchmark rule.** The 6–17% numbers need φπ=5. Is that a fair stand-in for a real central bank? Alternatives for motivating a constrained rule are:
    - an estimated Taylor rule for Chile;
    - a penalty on interest-rate volatility (the model's policy rate is already about 2× as volatile as in the data).
 

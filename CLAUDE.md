@@ -24,56 +24,66 @@ After editing any source run `bash update_deliverables.sh` (recompiles all five 
 Note the network-density dial is called `\rho` in the dissertation and `d` in the working draft / new slides.
 
 ## Current results (all on the open-economy FLEXIBLE-PRICE output gap unless stated)
+**Recalibrated 2026-11-27:** imported share of household consumption 1-wc = 0.2236 from the Chile CdeR 2023 table
+(was an assumed 0.10; `BF_TOT` in all `open_economy_network_chile*.mod`). The whole flex-gap pipeline was re-run
+(`code/drive_rerun_bf.sh`; old results in `results/archive_bf010/`); paper, working draft and slides updated.
 Theory:
 1. **Open-economy sectoral Phillips curve** (Prop. 1): pi = rho(I-V)E pi' + B(g+f) y~ - V p_{-1} - V^A logA + Gamma s,
    s = e + p* (peso import price, level), Gamma = V 1 = M^-1 Delta (OF + (1-wc) alpha), M = I - Delta OH - wc Delta alpha beta'.
    Imported inputs make s a cost-push in every sector; the network passes it on (Services: 41% of its import exposure
-   is inherited). Gamma = (0.13, 0.032, 0.004). Verified numerically in `code/check_open_pc.py`.
+   is inherited). Gamma = (0.19, 0.038, 0.007). Verified numerically in `code/check_open_pc.py`.
 2. **Divine coincidence breaks** (Prop. 2) whenever lambda'OF > 0. The index phi' = lambda'Delta^-1 M leaves
-   m~ (s - beta'p_{-1}) - m lambda'logA; m = lambda'OF = 0.130/0.158/0.179 and m~ = 0.217/0.242/0.261 at density 0/1/1.5.
+   m~ (s - beta'p_{-1}) - m lambda'logA; m = lambda'OF = 0.130/0.158/0.179 and m~ = 0.325/0.346/0.363 at density 0/1/1.5.
 3. **Flex-gap version** (Prop. 3): pi^DC = rho E pi^DC' + kx x + kq (q - q^flex), kq = m~/K. Only INEFFICIENT
    exchange-rate moves (q != q^flex; in the model mainly risk-premium shocks) are costly; don't lean against efficient ones.
 4. **Welfare**: output-gap term + sum zeta_i pi_i^2 + cross-sector term. It is an APPROXIMATION (misses real-exchange-rate
    and trade-imbalance terms of a full open-economy loss).
 
 Quantitative (3-sector Chile, 1% shocks, x1e-4):
-5. **Regimes at the baseline rule** (phi_pi=1.5, phi_y=0.5; managed phi_s=0.3): Float 29.86, Managed 14.46, Peg 110.30.
-   ~71% of the peg's loss is the risk-premium shock. Peg ~50x an optimized rule (still ~15x with the risk premium off).
-   Peg's margin depends on risk-premium volatility (regime-dependent premium a la Itskhoki-Mukhin: Peg/Float 4.0/1.7/1.2).
+5. **Regimes at the baseline rule** (phi_pi=1.5, phi_y=0.5; managed phi_s=0.3): Float 29.41, Managed 14.83, Peg 100.31.
+   ~62% of the peg's loss is the risk-premium shock; RP off: Peg/Float 1.4. Peg ~45x an optimized rule (~18x with RP off).
+   Peg's margin vs RP volatility (0/.5/1/3x): Peg/Float 1.4/1.9/3.4/12.6; regime-dependent premium (peg RP s.d.
+   1/.5/.25/0 of float's): Peg/Float 3.4/1.8/1.4/1.3, Peg/Managed 6.8/3.6/2.8/2.6 (`code/peg_margin_rp.py`, exact).
 6. **Value of an FX term in the rule** (best managed vs best plain rule):
-   - optimized rule (near strict DC-index targeting): 1.2/1.6/2.6/4.4% for density 0/.5/1/1.5 at phi_pi<=50; below 1% at
-     phi_pi=1000; ZERO against real shocks only.
-   - moderate rule (phi_pi=5, phi_y=1): 8 -> 22% rising with density; by phi_pi (phi_y=0): 34/20/8/2.5% at 5/10/20/50.
-   - at data-based shock sizes: optimized <= ~1%; moderate 7-25%.
-7. **Ablations** (opt / phi_pi=5): ref 2.6/16.9; no network 1.2/7.9; denser 4.4/21.5; uniform stickiness 0.8/16.7;
-   no imported inputs 0.4/1.9. Imported inputs are necessary; the network and stickiness scale the value.
-8. **Upstreamness** (NEW 2026-11-27): total import intensity fixed (m=0.158), share theta of imported inputs upstream
-   (Resource+Manufacturing) vs downstream (Services); data theta=0.51. Optimized-rule value 0.6/1.4/2.6/3.3/3.8% for
-   theta 0/.25/.51/.75/1 (uniform stickiness 0.3 -> 2.1%); phi_pi=20: 4.9 -> 11.6%; moderate rule flat 15-17%;
-   optimized loss 2.29/2.17/2.22/2.45/2.91. Interpretation (NOT yet verified with IRFs): upstream imports reach the
-   sticky downstream sector late, through suppliers, which an inflation response alone offsets less well.
+   - optimized rule (near strict DC-index targeting): 0.3/0.6/1.1/2.2% for density 0/.5/1/1.5 at phi_pi<=50 (best plain
+     rule now has phi_y=0.5); 0.1/0.2/0.3/0.7% at phi_pi=1000; ZERO against real shocks only. Optimized loss 2.21.
+   - moderate rule (phi_pi=5, phi_y=1): 5.7 -> 17.4% rising with density; by phi_pi (phi_y=0): 36/22/10/3% at 5/10/20/50.
+   - at data-based shock sizes (RP re-matched to 5.1% FX vol: 1.51 half / 1.37 full, `code/match_rp_scale.m`):
+     optimized 0-1.6% (half), ~0.1% (full); moderate 4-23%.
+7. **Ablations** (opt / phi_pi=5): ref 1.1/13.5; no network 0.3/5.7; denser 2.2/17.4; uniform stickiness 1.0/13.7;
+   no imported inputs 0.7/3.4; imports on Services 1.9/18.2. Imported inputs and the network carry the value;
+   heterogeneous stickiness hardly matters for it (CHANGED vs the 0.10 calibration, where it did).
+8. **Upstreamness**: total import intensity fixed (m=0.158), share theta of imported inputs upstream
+   (Resource+Manufacturing) vs downstream (Services); data theta=0.51. Optimized-rule value now FLAT ~1%
+   (1.1/1.1/1.1/0.9/1.0 for theta 0/.25/.51/.75/1; uniform stickiness 0.4 -> 1.0%) -- the old 0.6 -> 3.8% rise is gone;
+   phi_pi=20: 6.8 -> 13.0%; moderate rule 12-14%; optimized loss 2.29/2.19/2.21/2.37/2.70. Timing interpretation for the
+   phi_pi=20 rise and the loss NOT yet verified with IRFs.
 9. **Closed vs flex gap**: with the closed-economy (productivity-only) gap the network seems to justify leaning against
-   REAL-shock FX moves (0.9 -> 14%); that is an artifact of the gap.
-10. Model vs Chilean data: inflation volatility matched; FX/price co-movement (.63 vs .35), impact pass-through
-   (.12 vs .065) and policy-rate volatility (2x) too high.
+   REAL-shock FX moves (0.7 -> 12%); that is an artifact of the gap.
+10. Model vs Chilean data (half shocks, matched RP): Float inflation s.d. 1.36% vs 0.96% (managed 1.02%); corr .74 vs .35;
+   impact pass-through .20 vs .065 (3x; was .12 with the 0.10 share); policy-rate s.d. 2.7x. PCP + 22% imported
+   consumption = too much CPI pass-through.
 
-Still on the OLD closed-economy gap (labelled as such in the paper): Sec 8 robustness campaign, Korea/Czechia,
-full native resolution (12/33/81 sectors), data-based regime comparison (Sec 9). The regime RANKING
+Still on the OLD closed-economy gap AND the old assumed 0.10 consumption-import share (labelled in the paper): Sec 8
+robustness campaign (except risk-premium volatility / regime-dependent RP, now flex), Korea/Czechia (their BF_TOT is
+also an assumed 0.10), full native resolution, data-based regime comparison (Sec 9), cross-sector welfare term, the
+"why Services" and sector-preference subsections. The regime RANKING
 (Managed < Float < Peg) survived all of them.
 
 ## Open decisions / immediate next steps
 1. **Framing of the FX-term result (user to decide, raised 2026-11-25, NOT applied):** current text says the FX term
    "adds little" in a well-designed rule. Proposed reframing: "valuable unless the central bank responds very
    aggressively to the right inflation index; it substitutes for a weak or imperfect inflation response, and the network
-   raises its value (8 -> 22%); only near strict targeting does it fall below 1%". Reason: the small values need
+   raises its value (6 -> 17%); only near strict targeting does it fall below 1%". (After the recalibration the
+optimized-rule values are even smaller, 0.3-2.2%, which strengthens "adds little" in a well-designed rule.) Reason: the small values need
    phi_pi of 20-1000, perfect observation of the DC index, and a welfare loss without RER terms.
    If adopted: rewrite abstract/findings/conclusion in all three sources.
 2. **Discipline phi_pi** (proposed, not started): optimize the rule with a penalty on policy-rate volatility, so the
    "moderate rule" is not arbitrary. Use the pattern of `code/flexgap_struct_point.m` (one MATLAB process per point).
 3. Upstreamness: verify the timing mechanism with IRFs (Services' marginal cost / markup gap under theta=0 vs 1);
-   optionally repeat at data-based shock sizes (`realset` 'half', rp 1.23, rho_rp 0.9 in the same driver).
-4. Review the new slide 25 of `draft_slides`; decide which deck is used on Dec 2 and, if `soe_fx_presentation`,
-   port the upstreamness slide and update `speech_notes.md`.
+   optionally repeat at data-based shock sizes (`realset` 'half', rp 1.51, rho_rp 0.9 in the same driver).
+4. `soe_fx_presentation` and `speech_notes.md` (old deck) still carry the pre-recalibration numbers; `draft_slides` is the
+   Dec 2 deck. Korea/Czechia consumption-import shares could be taken from their IO tables the same way.
 5. Redo Sec 8 robustness, cross-country, full resolution and Sec 9 with the flex gap (one flex twin each).
 6. Derive the full open-economy second-order loss (RER / trade-imbalance terms).
 7. Measure q - q^flex shock by shock (currently efficient/inefficient is inferred indirectly).
@@ -84,12 +94,16 @@ processes, Psi and rho_RP; lower pass-through via peso-sticky import prices or d
 resolution / Ramsey policy; rebuild Chile 3-sector runs on one archived IO table (see caveat below); HANK extension of
 FX-regime preferences (a separate future project).
 
-**Data provenance caveat:** the Chile 3-sector primitives hard-coded in `open_economy_network_chile*.mod` come from an
-IO-table vintage whose raw file is not in the repo; the archived 2008 table gives a ranking identical and levels within
-12% (`code/chile2008_point.m`, `results/chile2008_regimes.csv`).
+**Data provenance (resolved 2026-11-27):** the Chile 3-sector primitives come from BCCh Cuadros 12x12, 2018 base,
+reference year 2023, now archived in `data_calibration/raw_chile_2023/` (README + `aggregate_chile_2023.pl`, which
+reproduces every hard-coded primitive to 4 decimals and gives 1-wc = 0.2236). `data_calibration/cou_12x12.xlsx` on
+this machine is that same 2023 file; on the original machine it held the 2008 table used by the full-resolution run.
 
 ## Repo state at handover
-- Last commit: 3db38516 (upstreamness exercise). Nothing pushed to GitHub (user commits locally; push only if asked).
+- Nothing pushed to GitHub (user commits locally; push only if asked).
+- **This machine:** MATLAB R2018a + Dynare 7.0 (no 6.3). Dynare 7 needs `code/compat_r2018a/sparse.m` (int32 index shim,
+  numerically identical; reproduced the old baseline exactly). The flex-gap drivers add it automatically. Python:
+  `/d/anaconda3/python.exe`.
 - Uncommitted: `framework_anatomy.pdf`, `soe_fx_presentation.pdf` (rebuild artefacts only), run logs/mats in
   `results/flex_gap/upstream/` (untracked, not needed).
 
