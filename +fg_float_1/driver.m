@@ -9,9 +9,9 @@ tic0 = tic;
 global M_ options_ oo_ estim_params_ bayestopt_ dataset_ dataset_info estimation_info
 options_ = [];
 M_.fname = 'fg_float_1';
-M_.dynare_version = '6.3';
-oo_.dynare_version = '6.3';
-options_.dynare_version = '6.3';
+M_.dynare_version = '7.0';
+oo_.dynare_version = '7.0';
+options_.dynare_version = '7.0';
 %
 % Some global variables initialization
 %
@@ -423,19 +423,25 @@ M_.endo_nbr = 51;
 M_.param_nbr = 72;
 M_.orig_endo_nbr = 51;
 M_.aux_vars = [];
+M_.heterogeneity_aggregates = {
+};
+M_.database = {};
 M_.Sigma_e = zeros(7, 7);
 M_.Correlation_matrix = eye(7, 7);
+M_.Skew_e = zeros(0, 4);
 M_.H = 0;
 M_.Correlation_matrix_ME = 1;
 M_.sigma_e_is_diagonal = true;
-M_.det_shocks = [];
-M_.surprise_shocks = [];
-M_.learnt_shocks = [];
-M_.learnt_endval = [];
-M_.heteroskedastic_shocks.Qvalue_orig = [];
-M_.heteroskedastic_shocks.Qscale_orig = [];
+M_.det_shocks = struct([]);
+M_.surprise_shocks = struct([]);
+M_.learnt_shocks = struct([]);
+M_.learnt_endval = struct([]);
+M_.shock_paths = struct([]);
+M_.heteroskedastic_shocks.Qvalue_orig = struct([]);
+M_.heteroskedastic_shocks.Qscale_orig = struct([]);
 M_.matched_irfs = {};
 M_.matched_irfs_weights = {};
+M_.perfect_foresight_controlled_paths = struct([]);
 options_.linear = false;
 options_.block = false;
 options_.bytecode = false;
@@ -637,7 +643,6 @@ M_.block_structure.block(1).mfs = 1;
 M_.block_structure.block(1).equation = [ 44];
 M_.block_structure.block(1).variable = [ 43];
 M_.block_structure.block(1).is_linear = false;
-M_.block_structure.block(1).NNZDerivatives = 2;
 M_.block_structure.block(1).bytecode_jacob_cols_to_sparse = [0 1 ];
 M_.block_structure.block(2).Simulation_Type = 3;
 M_.block_structure.block(2).endo_nbr = 1;
@@ -645,7 +650,6 @@ M_.block_structure.block(2).mfs = 1;
 M_.block_structure.block(2).equation = [ 45];
 M_.block_structure.block(2).variable = [ 44];
 M_.block_structure.block(2).is_linear = false;
-M_.block_structure.block(2).NNZDerivatives = 2;
 M_.block_structure.block(2).bytecode_jacob_cols_to_sparse = [0 1 ];
 M_.block_structure.block(3).Simulation_Type = 3;
 M_.block_structure.block(3).endo_nbr = 1;
@@ -653,7 +657,6 @@ M_.block_structure.block(3).mfs = 1;
 M_.block_structure.block(3).equation = [ 46];
 M_.block_structure.block(3).variable = [ 45];
 M_.block_structure.block(3).is_linear = false;
-M_.block_structure.block(3).NNZDerivatives = 2;
 M_.block_structure.block(3).bytecode_jacob_cols_to_sparse = [0 1 ];
 M_.block_structure.block(4).Simulation_Type = 3;
 M_.block_structure.block(4).endo_nbr = 1;
@@ -661,7 +664,6 @@ M_.block_structure.block(4).mfs = 1;
 M_.block_structure.block(4).equation = [ 47];
 M_.block_structure.block(4).variable = [ 34];
 M_.block_structure.block(4).is_linear = false;
-M_.block_structure.block(4).NNZDerivatives = 2;
 M_.block_structure.block(4).bytecode_jacob_cols_to_sparse = [0 1 ];
 M_.block_structure.block(5).Simulation_Type = 3;
 M_.block_structure.block(5).endo_nbr = 1;
@@ -669,7 +671,6 @@ M_.block_structure.block(5).mfs = 1;
 M_.block_structure.block(5).equation = [ 48];
 M_.block_structure.block(5).variable = [ 40];
 M_.block_structure.block(5).is_linear = false;
-M_.block_structure.block(5).NNZDerivatives = 2;
 M_.block_structure.block(5).bytecode_jacob_cols_to_sparse = [0 1 ];
 M_.block_structure.block(6).Simulation_Type = 3;
 M_.block_structure.block(6).endo_nbr = 1;
@@ -677,7 +678,6 @@ M_.block_structure.block(6).mfs = 1;
 M_.block_structure.block(6).equation = [ 49];
 M_.block_structure.block(6).variable = [ 41];
 M_.block_structure.block(6).is_linear = false;
-M_.block_structure.block(6).NNZDerivatives = 2;
 M_.block_structure.block(6).bytecode_jacob_cols_to_sparse = [0 1 ];
 M_.block_structure.block(7).Simulation_Type = 3;
 M_.block_structure.block(7).endo_nbr = 1;
@@ -685,7 +685,6 @@ M_.block_structure.block(7).mfs = 1;
 M_.block_structure.block(7).equation = [ 50];
 M_.block_structure.block(7).variable = [ 42];
 M_.block_structure.block(7).is_linear = false;
-M_.block_structure.block(7).NNZDerivatives = 2;
 M_.block_structure.block(7).bytecode_jacob_cols_to_sparse = [0 1 ];
 M_.block_structure.block(8).Simulation_Type = 8;
 M_.block_structure.block(8).endo_nbr = 43;
@@ -693,7 +692,6 @@ M_.block_structure.block(8).mfs = 36;
 M_.block_structure.block(8).equation = [ 20 29 39 40 41 3 21 10 12 17 19 22 23 24 25 32 35 36 37 38 42 43 1 5 7 14 26 27 31 34 2 8 9 11 13 15 16 18 28 30 33 4 6];
 M_.block_structure.block(8).variable = [ 5 27 46 48 49 15 6 2 17 18 13 4 26 38 28 31 39 35 14 47 3 50 32 1 16 9 7 29 37 36 8 10 21 22 11 24 23 12 25 30 33 19 20];
 M_.block_structure.block(8).is_linear = false;
-M_.block_structure.block(8).NNZDerivatives = 209;
 M_.block_structure.block(8).bytecode_jacob_cols_to_sparse = [19 20 21 22 23 24 0 0 0 0 0 0 0 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 97 98 99 100 101 102 103 104 105 106 107 108 ];
 M_.block_structure.block(9).Simulation_Type = 1;
 M_.block_structure.block(9).endo_nbr = 1;
@@ -701,7 +699,6 @@ M_.block_structure.block(9).mfs = 1;
 M_.block_structure.block(9).equation = [ 51];
 M_.block_structure.block(9).variable = [ 51];
 M_.block_structure.block(9).is_linear = true;
-M_.block_structure.block(9).NNZDerivatives = 1;
 M_.block_structure.block(9).bytecode_jacob_cols_to_sparse = [2 ];
 M_.block_structure.block(1).g1_sparse_rowval = int32([1 ]);
 M_.block_structure.block(1).g1_sparse_colval = int32([1 ]);
@@ -973,18 +970,17 @@ M_.block_structure.incidence(3).sparse_IM = [
  34 33;
 ];
 M_.block_structure.dyn_tmp_nbr = 55;
-M_.state_var = [43 44 45 34 40 41 42 9 7 29 37 36 8 ];
 M_.maximum_lag = 1;
 M_.maximum_lead = 1;
 M_.maximum_endo_lag = 1;
 M_.maximum_endo_lead = 1;
+[~, ~, M_.state_var] = set_state_space(struct(), M_);
 oo_.steady_state = zeros(51, 1);
 M_.maximum_exo_lag = 0;
 M_.maximum_exo_lead = 0;
 oo_.exo_steady_state = zeros(7, 1);
 M_.params = NaN(72, 1);
 M_.endo_trends = struct('deflator', cell(51, 1), 'log_deflator', cell(51, 1), 'growth_factor', cell(51, 1), 'log_growth_factor', cell(51, 1));
-M_.NNZDerivatives = [238; -1; -1; ];
 M_.dynamic_g1_sparse_rowval = int32([8 13 18 30 47 35 35 48 49 50 44 45 46 4 5 19 23 24 25 37 40 9 10 20 23 24 25 37 41 14 15 21 23 24 25 37 42 19 22 20 22 21 22 1 2 3 4 8 23 26 1 2 3 9 13 24 26 1 2 3 14 18 25 26 7 8 39 12 13 39 17 18 39 1 4 19 23 24 25 37 2 9 20 23 24 25 37 3 14 21 23 24 25 37 6 7 11 12 16 17 4 6 5 6 9 11 10 11 14 16 15 16 4 5 9 10 14 15 28 29 31 32 51 23 24 25 28 29 37 23 24 25 26 27 28 35 36 51 27 28 29 30 32 35 51 30 35 22 32 1 2 3 19 20 21 32 33 34 33 47 1 2 3 27 29 33 35 36 37 51 34 35 31 34 38 23 24 25 35 36 51 35 37 51 36 48 36 49 34 50 1 40 44 2 41 45 3 42 46 38 39 38 43 40 43 41 43 42 43 51 4 5 9 10 14 15 4 5 9 10 14 15 4 5 9 10 14 15 31 31 34 44 45 46 47 48 49 50 ]);
 M_.dynamic_g1_sparse_colval = int32([7 8 9 29 34 36 37 40 41 42 43 44 45 52 52 52 52 52 52 52 52 53 53 53 53 53 53 53 53 54 54 54 54 54 54 54 54 55 55 56 56 57 57 58 58 58 58 58 58 58 59 59 59 59 59 59 59 60 60 60 60 60 60 60 61 61 61 62 62 62 63 63 63 64 64 64 64 64 64 64 65 65 65 65 65 65 65 66 66 66 66 66 66 66 67 67 68 68 69 69 70 70 71 71 72 72 73 73 74 74 75 75 76 76 76 76 76 76 76 76 76 76 76 77 77 77 77 78 78 79 79 79 79 79 79 79 79 79 80 80 80 80 80 80 80 81 81 82 82 83 83 83 83 83 83 83 84 84 85 85 86 86 86 86 86 86 86 86 86 86 87 87 88 88 88 89 89 89 89 89 89 90 90 90 91 91 92 92 93 93 94 94 94 95 95 95 96 96 96 97 97 98 98 99 99 100 100 101 101 102 112 112 113 113 114 114 121 122 123 124 125 126 127 127 127 127 127 127 127 132 135 154 155 156 157 158 159 160 ]);
 M_.dynamic_g1_sparse_colptr = int32([1 1 1 1 1 1 1 2 3 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 5 5 5 5 5 6 6 7 8 8 8 9 10 11 12 13 14 14 14 14 14 14 14 22 30 38 40 42 44 51 58 65 68 71 74 81 88 95 97 99 101 103 105 107 109 111 113 124 128 130 139 146 148 150 157 159 161 171 173 176 182 185 187 189 191 194 197 200 202 204 206 208 210 211 211 211 211 211 211 211 211 211 211 213 215 217 217 217 217 217 217 217 218 219 220 221 222 223 230 230 230 230 230 231 231 231 232 232 232 232 232 232 232 232 232 232 232 232 232 232 232 232 232 232 232 233 234 235 236 237 238 239 ]);
@@ -1041,6 +1037,7 @@ M_.lhs = {
 'log(RP)'; 
 'GDP'; 
 };
+M_.dynamic_mcp_equations_reordering = [1; 2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41; 42; 43; 44; 45; 46; 47; 48; 49; 50; 51; ];
 M_.static_tmp_nbr = [41; 8; 0; 0; ];
 M_.block_structure_stat.block(1).Simulation_Type = 1;
 M_.block_structure_stat.block(1).endo_nbr = 1;
@@ -1335,6 +1332,7 @@ M_.block_structure_stat.block(11).g1_sparse_colptr = int32([1 2 ]);
 M_.static_g1_sparse_rowval = int32([4 5 19 23 24 25 37 40 9 10 20 23 24 25 37 41 14 15 21 23 24 25 37 42 19 22 20 22 21 22 1 2 3 4 8 23 26 1 2 3 9 13 24 26 1 2 3 14 18 25 26 4 5 7 8 39 9 10 12 13 39 14 15 17 18 39 1 4 19 23 24 25 37 2 9 20 23 24 25 37 3 14 21 23 24 25 37 6 7 11 12 16 17 4 6 5 6 9 11 10 11 14 16 15 16 28 29 31 32 51 23 24 25 28 29 37 23 24 25 26 27 28 35 36 51 27 28 29 32 35 51 30 31 35 22 32 1 2 3 19 20 21 32 33 33 47 1 2 3 27 29 33 35 36 37 51 34 35 31 34 35 38 23 24 25 35 36 51 35 37 51 36 48 36 49 34 50 1 40 44 2 41 45 3 42 46 38 39 38 43 40 43 41 43 42 43 51 ]);
 M_.static_g1_sparse_colval = int32([1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2 3 3 3 3 3 3 3 3 4 4 5 5 6 6 7 7 7 7 7 7 7 8 8 8 8 8 8 8 9 9 9 9 9 9 9 10 10 10 10 10 11 11 11 11 11 12 12 12 12 12 13 13 13 13 13 13 13 14 14 14 14 14 14 14 15 15 15 15 15 15 15 16 16 17 17 18 18 19 19 20 20 21 21 22 22 23 23 24 24 25 25 25 25 25 26 26 26 26 27 27 28 28 28 28 28 28 28 28 28 29 29 29 29 29 29 30 30 30 31 31 32 32 32 32 32 32 32 33 34 34 35 35 35 35 35 35 35 35 35 35 36 36 37 37 37 37 38 38 38 38 38 38 39 39 39 40 40 41 41 42 42 43 43 43 44 44 44 45 45 45 46 46 47 47 48 48 49 49 50 50 51 ]);
 M_.static_g1_sparse_colptr = int32([1 9 17 25 27 29 31 38 45 52 57 62 67 74 81 88 90 92 94 96 98 100 102 104 106 111 115 117 126 132 135 137 144 145 147 157 159 163 169 172 174 176 178 181 184 187 189 191 193 195 197 198 ]);
+M_.static_mcp_equations_reordering = [1; 2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41; 42; 43; 44; 45; 46; 47; 48; 49; 50; 51; ];
 M_.params(1) = 0.99;
 BETA = M_.params(1);
 M_.params(2) = 1.00;
@@ -1385,7 +1383,7 @@ M_.params(24) = 0.2294;
 BH2 = M_.params(24);
 M_.params(25) = 0.7441;
 BH3 = M_.params(25);
-M_.params(26) = 0.10;
+M_.params(26) = 0.2236;
 BF_TOT = M_.params(26);
 M_.params(27) = 1-M_.params(26);
 OMEGA = M_.params(27);
@@ -1487,14 +1485,12 @@ disp('=== Adjusted Calvo parameters (dhat_1-3, reporting only) ===');
 disp([DHAT1, DHAT2, DHAT3]);
 disp('=== DC-index weights (w_DC_1-3) ===');
 disp([WDC1, WDC2, WDC3]);
-options_resid_ = struct();
-display_static_residuals(M_, options_, oo_, options_resid_);
+display_static_residuals(M_, options_, oo_);
 steady;
 oo_.dr.eigval = check(M_,options_,oo_);
 %
 % SHOCKS instructions
 %
-M_.exo_det_length = 0;
 M_.Sigma_e(1, 1) = 0.0001;
 M_.Sigma_e(2, 2) = 0.0001;
 M_.Sigma_e(3, 3) = 0.0001;
@@ -1509,7 +1505,7 @@ options_.nograph = true;
 options_.noprint = true;
 options_.order = 1;
 options_.periods = 0;
-var_list_ = {'y_gap';'y_gap1';'y_gap2';'y_gap3';'PI1';'PI2';'PI3';'S'};
+var_list_ = {'y_gap';'y_gap1';'y_gap2';'y_gap3';'PI1';'PI2';'PI3';'S';'I';'PIC';'piDC';'GDP'};
 [info, oo_, options_, M_] = stoch_simul(M_, options_, oo_, var_list_);
 
 
@@ -1540,6 +1536,7 @@ end
 if exist('options_mom_', 'var') == 1
   save([M_.dname filesep 'Output' filesep 'fg_float_1_results.mat'], 'options_mom_', '-append');
 end
+disp('Note: 1 warning(s) encountered in the preprocessor')
 if ~isempty(lastwarn)
   disp('Note: warning(s) encountered in MATLAB/Octave code')
 end

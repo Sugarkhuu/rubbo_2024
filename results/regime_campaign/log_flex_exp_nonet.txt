@@ -1,0 +1,238 @@
+ 
+To get started, type one of these: helpwin, helpdesk, or demo.
+For product information, visit www.mathworks.com.
+ 
+
+Starting up an IRIS session...
+
+	IRIS Macroeconomic Modeling Toolbox Release 20181028
+	Copyright (c) 2007-2026 IRIS Solutions Team
+
+	IRIS Root: D:\economics\repo_later\IRIS_Tbx_20181028
+	User Config File: No user config file found
+	Default Time Series Constructor: @tseries
+	LaTeX Engine: C:\Program Files\MiKTeX\miktex\bin\x64\pdflatex.exe
+	Ghostscript Engine: No Ghostscript engine found
+	X13-ARIMA-SEATS: Version 1.1 Build 39 (March 10, 2017)
+
+
+Starting up an IRIS session...
+
+	IRIS Macroeconomic Modeling Toolbox Release 20181028
+	Copyright (c) 2007-2026 IRIS Solutions Team
+
+	IRIS Root: D:\economics\repo_later\IRIS_Tbx_20181028
+	User Config File: No user config file found
+	Default Time Series Constructor: @tseries
+	LaTeX Engine: C:\Program Files\MiKTeX\miktex\bin\x64\pdflatex.exe
+	Ghostscript Engine: No Ghostscript engine found
+	X13-ARIMA-SEATS: Version 1.1 Build 39 (March 10, 2017)
+
+[Warning: Function sparse has the same name as a MATLAB builtin. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+  In addpath (line 96)] 
+[Warning: Name is nonexistent or not a directory: C:\dynare\6.3\matlab] 
+[> In path (line 109)
+  In addpath (line 96)
+  In regime_point (line 23)] 
+
+[Warning: This version of Dynare has only been tested on MATLAB 9.8 (R2020a) and above. Since your MATLAB version is older than that, Dynare may fail to run, or give
+unexpected results. Consider upgrading your MATLAB installation, or switch to Octave.] 
+[> In dynare (line 90)
+  In regime_point (line 73)] 
+
+Starting Dynare (version 7.0).
+Calling Dynare with arguments: noclearall nolog
+Starting preprocessing of the model file ... 
+WARNING: in the 'steady_state_model' block, variable 'MARKUPGAP1' is not assigned a value 
+WARNING: in the 'steady_state_model' block, variable 'MARKUPGAP2' is not assigned a value 
+WARNING: in the 'steady_state_model' block, variable 'MARKUPGAP3' is not assigned a value 
+WARNING: Parameter(s) BF_TOT DHAT1 DHAT2 DHAT3 MIMP1 MIMP2 MIMP3 M11 M12 M13 M21 M22 M23 M31 M32 M33 DETM MINV11 MINV12 MINV13 MINV21 MINV22 MINV23 MINV31 MINV32 MINV33  not used in the model 
+Found 56 equation(s). 
+Evaluating expressions... 
+Computing static model derivatives (order 1). 
+Normalizing the static model... 
+Normalization failed with cutoff, trying symbolic normalization... 
+Finding the optimal block decomposition of the static model... 
+10 block(s) found: 
+  9 recursive block(s) and 1 simultaneous block(s). 
+  the largest simultaneous block has 44 equation(s) 
+                                 and 44 feedback variable(s). 
+Computing dynamic model derivatives (order 2). 
+Normalizing the dynamic model... 
+Normalization failed with cutoff, trying symbolic normalization... 
+Finding the optimal block decomposition of the dynamic model... 
+9 block(s) found: 
+  8 recursive block(s) and 1 simultaneous block(s). 
+  the largest simultaneous block has 45 equation(s) 
+                                 and 38 feedback variable(s). 
+Preprocessing completed. 
+Preprocessing time: 0h00m00s.
+=== Domar / domestic-supplier centrality (lambda_D1-3) ===
+    0.0265    0.2294    0.7441
+
+=== Import centrality (M_1-3) ===
+    0.0767    0.1945    0.0704
+
+=== Adjusted Calvo parameters (dhat_1-3, reporting only) ===
+    0.9990    0.9990    0.9990
+
+=== DC-index weights (w_DC_1-3) ===
+    0.0265    0.2294    0.7441
+
+
+
+Residuals of the static equations:
+Equation number  1: MC1        :       0.000000
+Equation number  2: MC2        :       0.000000
+Equation number  3: MC3        :       0.000000
+Equation number  4: MARKUPGAP1 :       0.000000
+Equation number  5: MARKUPGAP2 :       0.000000
+Equation number  6: MARKUPGAP3 :       0.000000
+Equation number  7: X1_1       :       0.000000
+Equation number  8: X2_1       :       0.000000
+Equation number  9: PSTAR1     :       0.000000
+Equation number 10: 10         :       0.000000
+Equation number 11: P1         :       0.000000
+Equation number 12: X1_2       :       0.000000
+Equation number 13: X2_2       :       0.000000
+Equation number 14: PSTAR2     :       0.000000
+Equation number 15: 15         :       0.000000
+Equation number 16: P2         :       0.000000
+Equation number 17: X1_3       :       0.000000
+Equation number 18: X2_3       :       0.000000
+Equation number 19: PSTAR3     :       0.000000
+Equation number 20: 20         :       0.000000
+Equation number 21: P3         :       0.000000
+Equation number 22: L1         :       0.000000
+Equation number 23: L2         :       0.000000
+Equation number 24: L3         :       0.000000
+Equation number 25: Ltot       :       0.000000
+Equation number 26: Y1         :       0.000000
+Equation number 27: Y2         :       0.000000
+Equation number 28: Y3         :       0.000000
+Equation number 29: PH         :       0.000000
+Equation number 30: PC         :       0.000000
+Equation number 31: CH         :       0.000000
+Equation number 32: CF         :       0.000000
+Equation number 33: PIC        :       0.000000
+Equation number 34: 34         :       0.000000
+Equation number 35: 35         :       0.000000
+Equation number 36: PFH        :       0.000000
+Equation number 37: I          :       0.000000
+Equation number 38: BSTAR      :       0.000000
+Equation number 39: EX1        :       0.000000
+Equation number 40: EX2        :       0.000000
+Equation number 41: EX3        :       0.000000
+Equation number 42: IM         :       0.000000
+Equation number 43: 43         :       0.000000
+Equation number 44: piDC       :       0.000000
+Equation number 45: y_gap1     :       0.000000
+Equation number 46: y_gap2     :       0.000000
+Equation number 47: y_gap3     :       0.000000
+Equation number 48: y_gap      :       0.000000
+Equation number 49: 49         :       0.000000
+Equation number 50: 50         :       0.000000
+Equation number 51: 51         :       0.000000
+Equation number 52: 52         :       0.000000
+Equation number 53: 53         :       0.000000
+Equation number 54: 54         :       0.000000
+Equation number 55: 55         :       0.000000
+Equation number 56: GDP        :       0.000000
+
+
+
+STEADY-STATE RESULTS:
+
+Y1         		 0.203928
+Y2         		 0.275401
+Y3         		 0.587253
+L1         		 0.187666
+L2         		 0.219984
+L3         		 0.544257
+P1         		 1.18924
+P2         		 1.18322
+P3         		 1.18957
+PI1        		 1
+PI2        		 1
+PI3        		 1
+MC1        		 1.04059
+MC2        		 1.03532
+MC3        		 1.04087
+MARKUPGAP1 		 0
+MARKUPGAP2 		 0
+MARKUPGAP3 		 0
+PSTAR1     		 1
+PSTAR2     		 1
+PSTAR3     		 1
+X1_1       		 0.178614
+X2_1       		 0.204131
+X1_2       		 0.241215
+X2_2       		 0.275674
+X1_3       		 0.514356
+X2_3       		 0.587835
+C          		 1.0092
+CH         		 0.738082
+CF         		 0.275277
+PH         		 1.1881
+PC         		 1.14169
+PIC        		 1
+Ltot       		 0.951907
+W          		 1.04403
+S          		 1
+PF         		 1
+PFH        		 1
+BSTAR      		 0
+I          		 1.0101
+EX1        		 0.184566
+EX2        		 0.104955
+EX3        		 0.0387713
+IM         		 0.390043
+DSTAR      		 1
+PX         		 1
+RP         		 1
+A1         		 1
+A2         		 1
+A3         		 1
+piDC       		 0
+y_gap      		 0
+y_gap1     		 0
+y_gap2     		 0
+y_gap3     		 0
+GDP        		 1.15219
+
+EIGENVALUES:
+         Modulus             Real        Imaginary
+       5.942e-17        5.942e-17                0
+        1.48e-16        -1.48e-16                0
+           0.001            0.001                0
+        0.001004         0.001004                0
+          0.7218           0.7218                0
+             0.8              0.8                0
+             0.8              0.8                0
+            0.85             0.85                0
+            0.85             0.85                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+          0.9067           0.9067                0
+           1.114            1.114                0
+           2.078            2.078                0
+            1010             1010        0.0004379
+            1010             1010       -0.0004379
+            1010             1010                0
+            1010             1010                0
+            1010             1010                0
+            3095             3095                0
+       1.024e+16        1.024e+16                0
+             Inf              Inf                0
+             Inf              Inf                0
+             Inf              Inf                0
+
+There are 12 eigenvalue(s) larger than 1 in modulus for 12 forward-looking variable(s).
+The order and rank conditions are verified.
+
+Total computing time : 0h00m01s
+Note: 4 warning(s) encountered in the preprocessor
+Note: warning(s) encountered in MATLAB/Octave code
+OK flex exp_nonet

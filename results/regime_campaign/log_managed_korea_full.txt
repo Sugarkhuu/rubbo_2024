@@ -1,0 +1,961 @@
+ 
+To get started, type one of these: helpwin, helpdesk, or demo.
+For product information, visit www.mathworks.com.
+ 
+
+Starting up an IRIS session...
+
+	IRIS Macroeconomic Modeling Toolbox Release 20181028
+	Copyright (c) 2007-2026 IRIS Solutions Team
+
+	IRIS Root: D:\economics\repo_later\IRIS_Tbx_20181028
+	User Config File: No user config file found
+	Default Time Series Constructor: @tseries
+	LaTeX Engine: C:\Program Files\MiKTeX\miktex\bin\x64\pdflatex.exe
+	Ghostscript Engine: No Ghostscript engine found
+	X13-ARIMA-SEATS: Version 1.1 Build 39 (March 10, 2017)
+
+
+Starting up an IRIS session...
+
+	IRIS Macroeconomic Modeling Toolbox Release 20181028
+	Copyright (c) 2007-2026 IRIS Solutions Team
+
+	IRIS Root: D:\economics\repo_later\IRIS_Tbx_20181028
+	User Config File: No user config file found
+	Default Time Series Constructor: @tseries
+	LaTeX Engine: C:\Program Files\MiKTeX\miktex\bin\x64\pdflatex.exe
+	Ghostscript Engine: No Ghostscript engine found
+	X13-ARIMA-SEATS: Version 1.1 Build 39 (March 10, 2017)
+
+[Warning: Function sparse has the same name as a MATLAB builtin. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+  In addpath (line 96)] 
+[Warning: Name is nonexistent or not a directory: C:\dynare\6.3\matlab] 
+[> In path (line 109)
+  In addpath (line 96)
+  In nsector_regime_point (line 9)] 
+
+[Warning: This version of Dynare has only been tested on MATLAB 9.8 (R2020a) and above. Since your MATLAB version is older than that, Dynare may fail to run, or give
+unexpected results. Consider upgrading your MATLAB installation, or switch to Octave.] 
+[> In dynare (line 90)
+  In nsector_regime_point (line 25)] 
+
+Starting Dynare (version 7.0).
+Calling Dynare with arguments: noclearall nolog
+Starting preprocessing of the model file ... 
+WARNING: Parameter(s) DHAT1 DHAT2 DHAT3 DHAT4 DHAT5 DHAT6 DHAT7 DHAT8 DHAT9 DHAT10 DHAT11 DHAT12 DHAT13 DHAT14 DHAT15 DHAT16 DHAT17 DHAT18 DHAT19 DHAT20 DHAT21 DHAT22 DHAT23 DHAT24 DHAT25 DHAT26 DHAT27 DHAT28 DHAT29 DHAT30 DHAT31 DHAT32 DHAT33 BF_TOT  not used in the model 
+Found 351 equation(s). 
+Evaluating expressions... 
+Computing static model derivatives (order 1). 
+Normalizing the static model... 
+Finding the optimal block decomposition of the static model... 
+40 block(s) found: 
+  39 recursive block(s) and 1 simultaneous block(s). 
+  the largest simultaneous block has 312 equation(s) 
+                                 and 312 feedback variable(s). 
+Computing dynamic model derivatives (order 1). 
+Normalizing the dynamic model... 
+Finding the optimal block decomposition of the dynamic model... 
+39 block(s) found: 
+  38 recursive block(s) and 1 simultaneous block(s). 
+  the largest simultaneous block has 313 equation(s) 
+                                 and 244 feedback variable(s). 
+Preprocessing completed. 
+Preprocessing time: 0h00m02s.
+
+
+Residuals of the static equations:
+Equation number   1: MC1     :       0.000000
+Equation number   2: MC2     :       0.000000
+Equation number   3: MC3     :       0.000000
+Equation number   4: MC4     :       0.000000
+Equation number   5: MC5     :       0.000000
+Equation number   6: MC6     :       0.000000
+Equation number   7: MC7     :       0.000000
+Equation number   8: MC8     :       0.000000
+Equation number   9: MC9     :       0.000000
+Equation number  10: MC10    :       0.000000
+Equation number  11: MC11    :       0.000000
+Equation number  12: MC12    :       0.000000
+Equation number  13: MC13    :       0.000000
+Equation number  14: MC14    :       0.000000
+Equation number  15: MC15    :       0.000000
+Equation number  16: MC16    :       0.000000
+Equation number  17: MC17    :       0.000000
+Equation number  18: MC18    :       0.000000
+Equation number  19: MC19    :       0.000000
+Equation number  20: MC20    :       0.000000
+Equation number  21: MC21    :       0.000000
+Equation number  22: MC22    :       0.000000
+Equation number  23: MC23    :       0.000000
+Equation number  24: MC24    :       0.000000
+Equation number  25: MC25    :       0.000000
+Equation number  26: MC26    :       0.000000
+Equation number  27: MC27    :       0.000000
+Equation number  28: MC28    :       0.000000
+Equation number  29: MC29    :       0.000000
+Equation number  30: MC30    :       0.000000
+Equation number  31: MC31    :       0.000000
+Equation number  32: MC32    :       0.000000
+Equation number  33: MC33    :       0.000000
+Equation number  34: X1_1    :       0.000000
+Equation number  35: X2_1    :       0.000000
+Equation number  36: PSTAR1  :       0.000000
+Equation number  37: 37      :       0.000000
+Equation number  38: P1      :       0.000000
+Equation number  39: X1_2    :       0.000000
+Equation number  40: X2_2    :       0.000000
+Equation number  41: PSTAR2  :       0.000000
+Equation number  42: 42      :       0.000000
+Equation number  43: P2      :       0.000000
+Equation number  44: X1_3    :       0.000000
+Equation number  45: X2_3    :       0.000000
+Equation number  46: PSTAR3  :       0.000000
+Equation number  47: 47      :       0.000000
+Equation number  48: P3      :       0.000000
+Equation number  49: X1_4    :       0.000000
+Equation number  50: X2_4    :       0.000000
+Equation number  51: PSTAR4  :       0.000000
+Equation number  52: 52      :       0.000000
+Equation number  53: P4      :       0.000000
+Equation number  54: X1_5    :       0.000000
+Equation number  55: X2_5    :       0.000000
+Equation number  56: PSTAR5  :       0.000000
+Equation number  57: 57      :       0.000000
+Equation number  58: P5      :       0.000000
+Equation number  59: X1_6    :       0.000000
+Equation number  60: X2_6    :       0.000000
+Equation number  61: PSTAR6  :       0.000000
+Equation number  62: 62      :       0.000000
+Equation number  63: P6      :       0.000000
+Equation number  64: X1_7    :       0.000000
+Equation number  65: X2_7    :       0.000000
+Equation number  66: PSTAR7  :       0.000000
+Equation number  67: 67      :       0.000000
+Equation number  68: P7      :       0.000000
+Equation number  69: X1_8    :       0.000000
+Equation number  70: X2_8    :       0.000000
+Equation number  71: PSTAR8  :       0.000000
+Equation number  72: 72      :       0.000000
+Equation number  73: P8      :       0.000000
+Equation number  74: X1_9    :       0.000000
+Equation number  75: X2_9    :       0.000000
+Equation number  76: PSTAR9  :       0.000000
+Equation number  77: 77      :       0.000000
+Equation number  78: P9      :       0.000000
+Equation number  79: X1_10   :       0.000000
+Equation number  80: X2_10   :       0.000000
+Equation number  81: PSTAR10 :       0.000000
+Equation number  82: 82      :       0.000000
+Equation number  83: P10     :       0.000000
+Equation number  84: X1_11   :       0.000000
+Equation number  85: X2_11   :       0.000000
+Equation number  86: PSTAR11 :       0.000000
+Equation number  87: 87      :       0.000000
+Equation number  88: P11     :       0.000000
+Equation number  89: X1_12   :       0.000000
+Equation number  90: X2_12   :       0.000000
+Equation number  91: PSTAR12 :       0.000000
+Equation number  92: 92      :       0.000000
+Equation number  93: P12     :       0.000000
+Equation number  94: X1_13   :       0.000000
+Equation number  95: X2_13   :       0.000000
+Equation number  96: PSTAR13 :       0.000000
+Equation number  97: 97      :       0.000000
+Equation number  98: P13     :       0.000000
+Equation number  99: X1_14   :       0.000000
+Equation number 100: X2_14   :       0.000000
+Equation number 101: PSTAR14 :       0.000000
+Equation number 102: 102     :       0.000000
+Equation number 103: P14     :       0.000000
+Equation number 104: X1_15   :       0.000000
+Equation number 105: X2_15   :       0.000000
+Equation number 106: PSTAR15 :       0.000000
+Equation number 107: 107     :       0.000000
+Equation number 108: P15     :       0.000000
+Equation number 109: X1_16   :       0.000000
+Equation number 110: X2_16   :       0.000000
+Equation number 111: PSTAR16 :       0.000000
+Equation number 112: 112     :       0.000000
+Equation number 113: P16     :       0.000000
+Equation number 114: X1_17   :       0.000000
+Equation number 115: X2_17   :       0.000000
+Equation number 116: PSTAR17 :       0.000000
+Equation number 117: 117     :       0.000000
+Equation number 118: P17     :       0.000000
+Equation number 119: X1_18   :       0.000000
+Equation number 120: X2_18   :       0.000000
+Equation number 121: PSTAR18 :       0.000000
+Equation number 122: 122     :       0.000000
+Equation number 123: P18     :       0.000000
+Equation number 124: X1_19   :       0.000000
+Equation number 125: X2_19   :       0.000000
+Equation number 126: PSTAR19 :       0.000000
+Equation number 127: 127     :       0.000000
+Equation number 128: P19     :       0.000000
+Equation number 129: X1_20   :       0.000000
+Equation number 130: X2_20   :       0.000000
+Equation number 131: PSTAR20 :       0.000000
+Equation number 132: 132     :       0.000000
+Equation number 133: P20     :       0.000000
+Equation number 134: X1_21   :       0.000000
+Equation number 135: X2_21   :       0.000000
+Equation number 136: PSTAR21 :       0.000000
+Equation number 137: 137     :       0.000000
+Equation number 138: P21     :       0.000000
+Equation number 139: X1_22   :       0.000000
+Equation number 140: X2_22   :       0.000000
+Equation number 141: PSTAR22 :       0.000000
+Equation number 142: 142     :       0.000000
+Equation number 143: P22     :       0.000000
+Equation number 144: X1_23   :       0.000000
+Equation number 145: X2_23   :       0.000000
+Equation number 146: PSTAR23 :       0.000000
+Equation number 147: 147     :       0.000000
+Equation number 148: P23     :       0.000000
+Equation number 149: X1_24   :       0.000000
+Equation number 150: X2_24   :       0.000000
+Equation number 151: PSTAR24 :       0.000000
+Equation number 152: 152     :       0.000000
+Equation number 153: P24     :       0.000000
+Equation number 154: X1_25   :       0.000000
+Equation number 155: X2_25   :       0.000000
+Equation number 156: PSTAR25 :       0.000000
+Equation number 157: 157     :       0.000000
+Equation number 158: P25     :       0.000000
+Equation number 159: X1_26   :       0.000000
+Equation number 160: X2_26   :       0.000000
+Equation number 161: PSTAR26 :       0.000000
+Equation number 162: 162     :       0.000000
+Equation number 163: P26     :       0.000000
+Equation number 164: X1_27   :       0.000000
+Equation number 165: X2_27   :       0.000000
+Equation number 166: PSTAR27 :       0.000000
+Equation number 167: 167     :       0.000000
+Equation number 168: P27     :       0.000000
+Equation number 169: X1_28   :       0.000000
+Equation number 170: X2_28   :       0.000000
+Equation number 171: PSTAR28 :       0.000000
+Equation number 172: 172     :       0.000000
+Equation number 173: P28     :       0.000000
+Equation number 174: X1_29   :       0.000000
+Equation number 175: X2_29   :       0.000000
+Equation number 176: PSTAR29 :       0.000000
+Equation number 177: 177     :       0.000000
+Equation number 178: P29     :       0.000000
+Equation number 179: X1_30   :       0.000000
+Equation number 180: X2_30   :       0.000000
+Equation number 181: PSTAR30 :       0.000000
+Equation number 182: 182     :       0.000000
+Equation number 183: P30     :       0.000000
+Equation number 184: X1_31   :       0.000000
+Equation number 185: X2_31   :       0.000000
+Equation number 186: PSTAR31 :       0.000000
+Equation number 187: 187     :       0.000000
+Equation number 188: P31     :       0.000000
+Equation number 189: X1_32   :       0.000000
+Equation number 190: X2_32   :       0.000000
+Equation number 191: PSTAR32 :       0.000000
+Equation number 192: 192     :       0.000000
+Equation number 193: P32     :       0.000000
+Equation number 194: X1_33   :       0.000000
+Equation number 195: X2_33   :       0.000000
+Equation number 196: PSTAR33 :       0.000000
+Equation number 197: 197     :       0.000000
+Equation number 198: P33     :       0.000000
+Equation number 199: L1      :       0.000000
+Equation number 200: L2      :       0.000000
+Equation number 201: L3      :       0.000000
+Equation number 202: L4      :       0.000000
+Equation number 203: L5      :       0.000000
+Equation number 204: L6      :       0.000000
+Equation number 205: L7      :       0.000000
+Equation number 206: L8      :       0.000000
+Equation number 207: L9      :       0.000000
+Equation number 208: L10     :       0.000000
+Equation number 209: L11     :       0.000000
+Equation number 210: L12     :       0.000000
+Equation number 211: L13     :       0.000000
+Equation number 212: L14     :       0.000000
+Equation number 213: L15     :       0.000000
+Equation number 214: L16     :       0.000000
+Equation number 215: L17     :       0.000000
+Equation number 216: L18     :       0.000000
+Equation number 217: L19     :       0.000000
+Equation number 218: L20     :       0.000000
+Equation number 219: L21     :       0.000000
+Equation number 220: L22     :       0.000000
+Equation number 221: L23     :       0.000000
+Equation number 222: L24     :       0.000000
+Equation number 223: L25     :       0.000000
+Equation number 224: L26     :       0.000000
+Equation number 225: L27     :       0.000000
+Equation number 226: L28     :       0.000000
+Equation number 227: L29     :       0.000000
+Equation number 228: L30     :       0.000000
+Equation number 229: L31     :       0.000000
+Equation number 230: L32     :       0.000000
+Equation number 231: L33     :       0.000000
+Equation number 232: Ltot    :       0.000000
+Equation number 233: Y1      :       0.000000
+Equation number 234: Y2      :       0.000000
+Equation number 235: Y3      :       0.000000
+Equation number 236: Y4      :       0.000000
+Equation number 237: Y5      :       0.000000
+Equation number 238: Y6      :       0.000000
+Equation number 239: Y7      :       0.000000
+Equation number 240: Y8      :       0.000000
+Equation number 241: Y9      :       0.000000
+Equation number 242: Y10     :       0.000000
+Equation number 243: Y11     :       0.000000
+Equation number 244: Y12     :       0.000000
+Equation number 245: Y13     :       0.000000
+Equation number 246: Y14     :       0.000000
+Equation number 247: Y15     :       0.000000
+Equation number 248: Y16     :       0.000000
+Equation number 249: Y17     :       0.000000
+Equation number 250: Y18     :       0.000000
+Equation number 251: Y19     :       0.000000
+Equation number 252: Y20     :       0.000000
+Equation number 253: Y21     :       0.000000
+Equation number 254: Y22     :       0.000000
+Equation number 255: Y23     :       0.000000
+Equation number 256: Y24     :       0.000000
+Equation number 257: Y25     :       0.000000
+Equation number 258: Y26     :       0.000000
+Equation number 259: Y27     :       0.000000
+Equation number 260: Y28     :       0.000000
+Equation number 261: Y29     :       0.000000
+Equation number 262: Y30     :       0.000000
+Equation number 263: Y31     :       0.000000
+Equation number 264: Y32     :       0.000000
+Equation number 265: Y33     :       0.000000
+Equation number 266: PH      :       0.000000
+Equation number 267: PC      :       0.000000
+Equation number 268: CH      :       0.000000
+Equation number 269: CF      :       0.000000
+Equation number 270: PIC     :       0.000000
+Equation number 271: 271     :       0.000000
+Equation number 272: 272     :       0.000000
+Equation number 273: PFH     :       0.000000
+Equation number 274: I       :       0.000000
+Equation number 275: BSTAR   :       0.000000
+Equation number 276: EX      :       0.000000
+Equation number 277: IM      :       0.000000
+Equation number 278: 278     :       0.000000
+Equation number 279: piDC    :       0.000000
+Equation number 280: y_gap1  :       0.000000
+Equation number 281: y_gap2  :       0.000000
+Equation number 282: y_gap3  :       0.000000
+Equation number 283: y_gap4  :       0.000000
+Equation number 284: y_gap5  :       0.000000
+Equation number 285: y_gap6  :       0.000000
+Equation number 286: y_gap7  :       0.000000
+Equation number 287: y_gap8  :       0.000000
+Equation number 288: y_gap9  :       0.000000
+Equation number 289: y_gap10 :       0.000000
+Equation number 290: y_gap11 :       0.000000
+Equation number 291: y_gap12 :       0.000000
+Equation number 292: y_gap13 :       0.000000
+Equation number 293: y_gap14 :       0.000000
+Equation number 294: y_gap15 :       0.000000
+Equation number 295: y_gap16 :       0.000000
+Equation number 296: y_gap17 :       0.000000
+Equation number 297: y_gap18 :       0.000000
+Equation number 298: y_gap19 :       0.000000
+Equation number 299: y_gap20 :       0.000000
+Equation number 300: y_gap21 :       0.000000
+Equation number 301: y_gap22 :       0.000000
+Equation number 302: y_gap23 :       0.000000
+Equation number 303: y_gap24 :       0.000000
+Equation number 304: y_gap25 :       0.000000
+Equation number 305: y_gap26 :       0.000000
+Equation number 306: y_gap27 :       0.000000
+Equation number 307: y_gap28 :       0.000000
+Equation number 308: y_gap29 :       0.000000
+Equation number 309: y_gap30 :       0.000000
+Equation number 310: y_gap31 :       0.000000
+Equation number 311: y_gap32 :       0.000000
+Equation number 312: y_gap33 :       0.000000
+Equation number 313: y_gap   :       0.000000
+Equation number 314: 314     :       0.000000
+Equation number 315: 315     :       0.000000
+Equation number 316: 316     :       0.000000
+Equation number 317: 317     :       0.000000
+Equation number 318: 318     :       0.000000
+Equation number 319: 319     :       0.000000
+Equation number 320: 320     :       0.000000
+Equation number 321: 321     :       0.000000
+Equation number 322: 322     :       0.000000
+Equation number 323: 323     :       0.000000
+Equation number 324: 324     :       0.000000
+Equation number 325: 325     :       0.000000
+Equation number 326: 326     :       0.000000
+Equation number 327: 327     :       0.000000
+Equation number 328: 328     :       0.000000
+Equation number 329: 329     :       0.000000
+Equation number 330: 330     :       0.000000
+Equation number 331: 331     :       0.000000
+Equation number 332: 332     :       0.000000
+Equation number 333: 333     :       0.000000
+Equation number 334: 334     :       0.000000
+Equation number 335: 335     :       0.000000
+Equation number 336: 336     :       0.000000
+Equation number 337: 337     :       0.000000
+Equation number 338: 338     :       0.000000
+Equation number 339: 339     :       0.000000
+Equation number 340: 340     :       0.000000
+Equation number 341: 341     :       0.000000
+Equation number 342: 342     :       0.000000
+Equation number 343: 343     :       0.000000
+Equation number 344: 344     :       0.000000
+Equation number 345: 345     :       0.000000
+Equation number 346: 346     :       0.000000
+Equation number 347: 347     :       0.000000
+Equation number 348: 348     :       0.000000
+Equation number 349: 349     :       0.000000
+Equation number 350: 350     :       0.000000
+Equation number 351: GDP     :       0.000000
+
+
+
+STEADY-STATE RESULTS:
+
+Y1      		 0.0551507
+L1      		 0.0290308
+P1      		 1.30297
+PI1     		 1
+MC1     		 1.1401
+PSTAR1  		 1
+X1_1    		 0.0535592
+X2_1    		 0.0612105
+A1      		 1
+y_gap1  		 0
+Y2      		 0.00110333
+L2      		 0.00046227
+P2      		 1.33785
+PI2     		 1
+MC2     		 1.17062
+PSTAR2  		 1
+X1_2    		 0.00107149
+X2_2    		 0.00122456
+A2      		 1
+y_gap2  		 0
+Y3      		 0.140056
+L3      		 0.0370938
+P3      		 1.34577
+PI3     		 1
+MC3     		 1.17755
+PSTAR3  		 1
+X1_3    		 0.386713
+X2_3    		 0.441957
+A3      		 1
+y_gap3  		 0
+Y4      		 0.0583248
+L4      		 0.0110206
+P4      		 1.3121
+PI4     		 1
+MC4     		 1.14808
+PSTAR4  		 1
+X1_4    		 0.161042
+X2_4    		 0.184048
+A4      		 1
+y_gap4  		 0
+Y5      		 0.0180343
+L5      		 0.00575106
+P5      		 1.3401
+PI5     		 1
+MC5     		 1.17258
+PSTAR5  		 1
+X1_5    		 0.0497949
+X2_5    		 0.0569085
+A5      		 1
+y_gap5  		 0
+Y6      		 0.0499796
+L6      		 0.00956075
+P6      		 1.19013
+PI6     		 1
+MC6     		 1.04136
+PSTAR6  		 1
+X1_6    		 0.138
+X2_6    		 0.157714
+A6      		 1
+y_gap6  		 0
+Y7      		 0.0709462
+L7      		 0.0185677
+P7      		 1.28991
+PI7     		 1
+MC7     		 1.12867
+PSTAR7  		 1
+X1_7    		 0.195891
+X2_7    		 0.223876
+A7      		 1
+y_gap7  		 0
+Y8      		 0.00389283
+L8      		 0.00115445
+P8      		 1.34662
+PI8     		 1
+MC8     		 1.17829
+PSTAR8  		 1
+X1_8    		 0.0107486
+X2_8    		 0.0122841
+A8      		 1
+y_gap8  		 0
+Y9      		 0.0143331
+L9      		 0.00297693
+P9      		 1.26116
+PI9     		 1
+MC9     		 1.10351
+PSTAR9  		 1
+X1_9    		 0.0395753
+X2_9    		 0.045229
+A9      		 1
+y_gap9  		 0
+Y10     		 0.0161983
+L10     		 0.00571799
+P10     		 1.34062
+PI10    		 1
+MC10    		 1.17304
+PSTAR10 		 1
+X1_10   		 0.0447254
+X2_10   		 0.0511147
+A10     		 1
+y_gap10 		 0
+Y11     		 0.0485722
+L11     		 0.0178989
+P11     		 1.25381
+PI11    		 1
+MC11    		 1.09708
+PSTAR11 		 1
+X1_11   		 0.134114
+X2_11   		 0.153273
+A11     		 1
+y_gap11 		 0
+Y12     		 0.0303397
+L12     		 0.00748464
+P12     		 1.31414
+PI12    		 1
+MC12    		 1.14987
+PSTAR12 		 1
+X1_12   		 0.0837716
+X2_12   		 0.095739
+A12     		 1
+y_gap12 		 0
+Y13     		 0.00903034
+L13     		 0.00265558
+P13     		 1.34006
+PI13    		 1
+MC13    		 1.17255
+PSTAR13 		 1
+X1_13   		 0.0249339
+X2_13   		 0.0284959
+A13     		 1
+y_gap13 		 0
+Y14     		 0.0540883
+L14     		 0.0112778
+P14     		 1.40146
+PI14    		 1
+MC14    		 1.22628
+PSTAR14 		 1
+X1_14   		 0.149344
+X2_14   		 0.170679
+A14     		 1
+y_gap14 		 0
+Y15     		 0.0173278
+L15     		 0.00532771
+P15     		 1.33887
+PI15    		 1
+MC15    		 1.17151
+PSTAR15 		 1
+X1_15   		 0.0478442
+X2_15   		 0.0546791
+A15     		 1
+y_gap15 		 0
+Y16     		 0.0192968
+L16     		 0.0104231
+P16     		 1.30377
+PI16    		 1
+MC16    		 1.1408
+PSTAR16 		 1
+X1_16   		 0.0532807
+X2_16   		 0.0608922
+A16     		 1
+y_gap16 		 0
+Y17     		 0.0610343
+L17     		 0.00203707
+P17     		 1.23147
+PI17    		 1
+MC17    		 1.07754
+PSTAR17 		 1
+X1_17   		 0.168523
+X2_17   		 0.192598
+A17     		 1
+y_gap17 		 0
+Y18     		 0.0146569
+L18     		 0.00747696
+P18     		 1.30712
+PI18    		 1
+MC18    		 1.14373
+PSTAR18 		 1
+X1_18   		 0.0404696
+X2_18   		 0.046251
+A18     		 1
+y_gap18 		 0
+Y19     		 0.012148
+L19     		 0.00588309
+P19     		 1.31649
+PI19    		 1
+MC19    		 1.15193
+PSTAR19 		 1
+X1_19   		 0.0335422
+X2_19   		 0.0383339
+A19     		 1
+y_gap19 		 0
+Y20     		 0.192313
+L20     		 0.113619
+P20     		 1.2705
+PI20    		 1
+MC20    		 1.11168
+PSTAR20 		 1
+X1_20   		 0.999253
+X2_20   		 1.142
+A20     		 1
+y_gap20 		 0
+Y21     		 0.0734694
+L21     		 0.0331878
+P21     		 1.26116
+PI21    		 1
+MC21    		 1.10351
+PSTAR21 		 1
+X1_21   		 0.381744
+X2_21   		 0.436279
+A21     		 1
+y_gap21 		 0
+Y22     		 0.149887
+L22     		 0.0570604
+P22     		 1.34941
+PI22    		 1
+MC22    		 1.18074
+PSTAR22 		 1
+X1_22   		 0.778806
+X2_22   		 0.890064
+A22     		 1
+y_gap22 		 0
+Y23     		 0.0919185
+L23     		 0.0515233
+P23     		 1.26185
+PI23    		 1
+MC23    		 1.10412
+PSTAR23 		 1
+X1_23   		 0.477605
+X2_23   		 0.545834
+A23     		 1
+y_gap23 		 0
+Y24     		 0.149062
+L24     		 0.101021
+P24     		 1.23998
+PI24    		 1
+MC24    		 1.08498
+PSTAR24 		 1
+X1_24   		 0.77452
+X2_24   		 0.885166
+A24     		 1
+y_gap24 		 0
+Y25     		 0.189838
+L25     		 0.142869
+P25     		 1.22929
+PI25    		 1
+MC25    		 1.07563
+PSTAR25 		 1
+X1_25   		 0.986392
+X2_25   		 1.12731
+A25     		 1
+y_gap25 		 0
+Y26     		 0.0512618
+L26     		 0.0305229
+P26     		 1.26994
+PI26    		 1
+MC26    		 1.1112
+PSTAR26 		 1
+X1_26   		 0.266354
+X2_26   		 0.304405
+A26     		 1
+y_gap26 		 0
+Y27     		 0.0428237
+L27     		 0.0286408
+P27     		 1.25343
+PI27    		 1
+MC27    		 1.09675
+PSTAR27 		 1
+X1_27   		 0.22251
+X2_27   		 0.254298
+A27     		 1
+y_gap27 		 0
+Y28     		 0.00510427
+L28     		 0.00389599
+P28     		 1.22051
+PI28    		 1
+MC28    		 1.06794
+PSTAR28 		 1
+X1_28   		 0.0265216
+X2_28   		 0.0303104
+A28     		 1
+y_gap28 		 0
+Y29     		 0.0647343
+L29     		 0.0472918
+P29     		 1.23473
+PI29    		 1
+MC29    		 1.08039
+PSTAR29 		 1
+X1_29   		 0.336357
+X2_29   		 0.384408
+A29     		 1
+y_gap29 		 0
+Y30     		 0.0779982
+L30     		 0.0496548
+P30     		 1.24752
+PI30    		 1
+MC30    		 1.09158
+PSTAR30 		 1
+X1_30   		 0.405276
+X2_30   		 0.463172
+A30     		 1
+y_gap30 		 0
+Y31     		 0.0479565
+L31     		 0.0283402
+P31     		 1.27994
+PI31    		 1
+MC31    		 1.11995
+PSTAR31 		 1
+X1_31   		 0.24918
+X2_31   		 0.284778
+A31     		 1
+y_gap31 		 0
+Y32     		 0.0588877
+L32     		 0.029563
+P32     		 1.31767
+PI32    		 1
+MC32    		 1.15296
+PSTAR32 		 1
+X1_32   		 0.305978
+X2_32   		 0.349689
+A32     		 1
+y_gap32 		 0
+Y33     		 0.00154148
+L33     		 0
+P33     		 1.41112
+PI33    		 1
+MC33    		 1.23473
+PSTAR33 		 1
+X1_33   		 0.00800947
+X2_33   		 0.00915368
+A33     		 1
+y_gap33 		 0
+C       		 0.9757
+CH      		 0.844433
+CF      		 0.135843
+PH      		 1.2798
+PC      		 1.24685
+PIC     		 1
+Ltot    		 0.908991
+W       		 1.00519
+S       		 1
+PF      		 1
+PFH     		 1
+BSTAR   		 0
+I       		 1.0101
+EX      		 0.305271
+IM      		 0.390686
+DSTAR   		 1
+PX      		 1
+RP      		 1
+piDC    		 0
+y_gap   		 0
+GDP     		 1.21655
+
+EIGENVALUES:
+         Modulus             Real        Imaginary
+       3.152e-15       -3.152e-15                0
+       1.819e-14       -1.819e-14                0
+             0.1              0.1                0
+          0.1042           0.1042                0
+          0.6903           0.6903                0
+          0.6925           0.6925                0
+          0.6941           0.6941                0
+          0.6953           0.6953                0
+             0.7              0.7                0
+          0.7038           0.7038                0
+          0.7048           0.7048                0
+          0.7059           0.7059         0.006312
+          0.7059           0.7059        -0.006312
+          0.7106           0.7106         0.002294
+          0.7106           0.7106        -0.002294
+           0.711            0.711                0
+          0.7147           0.7147                0
+          0.7176           0.7176         0.001701
+          0.7176           0.7176        -0.001701
+           0.724            0.724                0
+          0.7592           0.7592                0
+             0.8              0.8                0
+             0.8              0.8                0
+          0.8369           0.8369                0
+          0.8387           0.8387                0
+          0.8397           0.8397                0
+          0.8401           0.8401                0
+           0.841            0.841         0.003306
+           0.841            0.841        -0.003306
+           0.841            0.841                0
+          0.8417           0.8417                0
+          0.8427           0.8427         0.001243
+          0.8427           0.8427        -0.001243
+          0.8427           0.8427                0
+            0.85             0.85                0
+            0.85             0.85                0
+          0.8503           0.8503         0.001991
+          0.8503           0.8503        -0.001991
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+          0.9156           0.9156                0
+          0.9264           0.9264                0
+             1.1              1.1                0
+           1.113            1.113                0
+           1.188            1.188         0.002758
+           1.188            1.188        -0.002758
+           1.199            1.199                0
+           1.199            1.199         0.001965
+           1.199            1.199        -0.001965
+             1.2              1.2                0
+           1.201            1.201                0
+           1.201            1.201         0.004685
+           1.201            1.201        -0.004685
+           1.202            1.202                0
+           1.203            1.203                0
+           1.203            1.203                0
+           1.203            1.203                0
+           1.203            1.203                0
+           1.203            1.203                0
+           1.203            1.203                0
+           1.203            1.203                0
+           1.203            1.203                0
+           1.203            1.203                0
+           1.203            1.203                0
+           1.203            1.203                0
+           1.203            1.203                0
+           1.203            1.203                0
+           1.203            1.203                0
+           1.203            1.203                0
+           1.205            1.205                0
+           1.207            1.207                0
+           1.319            1.319                0
+           1.395            1.395                0
+           1.409            1.409         0.003505
+           1.409            1.409        -0.003505
+           1.413            1.413                0
+           1.421            1.421         0.003358
+           1.421            1.421        -0.003358
+           1.421            1.421                0
+           1.431            1.431          0.01284
+           1.431            1.431         -0.01284
+           1.433            1.433                0
+           1.435            1.435                0
+           1.445            1.445                0
+           1.452            1.452                0
+           1.455            1.455                0
+           1.459            1.459                0
+           1.463            1.463                0
+           1.464            1.464                0
+           1.464            1.464                0
+           1.464            1.464                0
+           1.464            1.464                0
+           1.464            1.464                0
+           1.464            1.464                0
+           1.464            1.464                0
+           1.464            1.464                0
+           1.464            1.464                0
+           1.464            1.464                0
+           1.464            1.464                0
+           1.464            1.464                0
+           1.464            1.464                0
+           1.464            1.464                0
+           1.464            1.464                0
+           1.464            1.464                0
+           1.464            1.464                0
+           3.181            3.181                0
+           9.899            9.899                0
+            10.1             10.1                0
+            10.1             10.1                0
+            10.1             10.1                0
+       1.993e+18        1.993e+18                0
+       1.448e+23       -1.448e+23                0
+       1.854e+23       -1.854e+23                0
+       4.772e+23       -4.772e+23                0
+       5.599e+23       -5.599e+23                0
+       6.021e+23       -6.021e+23                0
+        7.27e+23        -7.27e+23                0
+       7.548e+23        7.548e+23                0
+       7.599e+23        7.599e+23                0
+       7.806e+23        7.806e+23                0
+       8.338e+23       -8.338e+23                0
+       1.452e+24        1.452e+24                0
+        1.79e+24        -1.79e+24                0
+       1.945e+24       -1.945e+24                0
+       2.344e+24       -2.344e+24                0
+       2.814e+24       -2.814e+24                0
+       2.976e+24       -2.976e+24                0
+       3.147e+24       -3.147e+24                0
+        3.17e+24        -3.17e+24                0
+       3.445e+24       -3.445e+24                0
+        3.58e+24        -3.58e+24                0
+       3.683e+24       -3.683e+24                0
+       3.755e+24        3.755e+24                0
+       6.446e+24       -6.446e+24                0
+        6.64e+24        -6.64e+24                0
+       6.755e+24       -6.755e+24                0
+       6.837e+24       -6.837e+24                0
+       7.515e+24       -7.515e+24                0
+       8.307e+24       -8.307e+24                0
+       8.687e+24        8.687e+24                0
+       1.606e+25        1.606e+25                0
+       1.185e+26        1.185e+26                0
+       2.118e+26        2.118e+26                0
+       7.382e+26        7.382e+26                0
+
+There are 102 eigenvalue(s) larger than 1 in modulus for 102 forward-looking variable(s).
+The order and rank conditions are verified.
+
+Total computing time : 0h00m05s
+Note: 1 warning(s) encountered in the preprocessor
+Note: warning(s) encountered in MATLAB/Octave code
+OK managed korea_full

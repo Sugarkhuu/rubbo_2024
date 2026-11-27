@@ -1,24 +1,10 @@
-function residual = static_resid(T, y, x, params, T_flag)
-% function residual = static_resid(T, y, x, params, T_flag)
-%
-% File created by Dynare Preprocessor from .mod file
-%
-% Inputs:
-%   T         [#temp variables by 1]  double   vector of temporary terms to be filled by function
-%   y         [M_.endo_nbr by 1]      double   vector of endogenous variables in declaration order
-%   x         [M_.exo_nbr by 1]       double   vector of exogenous variables in declaration order
-%   params    [M_.param_nbr by 1]     double   vector of parameter values in declaration order
-%                                              to evaluate the model
-%   T_flag    boolean                 boolean  flag saying whether or not to calculate temporary terms
-%
-% Output:
-%   residual
-%
-
-if T_flag
-    T = oen_fgr_grid_r00_p00.static_resid_tt(T, y, x, params);
+function [residual, T_order, T] = static_resid(y, x, params, T_order, T)
+if nargin < 5
+    T_order = -1;
+    T = NaN(41, 1);
 end
-residual = zeros(51, 1);
+[T_order, T] = oen_fgr_grid_r00_p00.static_resid_tt(y, x, params, T_order, T);
+residual = NaN(51, 1);
     residual(1) = (y(13)) - (T(5)*T(6)*T(7)*T(8));
     residual(2) = (y(14)) - (T(13)*T(14)*T(15)*T(16));
     residual(3) = (y(15)) - (T(21)*T(22)*T(23)*T(24));
@@ -70,5 +56,4 @@ residual = zeros(51, 1);
     residual(49) = (log(y(41))) - (log(y(41))*params(40)+x(6));
     residual(50) = (log(y(42))) - (log(y(42))*params(41)+x(7));
     residual(51) = (y(51)) - (y(28)*y(38)+y(25)*y(29)-y(35)*y(39));
-
 end

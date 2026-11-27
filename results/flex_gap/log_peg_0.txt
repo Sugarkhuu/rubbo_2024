@@ -219,7 +219,7 @@ EIGENVALUES:
 There are 11 eigenvalue(s) larger than 1 in modulus for 11 forward-looking variable(s).
 The order and rank conditions are verified.
 
-Total computing time : 0h00m01s
+Total computing time : 0h00m03s
 Note: 1 warning(s) encountered in the preprocessor
 Note: warning(s) encountered in MATLAB/Octave code
 saved results/flex_gap/peg_0.mat
