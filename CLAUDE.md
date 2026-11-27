@@ -15,7 +15,7 @@ After editing any source run `bash update_deliverables.sh` (recompiles all five 
 |---|---|---|
 | `dissertation.tex` | `1_paper.pdf` (114 pp.) | Full, polished version incl. appendices A-D. Most complete reference: read it first. |
 | `working_draft.tex` | `ExchangeRates_ProductionNetworks_draft.pdf` (34 pp.) | Short version for supervisors (file name chosen by the user). No limitations/next-steps/questions sections, no orange boxes (on purpose: the user discusses those in person, see `supervisor_talking_points.md`). |
-| `draft_slides.tex` | `ExchangeRates_ProductionNetworks_slides.pdf` (29 main + 2 backup) | New deck built from the working draft (2026-11-25), reviewed twice; the upstreamness slide (p. 25) added 2026-11-27 has NOT been reviewed. |
+| `draft_slides.tex` | `ExchangeRates_ProductionNetworks_slides.pdf` (33 main + 2 backup) | **The deck for Dec 2 (user's choice, 2026-11-27).** Built from the working draft; 2026-11-27 added: what the structure determines, why Services/sector preferences, cross-country + full-resolution table, peg's margin vs risk premium, policy implications; upstreamness slide de-crowded. Robustness slides are closed-gap (labelled). |
 | `soe_fx_presentation.tex` | `2_presentation_Dec2.pdf` | Older seminar deck (24 main + 17 backup). Does NOT contain the upstreamness exercise or the latest wording. `speech_notes.md` (-> `3_speech_notes.md`) is synced with THIS deck, not with `draft_slides`. |
 | `supervisor_talking_points.md` | `3b_supervisor_talking_points.md` | Points removed from the working draft, for in-person discussion. |
 | `framework_anatomy.tex` | `4_framework_anatomy.pdf` | Crib sheet "what each model piece does"; not updated for the latest results. |

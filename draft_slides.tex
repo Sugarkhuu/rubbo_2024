@@ -2,7 +2,7 @@
 \title{\textbf{Exchange Rates and Production Networks}}
 \author{Sugarkhuu Radnaa}
 \institute{Bonn Graduate School of Economics}
-\date{\today}
+\date{Bonn Macro Internal Seminar, 2 December 2026}
 
 \usetheme{default}
 \usepackage{amssymb, mathtools, bm, booktabs, graphicx, xcolor, tikz}
@@ -10,6 +10,7 @@
 \usetikzlibrary{arrows.meta,positioning}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{items}[circle]
+\setbeamertemplate{enumerate items}[default]
 \setbeamercolor{itemize item}{fg=black}
 \setbeamercolor{itemize subitem}{fg=gray}
 \setbeamercolor{enumerate item}{fg=black}
@@ -294,6 +295,24 @@ of leaning against the exchange rate.
 \end{itemize}
 \end{frame}
 
+\begin{frame}{What the structure determines}
+Suppose the central bank targets $\pi^{DC}$. What is left is a trade-off between $\kappa_q(q_t-q^{\text{flex}}_t)$ and
+the output gap $x_t$:
+\[ \frac{\kappa_q}{\kappa_x}=\frac{\tilde m}{(1-m)(\gamma+\varphi)},\qquad m=\bm\lambda^\top\bm\Omega^F \]
+\begin{itemize}\small\setlength\itemsep{4pt}
+\item \hl{Imported inputs} $\bm\Omega^F$: the source of the exchange-rate cost-push; they set $m$.
+\item \hl{Network} $\Omega^H$: raises the imports embodied in final demand ($m$: 0.130 $\to$ 0.158 $\to$ 0.179 for
+$d=0,1,1.5$) and carries the cost-push to customers --- within the quarter through $\tilde A$, over time through lagged
+prices.
+\item \hl{Stickiness} $\Delta$: decides where the cost-push becomes price dispersion; welfare and index weights are
+largest in the stickiest sectors.
+\item \hl{Shock mix}: risk-premium shocks move $q_t$ away from $q^{\text{flex}}_t$; foreign-demand and export-price shocks
+largely do not.
+\end{itemize}
+\takeaway{the structure sets how costly an inefficient exchange-rate move is and where it lands; the shocks set how
+much inefficient movement there is. Results II tests one feature at a time.}
+\end{frame}
+
 %======================================================================
 \section[Results I]{Results I: regimes}
 %======================================================================
@@ -387,6 +406,32 @@ falls economy-wide; the shock is persistent.
 \scriptsize Float: peso $+2.3\%$; Resource and Manufacturing inflation jump and fade quickly; Services inflation rises
 less but stays positive for about 2.5 years.\\ Peg: the rate rises to hold the peg; output $5.3\%$ below its
 flexible-price level on impact.
+\end{frame}
+
+\begin{frame}{Why Services? Who bears the loss, and who prefers which regime}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{Services bears most of the loss}
+\begin{itemize}\small\setlength\itemsep{4pt}
+\item \hl{Size}: Domar weight 1.11, and 92\% of it is there without the network $\Rightarrow$ absorbs aggregate shocks
+whatever their source.
+\item \hl{Stickiness}: effective reset probability 0.03 $\Rightarrow$ largest welfare weight; its inflation is the most
+persistent series (autocorrelation $\approx0.82$).
+\item \hl{Network}: 41\% of its import exposure is inherited, mainly from Manufacturing (46\% with a hub, 63\% with a
+chain topology).
+\end{itemize}
+\column{0.47\textwidth}
+\textbf{Sectoral preferences} (baseline rule)
+\begin{itemize}\small\setlength\itemsep{4pt}
+\item Resource has the largest $\Gamma_1=0.13$, yet prefers float to peg: a peg moves the relative-price adjustment
+into home prices.
+\item Services' price dispersion is slightly lower under a peg (22.5 vs 24.1), but the peg's output-gap loss (87.8)
+dominates.
+\item The managed float is best for \hl{every} sector at once.
+\end{itemize}
+\end{columns}
+\takeaway{size decides which sector absorbs a shock, stickiness turns it into welfare cost, and the network adds
+exposure on top.}
 \end{frame}
 
 %======================================================================
@@ -507,22 +552,22 @@ Import role on Services & 1.4 & 23.7 \\
 
 \begin{frame}{Upstream or downstream: where imported inputs enter}
 \small
-Hold total import intensity $m=\bm\lambda^\top\bm\Omega^F=0.158$ fixed (so $\tilde m$ and $\bm\phi^\top\bm\Gamma$ are fixed);
-move a share $\theta$ of it to the \hl{upstream} sectors (Resource, Manufacturing), the rest to \hl{downstream} Services.
+Hold total import intensity $m=\bm\lambda^\top\bm\Omega^F=0.158$ fixed; move a share $\theta$ of imported inputs to the
+\hl{upstream} sectors (Resource, Manufacturing), the rest to \hl{downstream} Services.
 \where{Upstreamness (Antr\`as et al.\ 2012): Resource 2.07, Manufacturing 1.65, Services 1.51. Data: $\theta=0.51$.
 Labor shares absorb; each point re-solved with its own flexible-price twin and rule grid.}
 \begin{center}
-\vspace{-6pt}\includegraphics[width=0.8\textwidth]{figs/upstream_value.pdf}
+\vspace{-8pt}\includegraphics[width=0.74\textwidth]{figs/upstream_value.pdf}
 \end{center}
-\vspace{-12pt}
+\vspace{-14pt}
 \scriptsize
-\begin{itemize}\setlength\itemsep{1pt}
-\item Optimized rule: value \hl{0.6\% $\to$ 3.8\%} from all-downstream to all-upstream; 0.3\% $\to$ 2.1\% with uniform
-stickiness $\Rightarrow$ \hl{position matters on its own}, stickiness doubles it.
-\item Moderate rule ($\phi_\pi=5,\phi_y=1$): 15--17\% at every $\theta$ --- there only total import intensity counts.
+\begin{itemize}\setlength\itemsep{0pt}
+\item Optimized rule: value \hl{0.6\% $\to$ 3.8\%} from all-downstream to all-upstream (0.3\% $\to$ 2.1\% with uniform
+stickiness); at $\phi_\pi=20$: 4.9\% $\to$ 11.6\%. \hl{Position matters on its own}; stickiness doubles it.
+\item Moderate rule ($\phi_\pi=5,\phi_y=1$): flat at 15--17\% --- there only total import intensity counts.
+\item Interpretation: upstream imports reach the sticky downstream sector \hl{late, through suppliers}, which an
+inflation response alone offsets less well.
 \end{itemize}
-\takeaway{size of the wedge = total import intensity; its position decides how hard it is to offset with an inflation
-response alone. Upstream imports reach the sticky downstream sector late, through suppliers.}
 \end{frame}
 
 \begin{frame}{Implication for the regime ranking}
@@ -539,32 +584,99 @@ about 15$\times$ with the risk premium off (31.4 vs 2.14) --- it also gives up t
 \section{Robustness}
 %======================================================================
 
-\begin{frame}{Robustness and the peg's margin}
+\begin{frame}{The ranking across countries, resolution and model variants}
 \small\textcolor{gray}{Baseline rule, closed-economy gap (not yet redone with the flexible-price gap).}
 \begin{columns}[T]
-\column{0.5\textwidth}
-\small
-\textbf{Peg worst in every exercise:}
-\begin{itemize}\setlength\itemsep{2pt}
-\item network density and topology; stickiness
-\item debt elasticity $\Psi$; second-order solution
-\item Korea, Czechia; full IO resolution (12/33/81 sectors)
-\item 24 data-based shock scenarios
+\column{0.53\textwidth}
+\scriptsize\setlength\tabcolsep{4pt}
+\begin{tabular}{llcccc}
+\toprule
+($\times10^{-4}$) & $N$ & Float & Man. & Peg & Peg/Fl. \\
+\midrule
+Chile & 3 & 25.5 & 10.2 & 102.1 & 4.0 \\
+ & 12 & 15.9 & 9.4 & 108.3 & 6.8 \\
+Korea & 3 & 38.9 & 14.4 & 133.8 & 3.4 \\
+ & 33 & 13.0 & 9.4 & 133.3 & 10.3 \\
+Czechia & 3 & 32.2 & 11.8 & 84.0 & 2.6 \\
+ & 81 & 11.7 & 8.2 & 82.1 & 7.0 \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{itemize}\setlength\itemsep{1pt}
+\item Peg's loss hardly moves with $N$ (one aggregate financial shock); floats fall as many small sectoral shocks
+diversify (Gabaix 2011).
 \end{itemize}
-\column{0.47\textwidth}
+\column{0.44\textwidth}
 \small
-\textbf{The margin depends on the risk premium:}
+\textbf{Managed $<$ Float $\ll$ Peg holds for:}
 \begin{itemize}\setlength\itemsep{2pt}
-\item Peg/float 2--14 with the premium matched to FX volatility; only 1.1--2.9 if sized by the sovereign spread.
-\item With data-sized commodity shocks the peg is worse even with a tiny premium (export- and import-price shocks).
-\item If pegging calms the premium (Itskhoki--Mukhin): peg/float 1.7 / 1.2 with half / a quarter of the volatility.
+\item network density and topology (chain worst)
+\item uniform and Services-only stickiness
+\item debt elasticity $\Psi$, alone and with density
+\item sector-specific exports
+\item second-order solution (losses rise $\le2\%$)
+\end{itemize}
+\vspace{2pt}
+\textbf{Network premium}: removing the network cuts the loss by 68\% (float), 63\% (peg), 48\% (managed).
+\end{columns}
+\end{frame}
+
+\begin{frame}{The peg's margin depends on the risk premium}
+\small\textcolor{gray}{Baseline rule, closed-economy gap.}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\small\setlength\tabcolsep{4pt}
+\textbf{Volatility of the premium} (all regimes)\\[2pt]
+\begin{tabular}{lcccc}
+\toprule
+RP s.d.\ (\(\times\) baseline) & 0 & 0.5 & 1 & 3 \\
+\midrule
+Peg / Float & 1.1 & 1.9 & 4.0 & 16.9 \\
+\bottomrule
+\end{tabular}
+
+\vspace{8pt}
+\textbf{Regime-dependent premium} (Itskhoki--Mukhin)\\[2pt]
+\begin{tabular}{lcccc}
+\toprule
+RP s.d.\ under peg & 1\% & 0.5\% & 0.25\% & 0 \\
+\midrule
+Peg / Float & 4.0 & 1.7 & 1.2 & 1.0 \\
+Peg / Managed & 10.0 & 4.4 & 3.0 & 2.5 \\
+\bottomrule
+\end{tabular}
+\column{0.46\textwidth}
+\small
+\begin{itemize}\setlength\itemsep{5pt}
+\item \textbf{Chilean data}: peg/float 2--14 with the premium matched to FX volatility; 1.1--2.9 if sized by the
+sovereign spread.
+\item With data-sized commodity shocks the peg is worse even with a tiny premium.
+\item Debt elasticity $\Psi$ from 0.005 to 0.08: peg/float 5.4 $\to$ 2.7.
+\item Against the managed float the peg loses even if pegging removes the premium entirely (2.5$\times$).
 \end{itemize}
 \end{columns}
+\takeaway{the ranking is robust; the size of the peg's disadvantage is a statement about financial volatility.}
 \end{frame}
 
 %======================================================================
 \section{Conclusion}
 %======================================================================
+
+\begin{frame}{Policy implications}
+\begin{enumerate}\setlength\itemsep{5pt}
+\item \hl{Do not peg.} It leaves the economy exposed to financial shocks, which then hit output directly.
+\item \hl{Respond strongly to the right inflation index}, weighted towards large, sticky sectors (in Chile: essentially
+services inflation). Most of the gain comes from here.
+\item With a strong inflation response, \hl{do not lean against FX moves caused by real shocks}: a fall in the
+export price calls for a depreciation.
+\item The value of an FX response \hl{rises with financial shocks and the network}. The interest rate is a blunt tool
+for this; FX intervention could target the financial part directly $\Rightarrow$ our numbers are a lower bound.
+\item If the inflation response is \hl{constrained}, an FX response is worth 8--22\%: the exchange rate is an early
+signal of cost-push that will reach the sticky sectors.
+\end{enumerate}
+\where{All derived in a calibrated model with one policy instrument.}
+\end{frame}
 
 \begin{frame}{Conclusion}
 \begin{itemize}\setlength\itemsep{6pt}
