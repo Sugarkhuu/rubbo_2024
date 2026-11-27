@@ -28,7 +28,21 @@ switch of_mode
     case 'bigres',  OF_k = [0.1945 0.0767 0.0704];
     case 'bigserv', OF_k = [0.0704 0.0767 0.1945];
     case 'bigman',  OF_k = [0.0704 0.1945 0.0767];
-    otherwise, error('bad of_mode');
+    otherwise
+        if strncmp(of_mode, 'tilt', 4)
+            % Upstreamness exercise: total import intensity m = lambda'OF held at its baseline value;
+            % share theta of it in the upstream sectors (Resource, Manufacturing; baseline proportions),
+            % 1-theta in Services (downstream). Baseline theta = 0.5056.
+            theta = str2double(of_mode(5:end));
+            bH = [0.0265, 0.2294, 0.7441];
+            OHf = diag(OH_diag) + [0 rho*OH_off(1,:); rho*OH_off(2,1) 0 rho*OH_off(2,2); rho*OH_off(3,:) 0];
+            lamk = bH / (eye(3) - OHf);
+            m0 = lamk * OF_base';
+            up0 = lamk(1:2) * OF_base(1:2)';
+            OF_k = [OF_base(1:2) * theta * m0 / up0, (1 - theta) * m0 / lamk(3)];
+        else
+            error('bad of_mode');
+        end
 end
 OH_k = rho * OH_off;
 ALPHA_k = 1 - OH_diag - rho * sum(OH_off, 2)' - OF_k;

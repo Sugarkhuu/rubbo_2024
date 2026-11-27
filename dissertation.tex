@@ -158,6 +158,12 @@ rule), while the network and heterogeneous price stickiness scale it: without th
 uniform stickiness it falls to 0.8\%. At data-based shock sizes, where real shocks are larger, the value in the optimized
 rule is smaller (below about 1\%), but the pattern is the same.
 
+\item \emph{Where imports enter the supply chain (Section \ref{sec:upstream}).} Holding total import intensity fixed,
+moving imported inputs from the most downstream sector (Services) to the upstream sectors (Resource, Manufacturing)
+raises the value of the exchange-rate term in the optimized rule from 0.6\% to 3.8\%, and 0.3\% to 2.1\% even with
+uniform stickiness. Upstream imports reach the sticky downstream sector with a lag through suppliers, which an inflation
+response alone offsets less well. At a moderate inflation response position hardly matters.
+
 \item \emph{The choice of output-gap benchmark matters for the policy conclusion (Section \ref{sec:gap_matters}).}
 Measured against the closed-economy (productivity-only) benchmark, the same exercise suggests that the network makes
 it worthwhile to lean against exchange-rate movements caused by \emph{real} shocks (a value rising from 0.9\% to 14\% of
@@ -1856,7 +1862,92 @@ calibration it is modest.
 value to 2.9\%; a stronger one ($\Psi=0.1$) lowers it to 1.8\%.
 \end{itemize}
 In short, imported inputs are what make the exchange-rate term useful at all; the network and heterogeneous stickiness
-determine how useful.
+determine how useful. The reassignments of the import-heavy role, however, change total import intensity
+$m=\bm\lambda^\top\bm\Omega^F$ together with its position; Section \ref{sec:upstream} separates the two.
+
+\subsection{Upstream or Downstream? Where Imported Inputs Enter the Supply Chain}
+\label{sec:upstream}
+
+The theory says that the size of the exchange-rate wedge in the divine-coincidence index is total import intensity
+$\tilde m$ (Proposition \ref{prop:dc_breakdown}), and that the index-weighted impact loading $\bm\phi^\top\bm\Gamma$ equals
+$\tilde m$ whatever the sectoral pattern of import shares. Position in the supply chain can therefore matter only through
+\emph{timing}: which sectors are hit first, and how long the cost increase takes to reach the others. This subsection
+measures that effect.
+
+\paragraph{Position in the Chilean chain.} Resource is the most upstream sector: 63\% of its sales go to other firms and
+its upstreamness index (average number of production stages before final demand; Antr\`as, Chor, Fally and Hillberry,
+2012) is 2.07. Manufacturing is in the middle (40\%; 1.65) and Services is the most downstream (33\%; 1.51).
+
+\paragraph{Design.} I hold total import intensity at its data value, $m=0.158$, which also fixes $\tilde m=0.242$, and
+vary the share $\theta$ of it that sits upstream: a share $\theta$ on Resource and Manufacturing (in their data
+proportions) and $1-\theta$ on Services, with labor shares absorbing the change. The data have $\theta=0.51$. At $\theta=0$
+only Services imports inputs ($\Omega^F_3=0.142$); at $\theta=1$ Services imports none and Resource and Manufacturing
+import 0.152 and 0.385 of their costs. Because the downstream sector is also the stickiest, I repeat the exercise with
+uniform stickiness (reset probability 0.23 everywhere). Each configuration is re-solved with its own flexible-price twin
+and the joint $(\phi_\pi,\phi_y,\phi_s)$ grid of Sections \ref{sec:optrule} and \ref{sec:gap_matters}, with Chile's network and 1\% shocks.
+Moving imports upstream raises the impact loadings of the upstream sectors ($\Gamma_1$ from 0.06 to 0.20, $\Gamma_2$
+from 0.01 to 0.05) and makes all of Services' exposure inherited.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figs/upstream_value.pdf}
+\caption{Moving imported inputs upstream with total import intensity fixed. Horizontal axis: share $\theta$ of import
+intensity on Resource and Manufacturing (the rest on Services); dotted line: Chilean data. Flexible-price gap, Chile's
+network, 1\% shocks. Left: value of the exchange-rate term in the optimized rule; middle: at $\phi_\pi=20,\phi_y=0$;
+right: loss of the optimized rule.}
+\label{fig:upstream}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Position of imported inputs in the supply chain, total import intensity fixed ($m=0.158$); flexible-price gap}
+\label{tab:upstream}
+\begin{tabular}{lccccc}
+\toprule
+Share upstream $\theta$ & 0 (Services) & 0.25 & 0.51 (data) & 0.75 & 1 (Res.+Man.) \\
+\midrule
+\multicolumn{6}{l}{\emph{Data stickiness}} \\
+Value, optimized rule (\%) & 0.6 & 1.4 & 2.6 & 3.3 & 3.8 \\
+Value, $\phi_\pi=20,\ \phi_y=0$ (\%) & 4.9 & 6.6 & 8.2 & 9.3 & 11.6 \\
+Value, $\phi_\pi=5,\ \phi_y=1$ (\%) & 15.4 & 16.4 & 16.9 & 17.0 & 16.6 \\
+Optimized loss ($\times10^{-4}$) & 2.29 & 2.17 & 2.22 & 2.45 & 2.91 \\
+Float loss, baseline rule ($\times10^{-4}$) & 27.9 & 28.8 & 29.9 & 31.2 & 32.6 \\
+Managed gain over float, baseline rule (\%) & 49.9 & 51.1 & 51.7 & 51.8 & 51.2 \\
+\multicolumn{6}{l}{\emph{Uniform stickiness (0.23)}} \\
+Value, optimized rule (\%) & 0.3 & 0.5 & 0.8 & 1.6 & 2.1 \\
+Value, $\phi_\pi=20,\ \phi_y=0$ (\%) & 2.1 & 2.5 & 3.2 & 3.8 & 5.0 \\
+Value, $\phi_\pi=5,\ \phi_y=1$ (\%) & 16.3 & 16.7 & 16.7 & 16.1 & 15.0 \\
+Optimized loss ($\times10^{-4}$) & 2.66 & 2.55 & 2.60 & 2.84 & 3.33 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Findings.}
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+\item \emph{Upstream imports make an exchange-rate term more valuable in a strong rule.} In the optimized rule the value
+rises monotonically from 0.6\% (all imported inputs in Services) to 3.8\% (all upstream); at $\phi_\pi=20,\phi_y=0$ from
+4.9\% to 11.6\%.
+\item \emph{Position matters on its own, and heterogeneous stickiness amplifies it.} With uniform stickiness the value
+still rises about sevenfold (0.3\% to 2.1\%), so the effect is not only that the downstream sector happens to be the
+stickiest. With the data's stickiness the value is about twice as large at every $\theta$. Upstream imports hit the
+flexible sectors first; their prices adjust quickly, and the cost increase then travels down the chain into the sticky,
+heavily weighted Services sector over several quarters. A rule that targets the divine-coincidence index offsets well a
+cost shock that lands directly on that sector, but less well a delayed, drawn-out pass-through from suppliers; leaning
+against the exchange rate removes the cost increase at its source.
+\item \emph{At a moderate inflation response position hardly matters} (15--17\% at every $\theta$, with either
+stickiness). There the exchange-rate term mainly substitutes for the weak inflation response, and what counts is total
+import intensity, which is held fixed. The same holds for the managed float's gain over the float at the baseline rule
+(50--52\%).
+\item \emph{Upstream imports also make policy harder.} The optimized loss rises by about 30\% from the data allocation to
+$\theta=1$, and the float's loss at the baseline rule by 9\%. At the downstream end the relation is not monotone (the
+optimized loss is lowest near $\theta=0.25$).
+\end{itemize}
+Total import intensity therefore sets the size of the exchange-rate wedge, and its position in the supply chain decides how
+hard that wedge is to offset with an inflation response alone. For Chile, whose imported inputs sit mostly in
+Manufacturing, the data lie in the middle of this range. An economy whose imports are concentrated in upstream
+commodities and intermediates would gain more from an exchange-rate term, one whose imports go mainly to final-stage
+services and distribution would gain less.
 
 \subsection{Do the Results Survive Data-Based Shock Sizes?}
 \label{sec:struct_data}
@@ -1948,6 +2039,8 @@ No imported inputs & 0.4 & 1.9 & 0.0 & 0.0 \\
 Flat economy, with network & 0.5 & 16.7 & 0.1 & 14.2 \\
 Flat economy, no network & 0.2 & 7.9 & 0.03 & 7.2 \\
 Risk premium off (real shocks only) & 0.0 & 17.7 & 0.0 & 18.8 \\
+Imported inputs all downstream (Services), $m$ fixed & 0.6 & 15.4 & -- & -- \\
+Imported inputs all upstream (Res.+Man.), $m$ fixed & 3.8 & 16.6 & -- & -- \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1958,7 +2051,9 @@ Four features stand out.
 \item \emph{The network scales the value}: moving from no network to 1.5 times Chile's density multiplies it by about 3,
 both in the optimized rule and at the moderate rule.
 \item \emph{Heterogeneous stickiness matters for the optimized rule} (removing it cuts the value by two-thirds or more) but
-little at the moderate rule.
+little at the moderate rule. The same is true of the \emph{position} of imported inputs in the supply chain: for a given
+total import intensity, upstream imports raise the value in the optimized rule sixfold relative to downstream imports,
+but leave the moderate-rule value about the same.
 \item \emph{The shock mix decides whether the term is worth anything in a good rule}: without the financial shock its value
 in the optimized rule is zero, whatever the structure; at the moderate rule the value is about the same with or without
 the financial shock, because there the term mainly substitutes for the missing inflation response.
@@ -2708,6 +2803,9 @@ network density, because it partly substitutes for the inflation response.
 stickiness scale its value, and the network also raises the loss of good policy (by about a quarter at data-based shock
 sizes). At data-based shock sizes, where real shocks are large relative to the financial shock, the value in a
 well-designed rule falls below about 1\%.
+\item For a given total import intensity, the exchange-rate term is worth more when imported inputs enter upstream
+(0.6\% to 3.8\% in the optimized rule as they move from Services to Resource and Manufacturing), because their cost then
+reaches the sticky downstream sector through suppliers, with a lag.
 \item Measuring the output gap against the closed-economy, productivity-only benchmark would suggest that the network
 makes it worthwhile to lean against efficient exchange-rate movements caused by real shocks. In an open economy the
 choice of benchmark is first order for this question.
@@ -2750,6 +2848,9 @@ Sufficient Statistics Approach. NBER Working Paper No.\ 31218.
 
 \item Amiti, M., Itskhoki, O. and Konings, J. (2014). Importers, Exporters, and Exchange Rate
 Disconnect. \textit{American Economic Review}, 104(7), 1942--1978.
+
+\item Antr\`as, P., Chor, D., Fally, T. and Hillberry, R. (2012). Measuring the Upstreamness of Production and
+Trade Flows. \textit{American Economic Review: Papers \& Proceedings}, 102(3), 412--416.
 
 \item Auer, R., Levchenko, A. A. and Sauré, P. (2019). International Inflation Spillovers Through
 Input-Output Linkages. \textit{Review of Economics and Statistics}, 101(3), 507--521.

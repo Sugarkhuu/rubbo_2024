@@ -153,6 +153,16 @@ The "Project summary" bullets 3-4 above are under the OLD (TFP-based) gap.
 - Pass-through fix: with one foreign currency PCP imports = dollar pricing; lower pass-through needs LCP-sticky import
   prices or distribution margins (not "DCP"). Deck slide 5 + speech notes updated accordingly.
 
+## Update 2026-11-27: upstreamness exercise (flex gap)
+`code/drive_flexgap_upstream.sh` (of_mode 'tilt<theta>' in `code/flexgap_struct_point.m`), `code/upstream_anatomy.py`,
+`code/analysis_flexgap_upstream.py`, `results/flexgap_upstream_{grid,summary}.csv`, `results/upstream_anatomy.csv`,
+fig `figs/make_upstream_fig.py` -> `figs/upstream_value.pdf`. Total import intensity m=lambda'OF=0.158 fixed (so m~ and
+phi'Gamma fixed); share theta on Resource+Manufacturing (upstream), 1-theta on Services; data theta=0.51.
+Value of FX term, optimized rule: 0.6/1.4/2.6/3.3/3.8% (theta 0/.25/.51/.75/1); uniform stickiness 0.3->2.1%;
+phi_pi=20,phi_y=0: 4.9->11.6; moderate (5,1): flat 15-17%; optimized loss 2.29/2.17/2.22/2.45/2.91; float at baseline
+rule 27.9->32.6. Added to dissertation (Sec "Upstream or Downstream?", intro, summary table, conclusion), working
+draft (new subsection after ablations) and draft_slides (new slide after "Which structural features matter?").
+
 ## TO DO (what is left, in priority order)
 0. ~~Redo ablations (7.2) and data-based sizes (7.3) with the flex gap~~ DONE 2026-11-20. Remaining: redo Sec 8 robustness,
    cross-country, full-res and Sec 9 regime comparison with the flex gap (one flex twin each), so one welfare measure is used

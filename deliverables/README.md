@@ -3,8 +3,8 @@
 | File | What it is |
 |---|---|
 | `1_paper.pdf` | The paper (draft for supervisors). Self-contained: the introduction has the question, main findings, a results-at-a-glance table and a "how to read the numbers" guide, so no separate cover note is needed. |
-| `ExchangeRates_ProductionNetworks_draft.pdf` | Working draft (32 pp. incl. references): intro, literature, model, theory with proof sketches, calibration, results, robustness, data comparison, policy implications and conclusion. Less polished than the full paper. Source: `working_draft.tex`. |
-| `ExchangeRates_ProductionNetworks_slides.pdf` | 30-slide talk built from the working draft (question, model, three propositions, regimes, value of FX stabilization, robustness, conclusion). Source: `draft_slides.tex`. |
+| `ExchangeRates_ProductionNetworks_draft.pdf` | Working draft (34 pp. incl. references): intro, literature, model, theory with proof sketches, calibration, results, robustness, data comparison, policy implications and conclusion. Less polished than the full paper. Source: `working_draft.tex`. |
+| `ExchangeRates_ProductionNetworks_slides.pdf` | 31-slide talk built from the working draft (question, model, three propositions, regimes, value of FX stabilization, upstream vs downstream imports, robustness, conclusion). Source: `draft_slides.tex`. |
 | `2_presentation_Dec2.pdf` | Slides for the Bonn internal seminar, 2 Dec 2026 (main slides + backup) |
 | `3_speech_notes.md` | Run sheet with timings, talk script, hard-question answers |
 | `3b_supervisor_talking_points.md` | Open points to raise with supervisors in person (removed from the working draft) |
