@@ -1,0 +1,306 @@
+ 
+To get started, type one of these: helpwin, helpdesk, or demo.
+For product information, visit www.mathworks.com.
+ 
+
+Starting up an IRIS session...
+
+	IRIS Macroeconomic Modeling Toolbox Release 20181028
+	Copyright (c) 2007-2026 IRIS Solutions Team
+
+	IRIS Root: C:\Users\sugarkhuu\repo\myirises\IRIS_Tbx_20181028
+	User Config File: No user config file found
+	Default Time Series Constructor: @tseries
+	LaTeX Engine: C:\Program Files\MiKTeX\miktex\bin\x64\pdflatex.exe
+	Ghostscript Engine: No Ghostscript engine found
+	X13-ARIMA-SEATS: Version 1.1 Build 39 (March 10, 2017)
+
+
+[Warning: This version of Dynare has only been tested on MATLAB 9.5 (R2018b) and above. Since your MATLAB version is older than that,
+Dynare may fail to run, or give unexpected results. Consider upgrading your MATLAB installation, or switch to Octave.] 
+[> In dynare (line 92)
+  In flexgap_struct_point (line 72)] 
+
+Starting Dynare (version 6.3).
+Calling Dynare with arguments: noclearall nolog
+Starting preprocessing of the model file ... 
+Found 51 equation(s). 
+Evaluating expressions... 
+Computing static model derivatives (order 1). 
+Normalizing the static model... 
+Finding the optimal block decomposition of the static model... 
+10 block(s) found: 
+  9 recursive block(s) and 1 simultaneous block(s). 
+  the largest simultaneous block has 42 equation(s) 
+                                 and 42 feedback variable(s). 
+Computing dynamic model derivatives (order 1). 
+Normalizing the dynamic model... 
+Finding the optimal block decomposition of the dynamic model... 
+9 block(s) found: 
+  8 recursive block(s) and 1 simultaneous block(s). 
+  the largest simultaneous block has 43 equation(s) 
+                                 and 35 feedback variable(s). 
+Preprocessing completed. 
+Preprocessing time: 0h00m00s.
+=== Domar / domestic-supplier centrality (lambda_D1-3) ===
+    0.0717    0.3820    1.1084
+
+=== Import centrality (M_1-3) ===
+    0.1008    0.1620    0.1586
+
+=== Adjusted Calvo parameters (dhat_1-3, reporting only) ===
+    0.8902    0.1246    0.0311
+
+=== DC-index weights (w_DC_1-3) ===
+    0.0002    0.0720    0.9277
+
+
+
+Residuals of the static equations:
+Equation number  1: MC1    :       0.000000
+Equation number  2: MC2    :       0.000000
+Equation number  3: MC3    :       0.000000
+Equation number  4: X1_1   :       0.000000
+Equation number  5: X2_1   :       0.000000
+Equation number  6: PSTAR1 :       0.000000
+Equation number  7: 7      :       0.000000
+Equation number  8: P1     :       0.000000
+Equation number  9: X1_2   :       0.000000
+Equation number 10: X2_2   :       0.000000
+Equation number 11: PSTAR2 :       0.000000
+Equation number 12: 12     :       0.000000
+Equation number 13: P2     :       0.000000
+Equation number 14: X1_3   :       0.000000
+Equation number 15: X2_3   :       0.000000
+Equation number 16: PSTAR3 :       0.000000
+Equation number 17: 17     :       0.000000
+Equation number 18: P3     :       0.000000
+Equation number 19: L1     :       0.000000
+Equation number 20: L2     :       0.000000
+Equation number 21: L3     :       0.000000
+Equation number 22: Ltot   :       0.000000
+Equation number 23: Y1     :       0.000000
+Equation number 24: Y2     :       0.000000
+Equation number 25: Y3     :       0.000000
+Equation number 26: PH     :       0.000000
+Equation number 27: PC     :       0.000000
+Equation number 28: CH     :       0.000000
+Equation number 29: CF     :       0.000000
+Equation number 30: PIC    :       0.000000
+Equation number 31: 31     :       0.000000
+Equation number 32: 32     :       0.000000
+Equation number 33: PFH    :       0.000000
+Equation number 34: I      :       0.000000
+Equation number 35: BSTAR  :       0.000000
+Equation number 36: EX     :       0.000000
+Equation number 37: IM     :       0.000000
+Equation number 38: 38     :       0.000000
+Equation number 39: piDC   :       0.000000
+Equation number 40: y_gap1 :       0.000000
+Equation number 41: y_gap2 :       0.000000
+Equation number 42: y_gap3 :       0.000000
+Equation number 43: y_gap  :       0.000000
+Equation number 44: 44     :       0.000000
+Equation number 45: 45     :       0.000000
+Equation number 46: 46     :       0.000000
+Equation number 47: 47     :       0.000000
+Equation number 48: 48     :       0.000000
+Equation number 49: 49     :       0.000000
+Equation number 50: 50     :       0.000000
+Equation number 51: GDP    :       0.000000
+
+
+
+STEADY-STATE RESULTS:
+
+Y1     		 0.0685073
+Y2     		 0.385427
+Y3     		 1.17236
+L1     		 0.0400149
+L2     		 0.189841
+L3     		 0.694822
+P1     		 1.42943
+P2     		 1.42696
+P3     		 1.3841
+PI1    		 1
+PI2    		 1
+PI3    		 1
+MC1    		 1.25075
+MC2    		 1.24859
+MC3    		 1.21109
+PSTAR1 		 1
+PSTAR2 		 1
+PSTAR3 		 1
+X1_1   		 0.0665304
+X2_1   		 0.0760348
+X1_2   		 1.06421
+X2_2   		 1.21624
+X1_3   		 6.09154
+X2_3   		 6.96176
+C      		 1.00725
+CH     		 0.859002
+CF     		 0.157259
+PH     		 1.39501
+PC     		 1.34582
+PIC    		 1
+Ltot   		 0.924678
+W      		 1.15905
+S      		 1
+PF     		 1
+PFH    		 1
+BSTAR  		 0
+I      		 1.0101
+EX     		 0.256931
+IM     		 0.358421
+DSTAR  		 1
+PX     		 1
+RP     		 1
+A1     		 1
+A2     		 1
+A3     		 1
+piDC   		 0
+y_gap  		 0
+y_gap1 		 0
+y_gap2 		 0
+y_gap3 		 0
+GDP    		 1.35557
+
+EIGENVALUES:
+         Modulus             Real        Imaginary
+       1.387e-16        1.387e-16                0
+        2.48e-16         2.48e-16                0
+          0.1071           0.1071                0
+          0.7318           0.7318                0
+             0.8              0.8                0
+             0.8              0.8                0
+            0.85             0.85                0
+            0.85             0.85                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+          0.9133           0.9133                0
+          0.9228           0.9228                0
+           1.097            1.097                0
+           1.131            1.131                0
+           1.203            1.203                0
+           1.357            1.357                0
+           1.464            1.464                0
+           2.822            2.822                0
+           9.786            9.786                0
+            10.1             10.1                0
+         2.9e+18          2.9e+18                0
+             Inf              Inf                0
+             Inf              Inf                0
+             Inf              Inf                0
+
+There are 12 eigenvalue(s) larger than 1 in modulus for 12 forward-looking variable(s)
+The rank condition is verified.
+
+
+MODEL SUMMARY
+
+  Number of variables:         51
+  Number of stochastic shocks: 7
+  Number of state variables:   13
+  Number of jumpers:           12
+  Number of static variables:  26
+
+
+MATRIX OF COVARIANCE OF EXOGENOUS SHOCKS
+Variables      eps_a1    eps_a2    eps_a3    eps_pF     eps_D    eps_pX    eps_rp
+eps_a1       0.000100  0.000000  0.000000  0.000000  0.000000  0.000000  0.000000
+eps_a2       0.000000  0.000100  0.000000  0.000000  0.000000  0.000000  0.000000
+eps_a3       0.000000  0.000000  0.000100  0.000000  0.000000  0.000000  0.000000
+eps_pF       0.000000  0.000000  0.000000  0.000100  0.000000  0.000000  0.000000
+eps_D        0.000000  0.000000  0.000000  0.000000  0.000100  0.000000  0.000000
+eps_pX       0.000000  0.000000  0.000000  0.000000  0.000000  0.000100  0.000000
+eps_rp       0.000000  0.000000  0.000000  0.000000  0.000000  0.000000  0.000100
+
+POLICY AND TRANSITION FUNCTIONS
+                                piDC             PIC           y_gap          y_gap1          y_gap2          y_gap3             PI1             PI2             PI3               I           BSTAR
+Constant                           0        1.000000               0               0               0               0        1.000000        1.000000        1.000000        1.010101               0
+P1(-1)                     -0.000049        0.002177       -0.003754       -0.005360        0.000146        0.001460       -0.624413        0.000906        0.000037       -0.001425       -0.000239
+P2(-1)                     -0.006025        0.125680       -0.093797       -0.016695       -0.183475        0.106373        0.123058       -0.182289        0.007628       -0.023496       -0.000021
+P3(-1)                     -0.053485        0.512173       -0.159288        0.016739        0.130405       -0.306431        0.327632        0.099111       -0.065430       -0.025135        0.002828
+PC(-1)                             0       -0.743042               0               0               0               0               0               0               0               0               0
+PF(-1)                      0.028341        0.082618        0.278187        0.008290        0.063935        0.205961        0.139648        0.053181        0.026384        0.059622        0.202469
+BSTAR(-1)                   0.006120       -0.006423        0.043404        0.000279        0.010011        0.033114        0.039540        0.010883        0.005742       -0.003633        0.918222
+DSTAR(-1)                   0.003735       -0.014370        0.125792        0.004564        0.030515        0.090714        0.024663        0.006014        0.003553        0.020855        0.107212
+PX(-1)                      0.004576       -0.016575        0.133704        0.004750        0.032416        0.096538        0.028395        0.007149        0.004370        0.018131        0.102563
+RP(-1)                     -0.000184        0.170078       -0.234929        0.002383       -0.058783       -0.178530       -0.246239       -0.016563        0.001151        0.347198        1.083068
+A1(-1)                     -0.006100       -0.030838        0.005453       -0.005121        0.007029        0.003545       -0.876174       -0.032174       -0.003853       -0.009764        0.008098
+A2(-1)                     -0.026578       -0.050671       -0.079075       -0.016123       -0.232829        0.169877       -0.016151       -0.260274       -0.008436       -0.059214        0.044080
+A3(-1)                     -0.094749       -0.026186       -0.130337        0.038265        0.199703       -0.368305        0.102412        0.011362       -0.103038       -0.113033        0.133140
+eps_a1                     -0.006778       -0.034264        0.006059       -0.005690        0.007809        0.003939       -0.973527       -0.035749       -0.004281       -0.010849        0.008998
+eps_a2                     -0.029531       -0.056301       -0.087861       -0.017914       -0.258699        0.188752       -0.017945       -0.289194       -0.009374       -0.065793        0.048978
+eps_a3                     -0.105277       -0.029095       -0.144818        0.042517        0.221892       -0.409227        0.113791        0.012625       -0.114487       -0.125592        0.147933
+eps_pF                      0.033342        0.097197        0.327278        0.009753        0.075218        0.242307        0.164292        0.062566        0.031040        0.070144        0.238199
+eps_D                       0.004669       -0.017963        0.157240        0.005705        0.038143        0.113392        0.030829        0.007518        0.004441        0.026069        0.134015
+eps_pX                      0.005383       -0.019500        0.157299        0.005589        0.038136        0.113574        0.033406        0.008411        0.005141        0.021331        0.120662
+eps_rp                     -0.000230        0.212598       -0.293662        0.002979       -0.073478       -0.223163       -0.307799       -0.020704        0.001438        0.433998        1.353835
+
+
+THEORETICAL MOMENTS
+VARIABLE         MEAN  STD. DEV.   VARIANCE
+piDC           0.0000     0.0021     0.0000
+PIC            1.0000     0.0031     0.0000
+y_gap          0.0000     0.0103     0.0001
+y_gap1         0.0000     0.0009     0.0000
+y_gap2         0.0000     0.0056     0.0000
+y_gap3         0.0000     0.0100     0.0001
+PI1            1.0000     0.0109     0.0001
+PI2            1.0000     0.0042     0.0000
+PI3            1.0000     0.0021     0.0000
+I              1.0101     0.0076     0.0001
+BSTAR          0.0000     0.1537     0.0236
+
+
+
+VARIANCE DECOMPOSITION (in percent)
+          eps_a1  eps_a2  eps_a3  eps_pF   eps_D  eps_pX  eps_rp
+piDC        0.30    5.53   78.67    7.79    0.23    0.33    7.15
+PIC         1.44    9.79   22.41   11.23    0.55    0.65   53.93
+y_gap       0.81    7.95   25.27   32.57    7.29    9.32   16.78
+y_gap1      2.59   11.81   79.53    2.20    0.95    1.12    1.80
+y_gap2      2.17   39.30   49.13    3.89    1.29    1.62    2.60
+y_gap3      0.03    7.75   49.11   21.82    4.20    5.41   11.67
+PI1        83.60    0.55    2.11    2.42    0.09    0.10   11.13
+PI2         1.44   87.51    2.67    4.69    0.10    0.14    3.47
+PI3         0.17    1.68   84.39    6.82    0.20    0.30    6.44
+I           0.04    1.70   10.67    2.27    0.28    0.23   84.82
+BSTAR       0.01    0.35    3.12    4.52    0.88    1.15   89.96
+
+
+
+MATRIX OF CORRELATIONS
+Variables       piDC      PIC    y_gap   y_gap1   y_gap2   y_gap3      PI1      PI2      PI3        I    BSTAR
+piDC          1.0000   0.5306   0.4879  -0.5245  -0.3076   0.7208   0.1286   0.3839   0.9902   0.4657   0.1712
+PIC           0.5306   1.0000   0.1503  -0.1896  -0.0802   0.2164  -0.0148   0.3766   0.4993   0.4773   0.0104
+y_gap         0.4879   0.1503   1.0000   0.2092   0.3707   0.7990   0.1542   0.3081   0.4647  -0.1021   0.2834
+y_gap1       -0.5245  -0.1896   0.2092   1.0000   0.8794  -0.3697   0.1131   0.2431  -0.5868  -0.1382   0.1247
+y_gap2       -0.3076  -0.0802   0.3707   0.8794   1.0000  -0.2610   0.1021   0.5888  -0.4117  -0.2236   0.1220
+y_gap3        0.7208   0.2164   0.7990  -0.3697  -0.2610   1.0000   0.0906  -0.0369   0.7611   0.0334   0.2111
+PI1           0.1286  -0.0148   0.1542   0.1131   0.1021   0.0906   1.0000   0.2190   0.1004   0.0117   0.0682
+PI2           0.3839   0.3766   0.3081   0.2431   0.5888  -0.0369   0.2190   1.0000   0.2510   0.2343   0.1003
+PI3           0.9902   0.4993   0.4647  -0.5868  -0.4117   0.7611   0.1004   0.2510   1.0000   0.4528   0.1642
+I             0.4657   0.4773  -0.1021  -0.1382  -0.2236   0.0334   0.0117   0.2343   0.4528   1.0000   0.3832
+BSTAR         0.1712   0.0104   0.2834   0.1247   0.1220   0.2111   0.0682   0.1003   0.1642   0.3832   1.0000
+
+
+
+COEFFICIENTS OF AUTOCORRELATION
+Order           1        2        3        4        5
+piDC       0.8263   0.6748   0.5431   0.4290   0.3308
+PIC        0.2260   0.1916   0.1586   0.1284   0.1011
+y_gap      0.8444   0.7163   0.6099   0.5211   0.4467
+y_gap1     0.8294   0.7006   0.5967   0.5116   0.4411
+y_gap2     0.7516   0.5690   0.4347   0.3357   0.2624
+y_gap3     0.8032   0.6421   0.5100   0.4016   0.3126
+PI1        0.0713  -0.0277  -0.0372  -0.0367  -0.0349
+PI2        0.6735   0.4377   0.2683   0.1475   0.0621
+PI3        0.8224   0.6688   0.5362   0.4221   0.3243
+I          0.7910   0.6211   0.4835   0.3723   0.2827
+BSTAR      0.9909   0.9685   0.9367   0.8984   0.8560
+Total computing time : 0h00m02s
+Note: warning(s) encountered in MATLAB/Octave code
+OK grid up_base_t0.25
