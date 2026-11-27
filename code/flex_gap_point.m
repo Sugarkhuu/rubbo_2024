@@ -23,7 +23,7 @@ if flex
 end
 % replace both stoch_simul calls with one long-horizon IRF call
 src = regexprep(src, '(?m)^stoch_simul\(.*$', '');
-src = [src sprintf('\nstoch_simul(order=1, irf=1500, periods=0, nograph, nocorr, nodecomposition, noprint) y_gap y_gap1 y_gap2 y_gap3 PI1 PI2 PI3 S;\n')];
+src = [src sprintf('\nstoch_simul(order=1, irf=1500, periods=0, nograph, nocorr, nodecomposition, noprint) y_gap y_gap1 y_gap2 y_gap3 PI1 PI2 PI3 S I PIC piDC GDP;\n')];
 
 base = sprintf('fg_%s_%d', regime, flex);
 fid = fopen([base '.mod'], 'w'); fprintf(fid, '%s', src); fclose(fid);
