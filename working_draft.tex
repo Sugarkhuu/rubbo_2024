@@ -250,8 +250,8 @@ Steady-state markups are offset by subsidies; the terms-of-trade motive of a sma
 
 \subsection{Monetary policy}
 The three regimes are points on one line:
-\[ \log(I_t/I^*)=\phi_\pi\,\pi^{DC}_t+\phi_y\,\tilde y_t+\phi_s\log S_t , \]
-where $I_t$ is the gross nominal policy rate, $I^*$ its steady-state value, and $S_t=\mathcal E_t/\bar{\mathcal E}$ the
+\[ \log\frac{1+i_t}{1+\bar\imath}=\phi_\pi\,\pi^{DC}_t+\phi_y\,\tilde y_t+\phi_s\log S_t , \]
+where $i_t$ is the nominal policy rate (the same rate that enters interest parity), $\bar\imath$ its steady-state value, and $S_t=\mathcal E_t/\bar{\mathcal E}$ the
 nominal exchange rate relative to its steady-state level, so $\log S_t$ is the percentage depreciation from steady state.
 (Do not confuse $S_t$ with $s_t$, the log peso price of imports.) The rule responds to the \emph{level} of the exchange
 rate rather than its change; this nests the peg as the limit $\phi_s\to\infty$.
@@ -688,7 +688,7 @@ exposure.
 %======================================================================
 
 This is the core of the chapter. For each scenario I evaluate the rule
-$\log(I_t/I^*)=\phi_\pi\pi^{DC}_t+\phi_y\tilde y_t+\phi_s\log S_t$ on a grid of 240 rules
+$\log\big((1+i_t)/(1+\bar\imath)\big)=\phi_\pi\pi^{DC}_t+\phi_y\tilde y_t+\phi_s\log S_t$ on a grid of 240 rules
 ($\phi_\pi\in\{1.5,3,5,10,20,50\}$, $\phi_y\in\{0,0.5,1,2\}$, $\phi_s\in\{0,0.05,0.1,0.2,0.3,0.5,0.75,1,1.5,2\}$). A
 rule with $\phi_s=0$ is a plain (float) rule. The ``best'' rule is the grid point with the lowest loss among rules with a
 unique stable equilibrium. Welfare uses the flexible-price gap; one flexible-price twin per scenario (the flexible-price

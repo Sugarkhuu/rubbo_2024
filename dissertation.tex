@@ -605,7 +605,7 @@ I compare three monetary policy regimes, the paper's central object of compariso
 the central bank follows a conventional Taylor rule responding to the divine-coincidence index and the
 output gap,
 \begin{equation}
-    \log(I_t/I^*) = \phi_\pi \pi_t^{DC} + \phi_y\,\tilde y_t, \tag{Float}
+    \log\frac{1+i_t}{1+\bar\imath} = \phi_\pi \pi_t^{DC} + \phi_y\,\tilde y_t, \tag{Float}
 \end{equation}
 with no direct response to the exchange rate. Under \textbf{peg}, the exchange rate is fixed,
 $S_t\equiv1$, and the interest rate becomes the residual variable pinned down by the UIP equation
@@ -613,7 +613,7 @@ $S_t\equiv1$, and the interest rate becomes the residual variable pinned down by
 in exchange for exchange-rate stability. Under \textbf{managed float}, the Taylor rule is augmented
 with an explicit response to the exchange rate,
 \begin{equation}
-    \log(I_t/I^*) = \phi_\pi \pi_t^{DC} + \phi_y\,\tilde y_t + \phi_s\log S_t, \tag{Managed}
+    \log\frac{1+i_t}{1+\bar\imath} = \phi_\pi \pi_t^{DC} + \phi_y\,\tilde y_t + \phi_s\log S_t, \tag{Managed}
 \end{equation}
 with $\phi_s>0$ a partial FX-stabilization weight. Section \ref{sec:robustness} additionally
 considers strict domestic (PPI) and consumer-price (CPI) inflation targeting, and a coarser grid
@@ -1667,7 +1667,7 @@ measured with the flexible-price gap (Section \ref{sec:efficient_fx}); Section \
 closed-economy gap would say instead and why it misleads.
 
 \paragraph{The exercise.} For each structural scenario I evaluate the managed-float rule
-$\log(I_t/I^*)=\phi_\pi\pi^{DC}_t+\phi_y\tilde y_t+\phi_s\log S_t$ on a grid of 240 rules:
+$\log\big((1+i_t)/(1+\bar\imath)\big)=\phi_\pi\pi^{DC}_t+\phi_y\tilde y_t+\phi_s\log S_t$ on a grid of 240 rules:
 $\phi_\pi\in\{1.5,3,5,10,20,50\}$, $\phi_y\in\{0,0.5,1,2\}$ and ten values of $\phi_s$ from 0 to 2. A rule with
 $\phi_s=0$ is a plain (float) rule. The policy rule responds to the closed-economy gap $\tilde y_t$, and welfare is the
 output-gap term with the flexible-price gap plus the within-sector term. One flexible-price twin is solved per scenario
@@ -3316,7 +3316,7 @@ P^C_t=\Big[\omega(P^H_t)^{1-\eta}+(1-\omega)(P^{FH}_t)^{1-\eta}\Big]^{\frac1{1-\
 C^H_t&=\omega\Big(\frac{P^H_t}{P^C_t}\Big)^{-\eta}C_t,\qquad
 C^F_t=(1-\omega)\Big(\frac{P^{FH}_t}{P^C_t}\Big)^{-\eta}C_t.
 \end{align}
-\textbf{Household.}
+\textbf{Household.} Here $I_t\equiv1+i_t$ is the gross policy rate and $I^*=1+i^*$ the gross foreign rate.
 \begin{equation}
 C_t^{-\gamma}=\beta I_t\,\frac{C_{t+1}^{-\gamma}}{\Pi^C_{t+1}},\qquad
 \frac{W_t}{P^C_t}=C_t^{\gamma}L_t^{\varphi},\qquad L_t=\sum_iL_{it}. \label{eq:B_hh}
