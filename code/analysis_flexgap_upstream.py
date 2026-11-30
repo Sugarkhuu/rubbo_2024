@@ -12,7 +12,7 @@ for scen, d in g.groupby('scen', sort=False):
     i = d[col].idxmin(); bm = d.loc[i, col]; bp = d[d.phi_s == 0][col].min()
     r = dict(scen=scen, delta=dm, theta=th, best_managed=1e4 * bm, best_plain=1e4 * bp,
              best_rule=f"({d.loc[i,'phi_pi']:g},{d.loc[i,'phi_y']:g},{d.loc[i,'phi_s']:g})",
-             value_opt=100 * (bp / bm - 1))
+             value_opt=100 * (1 - bm / bp))
     for pp, py, lab in [(5, 1, 'pi5'), (5, 0, 'pi5y0'), (20, 0, 'pi20y0')]:
         s = d[(d.phi_pi == pp) & (d.phi_y == py)]; j = s[col].idxmin(); base = s[s.phi_s == 0][col].iloc[0]
         r[f'value_{lab}'] = 100 * (1 - s.loc[j, col] / base); r[f'phis_{lab}'] = s.loc[j, 'phi_s']

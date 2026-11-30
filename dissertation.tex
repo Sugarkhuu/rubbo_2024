@@ -52,7 +52,7 @@ far the worst regime --- about 3.4 times the welfare loss of a float and 7 times
 conventional policy rule --- because it leaves the economy exposed to the financial shock, not because of the
 terms of trade. Third, the best policy rule is close to strict targeting of an inflation index that puts most weight
 on sticky sectors, and an explicit exchange-rate term adds little to it: nothing against real shocks, and with the financial
-shock present at most a few per cent of the loss (0.3--2.2\% at an inflation coefficient of 50, below 1\% as the
+shock present at most a few per cent of the loss (0.3--2.1\% at an inflation coefficient of 50, below 1\% as the
 inflation response becomes very strong), more the denser the network. When the inflation response is moderate, the
 exchange-rate term is worth 6--17\% of the loss, again rising with network density. The production network therefore
 matters for exchange-rate policy because it determines how costly inefficient exchange-rate movements are and how
@@ -143,7 +143,7 @@ exchange rate adds little (Section \ref{sec:structure}).} Optimizing all three c
 the output gap and the exchange rate), the best rule responds very strongly to the divine-coincidence inflation index
 and not to the measured output gap. An explicit exchange-rate term adds nothing against real shocks. With the
 financial shock present the best managed rule beats the best plain rule (both with inflation coefficients up to 50) by
-0.3\% with no network, 1.1\% at Chile's network and 2.2\% at a network one and a half times as dense; with an even
+0.3\% with no network, 1.0\% at Chile's network and 2.1\% at a network one and a half times as dense; with an even
 stronger inflation response these gains shrink further (to 0.1--0.7\% at a coefficient of 1000), but they still rise
 with network density. A managed
 float therefore beats a well-designed float only by a few per cent at most.
@@ -155,7 +155,7 @@ it partly substitutes for the missing inflation response.
 
 \item \emph{Which structure matters (Section \ref{sec:ablations}).} Removing one ingredient at a time shows that
 imported inputs and the network carry the value of the exchange-rate term. Without imported inputs its value at a
-moderate inflation response falls from 13.5\% to 3.4\% of the loss (in the optimized rule from 1.1\% to 0.7\%; what
+moderate inflation response falls from 13.5\% to 3.4\% of the loss (in the optimized rule from 1.0\% to 0.7\%; what
 remains comes from imported consumption goods, which move wages). Without the network the value falls to about a
 quarter in the optimized rule (0.3\%) and to 5.7\% at a moderate response. Heterogeneous price stickiness, by
 contrast, hardly matters for the value (1.0\% with uniform stickiness). At data-based shock sizes, where real shocks
@@ -169,7 +169,7 @@ leaves the value of the exchange-rate term in the optimized rule at about 1\%, b
 
 \item \emph{The choice of output-gap benchmark matters for the policy conclusion (Section \ref{sec:gap_matters}).}
 Measured against the closed-economy (productivity-only) benchmark, the same exercise suggests that the network makes
-it worthwhile to lean against exchange-rate movements caused by \emph{real} shocks (a value rising from 0.7\% to 12\% of
+it worthwhile to lean against exchange-rate movements caused by \emph{real} shocks (a value rising from 0.7\% to 11\% of
 the loss with network density). This is an artifact of the benchmark: those movements are efficient.
 \end{enumerate}
 
@@ -189,10 +189,10 @@ Share of the peg's loss due to the risk-premium shock & 62\% & \ref{sec:shock_de
 Peg relative to float with the risk-premium shock switched off & 1.4 times & \ref{sec:shock_decomp} \\
 Loss of the optimized rule (Chile's network) & 2.2 (peg: 45 times as large) & \ref{sec:optrule} \\
 Value of an exchange-rate term in the optimized rule: real shocks only & 0 at every network density & \ref{sec:optrule} \\
-\quad with the financial shock, density 0 / 0.5 / 1 / 1.5 ($\phi_\pi\le50$) & 0.3 / 0.6 / 1.1 / 2.2\% of the loss & \ref{sec:optrule} \\
+\quad with the financial shock, density 0 / 0.5 / 1 / 1.5 ($\phi_\pi\le50$) & 0.3 / 0.6 / 1.0 / 2.1\% of the loss & \ref{sec:optrule} \\
 \quad same, with a near-strict inflation response ($\phi_\pi=1000$) & 0.1 / 0.2 / 0.3 / 0.7\% of the loss & \ref{sec:optrule} \\
 \quad at a moderate inflation response ($\phi_\pi=5$), density 0 to 1.5 & 6 to 17\% of the loss & \ref{sec:optrule} \\
-Same value with the closed-economy gap, real shocks only & 0.7 to 12\% (an artifact) & \ref{sec:gap_matters} \\
+Same value with the closed-economy gap, real shocks only & 0.7 to 11\% (an artifact) & \ref{sec:gap_matters} \\
 Peg relative to float at data-based shock sizes & 2.2 to 11 (matched risk premium), 1.4 to 3.2 (spread value) & \ref{sec:empirical} \\
 \bottomrule
 \end{tabular}
@@ -1664,15 +1664,15 @@ output-gap term with the flexible-price gap plus the within-sector term. One fle
 \texttt{code/flexgap\_struct\_point.m}.
 
 \paragraph{Two measures of the value of the exchange-rate term.} The \emph{value in the optimized rule} is the
-percentage by which the loss of the best plain rule exceeds the loss of the best rule overall: it is what an explicit
+percentage reduction in the loss from the best plain rule to the best rule overall: it is what an explicit
 exchange-rate response adds for a central bank that can choose its inflation and output responses freely. The
 \emph{value at a moderate inflation response} is the percentage reduction in the loss from choosing the best $\phi_s$
 instead of $\phi_s=0$ at $\phi_\pi=5$, $\phi_y=1$: it is what the exchange-rate term adds for a central bank that, for
 reasons outside the model (uncertainty about the index, concern for interest-rate volatility, credibility), does not
 respond very aggressively to inflation. The output coefficient $\phi_y=1$ in the moderate rule is a conventional
 choice; the value at $\phi_\pi=5$ depends on it (5--36\% across $\phi_y\in\{0,0.5,1\}$, Table \ref{tab:value_by_rule}).
-Note that the first measure is expressed relative to the best managed rule's loss and the second relative to the plain
-rule's loss. Reporting both is important, because they differ by an order of magnitude.
+Both measures are expressed relative to the plain rule's loss, $1-\mathbb W(\text{best})/\mathbb W(\phi_s=0)$.
+Reporting both is important, because they differ by an order of magnitude.
 
 \subsection{The Optimal Rule and the Network}
 \label{sec:optrule}
@@ -1704,7 +1704,7 @@ Network density $\rho$ & 0 & 0.5 & 1 (Chile) & 1.5 \\
 \quad Value at a moderate inflation response ($\phi_\pi=5,\phi_y=1$) & 7.5 & 11.6 & 16.5 & 20.1 \\
 \midrule
 \multicolumn{5}{l}{\emph{Baseline shocks (including the risk premium)}} \\
-\quad Value in the optimized rule & 0.3 & 0.6 & 1.1 & 2.2 \\
+\quad Value in the optimized rule & 0.3 & 0.6 & 1.0 & 2.1 \\
 \quad Value at a moderate inflation response ($\phi_\pi=5,\phi_y=1$) & 5.7 & 8.9 & 13.5 & 17.4 \\
 \quad Best $\phi_s$ in the optimized rule & 0.2 & 0.2 & 0.2 & 0.2 \\
 \quad Value with a near-strict inflation response ($\phi_\pi=1000$, $\phi_y=0$) & 0.1 & 0.2 & 0.3 & 0.7 \\
@@ -1731,7 +1731,7 @@ The exchange-rate movements that productivity, import-price, foreign-demand and 
 efficient (Section \ref{sec:flexgap}), so there is nothing to gain from resisting them once inflation is well
 stabilized.
 \item \emph{Against the financial shock it adds something, and the network raises its value}: the best managed rule beats
-the best plain rule by 0.3\% of the loss with no network, 1.1\% at Chile's network and 2.2\% at one and a half times
+the best plain rule by 0.3\% of the loss with no network, 1.0\% at Chile's network and 2.1\% at one and a half times
 that density on the main grid, and by 0.1\% to 0.7\% with a near-strict inflation response: small, but rising with
 density in both cases. The mechanism is the one in the theory: a denser network passes the cost of an inefficient depreciation
 from the import-intensive sector to the sticky sectors that buy from it, which raises the leftover loading
@@ -1755,7 +1755,7 @@ from 36\% at $\phi_\pi=5$ to 3.0\% at $\phi_\pi=50$: the stronger the response t
 less is left for the exchange rate to do. With a positive response to the measured gap the value is smaller at every
 $\phi_\pi$, and with $\phi_y\ge0.5$ it is essentially zero once $\phi_\pi\ge10$. A likely reason is that the closed-economy gap
 $\tilde y_t$, to which the rule responds, itself moves with the import price, so a rule with a large $\phi_y$ already
-responds to the exchange rate indirectly. The headline ``value in the optimized rule'' (1.1\% here) is the
+responds to the exchange rate indirectly. The headline ``value in the optimized rule'' (1.0\% here) is the
 comparison between the best managed rule ($\phi_\pi=50$, $\phi_y=0$, $\phi_s=0.2$) and the best plain rule
 ($\phi_\pi=50$, $\phi_y=0.5$): without an exchange-rate term, a small response to the measured gap does part of its job.
 
@@ -1764,7 +1764,7 @@ comparison between the best managed rule ($\phi_\pi=50$, $\phi_y=0$, $\phi_s=0.2
 \small
 \caption{Value of the exchange-rate term (\% of the loss; best $\phi_s$ versus $\phi_s=0$) by inflation and output
 coefficient; Chile's network, baseline shocks, flexible-price gap; relative to the plain rule's loss, and comparing rules with the
-same $\phi_y$, which is why the $\phi_\pi=50$, $\phi_y=0$ entry (3.0) differs from the optimized-rule measure (1.1)}
+same $\phi_y$, which is why the $\phi_\pi=50$, $\phi_y=0$ entry (3.0) differs from the optimized-rule measure (1.0)}
 \label{tab:value_by_rule}
 \begin{tabular}{lcccc}
 \toprule
@@ -1815,17 +1815,17 @@ baseline 1\% shocks, Chile's network unless stated}
 \toprule
 Structure & Optimized rule & $\phi_\pi=5,\ \phi_y=1$ & Optimized loss \\
 \midrule
-Reference (Chile data, $\rho=1$) & 1.1 & 13.5 & 2.21 \\
+Reference (Chile data, $\rho=1$) & 1.0 & 13.5 & 2.21 \\
 No network ($\rho=0$) & 0.3 & 5.7 & 1.95 \\
-Denser network ($\rho=1.5$) & 2.2 & 17.4 & 2.61 \\
+Denser network ($\rho=1.5$) & 2.1 & 17.4 & 2.61 \\
 Uniform stickiness & 1.0 & 13.7 & 2.58 \\
 No imported inputs & 0.7 & 3.4 & 2.16 \\
-Flat economy, with network (uniform stickiness and import shares) & 0.7 & 13.7 & 2.54 \\
+Flat economy, with network (uniform stickiness and import shares) & 0.6 & 13.7 & 2.54 \\
 Flat economy, no network & 0.3 & 5.8 & 2.27 \\
 Import-heavy role on Resource (most flexible) & 0.7 & 10.8 & 2.17 \\
-Import-heavy role on Manufacturing (close to the data) & 1.2 & 13.8 & 2.21 \\
+Import-heavy role on Manufacturing (close to the data) & 1.1 & 13.8 & 2.21 \\
 Import-heavy role on Services (stickiest) & 1.9 & 18.2 & 2.27 \\
-Debt elasticity $\Psi=0.005$ (baseline 0.02) & 1.2 & 10.0 & 2.24 \\
+Debt elasticity $\Psi=0.005$ (baseline 0.02) & 1.1 & 10.0 & 2.24 \\
 Debt elasticity $\Psi=0.1$ & 0.8 & 18.1 & 2.18 \\
 \bottomrule
 \end{tabular}
@@ -1834,14 +1834,14 @@ Debt elasticity $\Psi=0.1$ & 0.8 & 18.1 & 2.18 \\
 Five findings, in order of importance.
 \begin{itemize}[leftmargin=1.5em,itemsep=3pt]
 \item \emph{Imported inputs carry most of the value.} Without them the value of the exchange-rate term at the moderate
-rule falls from 13.5\% to 3.4\%, and in the optimized rule from 1.1\% to 0.7\%. The remainder comes from imported
+rule falls from 13.5\% to 3.4\%, and in the optimized rule from 1.0\% to 0.7\%. The remainder comes from imported
 consumption goods (22\% of household consumption), which still let the exchange rate move the consumer price index and
 wages; in the optimized rule this wage channel accounts for most of the (small) value.
 \item \emph{The network scales the value.} Removing the network cuts the value to about a quarter in the optimized rule
-(1.1\% to 0.3\%) and to less than half at the moderate rule (13.5\% to 5.7\%); a denser network raises it (2.2\% and
-17.4\%). In the flat economy the network also raises the value (from 0.3\% to 0.7\%, and from 5.8\% to 13.7\%).
+(1.0\% to 0.3\%) and to less than half at the moderate rule (13.5\% to 5.7\%); a denser network raises it (2.1\% and
+17.4\%). In the flat economy the network also raises the value (from 0.3\% to 0.6\%, and from 5.8\% to 13.7\%).
 \item \emph{Heterogeneous stickiness hardly matters for the value.} With uniform stickiness the value is 1.0\% in the
-optimized rule and 13.7\% at the moderate rule, against 1.1\% and 13.5\% in the reference; what changes is the loss
+optimized rule and 13.7\% at the moderate rule, against 1.0\% and 13.5\% in the reference; what changes is the loss
 itself (2.58 against 2.21), because uniform stickiness makes the large Services sector more flexible and the
 Manufacturing and Resource sectors stickier.
 \item \emph{Where import exposure sits matters.} Moving the import-heavy role onto Services, the stickiest sector, raises
@@ -1897,7 +1897,7 @@ right: loss of the optimized rule.}
 Share upstream $\theta$ & 0 (Services) & 0.25 & 0.51 (data) & 0.75 & 1 (Res.+Man.) \\
 \midrule
 \multicolumn{6}{l}{\emph{Data stickiness}} \\
-Value, optimized rule (\%) & 1.1 & 1.1 & 1.1 & 0.9 & 1.0 \\
+Value, optimized rule (\%) & 1.1 & 1.0 & 1.0 & 0.9 & 1.0 \\
 Value, $\phi_\pi=20,\ \phi_y=0$ (\%) & 6.8 & 7.9 & 9.9 & 11.7 & 13.0 \\
 Value, $\phi_\pi=5,\ \phi_y=1$ (\%) & 12.0 & 12.9 & 13.5 & 13.8 & 13.7 \\
 Optimized loss ($\times10^{-4}$) & 2.29 & 2.19 & 2.21 & 2.37 & 2.70 \\
@@ -2017,12 +2017,12 @@ the moderate inflation response.
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
 Structure & Optimized & $\phi_\pi=5$ & Optimized & $\phi_\pi=5$ \\
 \midrule
-Reference (Chile data, $\rho=1$) & 1.1 & 13.5 & 0.5 & 10.9 \\
+Reference (Chile data, $\rho=1$) & 1.0 & 13.5 & 0.5 & 10.9 \\
 No network ($\rho=0$) & 0.3 & 5.7 & 0.0 & 3.8 \\
-Denser network ($\rho=1.5$) & 2.2 & 17.4 & 1.6 & 16.2 \\
+Denser network ($\rho=1.5$) & 2.1 & 17.4 & 1.6 & 16.2 \\
 Uniform stickiness & 1.0 & 13.7 & 0.3 & 9.3 \\
 No imported inputs & 0.7 & 3.4 & 0.3 & 0.9 \\
-Flat economy, with network & 0.7 & 13.7 & 0.2 & 9.3 \\
+Flat economy, with network & 0.6 & 13.7 & 0.2 & 9.3 \\
 Flat economy, no network & 0.3 & 5.8 & 0.1 & 3.5 \\
 Risk premium off (real shocks only) & 0.0 & 16.5 & 0.0 & 17.8 \\
 Imported inputs all downstream (Services), $m$ fixed & 1.1 & 12.0 & -- & -- \\
@@ -2055,8 +2055,8 @@ next.
 Optimizing the rules changes the regime comparison of Section \ref{sec:results} in two ways. First, the managed float's
 advantage over the float largely disappears. At the baseline rule the managed float's loss is half the float's (14.8
 against 29.4), but this compares a weak float rule with a managed rule whose exchange-rate term partly substitutes for
-the missing inflation response. Once both rules are optimized, the best plain rule is only 1.1\% worse than the best
-managed rule at Chile's network on the main grid (0.3--2.2\% across densities), and 0.3\% worse with a near-strict
+the missing inflation response. Once both rules are optimized, the best managed rule's loss is only 1.0\% below the best
+plain rule's at Chile's network on the main grid (0.3--2.1\% across densities), and 0.3\% below with a near-strict
 inflation response. Second, the peg's disadvantage grows. The peg has no free
 coefficient to optimize: the interest rate is whatever keeps the exchange rate fixed. Its loss of 100.3 is about 45 times
 the loss of the optimized rule (2.21 on the main grid, 2.15 on the extended grid), and with the risk-premium shock switched off it is still about 18 times as
@@ -2073,7 +2073,7 @@ risk-premium shock disappears would be only 1.3 times as costly as the float.
 Table \ref{tab:gap_matters} repeats the main exercise with the closed-economy gap $\tilde y_t$ in the welfare function.
 Under that measure, the optimum is again near strict divine-coincidence targeting, but with a positive output-gap
 response (best rules with $\phi_\pi$ between 20 and 50 and $\phi_y$ between 1 and 2), and the value of the exchange-rate term looks very
-different: against real shocks alone it rises steeply with network density, from 0.7\% to 12\% of the loss in the
+different: against real shocks alone it rises steeply with network density, from 0.7\% to 11\% of the loss in the
 optimized rule (0.3\% to 10.5\% at the fixed rule $\phi_\pi=20$, $\phi_y=1$), whereas with the flexible-price gap it is
 zero at every density.
 
@@ -2087,10 +2087,10 @@ zero at every density.
 Network density $\rho$ & 0 & 0.5 & 1 (Chile) & 1.5 \\
 \midrule
 \multicolumn{5}{l}{\emph{Optimized rule: best managed versus best plain rule}} \\
-\quad Real shocks only, closed-economy gap & 0.7 & 1.9 & 5.1 & 12.4 \\
+\quad Real shocks only, closed-economy gap & 0.7 & 1.9 & 4.8 & 11.0 \\
 \quad Real shocks only, flexible-price gap & 0.0 & 0.0 & 0.0 & 0.0 \\
-\quad Baseline shocks, closed-economy gap & 4.0 & 5.1 & 7.0 & 13.4 \\
-\quad Baseline shocks, flexible-price gap & 0.3 & 0.6 & 1.1 & 2.2 \\
+\quad Baseline shocks, closed-economy gap & 3.9 & 4.8 & 6.5 & 11.8 \\
+\quad Baseline shocks, flexible-price gap & 0.3 & 0.6 & 1.0 & 2.1 \\
 \midrule
 \multicolumn{5}{l}{\emph{Fixed rule $\phi_\pi=20$, $\phi_y=1$: best $\phi_s$ versus $\phi_s=0$}} \\
 \quad Real shocks only, closed-economy gap & 0.3 & 1.3 & 4.5 & 10.5 \\
@@ -2758,7 +2758,7 @@ conventional rule, and about 45 times the loss of an optimized rule. About 62\% 
 shock, against about 2\% from the terms of trade; without that shock a peg is 1.4 times as costly as a float at
 the conventional rule (and still about 18 times an optimized rule).
 \item The best rule is close to strict targeting of the divine-coincidence index. An explicit exchange-rate term adds
-nothing against real shocks and, with the financial shock present, 0.3--2.2\% of the loss with inflation coefficients
+nothing against real shocks and, with the financial shock present, 0.3--2.1\% of the loss with inflation coefficients
 up to 50 and below 1\% with a near-strict inflation response, rising with network density in both cases; a managed
 float beats a well-designed float only by a few per cent at most.
 \item When the inflation response is moderate, the exchange-rate term is worth 6--17\% of the loss, again rising with

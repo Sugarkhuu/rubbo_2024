@@ -37,7 +37,7 @@ for (rho, rp), g in d.groupby(["rho", "rp_scale"]):
         r[f"best_managed_{tag}"] = bm[col]
         r[f"best_rule_{tag}"] = f"({bm.phi_pi:g},{bm.phi_y:g},{bm.phi_s:g})"
         r[f"best_float_{tag}"] = bf[col]
-        r[f"float_over_managed_{tag}_pct"] = 100 * (bf[col] / bm[col] - 1)
+        r[f"float_over_managed_{tag}_pct"] = 100 * (1 - bm[col] / bf[col])   # % loss reduction, as value_pi*
         base = g[(g.phi_pi.round(2) == 1.5) & (g.phi_y.round(2) == 0.5)]
         r[f"baseline_managed_{tag}"] = base.loc[base.phi_s.round(2) == 0.3, col].iloc[0]
         r[f"baseline_float_{tag}"] = base.loc[base.phi_s == 0, col].iloc[0]

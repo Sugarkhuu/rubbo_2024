@@ -44,22 +44,23 @@ Quantitative (3-sector Chile, 1% shocks, x1e-4):
    ~62% of the peg's loss is the risk-premium shock; RP off: Peg/Float 1.4. Peg ~45x an optimized rule (~18x with RP off).
    Peg's margin vs RP volatility (0/.5/1/3x): Peg/Float 1.4/1.9/3.4/12.6; regime-dependent premium (peg RP s.d.
    1/.5/.25/0 of float's): Peg/Float 3.4/1.8/1.4/1.3, Peg/Managed 6.8/3.6/2.8/2.6 (`code/peg_margin_rp.py`, exact).
-6. **Value of an FX term in the rule** (best managed vs best plain rule):
-   - optimized rule (near strict DC-index targeting): 0.3/0.6/1.1/2.2% for density 0/.5/1/1.5 at phi_pi<=50 (best plain
+6. **Value of an FX term in the rule** (best managed vs best plain rule; ALWAYS 1 - W(best)/W(phi_s=0), the share of
+   the plain rule's loss removed -- unified 2026-11-30, the optimized-rule measure used to be W_plain/W_best - 1):
+   - optimized rule (near strict DC-index targeting): 0.3/0.6/1.0/2.1% for density 0/.5/1/1.5 at phi_pi<=50 (best plain
      rule now has phi_y=0.5); 0.1/0.2/0.3/0.7% at phi_pi=1000; ZERO against real shocks only. Optimized loss 2.21.
    - moderate rule (phi_pi=5, phi_y=1): 5.7 -> 17.4% rising with density; by phi_pi (phi_y=0): 36/22/10/3% at 5/10/20/50.
    - at data-based shock sizes (RP re-matched to 5.1% FX vol: 1.51 half / 1.37 full, `code/match_rp_scale.m`):
      optimized 0-1.6% (half), ~0.1% (full); moderate 4-23%.
-7. **Ablations** (opt / phi_pi=5): ref 1.1/13.5; no network 0.3/5.7; denser 2.2/17.4; uniform stickiness 1.0/13.7;
+7. **Ablations** (opt / phi_pi=5): ref 1.0/13.5; no network 0.3/5.7; denser 2.1/17.4; uniform stickiness 1.0/13.7;
    no imported inputs 0.7/3.4; imports on Services 1.9/18.2. Imported inputs and the network carry the value;
    heterogeneous stickiness hardly matters for it (CHANGED vs the 0.10 calibration, where it did).
 8. **Upstreamness**: total import intensity fixed (m=0.158), share theta of imported inputs upstream
    (Resource+Manufacturing) vs downstream (Services); data theta=0.51. Optimized-rule value now FLAT ~1%
-   (1.1/1.1/1.1/0.9/1.0 for theta 0/.25/.51/.75/1; uniform stickiness 0.4 -> 1.0%) -- the old 0.6 -> 3.8% rise is gone;
+   (1.1/1.0/1.0/0.9/1.0 for theta 0/.25/.51/.75/1; uniform stickiness 0.4 -> 1.0%) -- the old 0.6 -> 3.8% rise is gone;
    phi_pi=20: 6.8 -> 13.0%; moderate rule 12-14%; optimized loss 2.29/2.19/2.21/2.37/2.70. Timing interpretation for the
    phi_pi=20 rise and the loss NOT yet verified with IRFs.
 9. **Closed vs flex gap**: with the closed-economy (productivity-only) gap the network seems to justify leaning against
-   REAL-shock FX moves (0.7 -> 12%); that is an artifact of the gap.
+   REAL-shock FX moves (0.7 -> 11%); that is an artifact of the gap.
 10. Model vs Chilean data (half shocks, matched RP): Float inflation s.d. 1.36% vs 0.96% (managed 1.02%); corr .74 vs .35;
    impact pass-through .20 vs .065 (3x; was .12 with the 0.10 share); policy-rate s.d. 2.7x. PCP + 22% imported
    consumption = too much CPI pass-through.
@@ -86,7 +87,7 @@ Quantitative (3-sector Chile, 1% shocks, x1e-4):
    "adds little" in a well-designed rule. Proposed reframing: "valuable unless the central bank responds very
    aggressively to the right inflation index; it substitutes for a weak or imperfect inflation response, and the network
    raises its value (6 -> 17%); only near strict targeting does it fall below 1%". (After the recalibration the
-optimized-rule values are even smaller, 0.3-2.2%, which strengthens "adds little" in a well-designed rule.) Reason: the small values need
+optimized-rule values are even smaller, 0.3-2.1%, which strengthens "adds little" in a well-designed rule.) Reason: the small values need
    phi_pi of 20-1000, perfect observation of the DC index, and a welfare loss without RER terms.
    If adopted: rewrite abstract/findings/conclusion in all three sources.
 2. **Discipline phi_pi** (proposed, not started): optimize the rule with a penalty on policy-rate volatility, so the

@@ -4,7 +4,7 @@ with the flexible-price output gap, for the Section-7 ablations and data-based s
 Metrics per scenario (loss = output-gap term with the flexible-price gap + within-sector term):
   best_managed : min loss over the full (phi_pi, phi_y, phi_s) grid
   best_plain   : min loss over rules with phi_s = 0
-  value_opt    : 100 * (best_plain / best_managed - 1)   [% by which the best plain rule is worse]
+  value_opt    : 100 * (1 - best_managed / best_plain)   [% loss reduction, same definition as value_pi5]
   value_pi5    : at phi_pi=5, phi_y=1: 100 * (1 - min_phis loss / loss(phi_s=0))  [% loss reduction]
   same for the closed-economy (old) gap, for comparison.
 Writes results/flexgap_struct_summary.csv
@@ -22,7 +22,7 @@ for scen, d in g.groupby('scen', sort=False):
         bp = d[d.phi_s == 0][col].min()
         r[f'best_managed_{tag}'] = 1e4 * bm
         r[f'best_rule_{tag}'] = f"({d.loc[i, 'phi_pi']:g},{d.loc[i, 'phi_y']:g},{d.loc[i, 'phi_s']:g})"
-        r[f'value_opt_{tag}'] = 100 * (bp / bm - 1)
+        r[f'value_opt_{tag}'] = 100 * (1 - bm / bp)
         for pp, py, lab in [(5, 1, 'pi5'), (20, 1, 'pi20')]:
             s = d[(d.phi_pi == pp) & (d.phi_y == py)]
             j = s[col].idxmin()
