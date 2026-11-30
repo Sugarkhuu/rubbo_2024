@@ -40,7 +40,7 @@ Theory:
    and trade-imbalance terms of a full open-economy loss).
 
 Quantitative (3-sector Chile, 1% shocks, x1e-4):
-5. **Regimes at the baseline rule** (phi_pi=1.5, phi_y=0.5; managed phi_s=0.3): Float 29.41, Managed 14.83, Peg 100.31.
+5. **Regimes at the baseline rule** (phi_pi=1.5, phi_y=0.5; managed phi_s=0.3): Float 29.41, Managed 14.83, Peg 100.31. With the cross-sector term (full decomposition on the slides, `code/cross_sector_by_shock.py`): 30.2/15.7/105.9.
    ~62% of the peg's loss is the risk-premium shock; RP off: Peg/Float 1.4. Peg ~45x an optimized rule (~18x with RP off).
    Peg's margin vs RP volatility (0/.5/1/3x): Peg/Float 1.4/1.9/3.4/12.6; regime-dependent premium (peg RP s.d.
    1/.5/.25/0 of float's): Peg/Float 3.4/1.8/1.4/1.3, Peg/Managed 6.8/3.6/2.8/2.6 (`code/peg_margin_rp.py`, exact).
