@@ -9,7 +9,7 @@ Notes per slide can go on indented lines underneath.
 
 
 
-=== CURRENT DECK (updated 2026-11-30: theory condensed to two slides; 28 main slides + title, 15 backup) ===
+=== CURRENT DECK (updated 2026-11-30: theory before calibration; IRF framing slides folded into the IRF slides; 26 main slides + title, 15 backup) ===
 
 Introduction
   1. Question
@@ -20,32 +20,30 @@ Model
   5. Model overview
   6. Firms and the production network
   7. Monetary policy: three regimes on one rule
-  8. Calibration: Chile, three sectors
-  How the model responds to shocks (impulse responses, three regimes as lines, loss per shock in the legend)
-  9. How the model responds to shocks (reading guide)
- 10. Services productivity: a weak rule, not the exchange rate
- 11. Import price: the float's appreciation absorbs it
- 12. Export price: the classical case against pegs, but small
- 13. Risk premium: inefficient moves and the peg's real cost
- 14. What the impulse responses imply (-> leads into Results I and II)
 Theory
- 15. Theory: the exchange rate as a cost-push shock (Prop. 1 + Prop. 2, short implications)
- 16. Welfare (cross-sector term written out)
+  8. Theory: the exchange rate as a cost-push shock (Prop. 1 + Prop. 2, short implications)
+  9. Welfare (cross-sector term written out)
+Calibration and impulse responses (each IRF slide: one-line reading guide under the figure; three regimes as lines, loss per shock in the legend)
+ 10. Calibration: Chile, three sectors
+ 11. Services productivity: a weak rule, not the exchange rate
+ 12. Import price: the float's appreciation absorbs it
+ 13. Export price: the classical case against pegs, but small
+ 14. Risk premium: inefficient moves and the peg's real cost
 Results I: regimes
- 17. Regimes at the baseline rule
- 18. Which shock drives which loss?
- 19. The peg's margin depends on the risk premium; the ranking does not
+ 15. Regimes at the baseline rule
+ 16. Which shock drives which loss?
+ 17. The peg's margin depends on the risk premium; the ranking does not
 Results II: value of FX stabilization
- 20. The exercise: how much is an exchange-rate term worth?
- 21. Optimized rule: the FX term adds little      <- title depends on the open framing decision
- 22. Moderate rule: the FX term is worth much more
- 23. Which structural features matter?
- 24. Upstream or downstream: where imported inputs enter
- 25. The wrong output gap gives the wrong advice
- 26. Implication for the regime ranking
+ 18. The exercise: how much is an exchange-rate term worth?
+ 19. Optimized rule: the FX term adds little      <- title depends on the open framing decision
+ 20. Moderate rule: the FX term is worth much more
+ 21. Which structural features matter?
+ 22. Upstream or downstream: where imported inputs enter
+ 23. The wrong output gap gives the wrong advice
+ 24. Implication for the regime ranking
 Conclusion
- 27. Conclusion and policy implications
- 28. Next steps
+ 25. Conclusion and policy implications
+ 26. Next steps
 Backup
  B1. Benchmark: divine coincidence in the closed network economy
  B2. Proposition 1 in detail (Gamma decomposition, Services' 41% inherited exposure)

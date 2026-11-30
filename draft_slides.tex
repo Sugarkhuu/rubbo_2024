@@ -165,111 +165,6 @@ $\pi^{DC}_t$: inflation index weighted towards large, sticky sectors (Theory).}
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Calibration: Chile, three sectors}
-\small
-\begin{tabular}{lccc}
-\toprule
- & Resource & Manuf. & Services \\
-\midrule
-Import share $\Omega^F_i$ & 0.08 & \textbf{0.19} & 0.07 \\
-Consumption share $\beta^H_i$ & 0.03 & 0.23 & \textbf{0.74} \\
-Calvo reset prob.\ $\delta_i$ & 0.90 & 0.31 & \textbf{0.16} \\
-Domar weight $\lambda_i$ & 0.07 & 0.38 & \textbf{1.11} \\
-Import centrality $M_i$ & 0.15 & 0.28 & 0.12 \\
-DC index weight & 0.00 & 0.07 & \textbf{0.93} \\
-\bottomrule
-\end{tabular}
-\vspace{6pt}
-\small
-\begin{itemize}\setlength\itemsep{4pt}
-\item IO data: Banco Central de Chile, Cuadros 12$\times$12 (2023), 12 activities $\to$ 3 sectors.
-Households: 22\% of consumption imported (same table).
-\item \hl{Manufacturing} is the importer.
-\item \hl{Services} is large and sticky (6 quarters) $\Rightarrow$ dominates welfare; imports little directly but
-\textbf{41\%} of its import exposure is inherited.
-\item Network dial $d$: scales all cross-sector IO links ($d=0$ none, $d=1$ data, $d=1.5$ denser).
-\end{itemize}
-\end{frame}
-
-\begin{frame}{How the model responds to shocks}
-\begin{itemize}\setlength\itemsep{6pt}
-\item Each figure: a 1\% shock at the baseline rule ($\phi_\pi=1.5$, $\phi_y=0.5$; managed float $\phi_s=0.3$),
-\hl{one line per regime}: \textcolor[HTML]{1f77b4}{float}, \textcolor[HTML]{7f7f7f}{managed float},
-\textcolor[HTML]{d62728}{peg}.
-\item Six variables: nominal exchange rate, policy rate, CPI inflation, Services and Manufacturing inflation, and the
-output gap against the \hl{flexible-price} level.
-\item Legend: each regime's \hl{welfare loss from that shock} ($\times10^{-4}$, output gap + price dispersion).
-\item Three questions for each shock:
-\begin{enumerate}\small
-\item Does the exchange rate absorb the shock, and would it move the same way with flexible prices?
-\item Does the cost reach the large, sticky Services sector?
-\item Does output move away from its flexible-price level?
-\end{enumerate}
-\end{itemize}
-\where{Main text: Services productivity, import price, export price, risk premium. Backup: Manufacturing and Resource
-productivity, foreign demand. Inflation and the policy rate are annualized.}
-\end{frame}
-
-\begin{frame}{Services productivity: a weak rule, not the exchange rate}
-\centering
-\includegraphics[width=0.9\textwidth]{figs/irf_eps_a3.png}\\[-2pt]
-\begin{itemize}\footnotesize\setlength\itemsep{1pt}
-\item Productivity rises in the large, sticky sector; its prices fall only slowly. With $\phi_\pi=1.5$ the float cuts
-the rate too little: output stays \hl{below its flexible-price level for years} (loss 22.3, three quarters of the
-float's total).
-\item The managed float's exchange-rate term adds easing as the peso appreciates (loss 10.2); the peg cannot ease at
-all and opens a larger gap at first (loss 17.3).
-\end{itemize}
-\takeaway{a real shock, and the cost is a too-weak inflation response, not the exchange rate (Results II).}
-\end{frame}
-
-\begin{frame}{Import price: the float's appreciation absorbs it}
-\centering
-\includegraphics[width=0.9\textwidth]{figs/irf_eps_pF.png}\\[-2pt]
-\begin{itemize}\footnotesize\setlength\itemsep{1pt}
-\item Float: the rule raises the rate a little, the peso appreciates 0.7\% and offsets most of the higher world price
-(loss 0.1).
-\item Peg: the full rise reaches peso prices --- Manufacturing first, then Services through the network; CPI inflation
-jumps and output rises 1.9\% above its flexible-price level as the real rate falls (loss 14.4).
-\end{itemize}
-\takeaway{this exchange-rate movement is efficient; resisting it (managed float: 1.1; peg: 14.4) is costly.}
-\end{frame}
-
-\begin{frame}{Export price: the classical case against pegs, but small}
-\centering
-\includegraphics[width=0.9\textwidth]{figs/irf_eps_pX.png}\\[-2pt]
-\begin{itemize}\footnotesize\setlength\itemsep{1pt}
-\item Float: the peso appreciates 0.3\% and little else moves (loss 0.1).
-\item Peg: no appreciation, so demand and prices rise --- output 0.7\% above its flexible-price level (loss 2.2).
-Foreign-demand shocks look the same (backup).
-\end{itemize}
-\takeaway{the terms-of-trade case against pegs is visible but accounts for only 2\% of the peg's loss.}
-\end{frame}
-
-\begin{frame}{Risk premium: inefficient moves and the peg's real cost}
-\centering
-\includegraphics[width=0.9\textwidth]{figs/irf_eps_rp.png}\\[-2pt]
-\begin{itemize}\footnotesize\setlength\itemsep{1pt}
-\item Float: the peso depreciates 1.9\%; imported-input costs rise, Manufacturing then Services inflation follow, and
-output barely moves (loss 2.2). The flexible-price economy would not show this depreciation: it is inefficient.
-\item Peg: to hold the peg the rate rises 4 pp; output falls \hl{4.8\% below} its flexible-price level, then prices
-rebound (loss 62.3 --- 62\% of the peg's total).
-\end{itemize}
-\takeaway{the peg turns a financial shock into an output collapse; the floats let the exchange rate take it.}
-\end{frame}
-
-\begin{frame}{What the impulse responses imply}
-\begin{itemize}\setlength\itemsep{8pt}
-\item \textbf{Floats:} losses come from \hl{real shocks hitting sticky Services} under a weak inflation response
-$\Rightarrow$ a stronger response to the right index removes most of them (Results II).
-\item \textbf{Peg:} losses come from shocks the exchange rate would otherwise absorb --- risk premium (62\%),
-Services productivity (17\%), import price (14\%) $\Rightarrow$ by far the worst regime (Results I).
-\item \textbf{Exchange-rate moves:} after real shocks they are largely efficient (the float handles them at almost no
-cost); after risk-premium shocks they are not $\Rightarrow$ leaning against the exchange rate can only help against
-\hl{financial} shocks, and the network decides how much (Theory, Results II).
-\end{itemize}
-\end{frame}
-
 %======================================================================
 \section{Theory}
 %======================================================================
@@ -320,7 +215,87 @@ terms (an approximation).
 \end{itemize}
 \end{frame}
 
+%======================================================================
+\section[Quantitative]{Calibration and impulse responses}
+%======================================================================
 
+\begin{frame}{Calibration: Chile, three sectors}
+\small
+\begin{tabular}{lccc}
+\toprule
+ & Resource & Manuf. & Services \\
+\midrule
+Import share $\Omega^F_i$ & 0.08 & \textbf{0.19} & 0.07 \\
+Consumption share $\beta^H_i$ & 0.03 & 0.23 & \textbf{0.74} \\
+Calvo reset prob.\ $\delta_i$ & 0.90 & 0.31 & \textbf{0.16} \\
+Domar weight $\lambda_i$ & 0.07 & 0.38 & \textbf{1.11} \\
+Import centrality $M_i$ & 0.15 & 0.28 & 0.12 \\
+DC index weight & 0.00 & 0.07 & \textbf{0.93} \\
+\bottomrule
+\end{tabular}
+\vspace{6pt}
+\small
+\begin{itemize}\setlength\itemsep{4pt}
+\item IO data: Banco Central de Chile, Cuadros 12$\times$12 (2023), 12 activities $\to$ 3 sectors.
+Households: 22\% of consumption imported (same table).
+\item \hl{Manufacturing} is the importer.
+\item \hl{Services} is large and sticky (6 quarters) $\Rightarrow$ dominates welfare; imports little directly but
+\textbf{41\%} of its import exposure is inherited.
+\item Network dial $d$: scales all cross-sector IO links ($d=0$ none, $d=1$ data, $d=1.5$ denser).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Services productivity: a weak rule, not the exchange rate}
+\centering
+\includegraphics[width=0.86\textwidth]{figs/irf_eps_a3.png}\\[-3pt]
+{\scriptsize\color{gray}1\% shock, baseline rule; legend: loss from this shock ($\times10^{-4}$); rates annualized.}\par
+\begin{itemize}\footnotesize\setlength\itemsep{1pt}
+\item Productivity rises in the large, sticky sector; its prices fall only slowly. With $\phi_\pi=1.5$ the float cuts
+the rate too little: output stays \hl{below its flexible-price level for years} (loss 22.3, three quarters of the
+float's total).
+\item The managed float's exchange-rate term adds easing as the peso appreciates (loss 10.2); the peg cannot ease at
+all and opens a larger gap at first (loss 17.3).
+\end{itemize}
+\takeaway{real shocks in sticky Services under a weak inflation response drive the floats' losses (Results II).}
+\end{frame}
+
+\begin{frame}{Import price: the float's appreciation absorbs it}
+\centering
+\includegraphics[width=0.86\textwidth]{figs/irf_eps_pF.png}\\[-3pt]
+{\scriptsize\color{gray}1\% shock, baseline rule; legend: loss from this shock ($\times10^{-4}$); rates annualized.}\par
+\begin{itemize}\footnotesize\setlength\itemsep{1pt}
+\item Float: the rule raises the rate a little, the peso appreciates 0.7\% and offsets most of the higher world price
+(loss 0.1).
+\item Peg: the full rise reaches peso prices --- Manufacturing first, then Services through the network; CPI inflation
+jumps and output rises 1.9\% above its flexible-price level as the real rate falls (loss 14.4).
+\end{itemize}
+\takeaway{this exchange-rate movement is efficient; resisting it (managed float: 1.1; peg: 14.4) is costly.}
+\end{frame}
+
+\begin{frame}{Export price: the classical case against pegs, but small}
+\centering
+\includegraphics[width=0.86\textwidth]{figs/irf_eps_pX.png}\\[-3pt]
+{\scriptsize\color{gray}1\% shock, baseline rule; legend: loss from this shock ($\times10^{-4}$); rates annualized.}\par
+\begin{itemize}\footnotesize\setlength\itemsep{1pt}
+\item Float: the peso appreciates 0.3\% and little else moves (loss 0.1).
+\item Peg: no appreciation, so demand and prices rise --- output 0.7\% above its flexible-price level (loss 2.2).
+Foreign-demand shocks look the same (backup).
+\end{itemize}
+\takeaway{the terms-of-trade case against pegs is visible but accounts for only 2\% of the peg's loss.}
+\end{frame}
+
+\begin{frame}{Risk premium: inefficient moves and the peg's real cost}
+\centering
+\includegraphics[width=0.86\textwidth]{figs/irf_eps_rp.png}\\[-3pt]
+{\scriptsize\color{gray}1\% shock, baseline rule; legend: loss from this shock ($\times10^{-4}$); rates annualized.}\par
+\begin{itemize}\footnotesize\setlength\itemsep{1pt}
+\item Float: the peso depreciates 1.9\%; imported-input costs rise, Manufacturing then Services inflation follow, and
+output barely moves (loss 2.2). The flexible-price economy would not show this depreciation: it is inefficient.
+\item Peg: to hold the peg the rate rises 4 pp; output falls \hl{4.8\% below} its flexible-price level, then prices
+rebound (loss 62.3 --- 62\% of the peg's total).
+\end{itemize}
+\takeaway{the only shock with inefficient FX moves; the peg turns it into an output collapse.}
+\end{frame}
 
 %======================================================================
 \section[Results I]{Results I: regimes}
