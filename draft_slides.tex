@@ -140,8 +140,8 @@ exchange-rate regimes.
 \[ Y_{it}=A_{it}\,L_{it}^{\alpha_i}\prod_{j}X_{ijt}^{\Omega^H_{ij}}\,M_{it}^{\Omega^F_i},\qquad
 \alpha_i+\textstyle\sum_j\Omega^H_{ij}+\Omega^F_i=1 \]
 Log marginal cost:
-\[ mc_{it}=\alpha_iw_t+\sum_j\Omega^H_{ij}p_{jt}+\Omega^F_i\,s_t-\log A_{it},\qquad s_t\equiv e_t+p^*_t \]
-\where{$s_t$: peso import price (log exchange rate $e_t$ plus log dollar import price $p^*_t$).}
+\[ mc_{it}=\alpha_iw_t+\sum_j\Omega^H_{ij}p_{jt}+\Omega^F_i\,p^F_t-\log A_{it},\qquad p^F_t\equiv e_t+p^*_t \]
+\where{$p^F_t=\log P^F_t$: peso import price (log exchange rate $e_t$ plus log dollar import price $p^*_t$).}
 \begin{itemize}\small\setlength\itemsep{4pt}
 \item Imports priced in dollars at the border: $P^F_t=\mathcal E_tP^*_t$ ($\mathcal E_t$: pesos per dollar).
 \item \hl{Costs travel downstream}: total import centrality $M_i=[(I-\Omega^H)^{-1}\bm\Omega^F]_i$ = imports embodied in
@@ -292,7 +292,7 @@ sectors weigh more):\quad $\pi^{DC}_t=\rho\,\mathbb E_t\pi^{DC}_{t+1}+\kappa_{DC
 
 \begin{frame}{Proposition 1: the exchange rate enters every sector's Phillips curve}
 \[ \bm\pi_t=\rho(I-\mathcal V)\mathbb E_t\bm\pi_{t+1}+\mathcal B(\gamma+\varphi)\tilde y_t
--\big(\text{lagged prices, productivity}\big)+\boxed{\Gamma\,s_t} \]
+-\big(\text{lagged prices, productivity}\big)+\boxed{\Gamma\,p^F_t} \]
 \[ \Gamma=\mathcal V\mathbf 1=\underbrace{\tilde A\big(\bm\Omega^F+(1-\omega_c)\bm\alpha\big)}_{\substack{\text{imported inputs (own + suppliers')}\\
 \text{+ imported consumption via the wage}}}+\ \text{wage feedback} \]
 \where{$\bm\alpha$: vector of labor shares $\alpha_i$; $\Delta=\mathrm{diag}(\hat\delta_i)$; $\tilde A=\Delta(I-\Omega^H\Delta)^{-1}$: input--output
@@ -323,7 +323,7 @@ Fanelli--Straub).
 \begin{frame}{Proposition 2: the divine coincidence breaks --- and what remains}
 \textbf{(a)} With imported inputs ($m\equiv\bm\lambda^\top\bm\Omega^F>0$) \hl{no inflation index is free of cost-push}.
 \\[4pt]
-\textbf{(b)} Under the maintained approximation, with $q_t=s_t-\bm\beta^{H\top}\bm p_t$ (real import price):
+\textbf{(b)} Under the maintained approximation, with $q_t=p^F_t-\bm\beta^{H\top}\bm p_t$ (real import price):
 \[ \pi^{DC}_t=\rho\,\mathbb E_t\pi^{DC}_{t+1}+\kappa_x\,x_t+\boxed{\kappa_q\,(q_t-q^{\text{flex}}_t)} \]
 \where{$\kappa_q=\tilde m/K$, \ $\tilde m=1-\omega_c(1-m)$ (total import intensity), \ $K=\sum_i\lambda_i(1-\hat\delta_i)/\hat\delta_i$;
 $\kappa_x$: slope on the flexible-price gap.}
