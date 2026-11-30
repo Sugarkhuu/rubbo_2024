@@ -37,7 +37,7 @@ Results II: value of FX stabilization
  18. Which structural features matter? (ablations + upstreamness in one table, with the optimized loss)
  19. The wrong output gap gives the wrong advice (two gaps defined; FX-term value closed vs flex gap by density; why)
 Conclusion
- 20. Conclusion and policy implications
+ 20. Conclusion (four one-line messages + takeaway)
  21. Next steps
 Backup
  B1. Benchmark: divine coincidence in the closed network economy
