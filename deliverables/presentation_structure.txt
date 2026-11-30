@@ -9,7 +9,7 @@ Notes per slide can go on indented lines underneath.
 
 
 
-=== CURRENT DECK (updated 2026-11-30: theory before calibration; IRF framing slides folded into the IRF slides; regime table and shock decomposition merged; 25 main slides + title, 15 backup) ===
+=== CURRENT DECK (updated 2026-11-30: theory before calibration; IRF framing slides folded into the IRF slides; regime table and shock decomposition merged; 25 main slides + title, 16 backup) ===
 
 Introduction
   1. Question
@@ -31,7 +31,7 @@ Calibration and impulse responses (each IRF slide: one-line reading guide under 
  14. Risk premium: inefficient moves and the peg's real cost
 Results I: regimes
  15. Regimes at the baseline rule: which shock drives which loss? (absolute losses by shock, total, gap/dispersion split)
- 16. The peg's margin depends on the risk premium; the ranking does not
+ 16. Even if pegs lower the risk premium, the peg loses (regime-dependent premium table; ranking robustness in two lines)
 Results II: value of FX stabilization
  17. The exercise: how much is an exchange-rate term worth?
  18. Optimized rule: the FX term adds little      <- title depends on the open framing decision
@@ -51,11 +51,12 @@ Backup
  B5. Why Services? Who bears the loss, who prefers which regime
  B6. How the value of the FX term depends on the rest of the rule
  B7. The ranking across countries, resolution and model variants
- B8. Policy implications in detail
- B9. The network spreads exchange-rate exposure - an example
- B10. What the structure determines
- B11. Data-based shock sizes
- B12. Comparison with Chilean data
- B13. Impulse responses: Manufacturing productivity
- B14. Impulse responses: Resource productivity
- B15. Impulse responses: foreign demand
+ B8. The peg's margin and the size of the risk premium (volatility scaling, Chilean data, Psi)
+ B9. Policy implications in detail
+ B10. The network spreads exchange-rate exposure - an example
+ B11. What the structure determines
+ B12. Data-based shock sizes
+ B13. Comparison with Chilean data
+ B14. Impulse responses: Manufacturing productivity
+ B15. Impulse responses: Resource productivity
+ B16. Impulse responses: foreign demand

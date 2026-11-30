@@ -334,39 +334,30 @@ only because $\phi_\pi=1.5$ is weak (Results II).
 \takeaway{the peg's cost is financial shocks (interest parity forces the rate to track the premium), not terms of trade (2\%).}
 \end{frame}
 
-\begin{frame}{The peg's margin depends on the risk premium; the ranking does not}
-\scriptsize\textcolor{gray}{Baseline rule, flexible-price gap; exact from the shock decomposition.}\par
-\vspace{3pt}
-\small\setlength\tabcolsep{4pt}
-\textbf{Volatility of the premium} (all regimes)\\[2pt]
+\begin{frame}{Even if pegs lower the risk premium, the peg loses}
+\scriptsize\textcolor{gray}{Baseline rule, flexible-price gap; risk-premium s.d.\ 1\% under the floats; exact from the
+shock decomposition.}\par
+\vspace{8pt}
+\normalsize
+\textbf{Regime-dependent premium} (Itskhoki--Mukhin)\\[4pt]
 \begin{tabular}{lcccc}
 \toprule
-RP s.d.\ (\(\times\) baseline) & 0 & 0.5 & 1 & 3 \\
+Risk-premium s.d.\ under the peg & 1\% & 0.5\% & 0.25\% & 0 \\
 \midrule
-Peg / Float & 1.4 & 1.9 & 3.4 & 12.6 \\
+Peg / Float & 3.4 & 1.8 & 1.4 & \textbf{1.3} \\
+Peg / Managed & 6.8 & 3.6 & 2.8 & \textbf{2.6} \\
 \bottomrule
 \end{tabular}
-
-\vspace{5pt}
-\textbf{Regime-dependent premium} (Itskhoki--Mukhin)\\[2pt]
-\begin{tabular}{lcccc}
-\toprule
-RP s.d.\ under peg & 1\% & 0.5\% & 0.25\% & 0 \\
-\midrule
-Peg / Float & 3.4 & 1.8 & 1.4 & 1.3 \\
-Peg / Managed & 6.8 & 3.6 & 2.8 & 2.6 \\
-\bottomrule
-\end{tabular}
-\vspace{2pt}
-\footnotesize
-\begin{itemize}\setlength\itemsep{1pt}
-\item \textbf{Chilean data}: peg/float 2.2--11 with the premium matched to FX volatility; 1.4--3.2 if sized by the
-sovereign spread. Debt elasticity $\Psi$: 4.3 $\to$ 2.5.
-\item \textbf{Managed $<$ Float $\ll$ Peg} also holds for Korea, Czechia, full IO resolution (12/33/81 sectors), network
-topology, sector-specific exports, second-order solution (backup) --- but \emph{not} if prices are much more flexible
-than in the data.
-\item The size of the peg's disadvantage is a statement about \hl{financial volatility}.
+\vspace{10pt}
+\small
+\begin{itemize}\setlength\itemsep{5pt}
+\item With \hl{no premium shock at all} under the peg, it still loses: its interest rate cannot respond to
+productivity and import-price shocks.
+\item The ranking Managed $<$ Float $<$ Peg holds across countries, 12--81 sectors, network variants and the
+second-order solution (backup).
+\item It fails only if prices are \hl{much more flexible} than in the data.
 \end{itemize}
+\takeaway{financial volatility sets the \emph{size} of the peg's disadvantage, not its sign.}
 \end{frame}
 
 
@@ -694,6 +685,28 @@ diversify (Gabaix 2011).
 \end{itemize}
 \vspace{2pt}
 \textbf{Network premium}: removing the network cuts the loss by 66\% (float), 67\% (peg), 64\% (managed).
+\end{frame}
+
+\begin{frame}{Backup: the peg's margin and the size of the risk premium}
+\scriptsize\textcolor{gray}{Baseline rule, flexible-price gap; exact from the shock decomposition.}\par
+\vspace{6pt}
+\small
+\textbf{Volatility of the premium} (same in all regimes)\\[3pt]
+\begin{tabular}{lcccc}
+\toprule
+Risk-premium s.d.\ ($\times$ baseline) & 0 & 0.5 & 1 & 3 \\
+\midrule
+Peg / Float & 1.4 & 1.9 & 3.4 & 12.6 \\
+\bottomrule
+\end{tabular}
+\vspace{8pt}
+\begin{itemize}\setlength\itemsep{4pt}
+\item \textbf{Chilean data}: peg/float 2.2--11 with the premium matched to the volatility of the exchange rate;
+1.4--3.2 if sized by the sovereign spread.
+\item \textbf{Debt elasticity} $\Psi$ (0.005 $\to$ 0.08): peg/float 4.3 $\to$ 2.5.
+\item Each regime's risk-premium loss scales with the premium's variance; at baseline it is 62\% of the peg's
+loss and 8\% of the float's.
+\end{itemize}
 \end{frame}
 
 \begin{frame}{Backup: policy implications in detail}
