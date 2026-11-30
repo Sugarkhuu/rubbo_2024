@@ -274,82 +274,52 @@ cost); after risk-premium shocks they are not $\Rightarrow$ leaning against the 
 \section{Theory}
 %======================================================================
 
-\begin{frame}{Benchmark: divine coincidence in the closed network economy}
-Sectoral Phillips curve (Rubbo 2024), stacked over sectors:
-\[ \bm\pi_t=\rho(I-\mathcal V)\mathbb E_t\bm\pi_{t+1}+\mathcal B(\gamma+\varphi)\tilde y_t-\mathcal V\bm\chi_t,
-\qquad \mathcal V\mathbf 1=\mathbf 0 \]
-\where{$\rho$: discount factor; $\gamma,\varphi$: risk aversion, inverse Frisch elasticity; $\tilde y_t$: output gap
-(output vs.\ productivity); $\bm\chi_t$: productivity and lagged prices; $\mathcal V,\mathcal B$: matrices built from the
-network and stickiness.}
-\begin{itemize}\setlength\itemsep{6pt}
-\item Only \emph{relative} productivity shocks create cost-push (rows of $\mathcal V$ sum to zero).
-\item $\Rightarrow$ one index nets them out:
-$\pi^{DC}_t=\sum_iw^{DC}_i\pi_{it}$, \ $w^{DC}_i\propto\lambda_i\,\frac{1-\hat\delta_i}{\hat\delta_i}$ \ (large and sticky
-sectors weigh more):\quad $\pi^{DC}_t=\rho\,\mathbb E_t\pi^{DC}_{t+1}+\kappa_{DC}\tilde y_t$.
-\item \hl{Divine coincidence}: stabilizing $\pi^{DC}$ closes the output gap.
+\begin{frame}{Theory: the exchange rate as a cost-push shock}
+\textbf{Proposition 1} (sectoral Phillips curves)
+\[ \bm\pi_t=\rho(I-\mathcal V)\mathbb E_t\bm\pi_{t+1}+\mathcal B(\gamma+\varphi)\tilde y_t-\mathcal V\bm\chi_t
++\boxed{\Gamma\,p^F_t},\qquad \Gamma=\mathcal V\mathbf 1\neq\mathbf 0 \]
+\vspace{-6pt}
+\begin{itemize}\small\setlength\itemsep{1pt}
+\item Import price = \hl{cost-push in every sector}; the network passes it downstream.
+\item Chile: $\Gamma=(0.19,\,0.038,\,0.007)$; 41\% of Services' exposure comes through suppliers.
 \end{itemize}
-\end{frame}
-
-\begin{frame}{Proposition 1: the exchange rate enters every sector's Phillips curve}
-\[ \bm\pi_t=\rho(I-\mathcal V)\mathbb E_t\bm\pi_{t+1}+\mathcal B(\gamma+\varphi)\tilde y_t
--\big(\text{lagged prices, productivity}\big)+\boxed{\Gamma\,p^F_t} \]
-\[ \Gamma=\mathcal V\mathbf 1=\underbrace{\tilde A\big(\bm\Omega^F+(1-\omega_c)\bm\alpha\big)}_{\substack{\text{imported inputs (own + suppliers')}\\
-\text{+ imported consumption via the wage}}}+\ \text{wage feedback} \]
-\where{$\bm\alpha$: vector of labor shares $\alpha_i$; $\Delta=\mathrm{diag}(\hat\delta_i)$; $\tilde A=\Delta(I-\Omega^H\Delta)^{-1}$: input--output
-inverse in which each round of pass-through is scaled by the supplier's reset probability.}
-\begin{itemize}\small\setlength\itemsep{4pt}
-\item The peso import price is a \hl{cost-push shock in every sector}, with loading $\Gamma_i$.
-\item \hl{Openness breaks the zero row sums}: $\mathcal V\mathbf 1=\Gamma\neq0$.
-\item Chile: $\Gamma=(0.19,\,0.038,\,0.007)$ on impact. Services imports only 7\% directly, but \hl{41\%} of its
-import exposure comes through suppliers (mainly Manufacturing) and arrives over later quarters.
-\item Maintained approximation: labor supply written as in the closed economy (consumption = output).
+\vspace{4pt}
+\textbf{Proposition 2} (divine-coincidence index)
+\[ \pi^{DC}_t=\rho\,\mathbb E_t\pi^{DC}_{t+1}+\kappa_x\,x_t+\boxed{\kappa_q\,(q_t-q^{\text{flex}}_t)},
+\qquad \kappa_q=\tilde m/K \]
+\vspace{-6pt}
+\begin{itemize}\small\setlength\itemsep{1pt}
+\item \hl{Divine coincidence breaks} --- but only for \hl{inefficient} moves ($q\neq q^{\text{flex}}$, mainly risk premium).
+\item Efficient moves: \hl{don't lean} against them.
+\item Network raises import intensity: $m=0.130\to0.158\to0.179$ ($d=0,1,1.5$).
 \end{itemize}
-\end{frame}
-
-\begin{frame}{Two output gaps: efficient vs inefficient exchange-rate moves}
-\begin{itemize}\setlength\itemsep{6pt}
-\item \textbf{Closed-economy gap} $\tilde y_t$: output vs.\ productivity only.
-\item \textbf{Flexible-price gap} $x_t=y_t-y^{\text{flex}}_t$: output vs.\ the \emph{same open economy} with flexible prices
---- the welfare-relevant benchmark. ($y^{\text{flex}}$: twin model with all reset probabilities $=0.999$.)
-\item \hl{Efficient} FX move: the flexible-price economy would show it too (e.g.\ after a fall in foreign demand or the
-export price). Policy should not resist it.
-\item \hl{Inefficient} FX move: the sticky-price response differs from the flexible-price one.
-\item ``Efficient'' is relative to the flexible-price benchmark, \emph{not} first best: with a second instrument (FX
-intervention) one would also correct the flexible-price response to risk-premium shocks (Itskhoki--Mukhin,
-Fanelli--Straub).
-\end{itemize}
-\end{frame}
-
-\begin{frame}{Proposition 2: the divine coincidence breaks --- and what remains}
-\textbf{(a)} With imported inputs ($m\equiv\bm\lambda^\top\bm\Omega^F>0$) \hl{no inflation index is free of cost-push}.
-\\[4pt]
-\textbf{(b)} Under the maintained approximation, with $q_t=p^F_t-\bm\beta^{H\top}\bm p_t$ (real import price):
-\[ \pi^{DC}_t=\rho\,\mathbb E_t\pi^{DC}_{t+1}+\kappa_x\,x_t+\boxed{\kappa_q\,(q_t-q^{\text{flex}}_t)} \]
-\where{$\kappa_q=\tilde m/K$, \ $\tilde m=1-\omega_c(1-m)$ (total import intensity), \ $K=\sum_i\lambda_i(1-\hat\delta_i)/\hat\delta_i$;
-$\kappa_x$: slope on the flexible-price gap.}
-\begin{itemize}\small\setlength\itemsep{4pt}
-\item \textbf{Intuition:} relative productivity shocks push some sectors up and others down $\Rightarrow$ a weighted
-average cancels them. The import price pushes \hl{all sectors up at once} $\Rightarrow$ nothing cancels it.
-\item Stabilizing $\pi^{DC}$ closes $x_t$ \textbf{iff} $q_t=q^{\text{flex}}_t$: only \hl{inefficient} moves of the real import
-price create a trade-off, weighted by total import intensity $\tilde m$.
-\item \textbf{Network} raises import intensity: $m=0.130$ (no network) $\to$ 0.158 (Chile) $\to$ 0.179 ($d=1.5$).
-\end{itemize}
+\where{$\tilde y$: closed-economy gap; $x=y-y^{\mathrm{flex}}$: flexible-price gap; $q=p^F-\bm\beta^{H\top}\mathbf p$: real import price;
+$\bm\chi$: productivity, lagged prices; $\pi^{DC}=\sum_iw_i\pi_i$, $w_i\propto\lambda_i(1-\hat\delta_i)/\hat\delta_i$;
+$m=\bm\lambda^\top\bm\Omega^F$, $\tilde m=1-\omega_c(1-m)$, $K=\sum_i\lambda_i(1-\hat\delta_i)/\hat\delta_i$.}
 \end{frame}
 
 \begin{frame}{Welfare}
-\[ \mathbb W=\tfrac12\,\mathbb E\Big[\underbrace{(\gamma+\varphi)x_t^2}_{\text{output gap}}
-+\underbrace{\sum_i\zeta_i\pi_{it}^2}_{\text{price dispersion}}+\underbrace{\cdots}_{\text{cross-sector (small)}}\Big] \]
-\[ \zeta_i=\lambda_i\,\varepsilon\,\frac{1-\hat\delta_i}{\hat\delta_i} \]
-\where{$\varepsilon$: elasticity of substitution within a sector.}
-\begin{itemize}\setlength\itemsep{6pt}
-\item A sector's inflation is costly when the sector is \hl{large and sticky} $\Rightarrow$ Services dominates.
-\item Units: loss per quarter as a fraction of steady-state consumption, $\times10^{-4}$ (a loss of 10 = 0.1\% of
-consumption). With 1\% shocks, \hl{ratios} are the meaningful objects.
-\item \textbf{Approximation:} closed-economy loss with the open-economy gap. A full open-economy loss also has
-real-exchange-rate and trade-imbalance terms (Corsetti--Dedola--Leduc 2010; De Paoli 2009) --- likely to raise the value
-of leaning against the exchange rate.
+\vspace{-4pt}
+\[ \mathbb W=\tfrac12\,\mathbb E\Big[\underbrace{(\gamma+\varphi)\,x_t^2}_{\text{output gap}}
++\underbrace{\sum_i\zeta_i\,\pi_{it}^2}_{\text{within sector}}
++\underbrace{\Phi_C(\bm\mu_t)+\sum_i\lambda_i\,\Phi_i(\bm\mu_t)}_{\text{cross sector}}\Big] \]
+\vspace{-8pt}
+\[ \zeta_i=\lambda_i\,\varepsilon\,\frac{1-\hat\delta_i}{\hat\delta_i},\qquad
+\mu_{it}=p_{it}-mc_{it}\ \ \text{(markup gap)} \]
+\vspace{-4pt}
+{\small
+\[ \Phi_C=\tfrac12\sum_{j,k}\omega_c^2\beta^H_j\beta^H_k(\mu_j-\mu_k)^2+\eta\,\omega_c(1-\omega_c)\sum_j\beta^H_j\mu_j^2 \]
+\[ \Phi_i=\tfrac12\sum_{j,k}\Omega^H_{ij}\Omega^H_{ik}(\mu_j-\mu_k)^2+(\alpha_i+\Omega^F_i)\sum_j\Omega^H_{ij}\mu_j^2 \]}
+\where{$\Phi_C,\Phi_i$: Baqaee--Farhi operators for consumption and sector $i$'s inputs (Cobb--Douglas nests;
+$\eta=1.5$: home vs.\ foreign consumption); $\mu=0$ for labor and imports; $\varepsilon$: within-sector elasticity.}
+\begin{itemize}\small\setlength\itemsep{1pt}
+\item Within sector: \hl{large and sticky} sectors $\Rightarrow$ Services dominates.
+\item Cross sector: adds \hl{3--6\%} (float 2.7, managed 5.7, peg 5.5\%); ranking unchanged $\Rightarrow$ omitted below.
+\item Per-quarter loss, share of steady-state consumption, $\times10^{-4}$. No real-exchange-rate or trade-imbalance
+terms (an approximation).
 \end{itemize}
 \end{frame}
+
 
 
 %======================================================================
@@ -622,6 +592,69 @@ in for a weak inflation response.}
 \appendix
 \section{Backup}
 %======================================================================
+
+\begin{frame}{Backup: benchmark --- divine coincidence in the closed network economy}
+Sectoral Phillips curve (Rubbo 2024), stacked over sectors:
+\[ \bm\pi_t=\rho(I-\mathcal V)\mathbb E_t\bm\pi_{t+1}+\mathcal B(\gamma+\varphi)\tilde y_t-\mathcal V\bm\chi_t,
+\qquad \mathcal V\mathbf 1=\mathbf 0 \]
+\where{$\rho$: discount factor; $\gamma,\varphi$: risk aversion, inverse Frisch elasticity; $\tilde y_t$: output gap
+(output vs.\ productivity); $\bm\chi_t$: productivity and lagged prices; $\mathcal V,\mathcal B$: matrices built from the
+network and stickiness.}
+\begin{itemize}\setlength\itemsep{6pt}
+\item Only \emph{relative} productivity shocks create cost-push (rows of $\mathcal V$ sum to zero).
+\item $\Rightarrow$ one index nets them out:
+$\pi^{DC}_t=\sum_iw^{DC}_i\pi_{it}$, \ $w^{DC}_i\propto\lambda_i\,\frac{1-\hat\delta_i}{\hat\delta_i}$ \ (large and sticky
+sectors weigh more):\quad $\pi^{DC}_t=\rho\,\mathbb E_t\pi^{DC}_{t+1}+\kappa_{DC}\tilde y_t$.
+\item \hl{Divine coincidence}: stabilizing $\pi^{DC}$ closes the output gap.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: Proposition 1 --- the exchange rate enters every sector's Phillips curve}
+\[ \bm\pi_t=\rho(I-\mathcal V)\mathbb E_t\bm\pi_{t+1}+\mathcal B(\gamma+\varphi)\tilde y_t
+-\big(\text{lagged prices, productivity}\big)+\boxed{\Gamma\,p^F_t} \]
+\[ \Gamma=\mathcal V\mathbf 1=\underbrace{\tilde A\big(\bm\Omega^F+(1-\omega_c)\bm\alpha\big)}_{\substack{\text{imported inputs (own + suppliers')}\\
+\text{+ imported consumption via the wage}}}+\ \text{wage feedback} \]
+\where{$\bm\alpha$: vector of labor shares $\alpha_i$; $\Delta=\mathrm{diag}(\hat\delta_i)$; $\tilde A=\Delta(I-\Omega^H\Delta)^{-1}$: input--output
+inverse in which each round of pass-through is scaled by the supplier's reset probability.}
+\begin{itemize}\small\setlength\itemsep{4pt}
+\item The peso import price is a \hl{cost-push shock in every sector}, with loading $\Gamma_i$.
+\item \hl{Openness breaks the zero row sums}: $\mathcal V\mathbf 1=\Gamma\neq0$.
+\item Chile: $\Gamma=(0.19,\,0.038,\,0.007)$ on impact. Services imports only 7\% directly, but \hl{41\%} of its
+import exposure comes through suppliers (mainly Manufacturing) and arrives over later quarters.
+\item Maintained approximation: labor supply written as in the closed economy (consumption = output).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: two output gaps --- efficient vs inefficient exchange-rate moves}
+\begin{itemize}\setlength\itemsep{6pt}
+\item \textbf{Closed-economy gap} $\tilde y_t$: output vs.\ productivity only.
+\item \textbf{Flexible-price gap} $x_t=y_t-y^{\text{flex}}_t$: output vs.\ the \emph{same open economy} with flexible prices
+--- the welfare-relevant benchmark. ($y^{\text{flex}}$: twin model with all reset probabilities $=0.999$.)
+\item \hl{Efficient} FX move: the flexible-price economy would show it too (e.g.\ after a fall in foreign demand or the
+export price). Policy should not resist it.
+\item \hl{Inefficient} FX move: the sticky-price response differs from the flexible-price one.
+\item ``Efficient'' is relative to the flexible-price benchmark, \emph{not} first best: with a second instrument (FX
+intervention) one would also correct the flexible-price response to risk-premium shocks (Itskhoki--Mukhin,
+Fanelli--Straub).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: Proposition 2 --- the divine coincidence breaks, and what remains}
+\textbf{(a)} With imported inputs ($m\equiv\bm\lambda^\top\bm\Omega^F>0$) \hl{no inflation index is free of cost-push}.
+\\[4pt]
+\textbf{(b)} Under the maintained approximation, with $q_t=p^F_t-\bm\beta^{H\top}\bm p_t$ (real import price):
+\[ \pi^{DC}_t=\rho\,\mathbb E_t\pi^{DC}_{t+1}+\kappa_x\,x_t+\boxed{\kappa_q\,(q_t-q^{\text{flex}}_t)} \]
+\where{$\kappa_q=\tilde m/K$, \ $\tilde m=1-\omega_c(1-m)$ (total import intensity), \ $K=\sum_i\lambda_i(1-\hat\delta_i)/\hat\delta_i$;
+$\kappa_x$: slope on the flexible-price gap.}
+\begin{itemize}\small\setlength\itemsep{4pt}
+\item \textbf{Intuition:} relative productivity shocks push some sectors up and others down $\Rightarrow$ a weighted
+average cancels them. The import price pushes \hl{all sectors up at once} $\Rightarrow$ nothing cancels it.
+\item Stabilizing $\pi^{DC}$ closes $x_t$ \textbf{iff} $q_t=q^{\text{flex}}_t$: only \hl{inefficient} moves of the real import
+price create a trade-off, weighted by total import intensity $\tilde m$.
+\item \textbf{Network} raises import intensity: $m=0.130$ (no network) $\to$ 0.158 (Chile) $\to$ 0.179 ($d=1.5$).
+\end{itemize}
+\end{frame}
+
 
 \begin{frame}{Backup: why Services? Who bears the loss, who prefers which regime}
 \textbf{Services bears most of the loss}

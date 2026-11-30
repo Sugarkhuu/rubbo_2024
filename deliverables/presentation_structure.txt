@@ -9,7 +9,7 @@ Notes per slide can go on indented lines underneath.
 
 
 
-=== CURRENT DECK (updated 2026-11-27: impulse-response block added; 31 main slides + title, 11 backup) ===
+=== CURRENT DECK (updated 2026-11-30: theory condensed to two slides; 28 main slides + title, 15 backup) ===
 
 Introduction
   1. Question
@@ -29,35 +29,36 @@ Model
  13. Risk premium: inefficient moves and the peg's real cost
  14. What the impulse responses imply (-> leads into Results I and II)
 Theory
- 15. Benchmark: divine coincidence in the closed network economy
- 16. Proposition 1: the exchange rate enters every sector's Phillips curve (incl. Services' 41% inherited exposure)
- 17. Two output gaps: efficient vs inefficient exchange-rate moves
- 18. Proposition 2: the divine coincidence breaks - and what remains
- 19. Welfare
+ 15. Theory: the exchange rate as a cost-push shock (Prop. 1 + Prop. 2, short implications)
+ 16. Welfare (cross-sector term written out)
 Results I: regimes
- 20. Regimes at the baseline rule
- 21. Which shock drives which loss?
- 22. The peg's margin depends on the risk premium; the ranking does not
+ 17. Regimes at the baseline rule
+ 18. Which shock drives which loss?
+ 19. The peg's margin depends on the risk premium; the ranking does not
 Results II: value of FX stabilization
- 23. The exercise: how much is an exchange-rate term worth?
- 24. Optimized rule: the FX term adds little      <- title depends on the open framing decision
- 25. Moderate rule: the FX term is worth much more
- 26. Which structural features matter?
- 27. Upstream or downstream: where imported inputs enter
- 28. The wrong output gap gives the wrong advice
- 29. Implication for the regime ranking
+ 20. The exercise: how much is an exchange-rate term worth?
+ 21. Optimized rule: the FX term adds little      <- title depends on the open framing decision
+ 22. Moderate rule: the FX term is worth much more
+ 23. Which structural features matter?
+ 24. Upstream or downstream: where imported inputs enter
+ 25. The wrong output gap gives the wrong advice
+ 26. Implication for the regime ranking
 Conclusion
- 30. Conclusion and policy implications
- 31. Next steps
+ 27. Conclusion and policy implications
+ 28. Next steps
 Backup
- B1. Why Services? Who bears the loss, who prefers which regime
- B2. How the value of the FX term depends on the rest of the rule
- B3. The ranking across countries, resolution and model variants
- B4. Policy implications in detail
- B5. The network spreads exchange-rate exposure - an example
- B6. What the structure determines
- B7. Data-based shock sizes
- B8. Comparison with Chilean data
- B9. Impulse responses: Manufacturing productivity
- B10. Impulse responses: Resource productivity
- B11. Impulse responses: foreign demand
+ B1. Benchmark: divine coincidence in the closed network economy
+ B2. Proposition 1 in detail (Gamma decomposition, Services' 41% inherited exposure)
+ B3. Two output gaps: efficient vs inefficient exchange-rate moves
+ B4. Proposition 2 in detail
+ B5. Why Services? Who bears the loss, who prefers which regime
+ B6. How the value of the FX term depends on the rest of the rule
+ B7. The ranking across countries, resolution and model variants
+ B8. Policy implications in detail
+ B9. The network spreads exchange-rate exposure - an example
+ B10. What the structure determines
+ B11. Data-based shock sizes
+ B12. Comparison with Chilean data
+ B13. Impulse responses: Manufacturing productivity
+ B14. Impulse responses: Resource productivity
+ B15. Impulse responses: foreign demand
