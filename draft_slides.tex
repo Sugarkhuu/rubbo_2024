@@ -422,26 +422,26 @@ sticky Services late, through suppliers (not yet verified with impulse responses
 \end{frame}
 
 \begin{frame}{The wrong output gap gives the wrong advice}
-\scriptsize\setlength\tabcolsep{3pt}
-Output-gap term of the loss by shock ($\times10^{-4}$, baseline rule)\\[3pt]
-\begin{tabular}{lcccc}
+\small
+\textbf{Closed-economy gap} $\tilde y$: output vs.\ its productivity-only level.\\
+\textbf{Flexible-price gap} $x=y-y^{\text{flex}}$: output vs.\ the same open economy with flexible prices.
+\vspace{6pt}
+\begin{tabular}{llcccc}
 \toprule
- & \multicolumn{2}{c}{Managed} & \multicolumn{2}{c}{Peg} \\
- & closed & flex & closed & flex \\
+\multicolumn{2}{l}{Value of FX term, optimized rule (\%)} & $d$=0 & 0.5 & 1 & 1.5 \\
 \midrule
-Sectoral TFP & 0.51 & 5.19 & 4.93 & 13.11 \\
-Import price & 0.73 & 0.54 & 11.27 & 10.38 \\
-Foreign dem.\ + export price & 0.35 & \textbf{0.02} & 4.56 & 2.82 \\
-Risk premium & 0.12 & 0.40 & 43.9 & \textbf{53.6} \\
+Real shocks only & closed-economy gap & 0.7 & 1.9 & 4.8 & \textbf{11.0} \\
+ & flexible-price gap & 0.0 & 0.0 & 0.0 & \textbf{0.0} \\
+\midrule
+All shocks & closed-economy gap & 3.9 & 4.8 & 6.5 & 11.8 \\
+ & flexible-price gap & 0.3 & 0.6 & 1.0 & 2.1 \\
 \bottomrule
 \end{tabular}
 \vspace{6pt}
-\small
-\begin{itemize}\setlength\itemsep{4pt}
-\item Risk premium: \hl{not removed} by the flexible-price gap (peg: larger) $\Rightarrow$ its FX moves are inefficient.
-\item Foreign demand, export price: nearly \hl{vanish} with the flexible-price gap $\Rightarrow$ largely efficient.
-\item Closed-economy gap: the FX term in the optimized rule seems worth \hl{0.7 $\to$ 11\%} against \emph{real} shocks as
-density rises. Measured correctly: \hl{0}.
+\begin{itemize}\setlength\itemsep{3pt}
+\item Foreign-demand and export-price shocks move output and the exchange rate with flexible prices too:
+\hl{efficient}, but costs under the closed-economy gap (output-gap loss 0.35 vs.\ 0.02, managed).
+\item Risk-premium moves stay costly under both gaps $\Rightarrow$ \hl{inefficient} (Prop.~2: $q\neq q^{\text{flex}}$).
 \end{itemize}
 \takeaway{the productivity-only gap counts efficient depreciations as costs and would advise leaning against them.}
 \end{frame}
@@ -530,6 +530,28 @@ export price). Policy should not resist it.
 \item ``Efficient'' is relative to the flexible-price benchmark, \emph{not} first best: with a second instrument (FX
 intervention) one would also correct the flexible-price response to risk-premium shocks (Itskhoki--Mukhin,
 Fanelli--Straub).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: output-gap loss by shock under the two gaps}
+\small
+Output-gap term of the loss by shock ($\times10^{-4}$, baseline rule)\\[3pt]
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Managed} & \multicolumn{2}{c}{Peg} \\
+ & closed & flex & closed & flex \\
+\midrule
+Sectoral TFP & 0.51 & 5.19 & 4.93 & 13.11 \\
+Import price & 0.73 & 0.54 & 11.27 & 10.38 \\
+Foreign dem.\ + export price & 0.35 & \textbf{0.02} & 4.56 & 2.82 \\
+Risk premium & 0.12 & 0.40 & 43.9 & \textbf{53.6} \\
+\bottomrule
+\end{tabular}
+\vspace{6pt}
+\small
+\begin{itemize}\setlength\itemsep{4pt}
+\item Risk premium: \hl{not removed} by the flexible-price gap (peg: larger) $\Rightarrow$ its FX moves are inefficient.
+\item Foreign demand, export price: nearly \hl{vanish} with the flexible-price gap $\Rightarrow$ largely efficient.
 \end{itemize}
 \end{frame}
 

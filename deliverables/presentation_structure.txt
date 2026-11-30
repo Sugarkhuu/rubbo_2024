@@ -9,7 +9,7 @@ Notes per slide can go on indented lines underneath.
 
 
 
-=== CURRENT DECK (updated 2026-11-30: theory before calibration; IRF framing slides folded into the IRF slides; regime table and shock decomposition merged; Results II condensed to three slides; 21 main slides + title, 18 backup) ===
+=== CURRENT DECK (updated 2026-11-30: theory before calibration; IRF framing slides folded into the IRF slides; regime table and shock decomposition merged; Results II condensed to three slides; 21 main slides + title, 19 backup) ===
 
 Introduction
   1. Question
@@ -35,7 +35,7 @@ Results I: regimes
 Results II: value of FX stabilization
  17. How much is an exchange-rate term worth? (exercise + one table: optimized vs moderate rule x real/all shocks x density; takeaway = implication for the regime ranking)
  18. Which structural features matter? (ablations + upstreamness in one table, with the optimized loss)
- 19. The wrong output gap gives the wrong advice
+ 19. The wrong output gap gives the wrong advice (two gaps defined; FX-term value closed vs flex gap by density; why)
 Conclusion
  20. Conclusion and policy implications
  21. Next steps
@@ -43,18 +43,19 @@ Backup
  B1. Benchmark: divine coincidence in the closed network economy
  B2. Proposition 1 in detail (Gamma decomposition, Services' 41% inherited exposure)
  B3. Two output gaps: efficient vs inefficient exchange-rate moves
- B4. Proposition 2 in detail
- B5. Why Services? Who bears the loss, who prefers which regime
- B6. How the value of the FX term depends on the rest of the rule
- B7. Value of the FX term by network density (figure; closed-gap comparison dashed)
- B8. Upstream or downstream: where imported inputs enter (figure; phi_pi=20 values)
- B9. The ranking across countries, resolution and model variants
- B10. The peg's margin and the size of the risk premium (volatility scaling, Chilean data, Psi)
- B11. Policy implications in detail
- B12. The network spreads exchange-rate exposure - an example
- B13. What the structure determines
- B14. Data-based shock sizes
- B15. Comparison with Chilean data
- B16. Impulse responses: Manufacturing productivity
- B17. Impulse responses: Resource productivity
- B18. Impulse responses: foreign demand
+ B4. Output-gap loss by shock under the two gaps (managed/peg, closed vs flex)
+ B5. Proposition 2 in detail
+ B6. Why Services? Who bears the loss, who prefers which regime
+ B7. How the value of the FX term depends on the rest of the rule
+ B8. Value of the FX term by network density (figure; closed-gap comparison dashed)
+ B9. Upstream or downstream: where imported inputs enter (figure; phi_pi=20 values)
+ B10. The ranking across countries, resolution and model variants
+ B11. The peg's margin and the size of the risk premium (volatility scaling, Chilean data, Psi)
+ B12. Policy implications in detail
+ B13. The network spreads exchange-rate exposure - an example
+ B14. What the structure determines
+ B15. Data-based shock sizes
+ B16. Comparison with Chilean data
+ B17. Impulse responses: Manufacturing productivity
+ B18. Impulse responses: Resource productivity
+ B19. Impulse responses: foreign demand
