@@ -365,105 +365,59 @@ second-order solution (backup).
 \section[Results II]{Results II: value of FX stabilization}
 %======================================================================
 
-\begin{frame}{The exercise: how much is an exchange-rate term worth?}
-\begin{itemize}\setlength\itemsep{6pt}
-\item Grid of 240 rules: $\phi_\pi\in\{1.5,\dots,50\}$, $\phi_y\in\{0,\dots,2\}$, $\phi_s\in\{0,\dots,2\}$; welfare with the
-flexible-price gap.
-\item \textbf{Value of the FX term} = how much of the loss is saved by adding the best $\phi_s$, in \% of the loss:
-\begin{itemize}\small
-\item \textbf{optimized rule}: best rule overall vs.\ best rule with $\phi_s=0$ --- for a central bank free to set all
-coefficients;
-\item \textbf{moderate rule} ($\phi_\pi=5$, $\phi_y=1$): best $\phi_s$ vs.\ $\phi_s=0$ --- when the inflation response is not
-aggressive.
-\end{itemize}
-\item Vary one feature at a time: network density $d$, imported inputs, stickiness, where imports enter; real shocks
-only vs.\ all shocks. Prop.~2 predicts the value rises with import intensity $\tilde m$ and with risk-premium shocks.
-\end{itemize}
-\where{Both: $1-\mathbb W(\text{best})/\mathbb W(\phi_s{=}0)$, the share of the plain rule's loss removed by the FX term.}
-\end{frame}
-
-\begin{frame}{Optimized rule: the FX term adds little}
+\begin{frame}{How much is an exchange-rate term worth?}
+\scriptsize\textcolor{gray}{Grid of 240 rules ($\phi_\pi$ 1.5--50, $\phi_y$ 0--2, $\phi_s$ 0--2), flexible-price gap. Value
+$=1-\mathbb W(\text{best})/\mathbb W(\phi_s{=}0)$: share of the plain rule's loss the FX term removes.}\par
+\vspace{4pt}
 \small
 \begin{tabular}{lcccc}
 \toprule
 Value of FX term (\%) & $d$=0 & 0.5 & 1 & 1.5 \\
 \midrule
-Real shocks only & 0.0 & 0.0 & 0.0 & 0.0 \\
-All shocks, $\phi_\pi=1000$ & 0.1 & 0.2 & 0.3 & 0.7 \\
-All shocks, $\phi_\pi\le50$ & 0.3 & 0.6 & 1.0 & 2.1 \\
-\midrule
-Optimized loss ($\times10^{-4}$) & 1.95 & 2.03 & 2.21 & 2.61 \\
+\multicolumn{5}{l}{\textit{Optimized rule} (all coefficients free)}\\
+\quad Real shocks only & 0.0 & 0.0 & 0.0 & 0.0 \\
+\quad All shocks & 0.3 & 0.6 & 1.0 & 2.1 \\
+\multicolumn{5}{l}{\textit{Moderate rule} ($\phi_\pi=5$, $\phi_y=1$)}\\
+\quad Real shocks only & 7.5 & 11.6 & 16.5 & 20.1 \\
+\quad All shocks & 5.7 & 8.9 & 13.5 & 17.4 \\
 \bottomrule
 \end{tabular}
-\vspace{6pt}
-\small
-\begin{itemize}\setlength\itemsep{5pt}
-\item Best rule $\approx$ \hl{strict targeting of $\pi^{DC}$} ($\phi_\pi$ very large, $\phi_y=0$, $\phi_s\approx0.2$).
-\item Loss falls from 29.5 (baseline float rule) to 2.2.
-\item FX term: \hl{nothing} against real shocks; \hl{below 1\%} with a near-strict response, rising with the network.
+\vspace{4pt}
+\begin{itemize}\setlength\itemsep{3pt}
+\item Optimized $\approx$ \hl{strict targeting of $\pi^{DC}$}: loss 29.5 $\to$ 2.2 (peg 100.3). The FX term then adds
+\hl{little}, and nothing against real shocks.
+\item Moderate rule: worth \hl{6--17\%}, even against real shocks: a depreciation signals cost-push reaching
+sticky sectors, so it \hl{substitutes} for the weak inflation response.
+\item The \hl{network} raises the value under both rules (higher $\tilde m$, Prop.~2).
 \end{itemize}
-\takeaway{responding strongly to the right inflation index does almost all the work; the network still raises what is
-left for the exchange rate.}
+\takeaway{managed beats float by a factor 2 at the baseline rule, by 1\% once both are optimized; the robust regime
+result is the cost of a peg.}
 \end{frame}
-
-\begin{frame}{Moderate rule: the FX term is worth much more}
-\centering
-\includegraphics[width=0.8\textwidth]{figs/flexgap_value_network_d.pdf}
-\small
-\begin{itemize}\setlength\itemsep{2pt}
-\item Right: at $\phi_\pi=5$ the FX term saves \hl{6 $\to$ 17\%} of the loss as density rises --- \emph{also with real shocks
-only}. Here it is not correcting inefficient moves: a depreciation signals future cost-push in sticky sectors, so
-responding to it substitutes for the weak inflation response.
-\item Left, dashed: the same exercise with the closed-economy gap (see ``the wrong output gap'' below).
-\end{itemize}
-\end{frame}
-
 
 \begin{frame}{Which structural features matter?}
+\scriptsize\textcolor{gray}{Reference: Chile, $d=1$. One feature changed at a time.}\par
+\vspace{4pt}
 \small
-\begin{tabular}{lcc}
+\begin{tabular}{lccc}
 \toprule
-Value of FX term (\%) & Optimized & $\phi_\pi=5$ \\
+ & \multicolumn{2}{c}{Value of FX term (\%)} & Optimized loss \\
+ & Optimized & $\phi_\pi=5$ & ($\times10^{-4}$) \\
 \midrule
-Reference (Chile) & 1.0 & 13.5 \\
-\textbf{No network ($d=0$)} & \textbf{0.3} & \textbf{5.7} \\
-Denser network ($d=1.5$) & 2.1 & 17.4 \\
-Uniform stickiness & 1.0 & 13.7 \\
-\textbf{No imported inputs} & \textbf{0.7} & \textbf{3.4} \\
-Flat economy, no network & 0.3 & 5.8 \\
-Import role on Services & 1.9 & 18.2 \\
+Reference & 1.0 & 13.5 & 2.21 \\
+No network ($d=0$) & 0.3 & 5.7 & 1.95 \\
+\textbf{No imported inputs} & \textbf{0.7} & \textbf{3.4} & 2.16 \\
+Uniform stickiness & 1.0 & 13.7 & 2.58 \\
+Services with Manufacturing's import share & 1.9 & 18.2 & 2.27 \\
+\multicolumn{4}{l}{\textit{Where imported inputs enter} (total import intensity fixed)}\\
+\quad All downstream (Services) & 1.1 & 12.0 & 2.29 \\
+\quad All upstream (Resource, Manuf.) & 1.0 & 13.7 & \textbf{2.70} \\
 \bottomrule
 \end{tabular}
-
-\scriptsize Optimized-rule values at $\phi_\pi\le50$.
-\vspace{6pt}
-\small
-\begin{itemize}\setlength\itemsep{5pt}
-\item \hl{Imported inputs} carry the value at $\phi_\pi=5$; the small optimized-rule remainder comes from imported
-consumption (wages).
-\item The \hl{network} scales the value in both columns.
-\item \hl{Heterogeneous stickiness} hardly matters for the value (1.0 vs 1.0; 13.7 vs 13.5).
-\item Uniform stickiness: Calvo 0.23 everywhere. Flat: also uniform import shares (0.10).
-\end{itemize}
-\end{frame}
-
-\begin{frame}{Upstream or downstream: where imported inputs enter}
-\small
-Hold total import intensity $m=\bm\lambda^\top\bm\Omega^F=0.158$ fixed; move a share $\theta$ of imported inputs to the
-\hl{upstream} sectors (Resource, Manufacturing), the rest to \hl{downstream} Services.
-\where{Upstreamness (Antr\`as et al.\ 2012): Resource 2.07, Manufacturing 1.65, Services 1.51. Data: $\theta=0.51$.
-Labor shares absorb; each point re-solved with its own flexible-price twin and rule grid.}
-\begin{center}
-\vspace{-8pt}\includegraphics[width=0.74\textwidth]{figs/upstream_value.pdf}
-\end{center}
-\vspace{-14pt}
-\scriptsize
-\begin{itemize}\setlength\itemsep{0pt}
-\item Optimized rule: value \hl{flat at about 1\%} for every $\theta$ --- strict index targeting absorbs position.
-\item Strong but bounded rule ($\phi_\pi=20$): \hl{6.8\% $\to$ 13.0\%} from all-downstream to all-upstream (2.8\% $\to$
-5.9\% with uniform stickiness). Moderate rule: 12--14\% throughout.
-\item Upstream imports raise the \hl{loss of good policy} (2.21 $\to$ 2.70). Likely reason: they reach the sticky
-downstream sector late, through suppliers (not yet verified with impulse responses).
+\vspace{4pt}
+\begin{itemize}\setlength\itemsep{3pt}
+\item \hl{Imported inputs} and the \hl{network} carry the value; heterogeneous stickiness hardly matters for it.
+\item Where imports enter barely changes the value, but \hl{upstream} imports raise the loss of good policy: they reach
+sticky Services late, through suppliers (not yet verified with impulse responses).
 \end{itemize}
 \end{frame}
 
@@ -491,17 +445,6 @@ density rises. Measured correctly: \hl{0}.
 \end{itemize}
 \takeaway{the productivity-only gap counts efficient depreciations as costs and would advise leaning against them.}
 \end{frame}
-
-\begin{frame}{Implication for the regime ranking}
-\begin{itemize}\setlength\itemsep{8pt}
-\item \textbf{Managed vs float:} factor 2 at the baseline rule, but only about 1\% (0.3\% with a near-strict
-response) once both rules are optimized $\Rightarrow$ \hl{not a robust ranking}.
-\item \textbf{Peg:} nothing to optimize; its loss (100.3) is about \hl{45$\times$} the optimized rule's (2.2), and still
-about 18$\times$ with the risk premium off (38.1 vs 2.14) --- it also gives up the response to real shocks.
-\item The robust regime result is the \hl{cost of a peg}, not the superiority of a managed float.
-\end{itemize}
-\end{frame}
-
 
 %======================================================================
 \section{Conclusion}
@@ -649,6 +592,38 @@ $\phi_y=1$ & 13.5 & 0.0 & 0.0 & 0.0 \\
 \item Responding to the closed-economy gap ($\phi_y>0$) partly acts like an exchange-rate response, since that gap moves
 with the import price; it raises the loss at every $\phi_s$.
 \item Non-monotone in $\phi_y$ at $\phi_\pi=5$ because both losses in the ratio change.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: value of the FX term by network density}
+\centering
+\includegraphics[width=0.8\textwidth]{figs/flexgap_value_network_d.pdf}
+\small
+\begin{itemize}\setlength\itemsep{2pt}
+\item Right: at $\phi_\pi=5$ the FX term saves \hl{6 $\to$ 17\%} of the loss as density rises --- \emph{also with real shocks
+only}. Here it is not correcting inefficient moves: a depreciation signals future cost-push in sticky sectors, so
+responding to it substitutes for the weak inflation response.
+\item Left, dashed: the same exercise with the closed-economy gap (``the wrong output gap'').
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: upstream or downstream imported inputs}
+\small
+Hold total import intensity $m=\bm\lambda^\top\bm\Omega^F=0.158$ fixed; move a share $\theta$ of imported inputs to the
+\hl{upstream} sectors (Resource, Manufacturing), the rest to \hl{downstream} Services.
+\where{Upstreamness (Antr\`as et al.\ 2012): Resource 2.07, Manufacturing 1.65, Services 1.51. Data: $\theta=0.51$.
+Labor shares absorb; each point re-solved with its own flexible-price twin and rule grid.}
+\begin{center}
+\vspace{-8pt}\includegraphics[width=0.74\textwidth]{figs/upstream_value.pdf}
+\end{center}
+\vspace{-14pt}
+\scriptsize
+\begin{itemize}\setlength\itemsep{0pt}
+\item Optimized rule: value \hl{flat at about 1\%} for every $\theta$ --- strict index targeting absorbs position.
+\item Strong but bounded rule ($\phi_\pi=20$): \hl{6.8\% $\to$ 13.0\%} from all-downstream to all-upstream (2.8\% $\to$
+5.9\% with uniform stickiness). Moderate rule: 12--14\% throughout.
+\item Upstream imports raise the \hl{loss of good policy} (2.21 $\to$ 2.70). Likely reason: they reach the sticky
+downstream sector late, through suppliers (not yet verified with impulse responses).
 \end{itemize}
 \end{frame}
 
