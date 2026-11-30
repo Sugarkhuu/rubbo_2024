@@ -301,52 +301,33 @@ rebound (loss 62.3 --- 62\% of the peg's total).
 \section[Results I]{Results I: regimes}
 %======================================================================
 
-\begin{frame}{Regimes at the baseline rule}
+\begin{frame}{Regimes at the baseline rule: which shock drives which loss?}
 \small
 \begin{tabular}{lccc}
 \toprule
-($\times10^{-4}$) & Float & Managed & Peg \\
+Loss ($\times10^{-4}$) & Float & Managed & Peg \\
 \midrule
-Output-gap term & 5.7 & 6.2 & 79.9 \\
-Price dispersion & 23.7 & 8.7 & 20.4 \\
-\textbf{Loss} & \textbf{29.4} & \textbf{14.8} & \textbf{100.3} \\
-Relative to managed & 2.0$\times$ & 1 & 6.8$\times$ \\
+Productivity (3 sectors) & 26.9 & 12.6 & 19.7 \\
+Import price & 0.1 & 1.1 & 14.4 \\
+Export price, foreign demand & 0.2 & 0.1 & 3.9 \\
+\textbf{Risk premium} & 2.2 & 1.0 & \textbf{62.3} \\
+\midrule
+\textbf{Total} & \textbf{29.4} & \textbf{14.8} & \textbf{100.3} \\
+\quad of which output gap & 5.7 & 6.2 & 79.9 \\
+\quad of which price dispersion & 23.7 & 8.7 & 20.4 \\
 \bottomrule
 \end{tabular}
 
-\vspace{4pt}\scriptsize $\phi_\pi=1.5$, $\phi_y=0.5$, $\phi_s=0.3$; 1\% shocks; flexible-price gap.
-\vspace{6pt}
-\small
-\begin{itemize}\setlength\itemsep{5pt}
-\item \hl{Peg is by far the worst}; its loss is an \emph{output-gap} loss.
-\item Floats' losses are mostly \emph{price dispersion}.
-\item Managed $<$ float here, but only because $\phi_\pi=1.5$ is weak; the difference almost vanishes once rules are
-optimized (Results II).
+\vspace{3pt}\scriptsize\color{gray} $\phi_\pi=1.5$, $\phi_y=0.5$, $\phi_s=0.3$; 1\% shocks; flexible-price gap.\par
+\vspace{2pt}
+\normalcolor\small
+\begin{itemize}\setlength\itemsep{2pt}
+\item \hl{Peg by far the worst}, an \emph{output-gap} loss: the \hl{risk premium} (62\%) and the import price.
+On productivity shocks it does \emph{better} than the float.
+\item Floats: productivity shocks in sticky Services $\Rightarrow$ price dispersion; managed $<$ float only
+because $\phi_\pi=1.5$ is weak (Results II).
 \end{itemize}
-\end{frame}
-
-\begin{frame}{Which shock drives which loss?}
-\small
-\begin{tabular}{lccc}
-\toprule
-Share of loss (\%) & Float & Man. & Peg \\
-\midrule
-TFP (3 sectors) & 91.5 & 85.3 & 19.6 \\
-Import price & 0.3 & 7.6 & 14.4 \\
-Foreign demand & 0.2 & 0.2 & 1.7 \\
-Export price (ToT) & 0.4 & 0.3 & 2.2 \\
-\textbf{Risk premium} & 7.6 & 6.7 & \textbf{62.1} \\
-\bottomrule
-\end{tabular}
-\vspace{6pt}
-\small
-\begin{itemize}\setlength\itemsep{5pt}
-\item Peg: \hl{62\%} risk premium; terms of trade only 2.2\%.
-\item Why: under a peg the interest rate must move one-for-one with the premium (interest parity) $\Rightarrow$ demand
-falls economy-wide; the shock is persistent.
-\item Risk premium off: peg/float $=$ 1.4 --- a peg is then just a weak float.
-\end{itemize}
-\takeaway{at these shock sizes the cost of a peg is about financial shocks, not the classical terms-of-trade argument.}
+\takeaway{the peg's cost is financial shocks (interest parity forces the rate to track the premium), not terms of trade (2\%).}
 \end{frame}
 
 \begin{frame}{The peg's margin depends on the risk premium; the ranking does not}
