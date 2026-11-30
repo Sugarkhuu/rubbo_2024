@@ -397,17 +397,17 @@ result is the cost of a peg.}
 \begin{frame}{Which structural features matter?}
 \scriptsize\textcolor{gray}{Reference: Chile, $d=1$. One feature changed at a time.}\par
 \vspace{4pt}
-\small
+\small\setlength\tabcolsep{5pt}
 \begin{tabular}{lccc}
 \toprule
- & \multicolumn{2}{c}{Value of FX term (\%)} & Optimized loss \\
+ & \multicolumn{2}{c}{Value of FX term (\%)} & Opt.\ loss \\
  & Optimized & $\phi_\pi=5$ & ($\times10^{-4}$) \\
 \midrule
 Reference & 1.0 & 13.5 & 2.21 \\
 No network ($d=0$) & 0.3 & 5.7 & 1.95 \\
 \textbf{No imported inputs} & \textbf{0.7} & \textbf{3.4} & 2.16 \\
 Uniform stickiness & 1.0 & 13.7 & 2.58 \\
-Services with Manufacturing's import share & 1.9 & 18.2 & 2.27 \\
+More imported inputs in Services & 1.9 & 18.2 & 2.27 \\
 \multicolumn{4}{l}{\textit{Where imported inputs enter} (total import intensity fixed)}\\
 \quad All downstream (Services) & 1.1 & 12.0 & 2.29 \\
 \quad All upstream (Resource, Manuf.) & 1.0 & 13.7 & \textbf{2.70} \\
