@@ -9,7 +9,7 @@ Notes per slide can go on indented lines underneath.
 
 
 
-=== CURRENT DECK (updated 2026-11-30: theory before calibration; IRF framing slides folded into the IRF slides; regime table and shock decomposition merged; Results II condensed to three slides; 21 main slides + title, 19 backup) ===
+=== CURRENT DECK (updated 2026-11-30: theory before calibration; IRF framing slides folded into the IRF slides; regime table and shock decomposition merged; Results II condensed to three slides; 21 main slides + title; the 19 backup slides are a separate file, draft_slides_backup.tex -> ExchangeRates_ProductionNetworks_slides_backup.pdf) ===
 
 Introduction
   1. Question
