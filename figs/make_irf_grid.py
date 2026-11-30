@@ -13,7 +13,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 H = 20
 REG = ["float", "managed", "peg"]
 LAB = {"float": "Float", "managed": "Managed float", "peg": "Peg"}
-COL = {"float": "#1f77b4", "managed": "#7f7f7f", "peg": "#d62728"}
+COL = {"float": "#1f5aa0", "managed": "#000000", "peg": "#b2182b"}   # float = slide accent blue
+LS = {"float": "-", "managed": "--", "peg": "-"}
 SHOCKS = {"eps_a3": "Services productivity", "eps_a2": "Manufacturing productivity", "eps_a1": "Resource productivity",
           "eps_pF": "Import price (foreign currency)", "eps_D": "Foreign demand", "eps_pX": "Export price (terms of trade)",
           "eps_rp": "Risk premium"}
@@ -49,7 +50,7 @@ for shk, name in SHOCKS.items():
             else:
                 y = [sc * v for v in get(sticky[r], var, shk)]
             row = b[(b.regime == r) & (b.shock == shk)].iloc[0]
-            a.plot(range(H), y, color=COL[r], lw=1.7, label=f"{LAB[r]} (loss {row.W_gap_new + row.W_within:.1f})")
+            a.plot(range(H), y, color=COL[r], ls=LS[r], lw=1.7, label=f"{LAB[r]} (loss {row.W_gap_new + row.W_within:.1f})")
         a.set_title(title, fontsize=7.5)
         a.spines["top"].set_visible(False); a.spines["right"].set_visible(False)
         a.set_xticks(range(0, H, 4)); a.tick_params(labelsize=6.5)
