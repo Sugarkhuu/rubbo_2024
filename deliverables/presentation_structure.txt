@@ -27,7 +27,7 @@ Calibration and impulse responses (each IRF slide: one-line reading guide under 
  10. Calibration: Chile, three sectors
  11. Services productivity: a weak rule, not the exchange rate
  12. Import price: the float's appreciation absorbs it
- 13. Export price: the classical case against pegs, but small
+ 13. Export demand: an efficient move, a small cost (relabelled 2026-12-01: PX and D* enter export demand identically, no real ToT channel)
  14. Risk premium: inefficient moves and the peg's real cost
 Results I: peg or float? (managed float NOT shown here, only in Results II and backup)
  15. Peg vs. float: which shock drives which loss? (absolute losses by shock, total, gap/dispersion split; bullet: even with no premium shock under the peg, peg/float 1.3 -- the old slide 17 folded in 2026-12-01, its table is in backup B13)

@@ -60,8 +60,8 @@ peg, with or without an exchange-rate term in the rule. Calibrated to \textbf{Ch
 inflation index can stabilize prices and output at once.
 \item What remains is one wedge: the real import price moving \emph{differently than it would with flexible prices}.
 The network makes this wedge bigger.
-\item A \hl{peg} is by far the worst regime --- mainly because of financial (risk-premium) shocks, not the terms of
-trade.
+\item A \hl{peg} is by far the worst regime --- mainly because of financial (risk-premium) shocks, not real external
+shocks.
 \item A central bank that responds \hl{strongly to the right inflation index} gains little from also responding to the
 exchange rate; one with a moderate inflation response gains much more, and more so in a denser network.
 \end{enumerate}
@@ -96,8 +96,8 @@ exchange-rate movements.
 $\bm\Omega^F$); Calvo pricing with sector-specific reset probability $\delta_i$.
 \item \textbf{Foreign sector:} import prices, export demand, interest parity with a risk premium.
 \item \textbf{Policy:} interest-rate rule; float or peg; optional exchange-rate term.
-\item \textbf{Shocks} (AR(1), 1\% s.d.\ in the baseline): sectoral TFP, import price, foreign demand, export price,
-risk premium.
+\item \textbf{Shocks} (AR(1), 1\% s.d.\ in the baseline): sectoral TFP, import price, export demand (two
+shifters), risk premium.
 \end{itemize}
 \vspace{6pt}
 \begin{block}{New relative to the closed network model}
@@ -246,14 +246,14 @@ jumps and output rises 1.9\% above its flexible-price level as the real rate fal
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Export price: the classical case against pegs, but small}
+\begin{frame}{Export demand: an efficient move, a small cost}
 \centering
 \includegraphics[width=0.86\textwidth]{figs/irf_eps_pX.png}\\[-3pt]
 {\scriptsize\color{gray}Legend: loss from this shock ($\times10^{-4}$).}\par
 \begin{itemize}\footnotesize\setlength\itemsep{1pt}
 \item Float: the currency appreciates 0.3\% and little else moves (loss 0.1).
 \item Peg: no appreciation, so demand and prices rise --- output 0.7\% above its flexible-price level (loss 2.2).
-Foreign-demand shocks look the same (backup).
+The second export-demand shifter looks the same (backup).
 \end{itemize}
 \end{frame}
 
@@ -282,7 +282,7 @@ Loss ($\times10^{-4}$) & Float & Peg \\
 \multicolumn{3}{l}{\textit{by shock}}\\
 \quad Productivity (3 sectors) & 27.7 & 21.0 \\
 \quad Import price & 0.1 & 15.1 \\
-\quad Export price, foreign demand & 0.2 & 4.1 \\
+\quad Export demand (2 shifters) & 0.2 & 4.1 \\
 \quad \textbf{Risk premium} & 2.3 & \textbf{65.7} \\
 \multicolumn{3}{l}{\textit{by component}}\\
 \quad Output gap & 5.7 & 79.9 \\

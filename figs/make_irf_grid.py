@@ -16,7 +16,7 @@ LAB = {"float": "Float", "managed": "Managed float", "peg": "Peg"}
 COL = {"float": "#1f5aa0", "managed": "#000000", "peg": "#b2182b"}   # float = slide accent blue
 LS = {"float": "-", "managed": "--", "peg": "-"}
 SHOCKS = {"eps_a3": "Services productivity", "eps_a2": "Manufacturing productivity", "eps_a1": "Resource productivity",
-          "eps_pF": "Import price (foreign currency)", "eps_D": "Foreign demand", "eps_pX": "Export price (terms of trade)",
+          "eps_pF": "Import price (foreign currency)", "eps_D": "Export demand (shifter 2, persistence 0.80)", "eps_pX": "Export demand (shifter 1, persistence 0.85)",
           "eps_rp": "Risk premium"}
 PANELS = [("S", "Exchange rate (%, + = depreciation)", 1),
           ("I", "Policy rate (pp, annualized)", 4),
