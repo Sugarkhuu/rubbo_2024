@@ -141,24 +141,31 @@ passed into price within a quarter.
 
 \begin{frame}{Theory: the exchange rate as a cost-push shock}
 \textbf{Proposition 1} (sectoral Phillips curves)
-\[ \bm\pi_t=\rho(I-\mathcal V)\mathbb E_t\bm\pi_{t+1}+\mathcal B(\gamma+\varphi)\tilde y_t-\mathcal V\bm\chi_t
-+\boxed{\Gamma\,p^F_t},\qquad \Gamma=\mathcal V\mathbf 1\neq\mathbf 0 \]
-\vspace{-6pt}
+\vspace{-4pt}
+\[ \bm\pi_t=\underbrace{\rho(I-\mathcal V)\mathbb E_t\bm\pi_{t+1}}_{\text{expected inflation}}
++\underbrace{\mathcal B(\gamma+\varphi)\tilde y_t}_{\text{output gap}}
+-\underbrace{\mathcal V\bm\chi_t}_{\substack{\text{productivity,}\\\text{lagged prices}}}
++\underbrace{\boxed{\Gamma\,p^F_t}}_{\text{import price}},\qquad \Gamma=\mathcal V\mathbf 1\neq\mathbf 0 \]
+\vspace{-8pt}
 \begin{itemize}\small\setlength\itemsep{1pt}
 \item Import price = \hl{cost-push in every sector}; the network passes it downstream.
-\item Chile: $\Gamma=(0.19,\,0.038,\,0.007)$; 41\% of Services' exposure comes through suppliers.
+\item Chile: $\Gamma=(0.19,\,0.038,\,0.007)$; 41\% of Services' via suppliers.
 \end{itemize}
-\vspace{4pt}
+\vspace{2pt}
 \textbf{Proposition 2} (divine-coincidence index)
-\[ \pi^{DC}_t=\rho\,\mathbb E_t\pi^{DC}_{t+1}+\kappa_x\,x_t+\boxed{\kappa_q\,(q_t-q^{\text{flex}}_t)},
+\vspace{-4pt}
+\[ \pi^{DC}_t=\rho\,\mathbb E_t\pi^{DC}_{t+1}+\kappa_x\underbrace{x_t}_{\text{flex-price output gap}}
++\underbrace{\boxed{\kappa_q\,(q_t-q^{\text{flex}}_t)}}_{\text{inefficient FX move}},
 \qquad \kappa_q=\tilde m/K \]
-\vspace{-6pt}
+\vspace{-8pt}
 \begin{itemize}\small\setlength\itemsep{1pt}
-\item \hl{Divine coincidence breaks} --- but only for \hl{inefficient} moves ($q\neq q^{\text{flex}}$, mainly risk premium).
-\item Efficient moves: \hl{don't lean} against them.
+\item \hl{Divine coincidence breaks}, but only for \hl{inefficient} moves (mainly risk premium): don't lean against
+efficient ones.
 \item Network raises import intensity: $m=0.130\to0.158\to0.179$ ($d=0,1,1.5$).
 \end{itemize}
-\where{$x=y-y^{\mathrm{flex}}$; $q$: real import price; $m=\bm\lambda^\top\bm\Omega^F$: import intensity.}
+\where{$\mathcal V$: pass-through matrix (stickiness $\times$ input--output links); $\tilde y$: output vs.\
+productivity-only level; $x=y-y^{\text{flex}}$; $q$: real import price; $\tilde m$, $m$: import intensity; $K$:
+stickiness.}
 \end{frame}
 
 \begin{frame}{Welfare}
