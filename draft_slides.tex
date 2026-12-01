@@ -305,7 +305,7 @@ only because $\phi_\pi=1.5$ is weak (Results II).
 \takeaway{the peg's cost is financial shocks (interest parity forces the rate to track the premium), not terms of trade (2\%).}
 \end{frame}
 
-\begin{frame}{The network raises losses, more where prices are sticky}
+\begin{frame}{The network raises every regime's loss}
 \scriptsize\textcolor{gray}{Baseline rule, flexible-price gap, 1\% shocks. $d$ scales all cross-sector input--output links
 ($d=0$: none, $d=1$: data). $\delta_3$: Services' reset probability (data 0.16; lower = stickier).}\par
 \vspace{6pt}
@@ -325,27 +325,28 @@ Peg / Float & 3.5 & 3.4 & 2.9 \\
 \end{tabular}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\textwidth}\centering
-\textbf{Peg's loss: Services stickiness}\\[3pt]
-\begin{tabular}{lccc}
+\textbf{Loss multiplier $d$: 0 $\to$ 2, by $\delta_3$}\\[3pt]
+\begin{tabular}{lcccc}
 \toprule
- & $\delta_3$=0.05 & 0.16 & 0.60 \\
+ & 0.05 & 0.16 & 0.40 & 0.60 \\
 \midrule
-$d$=0 & 85.6 & 68.9 & 21.9 \\
-$d$=1 & 131.7 & 100.4 & 29.5 \\
-$d$=2 & 270.5 & 189.9 & 53.3 \\
-\midrule
-$d$: 0 $\to$ 2 & $\times$3.2 & $\times$2.8 & $\times$2.4 \\
+Float & 4.9 & 3.3 & 3.7 & 4.4 \\
+Managed & 4.0 & 3.6 & 3.7 & 3.9 \\
+Peg & 3.2 & 2.8 & 2.4 & 2.4 \\
 \bottomrule
 \end{tabular}
 \end{minipage}
 \vspace{8pt}
 \begin{itemize}\setlength\itemsep{4pt}
-\item The data network raises losses by about \hl{half} in every regime (vs.\ $d=0$); peg/float stays 2.9--3.5.
-\item The network carries cost-push into Services; the \hl{stickier Services}, the more that costs.
+\item The data network raises losses by about \hl{half} in every regime (vs.\ $d=0$); the floats' losses rise
+\hl{more} than the peg's, so peg/float falls from 3.5 to 2.9.
+\item Stickiness shapes the amplification cleanly only for the \hl{peg} (stickier Services $\Rightarrow$ larger); for
+the float it is U-shaped, for the managed float roughly flat.
 \item The peg beats the float only when both are extreme: half the stickiness \emph{and} $d=2$ $\Rightarrow$ float 70.9
 $>$ peg 39.0 (backup).
 \end{itemize}
-\takeaway{the network decides where cost-push goes; stickiness decides what it costs there.}
+\takeaway{the network makes every regime costlier, by an amount that depends on stickiness; at realistic stickiness
+the ranking stays.}
 \end{frame}
 
 \begin{frame}{Even if pegs lower the risk premium, the peg loses}

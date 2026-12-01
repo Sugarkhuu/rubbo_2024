@@ -31,7 +31,7 @@ Calibration and impulse responses (each IRF slide: one-line reading guide under 
  14. Risk premium: inefficient moves and the peg's real cost
 Results I: regimes
  15. Regimes at the baseline rule: which shock drives which loss? (absolute losses by shock, total, gap/dispersion split)
- 16. The network raises every regime's loss, more so where prices are sticky (losses by d; peg's loss Services stickiness x d)
+ 16. The network raises every regime's loss (losses by d; d 0->2 loss multiplier by Services stickiness, all regimes)
  17. Even if pegs lower the risk premium, the peg loses (regime-dependent premium table; ranking robustness in two lines)
 Results II: value of FX stabilization
  18. How much is an exchange-rate term worth? (exercise + one table: optimized vs moderate rule x real/all shocks x density; takeaway = implication for the regime ranking)
