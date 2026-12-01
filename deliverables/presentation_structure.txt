@@ -34,7 +34,7 @@ Results I: peg or float? (managed float NOT shown here, only in Results II and b
  16. Network and stickiness: losses by regime (absolute losses, Services delta3 0.05/0.16/0.40 x d=0/1/2, dashed separators, Peg/Float; last bullet carries the ranking robustness line)
 Results II: lean against the exchange rate?
  17. Should a floating central bank lean against the exchange rate? (2026-12-01: loss by phi_s = 0..2 and peg, rows baseline / moderate / phi_pi=20 / optimized, d=1, value column 50/13/10/1%; the density x shock-set table moved to backup B9)
- 18. Which structural features matter? (ablations + upstreamness in one table, with the optimized loss)
+ 18. Which structural features matter? (ablations + upstreamness in one table, FX-term value only: optimized and moderate; best-loss column dropped 2026-12-01, the upstream loss point is in backup)
  19. The wrong output gap gives the wrong advice (two gaps defined; FX-term value closed vs flex gap by density; why)
 Conclusion
  20. Conclusion (four one-line messages + takeaway)
