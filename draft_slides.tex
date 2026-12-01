@@ -12,17 +12,14 @@
 
 \begin{frame}{Question}
 \begin{itemize}\setlength\itemsep{8pt}
-\item Small open economies: most inflation targeters say they float, yet many \hl{lean against} large exchange-rate
-moves, and some peg.
-\item Textbook answer (Gal\'i--Monacelli 2005, one domestic sector): stabilize domestic inflation and let the exchange
-rate float --- exchange-rate moves are part of \emph{efficient} adjustment.
-\item But real economies import \hl{inputs}, firms buy from each other along \hl{supply chains}, and sectors reprice
-at very \hl{different speeds}.
+\item Small open economies say they float, yet many \hl{lean against} the exchange rate; some peg.
+\item Textbook (Gal\'i--Monacelli 2005, one sector): target domestic inflation, let the rate float.
+\item But economies import \hl{inputs}, trade along \hl{supply chains}, and reprice at \hl{different speeds}.
 \end{itemize}
 \vspace{6pt}
 \begin{block}{Research question}
-How much should a central bank lean against the exchange rate, and how does the answer depend on the economy's
-\textbf{production structure} --- imported inputs, the input--output network, and sectoral price stickiness?
+How much should a central bank lean against the exchange rate, and how does the \textbf{production structure} shape
+the answer?
 \end{block}
 \end{frame}
 
@@ -40,49 +37,40 @@ How much should a central bank lean against the exchange rate, and how does the 
 \end{tikzpicture}}
 \vspace{14pt}
 \begin{itemize}\setlength\itemsep{6pt}
-\item An exchange-rate move \hl{does not stop at the border}: it travels down the supply chain to sectors that import
-nothing themselves.
-\item Where it lands matters: in a \hl{sticky} sector the cost increase cannot be passed on $\Rightarrow$ relative-price
-distortion $\Rightarrow$ welfare loss.
-\item A one-sector model has no supply chain and no differences in stickiness, so it cannot see this.
+\item FX moves \hl{travel down the supply chain}.
+\item In a \hl{sticky} sector, costs cannot pass through $\Rightarrow$ distortion $\Rightarrow$ welfare loss.
+\item One-sector models miss this.
 \end{itemize}
 \end{frame}
 
 \begin{frame}{What I do and what I find}
-\small\textbf{Model:} multi-sector New Keynesian small open economy --- input--output network, imported inputs,
-sector-specific price stickiness, exports, an exchange rate driven by interest parity with a risk premium; float or
-peg, with or without an exchange-rate term in the rule. Calibrated to \textbf{Chile}.
-\vspace{6pt}
+\textbf{Model:} multi-sector New Keynesian small open economy: input--output network, imported inputs, sectoral
+stickiness, risk premium. Calibrated to \textbf{Chile}.
+\vspace{8pt}
 
 \textbf{Findings}
-\begin{enumerate}\small\setlength\itemsep{3pt}
-\item \hl{Theory:} the exchange rate becomes a cost shock in every sector, spread by the network, so no single
-inflation index can stabilize prices and output at once.
-\item What remains is one wedge: the real import price moving \emph{differently than it would with flexible prices}.
-The network makes this wedge bigger.
-\item A \hl{peg} costs about 3.5 times as much as a float --- mainly because of financial (risk-premium) shocks, not real external
-shocks.
-\item A central bank that responds \hl{strongly to the right inflation index} gains little from also responding to the
-exchange rate; one with a moderate inflation response gains much more, and more so in a denser network.
+\begin{enumerate}\setlength\itemsep{4pt}
+\item The exchange rate is a \hl{cost-push in every sector}, spread by the network.
+\item Only \hl{inefficient} FX moves are costly; the network amplifies them.
+\item A \hl{peg} costs 3.5$\times$ a float, mostly from risk-premium shocks.
+\item Leaning a little helps; less so the \hl{stronger the inflation response}.
 \end{enumerate}
 \end{frame}
 
 \begin{frame}{Related literature}
 \small
 \begin{itemize}\setlength\itemsep{7pt}
-\item \textbf{Production networks and monetary policy} (closed economy): Rubbo (2024), La'O \& Tahbaz-Salehi (2022),
-Pasten, Schoenle \& Weber (2020), Baqaee \& Farhi (2019, 2020). \emph{No exchange rate.}
-\item \textbf{Exchange-rate policy in open economies}: Gal\'i \& Monacelli (2005), Corsetti, Dedola \& Leduc (2010),
-Engel (2011), Fanelli \& Straub (2021), Itskhoki \& Mukhin (2021, 2023, 2025). \emph{Mostly one domestic sector.}
+\item \textbf{Networks and monetary policy} (closed): Rubbo (2024), La'O \& Tahbaz-Salehi (2022), Pasten, Schoenle \&
+Weber (2020), Baqaee \& Farhi (2019, 2020).
+\item \textbf{FX policy in open economies} (one sector): Gal\'i \& Monacelli (2005), Corsetti, Dedola \& Leduc (2010),
+Engel (2011), Fanelli \& Straub (2021), Itskhoki \& Mukhin (2021, 2023, 2025).
 \item \textbf{Networks and pass-through}: Auer, Levchenko \& Saur\'e (2019), Amiti, Itskhoki \& Konings (2014), Silva
 (2024), Errico (2025).
-\item \textbf{Closest}: Qiu, Wang, Xu \& Zanetti (2026, JME): static multi-sector open economy, balanced trade, no
-interest parity, no regime choice.
+\item \textbf{Closest}: Qiu, Wang, Xu \& Zanetti (2026, JME): static, balanced trade, no regime choice.
 \end{itemize}
 \vspace{4pt}
-\textbf{Contribution:} add imported inputs, exports and a dynamic financial side (interest parity + risk premium) to the
-network New Keynesian model $\Rightarrow$ show how the production structure scales the cost of \emph{inefficient}
-exchange-rate movements.
+\textbf{Contribution:} network NK model + imported inputs + interest parity with a risk premium $\Rightarrow$ how the
+production structure scales the cost of \emph{inefficient} FX moves.
 \end{frame}
 
 %======================================================================
@@ -90,21 +78,17 @@ exchange-rate movements.
 %======================================================================
 
 \begin{frame}{Model overview}
-\begin{itemize}\small\setlength\itemsep{5pt}
-\item \textbf{Households:} consume a domestic bundle (sector shares $\bm\beta^H$) and one imported good; supply labor; hold domestic and foreign bonds.
-\item \textbf{Firms:} $N$ sectors; labor + domestic inputs (network $\Omega^H$) + imported inputs (shares
-$\bm\Omega^F$); Calvo pricing with sector-specific reset probability $\delta_i$.
-\item \textbf{Foreign sector:} import prices, export demand, interest parity with a risk premium.
-\item \textbf{Policy:} interest-rate rule; float or peg; optional exchange-rate term.
-\item \textbf{Shocks} (AR(1), 1\% s.d.\ in the baseline): sectoral TFP, import price, export demand, risk
-premium.
+\begin{itemize}\setlength\itemsep{5pt}
+\item \textbf{Households:} domestic bundle ($\bm\beta^H$) + imported good; labor; home and foreign bonds.
+\item \textbf{Firms:} $N$ sectors; labor, domestic inputs ($\Omega^H$), imported inputs ($\bm\Omega^F$); Calvo $\delta_i$.
+\item \textbf{Foreign:} import prices, export demand, interest parity + risk premium.
+\item \textbf{Policy:} interest-rate rule; float, peg, or lean ($\phi_s$).
+\item \textbf{Shocks} (AR(1)): sectoral TFP, import price, export demand, risk premium.
 \end{itemize}
 \vspace{6pt}
-\begin{block}{New relative to the closed network model}
-\small imported inputs $\bm\Omega^F$, imported consumption, exports, foreign bond with interest parity and risk premium,
-exchange-rate regimes.
+\begin{block}{New vs.\ the closed network model}
+\small imported inputs and consumption, exports, foreign bond, FX regimes. Shut down $\Rightarrow$ Rubbo (2024).
 \end{block}
-\small Shut these down $\Rightarrow$ closed-economy network model (Rubbo 2024).
 \end{frame}
 
 \begin{frame}{Firms and the production network}
@@ -113,13 +97,10 @@ exchange-rate regimes.
 Log marginal cost:
 \[ mc_{it}=\alpha_iw_t+\sum_j\Omega^H_{ij}p_{jt}+\Omega^F_i\,p^F_t-\log A_{it},\qquad p^F_t\equiv e_t+p^*_t \]
 \begin{itemize}\small\setlength\itemsep{4pt}
-\item Imports priced in dollars at the border: $P^F_t=\mathcal E_tP^*_t$ ($\mathcal E_t$: domestic currency per dollar).
-\item \hl{Costs travel downstream}: total import centrality $M_i=[(I-\Omega^H)^{-1}\bm\Omega^F]_i$ = imports embodied in
-everything sector $i$ buys.
-\item \hl{Domar weights} $\bm\lambda^\top=\bm\beta^{H\top}(I-\Omega^H)^{-1}$: final plus intermediate sales ---
-suppliers inherit weight from their customers.
-\item Effective reset probability $\hat\delta_i$ (Calvo $\delta_i$ adjusted for discounting): share of a cost change
-passed into price within a quarter.
+\item Imports priced in dollars: $P^F_t=\mathcal E_tP^*_t$.
+\item \hl{Costs travel downstream}: import centrality $M_i=[(I-\Omega^H)^{-1}\bm\Omega^F]_i$.
+\item \hl{Domar weights} $\bm\lambda^\top=\bm\beta^{H\top}(I-\Omega^H)^{-1}$: suppliers inherit weight from customers.
+\item $\hat\delta_i$: share of a cost change passed into price within a quarter.
 \end{itemize}
 \end{frame}
 
@@ -127,10 +108,9 @@ passed into price within a quarter.
 \[ \log\frac{1+i_t}{1+\bar\imath}=\phi_\pi\,\pi^{DC}_t+\phi_y\,\tilde y_t+\phi_s\log S_t \]
 \where{$\pi^{DC}_t$: inflation weighted towards large, sticky sectors (Theory).}
 \begin{itemize}\setlength\itemsep{6pt}
-\item \textbf{Float} $\phi_s=0$; \ \textbf{peg} $S_t\equiv1$ (the limit $\phi_s\to\infty$).
-\item In between, $\phi_s>0$: \textbf{lean against} the exchange rate (raise the rate when the currency depreciates)
---- Results II.
-\item Exchange rate from interest parity with a debt-elastic risk premium $\mathrm{RP}_t$:
+\item \textbf{Float} $\phi_s=0$; \ \textbf{peg} $S_t\equiv1$.
+\item $\phi_s>0$: \textbf{lean against} the exchange rate (Results II).
+\item Interest parity with a debt-elastic risk premium:
 \[ 1+i_t=(1+i^*_t)\big(1-\Psi(B^*_t-\bar B^*)\big)\,\mathrm{RP}_t\,\mathbb E_t\mathcal E_{t+1}/\mathcal E_t \]
 \end{itemize}
 \end{frame}
@@ -148,9 +128,9 @@ passed into price within a quarter.
 +\underbrace{\boxed{\Gamma\,p^F_t}}_{\text{import price}},\qquad \Gamma=\mathcal V\mathbf 1\neq\mathbf 0 \]
 \vspace{-8pt}
 \begin{itemize}\small\setlength\itemsep{1pt}
-\item Import price = \hl{cost-push in every sector}; the network passes it downstream.
-\item $\Gamma=\mathcal V\mathbf 1$: closed economy, rows of $\mathcal V$ sum to 0 (only relative costs matter); imported
-inputs break this. $\Gamma_i$: sector $i$'s exposure, direct and via suppliers.
+\item Import price = \hl{cost-push in every sector}, passed downstream.
+\item $\Gamma=\mathcal V\mathbf 1\neq\mathbf 0$: imported inputs break the closed-economy zero row sums. $\Gamma_i$:
+sector $i$'s exposure.
 \end{itemize}
 \vspace{2pt}
 \textbf{Proposition 2} (divine-coincidence index)
@@ -160,9 +140,8 @@ inputs break this. $\Gamma_i$: sector $i$'s exposure, direct and via suppliers.
 \qquad \kappa_q=\tilde m/K \]
 \vspace{-8pt}
 \begin{itemize}\small\setlength\itemsep{1pt}
-\item \hl{Divine coincidence breaks}, but only for \hl{inefficient} moves (mainly risk premium): don't lean against
-efficient ones.
-\item The network raises import intensity $m$, and with it $\kappa_q$.
+\item \hl{Divine coincidence breaks} only for \hl{inefficient} moves (mainly risk premium).
+\item The network raises import intensity $m$, hence $\kappa_q$.
 \end{itemize}
 \where{$\mathcal V$: pass-through matrix (stickiness $\times$ input--output links); $\tilde y$: aggregate output vs.\
 productivity-only level; $x=y-y^{\text{flex}}$; $q$: real import price; $\tilde m$, $m$: import intensity; $K$:
@@ -183,10 +162,8 @@ stickiness.}
 \[ \Phi_i=\tfrac12\sum_{j,k}\Omega^H_{ij}\Omega^H_{ik}(\mu_j-\mu_k)^2+(\alpha_i+\Omega^F_i)\sum_j\Omega^H_{ij}\mu_j^2 \]}
 \where{$\Phi$: Baqaee--Farhi dispersion operators; $\mu=0$ for labor and imports.}
 \begin{itemize}\small\setlength\itemsep{1pt}
-\item Within sector: price dispersion inside a sector; weight $\zeta_i$ is high for \hl{large and sticky} sectors
-$\Rightarrow$ Services dominates.
-\item Cross sector: markups drifting apart \hl{across} sectors distort input and consumption choices; adds 3--6\% to
-the loss.
+\item Within: dispersion inside sectors; weight high for \hl{large, sticky} sectors (Services).
+\item Cross: markups drifting apart \hl{across} sectors; adds 3--6\%.
 \item Loss in \% of steady-state consumption ($\times10^{-4}$).
 \end{itemize}
 \end{frame}
@@ -211,15 +188,10 @@ DC index weight & 0.00 & 0.07 & \textbf{0.93} \\
 \bottomrule
 \end{tabular}}
 \vspace{6pt}
-\small
 \begin{itemize}\setlength\itemsep{4pt}
-\item IO data: Banco Central de Chile (2023), 12 activities $\to$ 3 sectors. Households: 22\% of consumption
-imported.
-\item \hl{Manufacturing} is the importer.
-\item \hl{Services} is large and sticky (6 quarters) $\Rightarrow$ dominates welfare; imports little directly but
-\textbf{41\%} of its import exposure is inherited.
-\item Network dial $d$: scales all cross-sector IO links ($d=0$ none, $d=1$ data, $d=1.5$ denser); import intensity
-$m=0.130\to0.158\to0.179$.
+\item IO data: Banco Central de Chile (2023), 12 activities $\to$ 3 sectors; 22\% of consumption imported.
+\item \hl{Manufacturing} imports most; \hl{Services} is large and sticky, 41\% of its import exposure inherited.
+\item Network dial $d$: 0 none, 1 data, 1.5 denser ($m=0.130\to0.158\to0.179$).
 \item Baseline rule: $\phi_\pi=1.5$, $\phi_y=0.5$ (Taylor 1993).
 \end{itemize}
 \end{frame}
