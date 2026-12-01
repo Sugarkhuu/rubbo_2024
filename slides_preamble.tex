@@ -26,6 +26,7 @@
 \newcommand{\takeaway}[1]{\vfill\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{Takeaway:} #1}}}
 \newcommand{\where}[1]{\par\vspace{2pt}{\scriptsize\color{gray}#1}\par}
 \newcommand{\rowdesc}[1]{{\scriptsize\color{gray}#1}}   % short gray description in a table cell
+\newcommand{\rowlab}[2]{\begin{tabular}[t]{@{}l@{}}#1\\[-1.5pt]\rowdesc{#2}\rule[-3.5pt]{0pt}{0pt}\end{tabular}}   % row label + description below
 \setbeamertemplate{footline}{%
   \leavevmode\hbox{%
   \begin{beamercolorbox}[wd=.6\paperwidth,ht=2.5ex,dp=1.2ex,leftskip=1em]{}\scriptsize\color{gray}Exchange Rates and Production Networks\end{beamercolorbox}%

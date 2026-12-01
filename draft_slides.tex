@@ -372,27 +372,28 @@ $\pi^{DC}$ the FX term removes only 1\%. A depreciation signals cost-push reachi
 
 \begin{frame}{Which structural features matter?}
 \vspace{4pt}
-\small\setlength\tabcolsep{5pt}
-\par\centerline{\begin{tabular}{llcc}
+\footnotesize\setlength\tabcolsep{6pt}
+\par\centerline{\begin{tabular}{lcccc}
 \toprule
-Loss cut by FX term (\%) & \rowdesc{what changes} & Optimized & Moderate \\
+ & \multicolumn{3}{c}{Moderate rule} & Optimized \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-5}
+ & no FX term & best FX term & Loss cut & Loss cut \\
 \midrule
-Reference & \rowdesc{Chilean data} & 1.0 & 13.5 \\
-\textbf{No network} ($d=0$) & \rowdesc{no input links across sectors} & \textbf{0.3} & \textbf{5.7} \\
-\textbf{No imported inputs} & \rowdesc{import shares of costs $=0$} & \textbf{0.7} & \textbf{3.4} \\
-Uniform stickiness & \rowdesc{all sectors reset 0.23/qtr} & 1.0 & 13.7 \\
-\multicolumn{4}{l}{\textit{Where imported inputs enter} (total fixed)}\\
-\quad All downstream & \rowdesc{all in Services (7\% $\to$ 14\%)} & 1.1 & 12.0 \\
-\quad All upstream & \rowdesc{all in Resource, Manuf.} & 1.0 & 13.7 \\
+\rowlab{Reference}{Chilean data} & 12.3 & 10.7 & 13.5\% & 1.0\% \\
+\rowlab{\textbf{No network} ($d=0$)}{no input links across sectors} & 6.8 & 6.5 & \textbf{5.7\%} & \textbf{0.3\%} \\
+\rowlab{\textbf{No imported inputs}}{import shares of costs $=0$} & 11.2 & 10.8 & \textbf{3.4\%} & \textbf{0.7\%} \\
+\rowlab{Uniform stickiness}{all sectors reset 0.23/qtr} & 11.7 & 10.1 & 13.7\% & 1.0\% \\
+\multicolumn{5}{l}{\textit{Where imported inputs enter} (total fixed)}\\
+\rowlab{\quad All downstream}{\quad all in Services (7\% $\to$ 14\%)} & 11.8 & 10.4 & 12.0\% & 1.1\% \\
+\rowlab{\quad All upstream}{\quad all in Resource, Manuf.} & 13.3 & 11.5 & 13.7\% & 1.0\% \\
 \bottomrule
 \end{tabular}}
-\vspace{2pt}{\scriptsize\color{gray}Reference: Chile, $d=1$. One feature changed at a time. Numbers: share of the loss
-the FX term removes (``Loss cut'' on the previous slide), for the optimized and the moderate rule ($\phi_\pi=5$,
-$\phi_y=1$).\par}
-\vspace{6pt}
-\begin{itemize}\setlength\itemsep{3pt}
-\item \hl{Imported inputs} and the \hl{network} carry the value; heterogeneous stickiness hardly matters for it.
-\item Where imported inputs enter barely changes it (1.0--1.1 optimized, 12--14\% moderate).
+\vspace{2pt}{\scriptsize\color{gray}Loss $\times10^{-4}$; Chile, $d=1$; one feature changed at a time. Moderate rule
+$\phi_\pi=5$, $\phi_y=1$, without and with the best $\phi_s$. Optimized-rule losses: 2.0--2.7.\par}
+\vspace{4pt}\small
+\begin{itemize}\setlength\itemsep{2pt}
+\item \hl{Imported inputs} and the \hl{network} carry the value; stickiness differences hardly matter.
+\item Where imported inputs enter barely matters.
 \end{itemize}
 \end{frame}
 
