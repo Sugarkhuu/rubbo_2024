@@ -305,50 +305,33 @@ only because $\phi_\pi=1.5$ is weak (Results II).
 \takeaway{the peg's cost is financial shocks (interest parity forces the rate to track the premium), not terms of trade (2\%).}
 \end{frame}
 
-\begin{frame}{The network raises every regime's loss}
-\scriptsize\textcolor{gray}{Baseline rule, flexible-price gap, 1\% shocks. $d$ scales all cross-sector input--output links
-($d=0$: none, $d=1$: data). $\delta_3$: Services' reset probability (data 0.16; lower = stickier).}\par
+\begin{frame}{Network and stickiness: losses by regime}
+\scriptsize\textcolor{gray}{Baseline rule, flexible-price gap, 1\% shocks, loss $\times10^{-4}$. $d$ scales all cross-sector
+input--output links ($d=0$: none, $d=1$: data, $d=2$: dense). $\delta_3$: Services' reset probability.}\par
 \vspace{6pt}
 \footnotesize\setlength\tabcolsep{4pt}
-\begin{minipage}[t]{0.49\textwidth}\centering
-\textbf{Loss by regime}\\[3pt]
-\begin{tabular}{lccc}
+\par\centerline{\begin{tabular}{l*{8}{c}}
 \toprule
-($\times10^{-4}$) & $d$=0 & 1 & 2 \\
+Services $\delta_3$ & \multicolumn{2}{c}{0.05} & \multicolumn{2}{c}{\textbf{0.16}} & \multicolumn{2}{c}{0.40} & \multicolumn{2}{c}{0.60} \\
+ & \multicolumn{2}{c}{\scriptsize stickier} & \multicolumn{2}{c}{\scriptsize data} & \multicolumn{4}{c}{\scriptsize more flexible} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Network & $d$=0 & 2 & $d$=0 & 2 & $d$=0 & 2 & $d$=0 & 2 \\
 \midrule
-Float & 19.7 & 29.5 & 64.8 \\
-Managed & 10.2 & 14.8 & 36.5 \\
-Peg & 68.9 & 100.4 & 189.9 \\
+Float & 8.0 & 39.0 & 19.7 & 64.8 & 22.2 & 82.4 & 16.5 & 72.4 \\
+Managed & 9.9 & 39.8 & 10.2 & 36.5 & 6.9 & 25.2 & 5.0 & 19.4 \\
+Peg & 85.6 & 270.5 & 68.9 & 189.9 & 38.7 & 94.1 & 21.9 & 53.3 \\
 \midrule
-Peg / Float & 3.5 & 3.4 & 2.9 \\
+Peg / Float & 10.7 & 6.9 & 3.5 & 2.9 & 1.7 & 1.1 & 1.3 & \textbf{0.7} \\
 \bottomrule
-\end{tabular}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.49\textwidth}\centering
-\textbf{Loss multiplier $d$: 0 $\to$ 2}\\[3pt]
-\begin{tabular}{lcccc}
-\toprule
- & \multicolumn{4}{c}{Services reset prob.\ $\delta_3$} \\
- & 0.05 & \textbf{0.16} & 0.40 & 0.60 \\
- & \scriptsize stickier & \scriptsize data & \multicolumn{2}{c}{\scriptsize more flexible} \\
-\midrule
-Float & 4.9 & 3.3 & 3.7 & 4.4 \\
-Managed & 4.0 & 3.6 & 3.7 & 3.9 \\
-Peg & 3.2 & 2.8 & 2.4 & 2.4 \\
-\bottomrule
-\end{tabular}
-\end{minipage}
-\vspace{8pt}
-\begin{itemize}\setlength\itemsep{4pt}
-\item The data network raises losses by about \hl{half} in every regime (vs.\ $d=0$); the floats' losses rise
-\hl{more} than the peg's, so peg/float falls from 3.5 to 2.9.
-\item Stickiness shapes the amplification cleanly only for the \hl{peg} (stickier Services $\Rightarrow$ larger); for
-the float it is U-shaped, for the managed float roughly flat.
-\item The peg beats the float only when both are extreme: half the stickiness \emph{and} $d=2$ $\Rightarrow$ float 70.9
-$>$ peg 39.0 (backup).
+\end{tabular}}
+\vspace{6pt}
+\small
+\begin{itemize}\setlength\itemsep{3pt}
+\item \textbf{Stickiness} drives the \hl{peg's} loss (22 $\to$ 86 at $d=0$); the float's is hump-shaped.
+\item \textbf{The network} raises \hl{every} loss ($\times$2.4--4.9; data network about $+50\%$), the floats' most.
+\item So peg/float falls with both; the peg wins only with \hl{flexible Services and a dense network}.
 \end{itemize}
-\takeaway{the network makes every regime costlier, by an amount that depends on stickiness; at realistic stickiness
-the ranking stays.}
+\takeaway{stickiness sets how much worse the peg is; the network scales every regime's loss.}
 \end{frame}
 
 \begin{frame}{Even if pegs lower the risk premium, the peg loses}
