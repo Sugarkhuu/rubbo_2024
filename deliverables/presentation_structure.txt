@@ -9,7 +9,7 @@ Notes per slide can go on indented lines underneath.
 
 
 
-=== CURRENT DECK (updated 2026-11-30: theory before calibration; IRF framing slides folded into the IRF slides; regime table and shock decomposition merged; Results II condensed to three slides; 22 main slides + title; the 20 backup slides are a separate file, draft_slides_backup.tex -> ExchangeRates_ProductionNetworks_slides_backup.pdf) ===
+=== CURRENT DECK (updated 2026-11-30: theory before calibration; IRF framing slides folded into the IRF slides; regime table and shock decomposition merged; Results II condensed to three slides; managed float moved out of the IRFs and Results I (2026-12-01); 22 main slides + title; the 20 backup slides are a separate file, draft_slides_backup.tex -> ExchangeRates_ProductionNetworks_slides_backup.pdf) ===
 
 Introduction
   1. Question
@@ -19,22 +19,22 @@ Introduction
 Model
   5. Model overview
   6. Firms and the production network
-  7. Monetary policy: three regimes on one rule
+  7. Monetary policy: float or peg (phi_s > 0 = leaning against the exchange rate, introduced for Results II)
 Theory
   8. Theory: the exchange rate as a cost-push shock (Prop. 1 + Prop. 2, short implications)
   9. Welfare (cross-sector term written out)
-Calibration and impulse responses (each IRF slide: one-line reading guide under the figure; three regimes as lines, loss per shock in the legend)
+Calibration and impulse responses (each IRF slide: one-line reading guide under the figure; float and peg as lines, loss per shock in the legend)
  10. Calibration: Chile, three sectors
  11. Services productivity: a weak rule, not the exchange rate
  12. Import price: the float's appreciation absorbs it
  13. Export price: the classical case against pegs, but small
  14. Risk premium: inefficient moves and the peg's real cost
-Results I: regimes
- 15. Regimes at the baseline rule: which shock drives which loss? (absolute losses by shock, total, gap/dispersion split)
+Results I: peg or float? (managed float NOT shown here, only in Results II and backup)
+ 15. Peg vs. float: which shock drives which loss? (absolute losses by shock, total, gap/dispersion split)
  16. Network and stickiness: losses by regime (absolute losses, Services delta3 0.05/0.16/0.40 x d=0/1/2, dashed separators, Peg/Float)
  17. Even if pegs lower the risk premium, the peg loses (regime-dependent premium table; ranking robustness in two lines)
-Results II: value of FX stabilization
- 18. How much is an exchange-rate term worth? (exercise + one table: optimized vs moderate rule x real/all shocks x density; takeaway = implication for the regime ranking)
+Results II: lean against the exchange rate?
+ 18. Should a floating central bank lean against the exchange rate? (opens with the baseline-rule comparison 29.4 -> 14.8) (exercise + one table: optimized vs moderate rule x real/all shocks x density; takeaway = implication for the regime ranking)
  19. Which structural features matter? (ablations + upstreamness in one table, with the optimized loss)
  20. The wrong output gap gives the wrong advice (two gaps defined; FX-term value closed vs flex gap by density; why)
 Conclusion

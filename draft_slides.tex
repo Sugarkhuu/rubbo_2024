@@ -50,8 +50,8 @@ distortion $\Rightarrow$ welfare loss.
 
 \begin{frame}{What I do and what I find}
 \small\textbf{Model:} multi-sector New Keynesian small open economy --- input--output network, imported inputs,
-sector-specific price stickiness, exports, an exchange rate driven by interest parity with a risk premium; float,
-managed float or peg. Calibrated to \textbf{Chile}.
+sector-specific price stickiness, exports, an exchange rate driven by interest parity with a risk premium; float or
+peg, with or without an exchange-rate term in the rule. Calibrated to \textbf{Chile}.
 \vspace{6pt}
 
 \textbf{Findings}
@@ -95,7 +95,7 @@ exchange-rate movements.
 \item \textbf{Firms:} $N$ sectors; labor + domestic inputs (network $\Omega^H$) + imported inputs (shares
 $\bm\Omega^F$); Calvo pricing with sector-specific reset probability $\delta_i$.
 \item \textbf{Foreign sector:} import prices, export demand, interest parity with a risk premium.
-\item \textbf{Policy:} interest-rate rule; float / managed / peg.
+\item \textbf{Policy:} interest-rate rule; float or peg; optional exchange-rate term.
 \item \textbf{Shocks} (AR(1), 1\% s.d.\ in the baseline): sectoral TFP, import price, foreign demand, export price,
 risk premium.
 \end{itemize}
@@ -123,16 +123,17 @@ passed into price within a quarter.
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Monetary policy: three regimes on one rule}
+\begin{frame}{Monetary policy: float or peg}
 \[ \log\frac{1+i_t}{1+\bar\imath}=\phi_\pi\,\pi^{DC}_t+\phi_y\,\tilde y_t+\phi_s\log S_t \]
 \where{$i_t$: policy rate (the same rate as in interest parity below), $\bar\imath$ its steady state; $S_t$: nominal exchange rate relative to steady state;
 $\pi^{DC}_t$: inflation index weighted towards large, sticky sectors (Theory).}
 \begin{itemize}\setlength\itemsep{6pt}
-\item \textbf{Float} $\phi_s=0$; \ \textbf{managed float} $\phi_s>0$ (raise the rate when the peso depreciates); \
-\textbf{peg} $S_t\equiv1$ (the limit $\phi_s\to\infty$).
+\item \textbf{Float} $\phi_s=0$; \ \textbf{peg} $S_t\equiv1$ (the limit $\phi_s\to\infty$).
+\item In between, $\phi_s>0$: \textbf{lean against} the exchange rate (raise the rate when the peso depreciates)
+--- Results II.
 \item Exchange rate from interest parity with a debt-elastic risk premium $\mathrm{RP}_t$:
 \[ 1+i_t=(1+i^*_t)\big(1-\Psi(B^*_t-\bar B^*)\big)\,\mathrm{RP}_t\,\mathbb E_t\mathcal E_{t+1}/\mathcal E_t \]
-\item Baseline rule: $\phi_\pi=1.5$, $\phi_y=0.5$, $\phi_s=0.3$. One instrument: no FX intervention.
+\item Baseline rule: $\phi_\pi=1.5$, $\phi_y=0.5$. One instrument: no FX intervention.
 \end{itemize}
 \end{frame}
 
@@ -180,7 +181,7 @@ $m=\bm\lambda^\top\bm\Omega^F$, $\tilde m=1-\omega_c(1-m)$, $K=\sum_i\lambda_i(1
 $\eta=1.5$: home vs.\ foreign consumption); $\mu=0$ for labor and imports; $\varepsilon$: within-sector elasticity.}
 \begin{itemize}\small\setlength\itemsep{1pt}
 \item Within sector: \hl{large and sticky} sectors $\Rightarrow$ Services dominates.
-\item Cross sector: adds \hl{3--6\%} (float 2.7, managed 5.7, peg 5.5\%); ranking unchanged $\Rightarrow$ omitted below.
+\item Cross sector: adds \hl{3--6\%} (float 2.7, peg 5.5\%); ranking unchanged $\Rightarrow$ omitted below.
 \item Per-quarter loss, share of steady-state consumption, $\times10^{-4}$. No real-exchange-rate or trade-imbalance
 terms (an approximation).
 \end{itemize}
@@ -224,10 +225,9 @@ Households: 22\% of consumption imported (same table).
 \item Productivity rises in the large, sticky sector; its prices fall only slowly. With $\phi_\pi=1.5$ the float cuts
 the rate too little: output stays \hl{below its flexible-price level for years} (loss 22.3, three quarters of the
 float's total).
-\item The managed float's exchange-rate term adds easing as the peso appreciates (loss 10.2); the peg cannot ease at
-all and opens a larger gap at first (loss 17.3).
+\item The peg cannot ease at all and opens a larger gap at first, then recovers sooner (loss 17.3).
 \end{itemize}
-\takeaway{real shocks in sticky Services under a weak inflation response drive the floats' losses (Results II).}
+\takeaway{real shocks in sticky Services under a weak inflation response drive the float's loss (Results II).}
 \end{frame}
 
 \begin{frame}{Import price: the float's appreciation absorbs it}
@@ -240,7 +240,7 @@ all and opens a larger gap at first (loss 17.3).
 \item Peg: the full rise reaches peso prices --- Manufacturing first, then Services through the network; CPI inflation
 jumps and output rises 1.9\% above its flexible-price level as the real rate falls (loss 14.4).
 \end{itemize}
-\takeaway{this exchange-rate movement is efficient; resisting it (managed float: 1.1; peg: 14.4) is costly.}
+\takeaway{this exchange-rate movement is efficient; preventing it (peg: 14.4) is costly.}
 \end{frame}
 
 \begin{frame}{Export price: the classical case against pegs, but small}
@@ -269,38 +269,38 @@ rebound (loss 62.3 --- 62\% of the peg's total).
 \end{frame}
 
 %======================================================================
-\section[Results I]{Results I: regimes}
+\section[Results I]{Results I: peg or float?}
 %======================================================================
 
-\begin{frame}{Regimes at the baseline rule: which shock drives which loss?}
+\begin{frame}{Peg vs.\ float: which shock drives which loss?}
 \small\renewcommand{\arraystretch}{0.95}
-\par\centerline{\begin{tabular}{lccc}
+\par\centerline{\begin{tabular}{lcc}
 \toprule
-Loss ($\times10^{-4}$) & Float & Managed & Peg \\
+Loss ($\times10^{-4}$) & Float & Peg \\
 \midrule
-\multicolumn{4}{l}{\textit{by shock}}\\
-\quad Productivity (3 sectors) & 27.7 & 13.4 & 21.0 \\
-\quad Import price & 0.1 & 1.2 & 15.1 \\
-\quad Export price, foreign demand & 0.2 & 0.1 & 4.1 \\
-\quad \textbf{Risk premium} & 2.3 & 1.0 & \textbf{65.7} \\
-\multicolumn{4}{l}{\textit{by component}}\\
-\quad Output gap & 5.7 & 6.2 & 79.9 \\
-\quad Within-sector dispersion & 23.7 & 8.7 & 20.4 \\
-\quad Cross-sector dispersion & 0.8 & 0.9 & 5.6 \\
+\multicolumn{3}{l}{\textit{by shock}}\\
+\quad Productivity (3 sectors) & 27.7 & 21.0 \\
+\quad Import price & 0.1 & 15.1 \\
+\quad Export price, foreign demand & 0.2 & 4.1 \\
+\quad \textbf{Risk premium} & 2.3 & \textbf{65.7} \\
+\multicolumn{3}{l}{\textit{by component}}\\
+\quad Output gap & 5.7 & 79.9 \\
+\quad Within-sector dispersion & 23.7 & 20.4 \\
+\quad Cross-sector dispersion & 0.8 & 5.6 \\
 \midrule
-\textbf{Total} & \textbf{30.2} & \textbf{15.7} & \textbf{105.9} \\
+\textbf{Total} & \textbf{30.2} & \textbf{105.9} \\
 \bottomrule
 \end{tabular}}
 
-\vspace{2pt}\scriptsize\color{gray} $\phi_\pi=1.5$, $\phi_y=0.5$, $\phi_s=0.3$; 1\% shocks; flexible-price gap. Results
-below omit the cross-sector term (29.4 / 14.8 / 100.3); ranking unchanged.\par
+\vspace{2pt}\scriptsize\color{gray} $\phi_\pi=1.5$, $\phi_y=0.5$; 1\% shocks; flexible-price gap. Results below omit
+the cross-sector term (29.4 / 100.3); ranking unchanged.\par
 \vspace{1pt}
 \normalcolor\small
 \begin{itemize}\setlength\itemsep{1pt}
 \item \hl{Peg by far the worst}, an \emph{output-gap} loss: the \hl{risk premium} (62\%) and the import price.
 On productivity shocks it does \emph{better} than the float.
-\item Floats: productivity shocks in sticky Services $\Rightarrow$ within-sector dispersion; managed $<$ float
-only because $\phi_\pi=1.5$ is weak (Results II).
+\item Float: productivity shocks in sticky Services $\Rightarrow$ within-sector dispersion, because $\phi_\pi=1.5$ is
+weak (Results II).
 \end{itemize}
 \takeaway{the peg's cost is financial shocks (interest parity forces the rate to track the premium), not terms of trade (2\%).}
 \end{frame}
@@ -317,7 +317,6 @@ Services $\delta_3$ & \multicolumn{3}{c:}{0.05} & \multicolumn{3}{c:}{\textbf{0.
 Network $d$ & 0 & 1 & 2 & 0 & \textbf{1} & 2 & 0 & 1 & 2 \\
 \midrule
 Float & 8.0 & 13.5 & 39.0 & 19.7 & \textbf{29.5} & 64.8 & 22.2 & 35.8 & 82.4 \\
-Managed & 9.9 & 15.0 & 39.8 & 10.2 & \textbf{14.8} & 36.5 & 6.9 & 10.1 & 25.2 \\
 Peg & 85.6 & 131.7 & 270.5 & 68.9 & \textbf{100.4} & 189.9 & 38.7 & 53.0 & 94.1 \\
 \midrule
 Peg / Float & 10.7 & 9.8 & 6.9 & 3.5 & \textbf{3.4} & 2.9 & 1.7 & 1.5 & 1.1 \\
@@ -327,15 +326,15 @@ Peg / Float & 10.7 & 9.8 & 6.9 & 3.5 & \textbf{3.4} & 2.9 & 1.7 & 1.5 & 1.1 \\
 \small
 \begin{itemize}\setlength\itemsep{3pt}
 \item \textbf{Stickier Services} raise the \hl{peg's} loss (39 $\to$ 86 at $d=0$) but lower the float's (22 $\to$ 8).
-\item \textbf{The network} raises \hl{every} loss ($\times$2.4--4.9; data network about $+50\%$), the floats' most.
+\item \textbf{The network} raises \hl{both} losses ($\times$2.4--4.9; data network about $+50\%$), the float's more.
 \item So peg/float falls with both, towards 1; the peg wins only with \hl{even more flexible Services and a dense
 network} (backup).
 \end{itemize}
-\takeaway{stickiness sets how much worse the peg is; the network scales every regime's loss.}
+\takeaway{stickiness sets how much worse the peg is; the network scales both losses.}
 \end{frame}
 
 \begin{frame}{Even if pegs lower the risk premium, the peg loses}
-\scriptsize\textcolor{gray}{Baseline rule, flexible-price gap; risk-premium s.d.\ 1\% under the floats; exact from the
+\scriptsize\textcolor{gray}{Baseline rule, flexible-price gap; risk-premium s.d.\ 1\% under the float; exact from the
 shock decomposition.}\par
 \vspace{8pt}
 \normalsize
@@ -345,7 +344,6 @@ shock decomposition.}\par
 Risk-premium s.d.\ under the peg & 1\% & 0.5\% & 0.25\% & 0 \\
 \midrule
 Peg / Float & 3.4 & 1.8 & 1.4 & \textbf{1.3} \\
-Peg / Managed & 6.8 & 3.6 & 2.8 & \textbf{2.6} \\
 \bottomrule
 \end{tabular}}
 \vspace{10pt}
@@ -353,7 +351,7 @@ Peg / Managed & 6.8 & 3.6 & 2.8 & \textbf{2.6} \\
 \begin{itemize}\setlength\itemsep{5pt}
 \item With \hl{no premium shock at all} under the peg, it still loses: its interest rate cannot respond to
 productivity and import-price shocks.
-\item The ranking Managed $<$ Float $<$ Peg holds across countries, 12--81 sectors, network variants and the
+\item Float $<$ Peg holds across countries, 12--81 sectors, network variants and the
 second-order solution (backup).
 \item It fails only if prices are \hl{much more flexible} than in the data.
 \end{itemize}
@@ -362,10 +360,10 @@ second-order solution (backup).
 
 
 %======================================================================
-\section[Results II]{Results II: value of FX stabilization}
+\section[Results II]{Results II: lean against the exchange rate?}
 %======================================================================
 
-\begin{frame}{How much is an exchange-rate term worth?}
+\begin{frame}{Should a floating central bank lean against the exchange rate?}
 \scriptsize\textcolor{gray}{Grid of 240 rules ($\phi_\pi$ 1.5--50, $\phi_y$ 0--2, $\phi_s$ 0--2), flexible-price gap. Value
 $=1-\mathbb W(\text{best})/\mathbb W(\phi_s{=}0)$: share of the plain rule's loss the FX term removes.}\par
 \vspace{4pt}
@@ -384,14 +382,13 @@ Value of FX term (\%) & $d$=0 & 0.5 & 1 & 1.5 \\
 \end{tabular}}
 \vspace{4pt}
 \begin{itemize}\setlength\itemsep{3pt}
-\item Optimized $\approx$ \hl{strict targeting of $\pi^{DC}$}: loss 29.5 $\to$ 2.2 (peg 100.3). The FX term then adds
-\hl{little}, and nothing against real shocks.
+\item Baseline rule: adding $\phi_s=0.3$ \hl{halves} the loss (29.4 $\to$ 14.8). But optimized $\approx$ \hl{strict
+targeting of $\pi^{DC}$} (loss 2.2), and then the FX term adds \hl{little}.
 \item Moderate rule: worth \hl{6--17\%}, even against real shocks: a depreciation signals cost-push reaching
 sticky sectors, so it \hl{substitutes} for the weak inflation response.
 \item The \hl{network} raises the value under both rules (higher $\tilde m$, Prop.~2).
 \end{itemize}
-\takeaway{managed beats float by a factor 2 at the baseline rule, by 1\% once both are optimized; the robust regime
-result is the cost of a peg.}
+\takeaway{leaning against the exchange rate mostly stands in for a weak response to the right inflation index.}
 \end{frame}
 
 \begin{frame}{Which structural features matter?}
@@ -440,7 +437,7 @@ All shocks & closed-economy gap & 3.9 & 4.8 & 6.5 & 11.8 \\
 \vspace{6pt}
 \begin{itemize}\setlength\itemsep{3pt}
 \item Foreign-demand and export-price shocks move output and the exchange rate with flexible prices too:
-\hl{efficient}, but costs under the closed-economy gap (output-gap loss 0.35 vs.\ 0.02, managed).
+\hl{efficient}, but costs under the closed-economy gap (output-gap loss 0.35 vs.\ 0.02, $\phi_s=0.3$).
 \item Risk-premium moves stay costly under both gaps $\Rightarrow$ \hl{inefficient} (Prop.~2: $q\neq q^{\text{flex}}$).
 \end{itemize}
 \takeaway{the productivity-only gap counts efficient depreciations as costs and would advise leaning against them.}

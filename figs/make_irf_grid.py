@@ -1,4 +1,4 @@
-"""Impulse responses to each shock (1 s.d. = 1%), baseline rule, three regimes as lines; one 2x3 grid per shock:
+"""Impulse responses to each shock (1 s.d. = 1%), baseline rule, float and peg as lines; one 2x3 grid per shock:
 nominal exchange rate, policy rate, CPI inflation, Services and Manufacturing inflation, flexible-price output gap.
 Legend reports each regime's welfare loss from that shock (output gap + within-sector, x1e-4; results/flex_gap_by_shock.csv).
 Inputs: results/flex_gap/{regime}_{0|1}.mat from code/flex_gap_point.m. Writes figs/irf_<shock>.pdf/.png."""
@@ -11,7 +11,7 @@ import scipy.io as sio
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 H = 20
-REG = ["float", "managed", "peg"]
+REG = ["float", "peg"]   # managed float (phi_s>0) is discussed in Results II, not in the IRFs
 LAB = {"float": "Float", "managed": "Managed float", "peg": "Peg"}
 COL = {"float": "#1f5aa0", "managed": "#000000", "peg": "#b2182b"}   # float = slide accent blue
 LS = {"float": "-", "managed": "--", "peg": "-"}
@@ -56,7 +56,7 @@ for shk, name in SHOCKS.items():
         a.set_xticks(range(0, H, 4)); a.tick_params(labelsize=6.5)
     for a in ax[1]: a.set_xlabel("quarters", fontsize=7)
     h, l = ax[0, 0].get_legend_handles_labels()
-    fig.legend(h, l, loc="upper center", ncol=3, frameon=False, fontsize=7.5, bbox_to_anchor=(0.5, 1.04))
+    fig.legend(h, l, loc="upper center", ncol=2, frameon=False, fontsize=7.5, bbox_to_anchor=(0.5, 1.04))
     fig.tight_layout(rect=(0, 0, 1, 0.97))
     for ext in ("pdf", "png"):
         fig.savefig(os.path.join(ROOT, "figs", f"irf_{shk}.{ext}"), bbox_inches="tight")
