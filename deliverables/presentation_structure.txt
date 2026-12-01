@@ -9,7 +9,7 @@ Notes per slide can go on indented lines underneath.
 
 
 
-=== CURRENT DECK (updated 2026-11-30: theory before calibration; IRF framing slides folded into the IRF slides; regime table and shock decomposition merged; Results II condensed to three slides; managed float moved out of the IRFs and Results I (2026-12-01); 21 main slides + title; the 21 backup slides are a separate file, draft_slides_backup.tex -> ExchangeRates_ProductionNetworks_slides_backup.pdf) ===
+=== CURRENT DECK (updated 2026-11-30: theory before calibration; IRF framing slides folded into the IRF slides; regime table and shock decomposition merged; Results II condensed to three slides; managed float moved out of the IRFs and Results I (2026-12-01); 20 main slides + title; the 22 backup slides are a separate file, draft_slides_backup.tex -> ExchangeRates_ProductionNetworks_slides_backup.pdf) ===
 
 Introduction
   1. Question
@@ -35,29 +35,29 @@ Results I: peg or float? (managed float NOT shown here, only in Results II and b
 Results II: lean against the exchange rate?
  17. Should a floating central bank lean against the exchange rate? (2026-12-01: loss by phi_s = 0..2 and peg, rows baseline / moderate / phi_pi=20 / optimized, d=1, value column 50/13/10/1%; the density x shock-set table moved to backup B9)
  18. Which structural features matter? (moderate and optimized rule: loss without / with the best FX term and the loss cut; row descriptions under the labels; 2026-12-01)
- 19. The wrong output gap gives the wrong advice (two gaps defined; FX-term value closed vs flex gap by density; why)
 Conclusion
- 20. Conclusion (four one-line messages + takeaway)
- 21. Next steps
+ 19. Conclusion (four one-line messages + takeaway)
+ 20. Next steps
 Backup
  B1. Benchmark: divine coincidence in the closed network economy
  B2. Proposition 1 in detail (Gamma decomposition, Services' 41% inherited exposure)
  B3. Two output gaps: efficient vs inefficient exchange-rate moves
  B4. Output-gap loss by shock under the two gaps (managed/peg, closed vs flex)
- B5. Proposition 2 in detail
- B6. Why Services? Who bears the loss, who prefers which regime
- B7. How the value of the FX term depends on the rest of the rule
- B8. Value of the FX term by network density (figure; closed-gap comparison dashed)
- B9. FX-term value by density and shock set (table: optimized/moderate x real/all x d; was main slide 18 until 2026-12-01)
- B10. Upstream or downstream: where imported inputs enter (figure; phi_pi=20 values)
- B11. The ranking across countries, resolution and model variants
- B12. Stickiness x network, all regimes (k x d and Services delta3 x d grids)
- B13. The peg's margin and the size of the risk premium (volatility scaling, Chilean data, Psi)
- B14. Policy implications in detail
- B15. The network spreads exchange-rate exposure - an example
- B16. What the structure determines
- B17. Data-based shock sizes
- B18. Comparison with Chilean data
- B19. Impulse responses: Manufacturing productivity
- B20. Impulse responses: Resource productivity
- B21. Impulse responses: foreign demand
+ B5. The wrong output gap gives the wrong advice (moved from the main deck 2026-12-01; full loss)
+ B6. Proposition 2 in detail
+ B7. Why Services? Who bears the loss, who prefers which regime
+ B8. How the value of the FX term depends on the rest of the rule
+ B9. Value of the FX term by network density (figure; closed-gap comparison dashed)
+ B10. FX-term value by density and shock set (table: optimized/moderate x real/all x d; was main slide 18 until 2026-12-01)
+ B11. Upstream or downstream: where imported inputs enter (figure; phi_pi=20 values)
+ B12. The ranking across countries, resolution and model variants
+ B13. Stickiness x network, all regimes (k x d and Services delta3 x d grids)
+ B14. The peg's margin and the size of the risk premium (volatility scaling, Chilean data, Psi)
+ B15. Policy implications in detail
+ B16. The network spreads exchange-rate exposure - an example
+ B17. What the structure determines
+ B18. Data-based shock sizes
+ B19. Comparison with Chilean data
+ B20. Impulse responses: Manufacturing productivity
+ B21. Impulse responses: Resource productivity
+ B22. Impulse responses: foreign demand
