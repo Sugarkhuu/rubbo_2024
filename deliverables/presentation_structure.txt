@@ -9,7 +9,7 @@ Notes per slide can go on indented lines underneath.
 
 
 
-=== CURRENT DECK (updated 2026-11-30: theory before calibration; IRF framing slides folded into the IRF slides; regime table and shock decomposition merged; Results II condensed to three slides; managed float moved out of the IRFs and Results I (2026-12-01); 20 main slides + title; the 22 backup slides are a separate file, draft_slides_backup.tex -> ExchangeRates_ProductionNetworks_slides_backup.pdf) ===
+=== CURRENT DECK (updated 2026-11-30: theory before calibration; IRF framing slides folded into the IRF slides; regime table and shock decomposition merged; Results II condensed to three slides; managed float moved out of the IRFs and Results I (2026-12-01); 20 main slides + title; the 21 backup slides are a separate file, draft_slides_backup.tex -> ExchangeRates_ProductionNetworks_slides_backup.pdf) ===
 
 Introduction
   1. Question
@@ -60,4 +60,3 @@ Backup
  B19. Comparison with Chilean data
  B20. Impulse responses: Manufacturing productivity
  B21. Impulse responses: Resource productivity
- B22. Impulse responses: foreign demand
