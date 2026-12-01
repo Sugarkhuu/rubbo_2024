@@ -343,12 +343,13 @@ network}. Otherwise peg $>$ float across countries, 12--81 sectors and at second
 \begin{frame}{Should a floating central bank lean against the exchange rate?}
 \scriptsize\textcolor{gray}{Loss ($\times10^{-4}$) by exchange-rate coefficient $\phi_s$; Chile, data network ($d=1$), all
 shocks, flexible-price gap. Bold: best $\phi_s$ in each row. Optimized: best $(\phi_\pi,\phi_y)$ for each $\phi_s$
-($\phi_\pi\le50$). Value $=1-\mathbb W(\text{best})/\mathbb W(\phi_s{=}0)$.}\par
+($\phi_\pi\le50$). Loss cut $=1-\mathbb W(\text{best }\phi_s)/\mathbb W(\phi_s{=}0)$: share of the loss the FX term
+removes.}\par
 \vspace{4pt}
 \footnotesize\setlength\tabcolsep{3.5pt}
 \par\centerline{\begin{tabular}{l:*{7}{c}@{\hspace{9pt}}c@{\hspace{9pt}}c}
 \toprule
-$\phi_s$ & 0 & 0.1 & 0.2 & 0.3 & 0.5 & 1 & 2 & Peg & Value \\
+$\phi_s$ & 0 & 0.1 & 0.2 & 0.3 & 0.5 & 1 & 2 & Peg & Loss cut \\
 \midrule
 Baseline ($\phi_\pi=1.5$, $\phi_y=0.5$) & 29.5 & 16.5 & 14.9 & \textbf{14.8} & 16.6 & 23.8 & 37.5 & 100.4 & 50\% \\
 Moderate ($\phi_\pi=5$, $\phi_y=1$) & 12.3 & 11.0 & \textbf{10.7} & 10.8 & 11.6 & 15.3 & 24.0 & 100.4 & 13\% \\
@@ -369,14 +370,14 @@ $\pi^{DC}$ the FX term removes only 1\%. A depreciation signals cost-push reachi
 \end{frame}
 
 \begin{frame}{Which structural features matter?}
-\scriptsize\textcolor{gray}{Reference: Chile, $d=1$. One feature changed at a time. Value of the FX term: the
-``Value'' column of the previous slide (share of the loss an FX term removes), for the optimized and the moderate rule
-($\phi_\pi=5$, $\phi_y=1$).}\par
+\scriptsize\textcolor{gray}{Reference: Chile, $d=1$. One feature changed at a time. Numbers: share of the loss
+the FX term removes (``Loss cut'' on the previous slide), for the optimized and the moderate rule ($\phi_\pi=5$,
+$\phi_y=1$).}\par
 \vspace{6pt}
 \small\setlength\tabcolsep{5pt}
 \par\centerline{\begin{tabular}{llcc}
 \toprule
-Value of FX term (\%) & \rowdesc{what changes} & Optimized & Moderate \\
+Loss cut by FX term (\%) & \rowdesc{what changes} & Optimized & Moderate \\
 \midrule
 Reference & \rowdesc{Chilean data} & 1.0 & 13.5 \\
 \textbf{No network} ($d=0$) & \rowdesc{no input links across sectors} & \textbf{0.3} & \textbf{5.7} \\
@@ -401,7 +402,7 @@ Uniform stickiness & \rowdesc{all sectors reset 0.23/qtr} & 1.0 & 13.7 \\
 \vspace{6pt}
 \par\centerline{\begin{tabular}{llcccc}
 \toprule
-\multicolumn{2}{l}{Value of FX term, optimized rule (\%)} & $d$=0 & 0.5 & 1 & 1.5 \\
+\multicolumn{2}{l}{Loss cut by FX term, optimized rule (\%)} & $d$=0 & 0.5 & 1 & 1.5 \\
 \midrule
 Real shocks only & closed-economy gap & 0.7 & 1.9 & 4.8 & \textbf{11.0} \\
  & flexible-price gap & 0.0 & 0.0 & 0.0 & \textbf{0.0} \\
