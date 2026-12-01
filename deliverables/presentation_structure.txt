@@ -9,7 +9,7 @@ Notes per slide can go on indented lines underneath.
 
 
 
-=== CURRENT DECK (updated 2026-11-30: theory before calibration; IRF framing slides folded into the IRF slides; regime table and shock decomposition merged; Results II condensed to three slides; 21 main slides + title; the 19 backup slides are a separate file, draft_slides_backup.tex -> ExchangeRates_ProductionNetworks_slides_backup.pdf) ===
+=== CURRENT DECK (updated 2026-11-30: theory before calibration; IRF framing slides folded into the IRF slides; regime table and shock decomposition merged; Results II condensed to three slides; 22 main slides + title; the 19 backup slides are a separate file, draft_slides_backup.tex -> ExchangeRates_ProductionNetworks_slides_backup.pdf) ===
 
 Introduction
   1. Question
@@ -31,14 +31,15 @@ Calibration and impulse responses (each IRF slide: one-line reading guide under 
  14. Risk premium: inefficient moves and the peg's real cost
 Results I: regimes
  15. Regimes at the baseline rule: which shock drives which loss? (absolute losses by shock, total, gap/dispersion split)
- 16. Even if pegs lower the risk premium, the peg loses (regime-dependent premium table; ranking robustness in two lines)
+ 16. The network raises every regime's loss; the ranking stays (losses by density d=0..2, Peg/Float)
+ 17. Even if pegs lower the risk premium, the peg loses (regime-dependent premium table; ranking robustness in two lines)
 Results II: value of FX stabilization
- 17. How much is an exchange-rate term worth? (exercise + one table: optimized vs moderate rule x real/all shocks x density; takeaway = implication for the regime ranking)
- 18. Which structural features matter? (ablations + upstreamness in one table, with the optimized loss)
- 19. The wrong output gap gives the wrong advice (two gaps defined; FX-term value closed vs flex gap by density; why)
+ 18. How much is an exchange-rate term worth? (exercise + one table: optimized vs moderate rule x real/all shocks x density; takeaway = implication for the regime ranking)
+ 19. Which structural features matter? (ablations + upstreamness in one table, with the optimized loss)
+ 20. The wrong output gap gives the wrong advice (two gaps defined; FX-term value closed vs flex gap by density; why)
 Conclusion
- 20. Conclusion (four one-line messages + takeaway)
- 21. Next steps
+ 21. Conclusion (four one-line messages + takeaway)
+ 22. Next steps
 Backup
  B1. Benchmark: divine coincidence in the closed network economy
  B2. Proposition 1 in detail (Gamma decomposition, Services' 41% inherited exposure)

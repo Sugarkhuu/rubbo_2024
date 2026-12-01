@@ -305,6 +305,33 @@ only because $\phi_\pi=1.5$ is weak (Results II).
 \takeaway{the peg's cost is financial shocks (interest parity forces the rate to track the premium), not terms of trade (2\%).}
 \end{frame}
 
+\begin{frame}{The network raises every regime's loss; the ranking stays}
+\scriptsize\textcolor{gray}{Baseline rule, flexible-price gap, 1\% shocks. $d$ scales all cross-sector input--output links
+($d=0$: none, $d=1$: data).}\par
+\vspace{8pt}
+\normalsize
+\par\centerline{\begin{tabular}{lccccc}
+\toprule
+Loss ($\times10^{-4}$) & $d$=0 & 0.5 & \textbf{1 (data)} & 1.5 & 2 \\
+\midrule
+Float & 19.7 & 23.2 & 29.5 & 41.1 & 64.8 \\
+Managed & 10.2 & 11.8 & 14.8 & 21.3 & 36.5 \\
+Peg & 68.9 & 81.0 & 100.4 & 132.7 & 189.9 \\
+\midrule
+Peg / Float & 3.5 & 3.5 & 3.4 & 3.2 & 2.9 \\
+\bottomrule
+\end{tabular}}
+\vspace{10pt}
+\small
+\begin{itemize}\setlength\itemsep{5pt}
+\item The data network raises losses by about \hl{half} in every regime (float +50\%, managed +45\%, peg +46\% vs.\ $d=0$).
+\item Why: it carries import-price and productivity cost-push into \hl{sticky Services} (Prop.~1) and raises import
+intensity ($m$: 0.130 $\to$ 0.158).
+\item The peg's margin narrows a little, but the \hl{ranking holds at every density}.
+\end{itemize}
+\takeaway{the network sets how costly exchange-rate shocks are, not which regime is best.}
+\end{frame}
+
 \begin{frame}{Even if pegs lower the risk premium, the peg loses}
 \scriptsize\textcolor{gray}{Baseline rule, flexible-price gap; risk-premium s.d.\ 1\% under the floats; exact from the
 shock decomposition.}\par
