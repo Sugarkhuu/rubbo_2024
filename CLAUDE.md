@@ -50,7 +50,9 @@ Other backup tables (cross-country, k x rho grids) are also still two-part.
 **Export price = export demand (found 2026-12-01):** PX enters ONLY `EX = KAPEX*DSTAR*PX*(PH/PFH)^-THETA_S`, exactly like
 foreign demand DSTAR (persistence 0.85 vs 0.80); there is no real terms-of-trade channel. Slides relabelled both as
 "export demand (two shifters)"; paper/working draft still say "export price / terms of trade" (fix there, or model a
-commodity sector whose revenue is S*PX).
+commodity sector whose revenue is S*PX). Decision (user, 2026-12-01): keep both shifters for Dec 2 -- PX adds only
+0.1 (float) / 2.2 (peg) to the two-part loss, peg/float 3.41 vs 3.37 without it. Merge or model a real ToT channel
+when revising the paper.
 
 Quantitative (3-sector Chile, 1% shocks, x1e-4):
 5. **Regimes at the baseline rule** (phi_pi=1.5, phi_y=0.5; managed phi_s=0.3): Float 29.41, Managed 14.83, Peg 100.31. With the cross-sector term (full decomposition on the slides, `code/cross_sector_by_shock.py`): 30.2/15.7/105.9.
