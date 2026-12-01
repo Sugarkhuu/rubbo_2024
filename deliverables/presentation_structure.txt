@@ -9,7 +9,7 @@ Notes per slide can go on indented lines underneath.
 
 
 
-=== CURRENT DECK (updated 2026-11-30: theory before calibration; IRF framing slides folded into the IRF slides; regime table and shock decomposition merged; Results II condensed to three slides; managed float moved out of the IRFs and Results I (2026-12-01); 20 main slides + title; the 21 backup slides are a separate file, draft_slides_backup.tex -> ExchangeRates_ProductionNetworks_slides_backup.pdf) ===
+=== CURRENT DECK (updated 2026-11-30: theory before calibration; IRF framing slides folded into the IRF slides; regime table and shock decomposition merged; Results II condensed to three slides; managed float moved out of the IRFs and Results I (2026-12-01); 19 main slides + title; the 21 backup slides are a separate file, draft_slides_backup.tex -> ExchangeRates_ProductionNetworks_slides_backup.pdf) ===
 
 Introduction
   1. Question
@@ -36,8 +36,7 @@ Results II: lean against the exchange rate?
  17. Should a floating central bank lean against the exchange rate? (2026-12-01: loss by phi_s = 0..2 and peg, rows baseline / moderate / phi_pi=20 / optimized, d=1, value column 50/13/10/1%; the density x shock-set table moved to backup B9)
  18. Which structural features matter? (moderate and optimized rule: loss without / with the best FX term and the loss cut; row descriptions under the labels; 2026-12-01)
 Conclusion
- 19. Conclusion (three one-line messages; takeaway boxes removed deck-wide 2026-12-01)
- 20. Next steps
+ 19. Conclusion (four one-line messages: theory, peg, lean a little, structure; ends with Thank you; Next steps slide removed 2026-12-02)
 Backup
  B1. Benchmark: divine coincidence in the closed network economy
  B2. Proposition 1 in detail (Gamma decomposition, Services' 41% inherited exposure)
