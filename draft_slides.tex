@@ -364,31 +364,31 @@ second-order solution (backup).
 %======================================================================
 
 \begin{frame}{Should a floating central bank lean against the exchange rate?}
-\scriptsize\textcolor{gray}{Grid of 240 rules ($\phi_\pi$ 1.5--50, $\phi_y$ 0--2, $\phi_s$ 0--2), flexible-price gap. Value
-$=1-\mathbb W(\text{best})/\mathbb W(\phi_s{=}0)$: share of the plain rule's loss the FX term removes.}\par
+\scriptsize\textcolor{gray}{Loss ($\times10^{-4}$) by exchange-rate coefficient $\phi_s$; Chile, data network ($d=1$), all
+shocks, flexible-price gap. Bold: best $\phi_s$ in each row. Optimized: best $(\phi_\pi,\phi_y)$ for each $\phi_s$
+($\phi_\pi\le50$). Value $=1-\mathbb W(\text{best})/\mathbb W(\phi_s{=}0)$.}\par
 \vspace{4pt}
-\small
-\par\centerline{\begin{tabular}{lcccc}
+\footnotesize\setlength\tabcolsep{3.5pt}
+\par\centerline{\begin{tabular}{l*{7}{c}@{\hspace{9pt}}c@{\hspace{9pt}}c}
 \toprule
-Value of FX term (\%) & $d$=0 & 0.5 & 1 & 1.5 \\
+$\phi_s$ & 0 & 0.1 & 0.2 & 0.3 & 0.5 & 1 & 2 & Peg & Value \\
 \midrule
-\multicolumn{5}{l}{\textit{Optimized rule} (all coefficients free)}\\
-\quad Real shocks only & 0.0 & 0.0 & 0.0 & 0.0 \\
-\quad All shocks & 0.3 & 0.6 & 1.0 & 2.1 \\
-\multicolumn{5}{l}{\textit{Moderate rule} ($\phi_\pi=5$, $\phi_y=1$)}\\
-\quad Real shocks only & 7.5 & 11.6 & 16.5 & 20.1 \\
-\quad All shocks & 5.7 & 8.9 & 13.5 & 17.4 \\
+Baseline ($\phi_\pi=1.5$, $\phi_y=0.5$) & 29.5 & 16.5 & 14.9 & \textbf{14.8} & 16.6 & 23.8 & 37.5 & 100.4 & 50\% \\
+Moderate ($\phi_\pi=5$, $\phi_y=1$) & 12.3 & 11.0 & \textbf{10.7} & 10.8 & 11.6 & 15.3 & 24.0 & 100.4 & 13\% \\
+Strong ($\phi_\pi=20$, $\phi_y=0$) & 2.74 & 2.50 & \textbf{2.47} & 2.63 & 3.43 & 7.43 & 18.7 & 100.4 & 10\% \\
+Optimized & 2.23 & 2.22 & \textbf{2.21} & 2.22 & 2.35 & 3.14 & 6.16 & 100.4 & 1\% \\
 \bottomrule
 \end{tabular}}
 \vspace{4pt}
 \begin{itemize}\setlength\itemsep{3pt}
-\item Baseline rule: adding $\phi_s=0.3$ \hl{halves} the loss (29.4 $\to$ 14.8). But optimized $\approx$ \hl{strict
-targeting of $\pi^{DC}$} (loss 2.2), and then the FX term adds \hl{little}.
-\item Moderate rule: worth \hl{6--17\%}, even against real shocks: a depreciation signals cost-push reaching
-sticky sectors, so it \hl{substitutes} for the weak inflation response.
-\item The \hl{network} raises the value under both rules (higher $\tilde m$, Prop.~2).
+\item A \hl{small} $\phi_s$ (0.2--0.3) is best under every rule; beyond $\phi_s\approx1$ the loss rises fast towards
+the peg's.
+\item Its value \hl{shrinks with $\phi_\pi$}: the loss halves at the baseline rule, but near strict targeting of
+$\pi^{DC}$ the FX term removes only 1\%. A depreciation signals cost-push reaching sticky sectors, so it
+\hl{substitutes} for a weak inflation response.
+\item The network raises the value (moderate rule: 6\% without it, 13\% with it; next slide).
 \end{itemize}
-\takeaway{leaning against the exchange rate mostly stands in for a weak response to the right inflation index.}
+\takeaway{lean a little, never hard; leaning mostly stands in for a weak response to the right inflation index.}
 \end{frame}
 
 \begin{frame}{Which structural features matter?}
