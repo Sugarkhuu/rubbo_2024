@@ -307,21 +307,21 @@ only because $\phi_\pi=1.5$ is weak (Results II).
 
 \begin{frame}{Network and stickiness: losses by regime}
 \scriptsize\textcolor{gray}{Baseline rule, flexible-price gap, 1\% shocks, loss $\times10^{-4}$. $d$ scales all cross-sector
-input--output links ($d=0$: none, $d=1$: data, $d=2$: dense). $\delta_3$: Services' reset probability.}\par
+input--output links ($d=0$: none, $d=1$: data, $d=2$: dense). $\delta_3$: Services' reset probability. Bold: data.}\par
 \vspace{6pt}
-\footnotesize\setlength\tabcolsep{4pt}
-\par\centerline{\begin{tabular}{l*{8}{c}}
+\footnotesize\setlength\tabcolsep{2.2pt}
+\par\centerline{\begin{tabular}{l*{12}{c}}
 \toprule
-Services $\delta_3$ & \multicolumn{2}{c}{0.05} & \multicolumn{2}{c}{\textbf{0.16}} & \multicolumn{2}{c}{0.40} & \multicolumn{2}{c}{0.60} \\
- & \multicolumn{2}{c}{\scriptsize stickier} & \multicolumn{2}{c}{\scriptsize data} & \multicolumn{4}{c}{\scriptsize more flexible} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
-Network & $d$=0 & 2 & $d$=0 & 2 & $d$=0 & 2 & $d$=0 & 2 \\
+Services $\delta_3$ & \multicolumn{3}{c}{0.05} & \multicolumn{3}{c}{\textbf{0.16}} & \multicolumn{3}{c}{0.40} & \multicolumn{3}{c}{0.60} \\
+ & \multicolumn{3}{c}{\scriptsize stickier} & \multicolumn{3}{c}{\scriptsize data} & \multicolumn{6}{c}{\scriptsize more flexible} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+Network $d$ & 0 & 1 & 2 & 0 & \textbf{1} & 2 & 0 & 1 & 2 & 0 & 1 & 2 \\
 \midrule
-Float & 8.0 & 39.0 & 19.7 & 64.8 & 22.2 & 82.4 & 16.5 & 72.4 \\
-Managed & 9.9 & 39.8 & 10.2 & 36.5 & 6.9 & 25.2 & 5.0 & 19.4 \\
-Peg & 85.6 & 270.5 & 68.9 & 189.9 & 38.7 & 94.1 & 21.9 & 53.3 \\
+Float & 8.0 & 13.5 & 39.0 & 19.7 & \textbf{29.5} & 64.8 & 22.2 & 35.8 & 82.4 & 16.5 & 28.5 & 72.4 \\
+Managed & 9.9 & 15.0 & 39.8 & 10.2 & \textbf{14.8} & 36.5 & 6.9 & 10.1 & 25.2 & 5.0 & 7.4 & 19.4 \\
+Peg & 85.6 & 131.7 & 270.5 & 68.9 & \textbf{100.4} & 189.9 & 38.7 & 53.0 & 94.1 & 21.9 & 29.5 & 53.3 \\
 \midrule
-Peg / Float & 10.7 & 6.9 & 3.5 & 2.9 & 1.7 & 1.1 & 1.3 & \textbf{0.7} \\
+Peg / Float & 10.7 & 9.8 & 6.9 & 3.5 & \textbf{3.4} & 2.9 & 1.7 & 1.5 & 1.1 & 1.3 & 1.0 & 0.7 \\
 \bottomrule
 \end{tabular}}
 \vspace{6pt}
