@@ -372,24 +372,25 @@ $\pi^{DC}$ the FX term removes only 1\%. A depreciation signals cost-push reachi
 
 \begin{frame}{Which structural features matter?}
 \vspace{4pt}
-\footnotesize\setlength\tabcolsep{6pt}
-\par\centerline{\begin{tabular}{lcccc}
+\footnotesize\setlength\tabcolsep{4.5pt}
+\par\centerline{\begin{tabular}{lccc@{\hspace{14pt}}ccc}
 \toprule
- & \multicolumn{3}{c}{Moderate rule} & Optimized \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-5}
- & no FX term & best FX term & Loss cut & Loss cut \\
+ & \multicolumn{3}{c}{Moderate rule} & \multicolumn{3}{c}{Optimized rule} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & no FX & best FX & cut & no FX & best FX & cut \\
 \midrule
-\rowlab{Reference}{Chilean data} & 12.3 & 10.7 & 13.5\% & 1.0\% \\
-\rowlab{\textbf{No network} ($d=0$)}{no input links across sectors} & 6.8 & 6.5 & \textbf{5.7\%} & \textbf{0.3\%} \\
-\rowlab{\textbf{No imported inputs}}{import shares of costs $=0$} & 11.2 & 10.8 & \textbf{3.4\%} & \textbf{0.7\%} \\
-\rowlab{Uniform stickiness}{all sectors reset 0.23/qtr} & 11.7 & 10.1 & 13.7\% & 1.0\% \\
-\multicolumn{5}{l}{\textit{Where imported inputs enter} (total fixed)}\\
-\rowlab{\quad All downstream}{\quad all in Services (7\% $\to$ 14\%)} & 11.8 & 10.4 & 12.0\% & 1.1\% \\
-\rowlab{\quad All upstream}{\quad all in Resource, Manuf.} & 13.3 & 11.5 & 13.7\% & 1.0\% \\
+\rowlab{Reference}{Chilean data} & 12.3 & 10.7 & 13.5\% & 2.23 & 2.21 & 1.0\% \\
+\rowlab{\textbf{No network} ($d=0$)}{no input links across sectors} & 6.8 & 6.5 & \textbf{5.7\%} & 1.95 & 1.95 & \textbf{0.3\%} \\
+\rowlab{\textbf{No imported inputs}}{import shares of costs $=0$} & 11.2 & 10.8 & \textbf{3.4\%} & 2.18 & 2.16 & \textbf{0.7\%} \\
+\rowlab{Uniform stickiness}{all sectors reset 0.23/qtr} & 11.7 & 10.1 & 13.7\% & 2.61 & 2.58 & 1.0\% \\
+\multicolumn{7}{l}{\textit{Where imported inputs enter} (total fixed)}\\
+\rowlab{\quad All downstream}{\quad all in Services (7\% $\to$ 14\%)} & 11.8 & 10.4 & 12.0\% & 2.32 & 2.29 & 1.1\% \\
+\rowlab{\quad All upstream}{\quad all in Resource, Manuf.} & 13.3 & 11.5 & 13.7\% & 2.73 & 2.70 & 1.0\% \\
 \bottomrule
 \end{tabular}}
 \vspace{2pt}{\scriptsize\color{gray}Loss $\times10^{-4}$; Chile, $d=1$; one feature changed at a time. Moderate rule
-$\phi_\pi=5$, $\phi_y=1$, without and with the best $\phi_s$. Optimized-rule losses: 2.0--2.7.\par}
+$\phi_\pi=5$, $\phi_y=1$; optimized: best $(\phi_\pi,\phi_y)$. ``no FX'': $\phi_s=0$; ``best FX'': best $\phi_s$; cut: share
+of the loss the FX term removes.\par}
 \vspace{4pt}\small
 \begin{itemize}\setlength\itemsep{2pt}
 \item \hl{Imported inputs} and the \hl{network} carry the value; stickiness differences hardly matter.
