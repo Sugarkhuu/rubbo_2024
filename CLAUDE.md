@@ -48,8 +48,8 @@ best phi_s now 0.2 in every row). Paper, working draft and the numbers below are
 Other backup tables (cross-country, k x rho grids) are also still two-part.
 
 **Export price = export demand (found 2026-12-01):** PX enters ONLY `EX = KAPEX*DSTAR*PX*(PH/PFH)^-THETA_S`, exactly like
-foreign demand DSTAR (persistence 0.85 vs 0.80); there is no real terms-of-trade channel. Slides relabelled both as
-"export demand (two shifters)"; paper/working draft still say "export price / terms of trade" (fix there, or model a
+foreign demand DSTAR (persistence 0.85 vs 0.80); there is no real terms-of-trade channel. Slides present it as ONE
+"export demand" shock (user: never say two; the foreign-demand IRF backup slide was removed); paper/working draft still say "export price / terms of trade" (fix there, or model a
 commodity sector whose revenue is S*PX). Decision (user, 2026-12-01): keep both shifters for Dec 2 -- PX adds only
 0.1 (float) / 2.2 (peg) to the two-part loss, peg/float 3.41 vs 3.37 without it. Merge or model a real ToT channel
 when revising the paper.
