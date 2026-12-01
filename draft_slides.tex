@@ -307,9 +307,7 @@ shocks (backup).
 \end{frame}
 
 \begin{frame}{Network and stickiness: losses by regime}
-\scriptsize\textcolor{gray}{Baseline rule, flexible-price gap, 1\% shocks, loss $\times10^{-4}$. $d$ scales all cross-sector
-input--output links ($d=0$: none, $d=1$: data, $d=2$: dense). $\delta_3$: Services' reset probability. Bold: data.}\par
-\vspace{6pt}
+\vspace{4pt}
 \small\setlength\tabcolsep{4pt}
 \par\centerline{\begin{tabular}{l:*{3}{c}:*{3}{c}:*{3}{c}}
 \toprule
@@ -323,7 +321,10 @@ Peg & 85.6 & 131.7 & 270.5 & 68.9 & \textbf{100.4} & 189.9 & 38.7 & 53.0 & 94.1 
 Peg / Float & 10.7 & 9.8 & 6.9 & 3.5 & \textbf{3.4} & 2.9 & 1.7 & 1.5 & 1.1 \\
 \bottomrule
 \end{tabular}}
-\vspace{6pt}
+\vspace{2pt}{\scriptsize\color{gray}Baseline rule, flexible-price gap, 1\% shocks, loss $\times10^{-4}$. $d$ scales all
+cross-sector input--output links ($d=0$: none, $d=1$: data, $d=2$: dense). $\delta_3$: Services' reset probability.
+Bold: data.\par}
+\vspace{4pt}
 \small
 \begin{itemize}\setlength\itemsep{3pt}
 \item \textbf{Stickier Services} raise the \hl{peg's} loss (39 $\to$ 86 at $d=0$) but lower the float's (22 $\to$ 8).
@@ -341,10 +342,6 @@ network}. Otherwise peg $>$ float across countries, 12--81 sectors and at second
 %======================================================================
 
 \begin{frame}{Should a floating central bank lean against the exchange rate?}
-\scriptsize\textcolor{gray}{Loss ($\times10^{-4}$) by exchange-rate coefficient $\phi_s$; Chile, data network ($d=1$), all
-shocks, flexible-price gap. Bold: best $\phi_s$ in each row. Optimized: best $(\phi_\pi,\phi_y)$ for each $\phi_s$
-($\phi_\pi\le50$). Loss cut $=1-\mathbb W(\text{best }\phi_s)/\mathbb W(\phi_s{=}0)$: share of the loss the FX term
-removes.}\par
 \vspace{4pt}
 \footnotesize\setlength\tabcolsep{3.5pt}
 \par\centerline{\begin{tabular}{l:*{7}{c}@{\hspace{9pt}}c@{\hspace{9pt}}c}
@@ -357,7 +354,11 @@ Strong ($\phi_\pi=20$, $\phi_y=0$) & 2.74 & 2.50 & \textbf{2.47} & 2.63 & 3.43 &
 Optimized & 2.23 & 2.22 & \textbf{2.21} & 2.22 & 2.35 & 3.14 & 6.16 & 100.4 & 1\% \\
 \bottomrule
 \end{tabular}}
-\vspace{4pt}
+\vspace{2pt}{\scriptsize\color{gray}Loss ($\times10^{-4}$) by exchange-rate coefficient $\phi_s$; Chile, data network
+($d=1$), all shocks, flexible-price gap. Bold: best $\phi_s$ in each row. Optimized: best $(\phi_\pi,\phi_y)$ for each
+$\phi_s$ ($\phi_\pi\le50$). Loss cut $=1-\mathbb W(\text{best }\phi_s)/\mathbb W(\phi_s{=}0)$: share of the loss the
+FX term removes.\par}
+\vspace{2pt}\small
 \begin{itemize}\setlength\itemsep{3pt}
 \item A \hl{small} $\phi_s$ (0.2--0.3) is best under every rule; beyond $\phi_s\approx1$ the loss rises fast towards
 the peg's.
@@ -370,10 +371,7 @@ $\pi^{DC}$ the FX term removes only 1\%. A depreciation signals cost-push reachi
 \end{frame}
 
 \begin{frame}{Which structural features matter?}
-\scriptsize\textcolor{gray}{Reference: Chile, $d=1$. One feature changed at a time. Numbers: share of the loss
-the FX term removes (``Loss cut'' on the previous slide), for the optimized and the moderate rule ($\phi_\pi=5$,
-$\phi_y=1$).}\par
-\vspace{6pt}
+\vspace{4pt}
 \small\setlength\tabcolsep{5pt}
 \par\centerline{\begin{tabular}{llcc}
 \toprule
@@ -388,6 +386,9 @@ Uniform stickiness & \rowdesc{all sectors reset 0.23/qtr} & 1.0 & 13.7 \\
 \quad All upstream & \rowdesc{all in Resource, Manuf.} & 1.0 & 13.7 \\
 \bottomrule
 \end{tabular}}
+\vspace{2pt}{\scriptsize\color{gray}Reference: Chile, $d=1$. One feature changed at a time. Numbers: share of the loss
+the FX term removes (``Loss cut'' on the previous slide), for the optimized and the moderate rule ($\phi_\pi=5$,
+$\phi_y=1$).\par}
 \vspace{6pt}
 \begin{itemize}\setlength\itemsep{3pt}
 \item \hl{Imported inputs} and the \hl{network} carry the value; heterogeneous stickiness hardly matters for it.
