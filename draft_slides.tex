@@ -112,7 +112,6 @@ exchange-rate regimes.
 \alpha_i+\textstyle\sum_j\Omega^H_{ij}+\Omega^F_i=1 \]
 Log marginal cost:
 \[ mc_{it}=\alpha_iw_t+\sum_j\Omega^H_{ij}p_{jt}+\Omega^F_i\,p^F_t-\log A_{it},\qquad p^F_t\equiv e_t+p^*_t \]
-\where{$p^F_t=\log P^F_t$: peso import price (log exchange rate $e_t$ plus log dollar import price $p^*_t$).}
 \begin{itemize}\small\setlength\itemsep{4pt}
 \item Imports priced in dollars at the border: $P^F_t=\mathcal E_tP^*_t$ ($\mathcal E_t$: pesos per dollar).
 \item \hl{Costs travel downstream}: total import centrality $M_i=[(I-\Omega^H)^{-1}\bm\Omega^F]_i$ = imports embodied in
@@ -125,8 +124,7 @@ passed into price within a quarter.
 
 \begin{frame}{Monetary policy: float or peg}
 \[ \log\frac{1+i_t}{1+\bar\imath}=\phi_\pi\,\pi^{DC}_t+\phi_y\,\tilde y_t+\phi_s\log S_t \]
-\where{$i_t$: policy rate (the same rate as in interest parity below), $\bar\imath$ its steady state; $S_t$: nominal exchange rate relative to steady state;
-$\pi^{DC}_t$: inflation index weighted towards large, sticky sectors (Theory).}
+\where{$\pi^{DC}_t$: inflation weighted towards large, sticky sectors (Theory).}
 \begin{itemize}\setlength\itemsep{6pt}
 \item \textbf{Float} $\phi_s=0$; \ \textbf{peg} $S_t\equiv1$ (the limit $\phi_s\to\infty$).
 \item In between, $\phi_s>0$: \textbf{lean against} the exchange rate (raise the rate when the peso depreciates)
@@ -160,9 +158,7 @@ $\pi^{DC}_t$: inflation index weighted towards large, sticky sectors (Theory).}
 \item Efficient moves: \hl{don't lean} against them.
 \item Network raises import intensity: $m=0.130\to0.158\to0.179$ ($d=0,1,1.5$).
 \end{itemize}
-\where{$\tilde y$: closed-economy gap; $x=y-y^{\mathrm{flex}}$: flexible-price gap; $q=p^F-\bm\beta^{H\top}\mathbf p$: real import price;
-$\bm\chi$: productivity, lagged prices; $\pi^{DC}=\sum_iw_i\pi_i$, $w_i\propto\lambda_i(1-\hat\delta_i)/\hat\delta_i$;
-$m=\bm\lambda^\top\bm\Omega^F$, $\tilde m=1-\omega_c(1-m)$, $K=\sum_i\lambda_i(1-\hat\delta_i)/\hat\delta_i$.}
+\where{$x=y-y^{\mathrm{flex}}$; $q$: real import price; $m=\bm\lambda^\top\bm\Omega^F$: import intensity.}
 \end{frame}
 
 \begin{frame}{Welfare}
@@ -177,8 +173,7 @@ $m=\bm\lambda^\top\bm\Omega^F$, $\tilde m=1-\omega_c(1-m)$, $K=\sum_i\lambda_i(1
 {\small
 \[ \Phi_C=\tfrac12\sum_{j,k}\omega_c^2\beta^H_j\beta^H_k(\mu_j-\mu_k)^2+\eta\,\omega_c(1-\omega_c)\sum_j\beta^H_j\mu_j^2 \]
 \[ \Phi_i=\tfrac12\sum_{j,k}\Omega^H_{ij}\Omega^H_{ik}(\mu_j-\mu_k)^2+(\alpha_i+\Omega^F_i)\sum_j\Omega^H_{ij}\mu_j^2 \]}
-\where{$\Phi_C,\Phi_i$: Baqaee--Farhi operators for consumption and sector $i$'s inputs (Cobb--Douglas nests;
-$\eta=1.5$: home vs.\ foreign consumption); $\mu=0$ for labor and imports; $\varepsilon$: within-sector elasticity.}
+\where{$\Phi$: Baqaee--Farhi dispersion operators; $\mu=0$ for labor and imports.}
 \begin{itemize}\small\setlength\itemsep{1pt}
 \item Within sector: \hl{large and sticky} sectors $\Rightarrow$ Services dominates.
 \item Cross sector: adds \hl{3--6\%} (float 2.7, peg 5.5\%); ranking unchanged $\Rightarrow$ omitted below.
@@ -220,7 +215,7 @@ Households: 22\% of consumption imported (same table).
 \begin{frame}{Services productivity: a weak rule, not the exchange rate}
 \centering
 \includegraphics[width=0.86\textwidth]{figs/irf_eps_a3.png}\\[-3pt]
-{\scriptsize\color{gray}1\% shock, baseline rule; legend: loss from this shock ($\times10^{-4}$); rates annualized.}\par
+{\scriptsize\color{gray}Legend: loss from this shock ($\times10^{-4}$).}\par
 \begin{itemize}\footnotesize\setlength\itemsep{1pt}
 \item Productivity rises in the large, sticky sector; its prices fall only slowly. With $\phi_\pi=1.5$ the float cuts
 the rate too little: output stays \hl{below its flexible-price level for years} (loss 22.3, three quarters of the
@@ -232,7 +227,7 @@ float's total).
 \begin{frame}{Import price: the float's appreciation absorbs it}
 \centering
 \includegraphics[width=0.86\textwidth]{figs/irf_eps_pF.png}\\[-3pt]
-{\scriptsize\color{gray}1\% shock, baseline rule; legend: loss from this shock ($\times10^{-4}$); rates annualized.}\par
+{\scriptsize\color{gray}Legend: loss from this shock ($\times10^{-4}$).}\par
 \begin{itemize}\footnotesize\setlength\itemsep{1pt}
 \item Float: the rule raises the rate a little, the peso appreciates 0.7\% and offsets most of the higher world price
 (loss 0.1).
@@ -244,7 +239,7 @@ jumps and output rises 1.9\% above its flexible-price level as the real rate fal
 \begin{frame}{Export price: the classical case against pegs, but small}
 \centering
 \includegraphics[width=0.86\textwidth]{figs/irf_eps_pX.png}\\[-3pt]
-{\scriptsize\color{gray}1\% shock, baseline rule; legend: loss from this shock ($\times10^{-4}$); rates annualized.}\par
+{\scriptsize\color{gray}Legend: loss from this shock ($\times10^{-4}$).}\par
 \begin{itemize}\footnotesize\setlength\itemsep{1pt}
 \item Float: the peso appreciates 0.3\% and little else moves (loss 0.1).
 \item Peg: no appreciation, so demand and prices rise --- output 0.7\% above its flexible-price level (loss 2.2).
@@ -255,7 +250,7 @@ Foreign-demand shocks look the same (backup).
 \begin{frame}{Risk premium: inefficient moves and the peg's real cost}
 \centering
 \includegraphics[width=0.86\textwidth]{figs/irf_eps_rp.png}\\[-3pt]
-{\scriptsize\color{gray}1\% shock, baseline rule; legend: loss from this shock ($\times10^{-4}$); rates annualized.}\par
+{\scriptsize\color{gray}Legend: loss from this shock ($\times10^{-4}$).}\par
 \begin{itemize}\footnotesize\setlength\itemsep{1pt}
 \item Float: the peso depreciates 1.9\%; imported-input costs rise, Manufacturing then Services inflation follow, and
 output barely moves (loss 2.2). The flexible-price economy would not show this depreciation: it is inefficient.
@@ -288,8 +283,7 @@ Loss ($\times10^{-4}$) & Float & Peg \\
 \bottomrule
 \end{tabular}}
 
-\vspace{2pt}\scriptsize\color{gray} $\phi_\pi=1.5$, $\phi_y=0.5$; 1\% shocks; flexible-price gap. Results below omit
-the cross-sector term (29.4 / 100.3); ranking unchanged.\par
+\vspace{2pt}\scriptsize\color{gray} Later slides omit the cross-sector term (29.4 / 100.3).\par
 \vspace{1pt}
 \normalcolor\small
 \begin{itemize}\setlength\itemsep{1pt}
@@ -316,9 +310,7 @@ Peg & 85.6 & 131.7 & 270.5 & 68.9 & \textbf{100.4} & 189.9 & 38.7 & 53.0 & 94.1 
 Peg / Float & 10.7 & 9.8 & 6.9 & 3.5 & \textbf{3.4} & 2.9 & 1.7 & 1.5 & 1.1 \\
 \bottomrule
 \end{tabular}}
-\vspace{2pt}{\scriptsize\color{gray}Baseline rule, flexible-price gap, 1\% shocks, loss $\times10^{-4}$. $d$ scales all
-cross-sector input--output links ($d=0$: none, $d=1$: data, $d=2$: dense). $\delta_3$: Services' reset probability.
-Bold: data.\par}
+\vspace{2pt}{\scriptsize\color{gray}Loss $\times10^{-4}$. $\delta_3$: Services' reset probability.\par}
 \vspace{4pt}
 \small
 \begin{itemize}\setlength\itemsep{3pt}
@@ -348,10 +340,8 @@ Strong ($\phi_\pi=20$, $\phi_y=0$) & 2.74 & 2.50 & \textbf{2.47} & 2.63 & 3.43 &
 Optimized & 2.23 & 2.22 & \textbf{2.21} & 2.22 & 2.35 & 3.14 & 6.16 & 100.4 & 1\% \\
 \bottomrule
 \end{tabular}}
-\vspace{2pt}{\scriptsize\color{gray}Loss ($\times10^{-4}$) by exchange-rate coefficient $\phi_s$; Chile, data network
-($d=1$), all shocks, flexible-price gap. Bold: best $\phi_s$ in each row. Optimized: best $(\phi_\pi,\phi_y)$ for each
-$\phi_s$ ($\phi_\pi\le50$). Loss cut $=1-\mathbb W(\text{best }\phi_s)/\mathbb W(\phi_s{=}0)$: share of the loss the
-FX term removes.\par}
+\vspace{2pt}{\scriptsize\color{gray}Loss $\times10^{-4}$, $d=1$. Optimized: best $(\phi_\pi,\phi_y)$ for each $\phi_s$.
+Loss cut $=1-\mathbb W(\text{best }\phi_s)/\mathbb W(\phi_s{=}0)$.\par}
 \vspace{2pt}\small
 \begin{itemize}\setlength\itemsep{3pt}
 \item A \hl{small} $\phi_s$ (0.2--0.3) is best under every rule; beyond $\phi_s\approx1$ the loss rises fast towards
@@ -381,9 +371,8 @@ $\pi^{DC}$ the FX term removes only 1\%. A depreciation signals cost-push reachi
 \rowlab{\quad All upstream}{\quad all in Resource, Manuf.} & 13.3 & 11.5 & 13.7\% & 2.73 & 2.70 & 1.0\% \\
 \bottomrule
 \end{tabular}}
-\vspace{2pt}{\scriptsize\color{gray}Loss $\times10^{-4}$; Chile, $d=1$; one feature changed at a time. Moderate rule
-$\phi_\pi=5$, $\phi_y=1$; optimized: best $(\phi_\pi,\phi_y)$. ``no FX'': $\phi_s=0$; ``best FX'': best $\phi_s$; cut: share
-of the loss the FX term removes.\par}
+\vspace{2pt}{\scriptsize\color{gray}Loss $\times10^{-4}$. Moderate: $\phi_\pi=5$, $\phi_y=1$. No FX: $\phi_s=0$; best FX: best
+$\phi_s$.\par}
 \vspace{4pt}\small
 \begin{itemize}\setlength\itemsep{2pt}
 \item \hl{Imported inputs} and the \hl{network} carry the value; stickiness differences hardly matter.
