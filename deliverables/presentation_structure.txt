@@ -36,7 +36,7 @@ Results II: lean against the exchange rate?
  17. Should a floating central bank lean against the exchange rate? (2026-12-01: loss by phi_s = 0..2 and peg, rows baseline / moderate / phi_pi=20 / optimized, d=1, value column 50/13/10/1%; the density x shock-set table moved to backup B9)
  18. Which structural features matter? (moderate and optimized rule: loss without / with the best FX term and the loss cut; row descriptions under the labels; 2026-12-01)
 Conclusion
- 19. Conclusion (four one-line messages + takeaway)
+ 19. Conclusion (three one-line messages; takeaway boxes removed deck-wide 2026-12-01)
  20. Next steps
 Backup
  B1. Benchmark: divine coincidence in the closed network economy
