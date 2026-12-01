@@ -39,6 +39,14 @@ Theory:
 4. **Welfare**: output-gap term + sum zeta_i pi_i^2 + cross-sector term. It is an APPROXIMATION (misses real-exchange-rate
    and trade-imbalance terms of a full open-economy loss).
 
+**Full loss on the Dec 2 slides (2026-12-01):** every Results I-II table in `draft_slides.tex` (network x stickiness,
+phi_s table, structural features, wrong gap, backup density table) now INCLUDES the cross-sector term:
+`code/xs_cov_point.m` (markup-gap covariances over the rule grids) + `code/drive_xs.sh` -> `results/xs/`,
+`code/xs_add_cross_sector.py`, tables printed by `code/xs_tables.py`. Shifts are small (baseline float 29.5 -> 30.3,
+peg 100.4 -> 106.0; FX-term cut optimized 1.0 -> 1.1%, moderate 13.5 -> 12.4%, by density 5-16% instead of 6-17%;
+best phi_s now 0.2 in every row). Paper, working draft and the numbers below are still the two-part loss (not synced).
+Other backup tables (cross-country, k x rho grids) are also still two-part.
+
 Quantitative (3-sector Chile, 1% shocks, x1e-4):
 5. **Regimes at the baseline rule** (phi_pi=1.5, phi_y=0.5; managed phi_s=0.3): Float 29.41, Managed 14.83, Peg 100.31. With the cross-sector term (full decomposition on the slides, `code/cross_sector_by_shock.py`): 30.2/15.7/105.9.
    ~62% of the peg's loss is the risk-premium shock; RP off: Peg/Float 1.4. Peg ~45x an optimized rule (~18x with RP off).

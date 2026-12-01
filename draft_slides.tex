@@ -303,18 +303,18 @@ Services $\delta_3$ & \multicolumn{3}{c:}{0.05} & \multicolumn{3}{c:}{\textbf{0.
  & \multicolumn{3}{c:}{\scriptsize stickier} & \multicolumn{3}{c:}{\scriptsize data} & \multicolumn{3}{c}{\scriptsize more flexible} \\
 Network $d$ & 0 & 1 & 2 & 0 & \textbf{1} & 2 & 0 & 1 & 2 \\
 \midrule
-Float & 8.0 & 13.5 & 39.0 & 19.7 & \textbf{29.5} & 64.8 & 22.2 & 35.8 & 82.4 \\
-Peg & 85.6 & 131.7 & 270.5 & 68.9 & \textbf{100.4} & 189.9 & 38.7 & 53.0 & 94.1 \\
+Float & 8.8 & 14.6 & 40.6 & 20.3 & \textbf{30.3} & 66.0 & 22.4 & 36.2 & 83.0 \\
+Peg & 94.5 & 140.8 & 280.4 & 74.6 & \textbf{106.0} & 195.6 & 40.8 & 55.0 & 96.1 \\
 \midrule
-Peg / Float & 10.7 & 9.8 & 6.9 & 3.5 & \textbf{3.4} & 2.9 & 1.7 & 1.5 & 1.1 \\
+Peg / Float & 10.7 & 9.6 & 6.9 & 3.7 & \textbf{3.5} & 3.0 & 1.8 & 1.5 & 1.2 \\
 \bottomrule
 \end{tabular}}
 \vspace{2pt}{\scriptsize\color{gray}Loss $\times10^{-4}$. $\delta_3$: Services' reset probability.\par}
 \vspace{4pt}
 \small
 \begin{itemize}\setlength\itemsep{3pt}
-\item \textbf{Stickier Services} raise the \hl{peg's} loss (39 $\to$ 86 at $d=0$) but lower the float's (22 $\to$ 8).
-\item \textbf{The network} raises \hl{both} losses ($\times$2.4--4.9; data network about $+50\%$), the float's more.
+\item \textbf{Stickier Services} raise the \hl{peg's} loss (41 $\to$ 95 at $d=0$) but lower the float's (22 $\to$ 9).
+\item \textbf{The network} raises \hl{both} losses ($\times$2.4--4.6; data network $+40$--$50\%$), the float's more.
 \item So peg/float falls with both, towards 1; the peg wins only with \hl{even more flexible Services and a dense
 network}. Otherwise peg $>$ float across countries, 12--81 sectors and at second order (backup).
 \end{itemize}
@@ -333,22 +333,22 @@ network}. Otherwise peg $>$ float across countries, 12--81 sectors and at second
 \toprule
 $\phi_s$ & 0 & 0.1 & 0.2 & 0.3 & 0.5 & 1 & 2 & Peg & Loss cut \\
 \midrule
-Baseline ($\phi_\pi=1.5$, $\phi_y=0.5$) & 29.5 & 16.5 & 14.9 & \textbf{14.8} & 16.6 & 23.8 & 37.5 & 100.4 & 50\% \\
-Moderate ($\phi_\pi=5$, $\phi_y=1$) & 12.3 & 11.0 & \textbf{10.7} & 10.8 & 11.6 & 15.3 & 24.0 & 100.4 & 13\% \\
-Strong ($\phi_\pi=20$, $\phi_y=0$) & 2.74 & 2.50 & \textbf{2.47} & 2.63 & 3.43 & 7.43 & 18.7 & 100.4 & 10\% \\
-Optimized & 2.23 & 2.22 & \textbf{2.21} & 2.22 & 2.35 & 3.14 & 6.16 & 100.4 & 1\% \\
+Baseline ($\phi_\pi=1.5$, $\phi_y=0.5$) & 30.3 & 17.3 & \textbf{15.6} & 15.7 & 17.6 & 25.2 & 39.6 & 106.0 & 48\% \\
+Moderate ($\phi_\pi=5$, $\phi_y=1$) & 12.8 & 11.6 & \textbf{11.3} & 11.4 & 12.3 & 16.2 & 25.4 & 106.0 & 12\% \\
+Strong ($\phi_\pi=20$, $\phi_y=0$) & 3.05 & 2.80 & \textbf{2.78} & 2.95 & 3.79 & 8.00 & 19.8 & 106.0 & 9\% \\
+Optimized & 2.54 & 2.53 & \textbf{2.51} & 2.53 & 2.66 & 3.50 & 6.67 & 106.0 & 1\% \\
 \bottomrule
 \end{tabular}}
 \vspace{2pt}{\scriptsize\color{gray}Loss $\times10^{-4}$, $d=1$. Optimized: best $(\phi_\pi,\phi_y)$ for each $\phi_s$.
 Loss cut $=1-\mathbb W(\text{best }\phi_s)/\mathbb W(\phi_s{=}0)$.\par}
 \vspace{2pt}\small
 \begin{itemize}\setlength\itemsep{3pt}
-\item A \hl{small} $\phi_s$ (0.2--0.3) is best under every rule; beyond $\phi_s\approx1$ the loss rises fast towards
+\item A \hl{small} $\phi_s$ ($\approx0.2$) is best under every rule; beyond $\phi_s\approx1$ the loss rises fast towards
 the peg's.
 \item Its value \hl{shrinks with $\phi_\pi$}: the loss halves at the baseline rule, but near strict targeting of
 $\pi^{DC}$ the FX term removes only 1\%. A depreciation signals cost-push reaching sticky sectors, so it
 \hl{substitutes} for a weak inflation response.
-\item The network raises the value (moderate rule: 6\% without it, 13\% with it; next slide).
+\item The network raises the value (moderate rule: 5\% without it, 12\% with it; next slide).
 \end{itemize}
 \end{frame}
 
@@ -361,13 +361,13 @@ $\pi^{DC}$ the FX term removes only 1\%. A depreciation signals cost-push reachi
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}
  & no FX & best FX & cut & no FX & best FX & cut \\
 \midrule
-\rowlab{Reference}{Chilean data} & 12.3 & 10.7 & 13.5\% & 2.23 & 2.21 & 1.0\% \\
-\rowlab{\textbf{No network} ($d=0$)}{no input links across sectors} & 6.8 & 6.5 & \textbf{5.7\%} & 1.95 & 1.95 & \textbf{0.3\%} \\
-\rowlab{\textbf{No imported inputs}}{import shares of costs $=0$} & 11.2 & 10.8 & \textbf{3.4\%} & 2.18 & 2.16 & \textbf{0.7\%} \\
-\rowlab{Uniform stickiness}{all sectors reset 0.23/qtr} & 11.7 & 10.1 & 13.7\% & 2.61 & 2.58 & 1.0\% \\
+\rowlab{Reference}{Chilean data} & 12.8 & 11.2 & 12.4\% & 2.54 & 2.51 & 1.1\% \\
+\rowlab{\textbf{No network} ($d=0$)}{no input links across sectors} & 7.2 & 6.8 & \textbf{4.9\%} & 2.20 & 2.20 & \textbf{0.3\%} \\
+\rowlab{\textbf{No imported inputs}}{import shares of costs $=0$} & 11.7 & 11.4 & \textbf{2.7\%} & 2.48 & 2.46 & \textbf{0.8\%} \\
+\rowlab{Uniform stickiness}{all sectors reset 0.23/qtr} & 12.2 & 10.7 & 12.8\% & 3.05 & 3.03 & 0.9\% \\
 \multicolumn{7}{l}{\textit{Where imported inputs enter} (total fixed)}\\
-\rowlab{\quad All downstream}{\quad all in Services (7\% $\to$ 14\%)} & 11.8 & 10.4 & 12.0\% & 2.32 & 2.29 & 1.1\% \\
-\rowlab{\quad All upstream}{\quad all in Resource, Manuf.} & 13.3 & 11.5 & 13.7\% & 2.73 & 2.70 & 1.0\% \\
+\rowlab{\quad All downstream}{\quad all in Services (7\% $\to$ 14\%)} & 12.3 & 11.0 & 11.1\% & 2.64 & 2.62 & 1.1\% \\
+\rowlab{\quad All upstream}{\quad all in Resource, Manuf.} & 14.0 & 12.3 & 12.2\% & 3.14 & 3.11 & 0.9\% \\
 \bottomrule
 \end{tabular}}
 \vspace{2pt}{\scriptsize\color{gray}Loss $\times10^{-4}$. Moderate: $\phi_\pi=5$, $\phi_y=1$. No FX: $\phi_s=0$; best FX: best
@@ -388,11 +388,11 @@ $\phi_s$.\par}
 \toprule
 \multicolumn{2}{l}{Loss cut by FX term, optimized rule (\%)} & $d$=0 & 0.5 & 1 & 1.5 \\
 \midrule
-Real shocks only & closed-economy gap & 0.7 & 1.9 & 4.8 & \textbf{11.0} \\
+Real shocks only & closed-economy gap & 0.5 & 1.5 & 4.1 & \textbf{9.4} \\
  & flexible-price gap & 0.0 & 0.0 & 0.0 & \textbf{0.0} \\
 \midrule
-All shocks & closed-economy gap & 3.9 & 4.8 & 6.5 & 11.8 \\
- & flexible-price gap & 0.3 & 0.6 & 1.0 & 2.1 \\
+All shocks & closed-economy gap & 3.1 & 4.0 & 5.6 & 10.5 \\
+ & flexible-price gap & 0.3 & 0.6 & 1.1 & 2.2 \\
 \bottomrule
 \end{tabular}}
 \vspace{6pt}
@@ -411,7 +411,7 @@ All shocks & closed-economy gap & 3.9 & 4.8 & 6.5 & 11.8 \\
 \begin{itemize}\setlength\itemsep{10pt}
 \item \textbf{Theory:} the import price is a \hl{cost-push in every sector}; only \hl{inefficient} FX moves are costly.
 \item \textbf{Don't peg:} worst regime, because of \hl{financial} shocks.
-\item \textbf{Target sticky-sector inflation:} then an FX term adds \hl{little}; with a weak response, 6--17\%.
+\item \textbf{Target sticky-sector inflation:} then an FX term adds \hl{little}; with a weak response, 5--16\%.
 \item \textbf{Use the flexible-price gap:} the productivity-only gap misleads.
 \end{itemize}
 \vfill
