@@ -1,0 +1,223 @@
+ 
+To get started, type one of these: helpwin, helpdesk, or demo.
+For product information, visit www.mathworks.com.
+ 
+
+Starting up an IRIS session...
+
+	IRIS Macroeconomic Modeling Toolbox Release 20181028
+	Copyright (c) 2007-2026 IRIS Solutions Team
+
+	IRIS Root: D:\economics\repo_later\IRIS_Tbx_20181028
+	User Config File: No user config file found
+	Default Time Series Constructor: @tseries
+	LaTeX Engine: C:\Program Files\MiKTeX\miktex\bin\x64\pdflatex.exe
+	Ghostscript Engine: No Ghostscript engine found
+	X13-ARIMA-SEATS: Version 1.1 Build 39 (March 10, 2017)
+
+
+Starting up an IRIS session...
+
+	IRIS Macroeconomic Modeling Toolbox Release 20181028
+	Copyright (c) 2007-2026 IRIS Solutions Team
+
+	IRIS Root: D:\economics\repo_later\IRIS_Tbx_20181028
+	User Config File: No user config file found
+	Default Time Series Constructor: @tseries
+	LaTeX Engine: C:\Program Files\MiKTeX\miktex\bin\x64\pdflatex.exe
+	Ghostscript Engine: No Ghostscript engine found
+	X13-ARIMA-SEATS: Version 1.1 Build 39 (March 10, 2017)
+
+[Warning: Function sparse has the same name as a MATLAB builtin. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+  In addpath (line 96)] 
+[Warning: Name is nonexistent or not a directory: C:\dynare\6.3\matlab] 
+[> In path (line 109)
+  In addpath (line 96)
+  In xs_cov_point (line 17)] 
+
+[Warning: This version of Dynare has only been tested on MATLAB 9.8 (R2020a) and above. Since your MATLAB version is older than that, Dynare may fail to run, or give
+unexpected results. Consider upgrading your MATLAB installation, or switch to Octave.] 
+[> In dynare (line 90)
+  In xs_cov_point (line 65)] 
+
+Starting Dynare (version 7.0).
+Calling Dynare with arguments: noclearall nolog
+Starting preprocessing of the model file ... 
+WARNING: Parameter(s) BF_TOT DHAT1 DHAT2 DHAT3 MIMP1 MIMP2 MIMP3 M11 M12 M13 M21 M22 M23 M31 M32 M33 DETM MINV11 MINV12 MINV13 MINV21 MINV22 MINV23 MINV31 MINV32 MINV33  not used in the model 
+Found 51 equation(s). 
+Evaluating expressions... 
+Computing static model derivatives (order 1). 
+Normalizing the static model... 
+Finding the optimal block decomposition of the static model... 
+10 block(s) found: 
+  9 recursive block(s) and 1 simultaneous block(s). 
+  the largest simultaneous block has 42 equation(s) 
+                                 and 42 feedback variable(s). 
+Computing dynamic model derivatives (order 1). 
+Normalizing the dynamic model... 
+Finding the optimal block decomposition of the dynamic model... 
+9 block(s) found: 
+  8 recursive block(s) and 1 simultaneous block(s). 
+  the largest simultaneous block has 43 equation(s) 
+                                 and 35 feedback variable(s). 
+Preprocessing completed. 
+Preprocessing time: 0h00m00s.
+=== Domar / domestic-supplier centrality (lambda_D1-3) ===
+    0.0286    0.2875    1.0139
+
+=== Import centrality (M_1-3) ===
+    0.0829    0.2438    0.0959
+
+=== Adjusted Calvo parameters (dhat_1-3, reporting only) ===
+    0.8902    0.1246    0.2130
+
+=== DC-index weights (w_DC_1-3) ===
+    0.0006    0.3501    0.6493
+
+
+
+Residuals of the static equations:
+Equation number  1: MC1    :       0.000000
+Equation number  2: MC2    :       0.000000
+Equation number  3: MC3    :       0.000000
+Equation number  4: X1_1   :       0.000000
+Equation number  5: X2_1   :       0.000000
+Equation number  6: PSTAR1 :       0.000000
+Equation number  7: 7      :       0.000000
+Equation number  8: P1     :       0.000000
+Equation number  9: X1_2   :       0.000000
+Equation number 10: X2_2   :       0.000000
+Equation number 11: PSTAR2 :       0.000000
+Equation number 12: 12     :       0.000000
+Equation number 13: P2     :       0.000000
+Equation number 14: X1_3   :       0.000000
+Equation number 15: X2_3   :       0.000000
+Equation number 16: PSTAR3 :       0.000000
+Equation number 17: 17     :       0.000000
+Equation number 18: P3     :       0.000000
+Equation number 19: L1     :       0.000000
+Equation number 20: L2     :       0.000000
+Equation number 21: L3     :       0.000000
+Equation number 22: Ltot   :       0.000000
+Equation number 23: Y1     :       0.000000
+Equation number 24: Y2     :       0.000000
+Equation number 25: Y3     :       0.000000
+Equation number 26: PH     :       0.000000
+Equation number 27: PC     :       0.000000
+Equation number 28: CH     :       0.000000
+Equation number 29: CF     :       0.000000
+Equation number 30: PIC    :       0.000000
+Equation number 31: 31     :       0.000000
+Equation number 32: 32     :       0.000000
+Equation number 33: PFH    :       0.000000
+Equation number 34: I      :       0.000000
+Equation number 35: BSTAR  :       0.000000
+Equation number 36: EX     :       0.000000
+Equation number 37: IM     :       0.000000
+Equation number 38: 38     :       0.000000
+Equation number 39: piDC   :       0.000000
+Equation number 40: y_gap1 :       0.000000
+Equation number 41: y_gap2 :       0.000000
+Equation number 42: y_gap3 :       0.000000
+Equation number 43: y_gap  :       0.000000
+Equation number 44: 44     :       0.000000
+Equation number 45: 45     :       0.000000
+Equation number 46: 46     :       0.000000
+Equation number 47: 47     :       0.000000
+Equation number 48: 48     :       0.000000
+Equation number 49: 49     :       0.000000
+Equation number 50: 50     :       0.000000
+Equation number 51: GDP    :       0.000000
+
+
+
+STEADY-STATE RESULTS:
+
+Y1     		 0.0314488
+Y2     		 0.302351
+Y3     		 1.03594
+L1     		 0.0269532
+L2     		 0.188375
+L3     		 0.720977
+P1     		 1.16251
+P2     		 1.18828
+P3     		 1.20694
+PI1    		 1
+PI2    		 1
+PI3    		 1
+MC1    		 1.0172
+MC2    		 1.03975
+MC3    		 1.05607
+PSTAR1 		 1
+PSTAR2 		 1
+PSTAR3 		 1
+X1_1   		 0.0305413
+X2_1   		 0.0349043
+X1_2   		 0.834828
+X2_2   		 0.95409
+X1_3   		 2.23264
+X2_3   		 2.55159
+C      		 0.997422
+CH     		 0.726548
+CF     		 0.275551
+PH     		 1.20144
+PC     		 1.15142
+PIC    		 1
+Ltot   		 0.936305
+W      		 1.00681
+S      		 1
+PF     		 1
+PFH    		 1
+BSTAR  		 0
+I      		 1.0101
+EX     		 0.346393
+IM     		 0.416169
+DSTAR  		 1
+PX     		 1
+RP     		 1
+A1     		 1
+A2     		 1
+A3     		 1
+piDC   		 0
+y_gap  		 0
+y_gap1 		 0
+y_gap2 		 0
+y_gap3 		 0
+GDP    		 1.14845
+
+EIGENVALUES:
+         Modulus             Real        Imaginary
+       7.231e-17        7.231e-17                0
+       9.037e-16        9.037e-16                0
+          0.1058           0.1058                0
+          0.6896           0.6896                0
+             0.8              0.8                0
+             0.8              0.8                0
+          0.8265           0.8265                0
+            0.85             0.85                0
+            0.85             0.85                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+          0.9055           0.9055                0
+           1.116            1.116                0
+           1.432            1.431          0.05331
+           1.432            1.431         -0.05331
+           1.464            1.464                0
+           1.684            1.684                0
+           2.793            2.793                0
+           10.01            10.01                0
+            10.1             10.1                0
+       3.622e+17       -3.622e+17                0
+             Inf              Inf                0
+             Inf              Inf                0
+             Inf              Inf                0
+
+There are 12 eigenvalue(s) larger than 1 in modulus for 12 forward-looking variable(s).
+The order and rank conditions are verified.
+
+Total computing time : 0h00m01s
+Note: 1 warning(s) encountered in the preprocessor
+Note: warning(s) encountered in MATLAB/Octave code
+OK xs d3_0.40_r0 managed
