@@ -305,31 +305,47 @@ only because $\phi_\pi=1.5$ is weak (Results II).
 \takeaway{the peg's cost is financial shocks (interest parity forces the rate to track the premium), not terms of trade (2\%).}
 \end{frame}
 
-\begin{frame}{The network raises every regime's loss; the ranking stays}
+\begin{frame}{The network raises losses, more where prices are sticky}
 \scriptsize\textcolor{gray}{Baseline rule, flexible-price gap, 1\% shocks. $d$ scales all cross-sector input--output links
-($d=0$: none, $d=1$: data).}\par
-\vspace{8pt}
-\normalsize
-\par\centerline{\begin{tabular}{lccccc}
+($d=0$: none, $d=1$: data). $\delta_3$: Services' reset probability (data 0.16; lower = stickier).}\par
+\vspace{6pt}
+\footnotesize\setlength\tabcolsep{4pt}
+\begin{minipage}[t]{0.49\textwidth}\centering
+\textbf{Loss by regime}\\[3pt]
+\begin{tabular}{lccc}
 \toprule
-Loss ($\times10^{-4}$) & $d$=0 & 0.5 & \textbf{1 (data)} & 1.5 & 2 \\
+($\times10^{-4}$) & $d$=0 & 1 & 2 \\
 \midrule
-Float & 19.7 & 23.2 & 29.5 & 41.1 & 64.8 \\
-Managed & 10.2 & 11.8 & 14.8 & 21.3 & 36.5 \\
-Peg & 68.9 & 81.0 & 100.4 & 132.7 & 189.9 \\
+Float & 19.7 & 29.5 & 64.8 \\
+Managed & 10.2 & 14.8 & 36.5 \\
+Peg & 68.9 & 100.4 & 189.9 \\
 \midrule
-Peg / Float & 3.5 & 3.5 & 3.4 & 3.2 & 2.9 \\
+Peg / Float & 3.5 & 3.4 & 2.9 \\
 \bottomrule
-\end{tabular}}
-\vspace{10pt}
-\small
-\begin{itemize}\setlength\itemsep{5pt}
-\item The data network raises losses by about \hl{half} in every regime (float +50\%, managed +45\%, peg +46\% vs.\ $d=0$).
-\item Why: it carries import-price and productivity cost-push into \hl{sticky Services} (Prop.~1) and raises import
-intensity ($m$: 0.130 $\to$ 0.158).
-\item The peg's margin narrows a little, but the \hl{ranking holds at every density}.
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\centering
+\textbf{Peg's loss: Services stickiness}\\[3pt]
+\begin{tabular}{lccc}
+\toprule
+ & $\delta_3$=0.05 & 0.16 & 0.60 \\
+\midrule
+$d$=0 & 85.6 & 68.9 & 21.9 \\
+$d$=1 & 131.7 & 100.4 & 29.5 \\
+$d$=2 & 270.5 & 189.9 & 53.3 \\
+\midrule
+$d$: 0 $\to$ 2 & $\times$3.2 & $\times$2.8 & $\times$2.4 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\vspace{8pt}
+\begin{itemize}\setlength\itemsep{4pt}
+\item The data network raises losses by about \hl{half} in every regime (vs.\ $d=0$); peg/float stays 2.9--3.5.
+\item The network carries cost-push into Services; the \hl{stickier Services}, the more that costs.
+\item The peg beats the float only when both are extreme: half the stickiness \emph{and} $d=2$ $\Rightarrow$ float 70.9
+$>$ peg 39.0 (backup).
 \end{itemize}
-\takeaway{the network sets how costly exchange-rate shocks are, not which regime is best.}
+\takeaway{the network decides where cost-push goes; stickiness decides what it costs there.}
 \end{frame}
 
 \begin{frame}{Even if pegs lower the risk premium, the peg loses}

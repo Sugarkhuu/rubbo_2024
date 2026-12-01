@@ -9,7 +9,7 @@ Notes per slide can go on indented lines underneath.
 
 
 
-=== CURRENT DECK (updated 2026-11-30: theory before calibration; IRF framing slides folded into the IRF slides; regime table and shock decomposition merged; Results II condensed to three slides; 22 main slides + title; the 19 backup slides are a separate file, draft_slides_backup.tex -> ExchangeRates_ProductionNetworks_slides_backup.pdf) ===
+=== CURRENT DECK (updated 2026-11-30: theory before calibration; IRF framing slides folded into the IRF slides; regime table and shock decomposition merged; Results II condensed to three slides; 22 main slides + title; the 20 backup slides are a separate file, draft_slides_backup.tex -> ExchangeRates_ProductionNetworks_slides_backup.pdf) ===
 
 Introduction
   1. Question
@@ -31,7 +31,7 @@ Calibration and impulse responses (each IRF slide: one-line reading guide under 
  14. Risk premium: inefficient moves and the peg's real cost
 Results I: regimes
  15. Regimes at the baseline rule: which shock drives which loss? (absolute losses by shock, total, gap/dispersion split)
- 16. The network raises every regime's loss; the ranking stays (losses by density d=0..2, Peg/Float)
+ 16. The network raises every regime's loss, more so where prices are sticky (losses by d; peg's loss Services stickiness x d)
  17. Even if pegs lower the risk premium, the peg loses (regime-dependent premium table; ranking robustness in two lines)
 Results II: value of FX stabilization
  18. How much is an exchange-rate term worth? (exercise + one table: optimized vs moderate rule x real/all shocks x density; takeaway = implication for the regime ranking)
@@ -51,12 +51,13 @@ Backup
  B8. Value of the FX term by network density (figure; closed-gap comparison dashed)
  B9. Upstream or downstream: where imported inputs enter (figure; phi_pi=20 values)
  B10. The ranking across countries, resolution and model variants
- B11. The peg's margin and the size of the risk premium (volatility scaling, Chilean data, Psi)
- B12. Policy implications in detail
- B13. The network spreads exchange-rate exposure - an example
- B14. What the structure determines
- B15. Data-based shock sizes
- B16. Comparison with Chilean data
- B17. Impulse responses: Manufacturing productivity
- B18. Impulse responses: Resource productivity
- B19. Impulse responses: foreign demand
+ B11. Stickiness x network, all regimes (k x d and Services delta3 x d grids)
+ B12. The peg's margin and the size of the risk premium (volatility scaling, Chilean data, Psi)
+ B13. Policy implications in detail
+ B14. The network spreads exchange-rate exposure - an example
+ B15. What the structure determines
+ B16. Data-based shock sizes
+ B17. Comparison with Chilean data
+ B18. Impulse responses: Manufacturing productivity
+ B19. Impulse responses: Resource productivity
+ B20. Impulse responses: foreign demand
