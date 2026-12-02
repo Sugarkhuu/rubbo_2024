@@ -254,6 +254,35 @@ diversify (Gabaix 2011).
 \textbf{Network premium}: removing the network cuts the loss by 66\% (float), 67\% (peg), 64\% (managed).
 \end{frame}
 
+\begin{frame}{Backup: which structural features matter for leaning?}
+\vspace{4pt}
+\footnotesize\setlength\tabcolsep{4.5pt}
+\par\centerline{\begin{tabular}{lccc@{\hspace{14pt}}ccc}
+\toprule
+ & \multicolumn{3}{c}{Moderate rule} & \multicolumn{3}{c}{Optimized rule} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & no FX & best FX & cut & no FX & best FX & cut \\
+\midrule
+\rowlab{Reference}{Chilean data} & 12.8 & 11.2 & 12.4\% & 2.54 & 2.51 & 1.1\% \\
+\rowlab{\textbf{No network} ($d=0$)}{no input links across sectors} & 7.2 & 6.8 & \textbf{4.9\%} & 2.20 & 2.20 & \textbf{0.3\%} \\
+\rowlab{\textbf{No imported inputs}}{import shares of costs $=0$} & 11.7 & 11.4 & \textbf{2.7\%} & 2.48 & 2.46 & \textbf{0.8\%} \\
+\rowlab{Uniform stickiness}{all sectors reset 0.23/qtr} & 12.2 & 10.7 & 12.8\% & 3.05 & 3.03 & 0.9\% \\
+\multicolumn{7}{l}{\textit{Where imported inputs enter} (total fixed)}\\
+\rowlab{\quad All downstream}{\quad all in Services (7\% $\to$ 14\%)} & 12.3 & 11.0 & 11.1\% & 2.64 & 2.62 & 1.1\% \\
+\rowlab{\quad All upstream}{\quad all in Resource, Manuf.} & 14.0 & 12.3 & 12.2\% & 3.14 & 3.11 & 0.9\% \\
+\bottomrule
+\end{tabular}}
+\vspace{2pt}{\scriptsize\color{gray}Loss $\times10^{-4}$. Moderate: $\phi_\pi=5$, $\phi_y=1$. No FX: $\phi_s=0$; best FX: best
+$\phi_s$.\par}
+\vspace{4pt}\small
+\begin{itemize}\setlength\itemsep{2pt}
+\item \hl{Imported inputs} and the \hl{network} set the \emph{cut} (value of leaning), not the loss level:
+the loss is mostly Services' productivity shocks; imports touch only the FX-driven part.
+\item Stickiness differences hardly matter for the cut.
+\item Where imported inputs enter barely matters.
+\end{itemize}
+\end{frame}
+
 \begin{frame}{Backup: stickiness $\times$ network, all regimes}
 \scriptsize\textcolor{gray}{Baseline rule, flexible-price gap. Cells: Float / Managed / Peg ($\times10^{-4}$).
 \textbf{Bold}: peg beats float. \emph{Italic}: float beats managed.}\par

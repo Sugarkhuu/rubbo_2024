@@ -290,6 +290,13 @@ Peg / Float & 10.7 & 9.6 & 6.9 & 3.7 & \textbf{3.5} & 3.0 & 1.8 & 1.5 & 1.2 \\
 \item \textbf{Denser network:} both up ($\times$2.4--4.6), the float's more.
 \item More flexible Services and a denser network bring the peg \hl{closer}: peg/float 10.7 $\to$ 1.2.
 \end{itemize}
+\vspace{3pt}
+\textbf{Value of leaning against FX} {\footnotesize\color{gray}(results not shown)}
+\begin{itemize}\setlength\itemsep{3pt}
+\item \hl{Imported inputs} and the \hl{network} carry it: loss cut 12\% $\to$ 3\% without imported inputs, 5\% without
+network.
+\item Stickiness differences and where imports enter hardly matter.
+\end{itemize}
 \end{frame}
 
 
@@ -317,35 +324,6 @@ Loss cut $=1-\mathbb W(\text{best }\phi_s)/\mathbb W(\phi_s{=}0)$.\par}
 \begin{itemize}\setlength\itemsep{3pt}
 \item Best $\phi_s=0.2$ under every rule; larger $\phi_s$ $\Rightarrow$ loss rises towards the peg's.
 \item Loss cut \hl{shrinks with $\phi_\pi$}: 48\% $\to$ 1\%.\end{itemize}
-\end{frame}
-
-\begin{frame}{Which structural features matter?}
-\vspace{4pt}
-\footnotesize\setlength\tabcolsep{4.5pt}
-\par\centerline{\begin{tabular}{lccc@{\hspace{14pt}}ccc}
-\toprule
- & \multicolumn{3}{c}{Moderate rule} & \multicolumn{3}{c}{Optimized rule} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}
- & no FX & best FX & cut & no FX & best FX & cut \\
-\midrule
-\rowlab{Reference}{Chilean data} & 12.8 & 11.2 & 12.4\% & 2.54 & 2.51 & 1.1\% \\
-\rowlab{\textbf{No network} ($d=0$)}{no input links across sectors} & 7.2 & 6.8 & \textbf{4.9\%} & 2.20 & 2.20 & \textbf{0.3\%} \\
-\rowlab{\textbf{No imported inputs}}{import shares of costs $=0$} & 11.7 & 11.4 & \textbf{2.7\%} & 2.48 & 2.46 & \textbf{0.8\%} \\
-\rowlab{Uniform stickiness}{all sectors reset 0.23/qtr} & 12.2 & 10.7 & 12.8\% & 3.05 & 3.03 & 0.9\% \\
-\multicolumn{7}{l}{\textit{Where imported inputs enter} (total fixed)}\\
-\rowlab{\quad All downstream}{\quad all in Services (7\% $\to$ 14\%)} & 12.3 & 11.0 & 11.1\% & 2.64 & 2.62 & 1.1\% \\
-\rowlab{\quad All upstream}{\quad all in Resource, Manuf.} & 14.0 & 12.3 & 12.2\% & 3.14 & 3.11 & 0.9\% \\
-\bottomrule
-\end{tabular}}
-\vspace{2pt}{\scriptsize\color{gray}Loss $\times10^{-4}$. Moderate: $\phi_\pi=5$, $\phi_y=1$. No FX: $\phi_s=0$; best FX: best
-$\phi_s$.\par}
-\vspace{4pt}\small
-\begin{itemize}\setlength\itemsep{2pt}
-\item \hl{Imported inputs} and the \hl{network} set the \emph{cut} (value of leaning), not the loss level:
-the loss is mostly Services' productivity shocks; imports touch only the FX-driven part.
-\item Stickiness differences hardly matter for the cut.
-\item Where imported inputs enter barely matters.
-\end{itemize}
 \end{frame}
 
 %======================================================================
