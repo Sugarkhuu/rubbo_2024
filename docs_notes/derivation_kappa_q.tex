@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\setlength\parindent{0pt}\setlength\parskip{6pt}
+\title{Derivation of the open-economy divine-coincidence Phillips curve\\
+\large $\pi^{DC}_t=\rho\,\mathbb E_t\pi^{DC}_{t+1}+\kappa_x x_t+\kappa_q(q_t-q^{\rm flex}_t)$}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.5cm}
+
+\section*{Setup}
+All variables are log deviations from steady state. A tilde denotes the gap between the actual (sticky-price)
+economy and the flexible-price economy hit by the same shocks: $\tilde z_t\equiv z_t-z^{\rm flex}_t$.
+
+\begin{itemize}
+\item Marginal cost: $\bm{mc}_t=\bm\alpha\,w_t+\Omega^H\bm p_t+\bm\Omega^F s_t-\mathbf a_t$, with $s_t=e_t+p^*_t$
+(peso import price). Cost shares sum to one: $\bm\alpha+\Omega^H\mathbf 1+\bm\Omega^F=\mathbf 1$.
+\item Markup gap: $\bm\mu_t\equiv\bm p_t-\bm{mc}_t$; it is zero in the flexible-price economy, so $\tilde{\bm\mu}_t=\bm\mu_t$.
+\item CPI: $p^C_t=\omega_c\,\bm\beta^{H\top}\bm p_t+(1-\omega_c)\,s_t$.
+\item Labor supply (the maintained approximation): $w_t-p^C_t=(\gamma+\varphi)\tilde y_t+\bm\lambda^\top\mathbf a_t$.
+It ignores the consumption--output wedge from trade imbalances.
+\item Calvo pricing: $\bm\pi_t=\Delta(\bm{mc}_t-\bm p_{t-1})+\rho(I-\Delta)\mathbb E_t\bm\pi_{t+1}$, $\Delta=\mathrm{diag}(\hat\delta_i)$.
+\item Domar weights $\bm\lambda^\top=\bm\beta^{H\top}(I-\Omega^H)^{-1}$; import intensity $m=\bm\lambda^\top\bm\Omega^F$;
+$q_t\equiv s_t-\bm\beta^{H\top}\bm p_t$ (real import price).
+\end{itemize}
+
+\section*{Step 1: price block in gaps}
+$\bm p_t=\bm{mc}_t+\bm\mu_t$. Subtract the flexible-price economy (productivity $\mathbf a_t$ is common and cancels):
+\[ (I-\Omega^H)\tilde{\bm p}_t=\bm\alpha\,\tilde w_t+\bm\Omega^F\tilde s_t+\bm\mu_t . \]
+Pre-multiply by $\bm\beta^{H\top}(I-\Omega^H)^{-1}=\bm\lambda^\top$:
+\[ \bm\beta^{H\top}\tilde{\bm p}_t=(\bm\lambda^\top\bm\alpha)\,\tilde w_t+m\,\tilde s_t+\bm\lambda^\top\bm\mu_t . \]
+Since $(I-\Omega^H)\mathbf 1=\bm\alpha+\bm\Omega^F$, we have $\bm\lambda^\top(\bm\alpha+\bm\Omega^F)=\bm\beta^{H\top}\mathbf 1=1$,
+so $\bm\lambda^\top\bm\alpha=1-m$:
+\begin{equation}
+\bm\beta^{H\top}\tilde{\bm p}_t=(1-m)\,\tilde w_t+m\,\tilde s_t+\bm\lambda^\top\bm\mu_t . \tag{A}
+\end{equation}
+
+\section*{Step 2: labor supply in gaps}
+The flexible-price economy satisfies the same condition, and $\tilde y_t-\tilde y^{\rm flex}_t=y_t-y^{\rm flex}_t=x_t$,
+so the productivity term cancels:
+\[ \tilde w_t-\omega_c\,\bm\beta^{H\top}\tilde{\bm p}_t-(1-\omega_c)\,\tilde s_t=(\gamma+\varphi)\,x_t . \]
+Using $\tilde s_t=\tilde q_t+\bm\beta^{H\top}\tilde{\bm p}_t$:
+\begin{equation}
+\tilde w_t=(\gamma+\varphi)\,x_t+\bm\beta^{H\top}\tilde{\bm p}_t+(1-\omega_c)\,\tilde q_t . \tag{B}
+\end{equation}
+
+\section*{Step 3: eliminate the wage}
+Insert (B) and $\tilde s_t=\tilde q_t+\bm\beta^{H\top}\tilde{\bm p}_t$ into (A):
+\[ \bm\beta^{H\top}\tilde{\bm p}_t=(1-m)(\gamma+\varphi)x_t+(1-m)\bm\beta^{H\top}\tilde{\bm p}_t+(1-m)(1-\omega_c)\tilde q_t
++m\,\tilde q_t+m\,\bm\beta^{H\top}\tilde{\bm p}_t+\bm\lambda^\top\bm\mu_t . \]
+The price level drops out (its coefficients $(1-m)+m=1$ on both sides). Collecting the $\tilde q_t$ terms,
+$(1-m)(1-\omega_c)+m=1-\omega_c(1-m)\equiv\tilde m$:
+\begin{equation}
+-\bm\lambda^\top\bm\mu_t=(1-m)(\gamma+\varphi)\,x_t+\tilde m\,\tilde q_t . \tag{C}
+\end{equation}
+
+\section*{Step 4: markup gaps $\to$ inflation}
+Write $\bm{mc}_t-\bm p_{t-1}=-\bm\mu_t+\bm\pi_t$ in the Calvo law:
+$\bm\pi_t=\Delta(\bm\pi_t-\bm\mu_t)+\rho(I-\Delta)\mathbb E_t\bm\pi_{t+1}$, hence
+\[ \mu_{it}=-\frac{1-\hat\delta_i}{\hat\delta_i}\big(\pi_{it}-\rho\,\mathbb E_t\pi_{i,t+1}\big). \]
+With $\phi_i\equiv\lambda_i(1-\hat\delta_i)/\hat\delta_i$, $K\equiv\sum_i\phi_i$ and $\pi^{DC}_t\equiv\bm\phi^\top\bm\pi_t/K$:
+\[ -\bm\lambda^\top\bm\mu_t=\sum_i\phi_i\big(\pi_{it}-\rho\,\mathbb E_t\pi_{i,t+1}\big)=K\big(\pi^{DC}_t-\rho\,\mathbb E_t\pi^{DC}_{t+1}\big). \]
+
+\section*{Step 5: result}
+Insert into (C) and divide by $K$:
+\[ \boxed{\ \pi^{DC}_t=\rho\,\mathbb E_t\pi^{DC}_{t+1}+\underbrace{\frac{(1-m)(\gamma+\varphi)}{K}}_{\kappa_x}x_t
++\underbrace{\frac{\tilde m}{K}}_{\kappa_q}\big(q_t-q^{\rm flex}_t\big)\ } \]
+
+\section*{Remarks}
+\begin{itemize}
+\item \textbf{Closed economy:} $\omega_c=1$, $m=0$ $\Rightarrow$ $\tilde m=0$: the divine coincidence holds.
+\item \textbf{Where $\tilde m$ comes from:} imported inputs enter through marginal cost ($m$, Step 1) and imported
+consumption through the real wage ($1-\omega_c$, Step 2). A higher real import price raises costs directly and
+through wage demands; only the part not matched in the flexible-price economy ($\tilde q_t$) matters.
+\item \textbf{Network:} $m=\bm\beta^{H\top}(I-\Omega^H)^{-1}\bm\Omega^F$ counts imported inputs embodied through all
+rounds of the network, so a denser network raises $m$, hence $\tilde m$ and $\kappa_q$.
+\item \textbf{What the result rests on:} (i) the labor-supply approximation, which drops the consumption--output wedge from trade imbalances;
+(ii) the law of one price for imports ($s_t$ in costs and CPI); (iii) first-order dynamics. The numerical results use
+the full model, not this equation.
+\end{itemize}
+\end{document}
