@@ -97,6 +97,43 @@ Quantitative (3-sector Chile, 1% shocks, x1e-4):
    Gotcha: a model file with NO stoch_simul makes the Dynare 7 preprocessor derive to order 2 (out of memory at N=81,
    wrong results at N=33); the point functions append a light order-1 stoch_simul line.
 
+## Supervisor feedback from the Dec 2 seminar (2026-12-02)
+- **Christian:** network DENSITY looks like the interesting dimension. (a) Show how density differs ACROSS COUNTRIES;
+  (b) check how the BEST FX RULE (optimal phi_s and the rest of the rule) changes with density.
+  Work started 2026-12-02: see "Density follow-up" below.
+
+### Density follow-up (2026-12-02; NOT yet in paper / working draft / slides)
+**(a) Density across countries** (`code/density_across_countries.py` -> `results/density/density_across_countries.csv`,
+gross-output weighted; aggregation-invariant measures agree at 3-sector and full resolution):
+| | dom. interm. share | output multiplier | d (multiplier-matched) | d (off-diagonal only) | direct / total import content | m |
+|---|---|---|---|---|---|---|
+| Chile | 0.376 | 1.60 | 1.0 | 1.0 | 0.108 / 0.173 | 0.158 |
+| Korea | 0.450 | 1.83 | **1.5** | 0.93 | 0.149 / 0.284 | 0.213 |
+| Czechia | 0.390 | 1.64 | **1.07** (1.13 full res) | 0.77 | 0.209 / 0.331 | 0.281 |
+Caveat: Korea's density is mostly WITHIN Manufacturing (diagonal), so the cross-sector-only measure ranks it below
+Chile; the model's dial scales only off-diagonal entries. Chile dial reference: multiplier 1.29/1.60/1.83/2.15 at d=0/1/1.5/2.
+Wider cross-country set: `code/density_icio.py` (UNTESTED parser) computes the same metrics for ~76 countries from an
+OECD ICIO CSV; OECD blocks automated downloads, so the user must download one year by hand into `data_calibration/icio/`.
+**(b) Best rule vs density** (`code/density_rule_point.m` + `code/drive_density_rule.sh fine` ->
+`results/density/rule_grid_fine.csv`; `code/analysis_density_rule.py` -> `summary_fine.csv`; fig
+`figs/make_density_rule_fig.py` -> `figs/density_rule.pdf`). FULL loss (incl. cross-sector term); finer grid
+phi_pi {1.5..100} x phi_y {0,.25,.5,1,2} x phi_s {0,.05,...,.4,.5,...,2}. Validated: at d=1 on the slide grid it
+reproduces the slide numbers exactly (`results/density/test_full.csv`). Chile, d = 0 / 0.5 / 1 / 1.5 / 2:
+  - best phi_s: baseline rule 0.20/0.20/0.25/0.30/0.40; moderate (5,1) 0.10/0.15/0.20/0.30/0.40; (20,0) 0.15/0.15/0.15/0.20/0.20;
+    optimized (phi_pi<=50) 0.15/0.10/0.10/0.20/0.25 (phi_y drops from 0.25 to 0 at d>=1.5).
+  - FX-term value (1 - W_best/W_plain): moderate 4.9/8.2/12.4/16.4/18.4%; (20,0) 5.8/7.3/9.4/12.3/15.5%;
+    optimized (phi_pi<=50) 0.4/0.6/0.8/1.1/1.9%; at phi_pi<=100 0.1/0.1/0.2/0.3/0.8%. Baseline rule ~48% flat (43% at d=2).
+  - The rest of the rule hardly moves: phi_pi always at the grid cap (100; 50 when capped), phi_y 0-0.25.
+  - Float loss at the baseline rule rises 20.3/23.9/30.3/42.1/66.0.
+  - Korea (own data) best phi_s 0.40 (moderate), value 26% moderate / 3.2% optimized(<=50); Czechia 0.40, 23% / 2.6%.
+    Both sit ABOVE the Chile curve at their density (Chile d=1.5 moderate: 0.30, 16%) -> higher import intensity
+    (m 0.21/0.28 vs 0.16) adds to density. Along their own dial (d=0/.5/1/1.5) the same monotone rise:
+    Korea moderate phi_s 0.15/0.30/0.40/0.75, value 11/20/26/27%; Czechia 0.25/0.30/0.40/0.50, 15/19/23/25%.
+  - Message: denser network -> lean MORE against the exchange rate (higher phi_s) and the FX term is worth more;
+    the effect is large for realistic rules, small near strict DC-index targeting.
+Next: decompose the country gap into density vs import intensity (Chile model with each country's OF / OH swapped
+in one at a time); run ICIO metrics once the CSV is downloaded; decide whether a slide/paper section is wanted.
+
 ## Open decisions / immediate next steps
 1. **Framing of the FX-term result (user to decide, raised 2026-11-25, NOT applied):** current text says the FX term
    "adds little" in a well-designed rule. Proposed reframing: "valuable unless the central bank responds very
