@@ -6,6 +6,18 @@
 \titlepage
 \end{frame}
 
+\begin{frame}{Outline}
+\setbeamertemplate{section in toc}[sections numbered]
+\setbeamercolor{section in toc}{fg=black}
+\vspace{4pt}
+\tableofcontents[hideallsubsections]
+\end{frame}
+
+\AtBeginSection[]{%
+\begin{frame}[plain,noframenumbering]
+\vfill\centering{\LARGE\bfseries\insertsection\par}\vfill
+\end{frame}}
+
 %======================================================================
 \section{Introduction}
 %======================================================================
