@@ -1,11 +1,20 @@
-function [T_order, T] = static_resid_tt(y, x, params, T_order, T)
-if T_order >= 0
-    return
-end
-T_order = 0;
-if size(T, 1) < 41
-    T = [T; NaN(41 - size(T, 1), 1)];
-end
+function T = static_resid_tt(T, y, x, params)
+% function T = static_resid_tt(T, y, x, params)
+%
+% File created by Dynare Preprocessor from .mod file
+%
+% Inputs:
+%   T         [#temp variables by 1]  double   vector of temporary terms to be filled by function
+%   y         [M_.endo_nbr by 1]      double   vector of endogenous variables in declaration order
+%   x         [M_.exo_nbr by 1]       double   vector of exogenous variables in declaration order
+%   params    [M_.param_nbr by 1]     double   vector of parameter values in declaration order
+%
+% Output:
+%   T         [#temp variables by 1]  double   vector of temporary terms
+%
+
+assert(length(T) >= 41);
+
 T(1) = 1/y(43);
 T(2) = y(32)^params(8);
 T(3) = T(1)*T(2);
@@ -47,4 +56,5 @@ T(38) = y(25)^(-params(2));
 T(39) = y(25)^params(2);
 T(40) = y(31)^params(3);
 T(41) = (y(28)/y(35))^(-params(30));
+
 end

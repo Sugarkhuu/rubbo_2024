@@ -8,7 +8,7 @@ Starting up an IRIS session...
 	IRIS Macroeconomic Modeling Toolbox Release 20181028
 	Copyright (c) 2007-2026 IRIS Solutions Team
 
-	IRIS Root: D:\economics\repo_later\IRIS_Tbx_20181028
+	IRIS Root: C:\Users\sugarkhuu\repo\myirises\IRIS_Tbx_20181028
 	User Config File: No user config file found
 	Default Time Series Constructor: @tseries
 	LaTeX Engine: C:\Program Files\MiKTeX\miktex\bin\x64\pdflatex.exe
@@ -16,38 +16,14 @@ Starting up an IRIS session...
 	X13-ARIMA-SEATS: Version 1.1 Build 39 (March 10, 2017)
 
 
-Starting up an IRIS session...
-
-	IRIS Macroeconomic Modeling Toolbox Release 20181028
-	Copyright (c) 2007-2026 IRIS Solutions Team
-
-	IRIS Root: D:\economics\repo_later\IRIS_Tbx_20181028
-	User Config File: No user config file found
-	Default Time Series Constructor: @tseries
-	LaTeX Engine: C:\Program Files\MiKTeX\miktex\bin\x64\pdflatex.exe
-	Ghostscript Engine: No Ghostscript engine found
-	X13-ARIMA-SEATS: Version 1.1 Build 39 (March 10, 2017)
-
-[Warning: Name is nonexistent or not a directory: C:\dynare\6.3\matlab] 
-[> In path (line 109)
-  In addpath (line 96)] 
-[Warning: Function sparse has the same name as a MATLAB builtin. We suggest you rename the function to avoid a potential name conflict.] 
-[> In path (line 109)
-  In addpath (line 96)] 
-[Warning: Name is nonexistent or not a directory: C:\dynare\6.3\matlab] 
-[> In path (line 109)
-  In addpath (line 96)
-  In flex_gap_point (line 16)] 
-
-[Warning: This version of Dynare has only been tested on MATLAB 9.8 (R2020a) and above. Since your MATLAB version is older than that, Dynare may fail to run, or give
-unexpected results. Consider upgrading your MATLAB installation, or switch to Octave.] 
-[> In dynare (line 90)
+[Warning: This version of Dynare has only been tested on MATLAB 9.5 (R2018b) and above. Since your MATLAB version is older than that,
+Dynare may fail to run, or give unexpected results. Consider upgrading your MATLAB installation, or switch to Octave.] 
+[> In dynare (line 92)
   In flex_gap_point (line 30)] 
 
-Starting Dynare (version 7.0).
+Starting Dynare (version 6.3).
 Calling Dynare with arguments: noclearall nolog
 Starting preprocessing of the model file ... 
-WARNING: Parameter(s) BF_TOT PHI_S DHAT1 DHAT2 DHAT3 MIMP1 MIMP2 MIMP3 M11 M12 M13 M21 M22 M23 M31 M32 M33 DETM MINV11 MINV12 MINV13 MINV21 MINV22 MINV23 MINV31 MINV32 MINV33  not used in the model 
 Found 51 equation(s). 
 Evaluating expressions... 
 Computing static model derivatives (order 1). 
@@ -65,7 +41,7 @@ Finding the optimal block decomposition of the dynamic model...
   the largest simultaneous block has 43 equation(s) 
                                  and 36 feedback variable(s). 
 Preprocessing completed. 
-Preprocessing time: 0h00m02s.
+Preprocessing time: 0h00m01s.
 === Domar / domestic-supplier centrality (lambda_D1-3) ===
     0.0717    0.3820    1.1084
 
@@ -191,8 +167,8 @@ GDP    		 1.10482
 
 EIGENVALUES:
          Modulus             Real        Imaginary
-       1.004e-19       -1.004e-19                0
-       1.037e-16        1.037e-16                0
+       5.634e-18        5.634e-18                0
+       6.471e-16        6.471e-16                0
           0.1074           0.1074                0
           0.7379           0.7379                0
              0.8              0.8                0
@@ -212,15 +188,14 @@ EIGENVALUES:
            2.682            2.682                0
            9.814            9.814                0
             10.1             10.1                0
-       7.589e+17        7.589e+17                0
+       5.012e+17       -5.012e+17                0
              Inf              Inf                0
              Inf              Inf                0
              Inf              Inf                0
 
-There are 12 eigenvalue(s) larger than 1 in modulus for 12 forward-looking variable(s).
-The order and rank conditions are verified.
+There are 12 eigenvalue(s) larger than 1 in modulus for 12 forward-looking variable(s)
+The rank condition is verified.
 
-Total computing time : 0h00m06s
-Note: 1 warning(s) encountered in the preprocessor
+Total computing time : 0h00m03s
 Note: warning(s) encountered in MATLAB/Octave code
 saved results/flex_gap/float_0.mat
