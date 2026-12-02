@@ -100,7 +100,7 @@ Log marginal cost:
 \item Imports priced in dollars: $P^F_t=\mathcal E_tP^*_t$.
 \item \hl{Costs travel downstream}: import centrality $M_i=[(I-\Omega^H)^{-1}\bm\Omega^F]_i$.
 \item \hl{Domar weights} $\bm\lambda^\top=\bm\beta^{H\top}(I-\Omega^H)^{-1}$: suppliers inherit weight from customers.
-\item $\hat\delta_i$: share of a cost change passed into price within a quarter.
+\item Sector-specific Calvo stickiness $\delta_i$.
 \end{itemize}
 \end{frame}
 
@@ -110,7 +110,7 @@ Log marginal cost:
 \begin{itemize}\setlength\itemsep{6pt}
 \item \textbf{Float} $\phi_s=0$; \ \textbf{peg} $S_t\equiv1$.
 \item $\phi_s>0$: \textbf{lean against} the exchange rate (Results II).
-\item Interest parity with a debt-elastic risk premium:
+\item Interest parity with a debt-elastic risk premium (Schmitt-Groh\'e and Uribe, 2003):
 \[ 1+i_t=(1+i^*_t)\big(1-\Psi(B^*_t-\bar B^*)\big)\,\mathrm{RP}_t\,\mathbb E_t\mathcal E_{t+1}/\mathcal E_t \]
 \end{itemize}
 \end{frame}
@@ -162,7 +162,7 @@ stickiness.}
 \[ \Phi_i=\tfrac12\sum_{j,k}\Omega^H_{ij}\Omega^H_{ik}(\mu_j-\mu_k)^2+(\alpha_i+\Omega^F_i)\sum_j\Omega^H_{ij}\mu_j^2 \]}
 \where{$\Phi$: Baqaee--Farhi dispersion operators; $\mu=0$ for labor and imports.}
 \begin{itemize}\small\setlength\itemsep{1pt}
-\item Within: dispersion inside sectors; weight high for \hl{large, sticky} sectors (Services).
+\item Within: dispersion inside sectors; weight high for \hl{large, sticky} ($\hat\delta_i$ small) sectors (Services).
 \item Cross: markups drifting apart \hl{across} sectors; adds 3--6\%.
 \item Loss: share of steady-state consumption per quarter, $\times10^{-4}$ (30 = 0.3\%).
 \end{itemize}
