@@ -59,6 +59,14 @@ def summarize(g, col='W3'):
         b5 = e50.loc[e50[col].idxmin()]
         r['best50'] = f'({b5.phi_pi:g},{b5.phi_y:g},{b5.phi_s:g})'
         r['val_opt50'] = 100 * (1 - b5[col] / e50[e50.phi_s == 0][col].min())
+        # optimized rule on the SLIDE grid (Section 7 / xs_cov_point 'full'): phi_pi<=50, phi_y in {0,.5,1,2},
+        # phi_s in {0,.05,.1,.2,.3,.5,.75,1,1.5,2} -- the main-text convention, so Sections 7 and 8 agree
+        sg = e[(e.phi_pi <= 50) & e.phi_y.isin([0, 0.5, 1, 2]) &
+               e.phi_s.isin([0, 0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1, 1.5, 2])]
+        bs = sg.loc[sg[col].idxmin()]
+        r['best_sg'] = f'({bs.phi_pi:g},{bs.phi_y:g},{bs.phi_s:g})'
+        r['W_best_sg'] = bs[col]
+        r['val_opt_sg'] = 100 * (1 - bs[col] / sg[sg.phi_s == 0][col].min())
         for lab, pi, y in [('base', 1.5, 0.5), ('mod', 5, 1), ('pi20', 20, 0)]:
             s = at(e, pi, y)
             if len(s) == 0 or (s.phi_s == 0).sum() == 0: continue

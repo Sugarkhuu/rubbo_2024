@@ -25,7 +25,7 @@ ORANGE, INK, GRID = '#f47230', '#2b2b2b', '#e5e4e0'
 series_a = [('phis_base', r'baseline $(1.5,\,0.5)$', RAMP[0]), ('phis_mod', r'moderate $(5,\,1)$', RAMP[1]),
             ('phis_pi20', r'strong $(20,\,0)$', RAMP[2])]
 series_b = [('val_mod', r'moderate $(5,\,1)$', RAMP[1]), ('val_pi20', r'strong $(20,\,0)$', RAMP[2]),
-            ('val_opt50', r'optimized ($\phi_\pi\leq 50$)', RAMP[3])]
+            ('val_opt_sg', r'optimized ($\phi_\pi\leq 50$)', RAMP[3])]
 
 fig, (a, b) = plt.subplots(1, 2, figsize=(9.6, 3.7))
 for col, lab, c in series_a:

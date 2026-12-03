@@ -379,8 +379,7 @@ table for Chile and shows that domestic wedges, chiefly distribution costs, cut 
 Chilean consumer prices to the exchange rate by about 60\% and weaken the amplification through
 input--output linkages; Silva (2024) decomposes Chilean (and UK) inflation in a disaggregated
 small-open-economy network model.
-Both bear directly on this paper's validation result that the model overstates pass-through (Section
-\ref{sec:empirical}), and suggest distribution margins (Burstein, Neves and Rebelo, 2003) as an
+Both bear directly on this paper's validation result that the model overstates pass-through (Appendix \ref{sec:empirical}), and suggest distribution margins (Burstein, Neves and Rebelo, 2003) as an
 way of closing that gap, alongside import prices that are sticky in domestic currency. On the policy side, Wei and Xie (2020)
 show that when imported inputs pass along global supply chains the optimal index puts weight on
 producer prices at several stages; Afrouzi and Bhattarai (2023) characterize inflation and GDP
@@ -650,8 +649,7 @@ budget constraint; firms in every sector minimize cost and, when given the oppor
 optimally under Calvo pricing; goods markets clear sector by sector,
 $Y_{it} = C_{it}^H + \sum_j X_{jit} + EX_{it}$, where $EX_{it}$ is sector $i$'s share of aggregate
 exports (allocated, in the baseline calibration, via household consumption shares $\bm\beta^H$, and
-via sector-specific export intensities in the robustness extension discussed in Section
-\ref{sec:robustness}); the labor market clears, $L_t=\sum_iL_{it}$; the UIP condition
+via sector-specific export intensities in the robustness extension discussed in Appendix \ref{sec:robustness}); the labor market clears, $L_t=\sum_iL_{it}$; the UIP condition
 \eqref{eq:uip_main} holds in every regime; and the monetary authority sets the interest rate according
 to its regime-specific rule, which under the peg is replaced by the condition $S_t\equiv1$. GDP is a
 reporting identity, $GDP_t = P_t^CC_t + P_t^H EX_t - P_t^{FH}IM_t$, not a market-clearing condition.
@@ -1180,8 +1178,7 @@ elasticity of labor supply $\varphi=2$, the within-sector elasticity of substitu
 $\varepsilon=8$, the discount factor $\beta=0.99$, the home-foreign consumption elasticity
 $\eta=1.5$, the export-demand elasticity $\theta^*=2.0$, and the debt-elasticity coefficient of the
 risk premium $\Psi=0.020$ --- are literature defaults rather than estimates specific to this setting,
-and are flagged as such in the discussion of the paper's remaining limitations (Section
-\ref{sec:discussion}). All exogenous shocks (sectoral productivity, import price, foreign demand,
+and are flagged as such in the discussion of the paper's remaining limitations (Appendix \ref{sec:discussion}). All exogenous shocks (sectoral productivity, import price, foreign demand,
 export demand, and the risk premium itself) are calibrated to a common one percent
 standard deviation, in the absence of an external target for the risk-premium shock specifically ---
 a calibration choice whose consequences for the headline result are the subject of extensive
@@ -1536,9 +1533,10 @@ Phillips curve (Proposition \ref{prop:dc_flex}).
 I now optimize the rule at nine densities of the Chilean model, $\rho\in\{0,0.25,\ldots,2\}$, on a finer grid of 455
 rules: $\phi_\pi\in\{1.5,3,5,10,20,50,100\}$, $\phi_y\in\{0,0.25,0.5,1,2\}$ and thirteen values of $\phi_s$ from 0 to 2
 (with steps of 0.05 below 0.3). Welfare is the full loss, with the flexible-price allocation and the cross-sector term
-recomputed at each density. Table \ref{tab:density_rule} and Figure \ref{fig:density_rule} report the results. (At
-$\rho=1$ the finer grid reproduces Table \ref{tab:phis} exactly where the two grids overlap; the optimized-rule value is
-smaller, 0.8\% rather than 1.1\%, because the finer $\phi_y$ grid improves the best plain rule.)
+recomputed at each density. Table \ref{tab:density_rule} and Figure \ref{fig:density_rule} report the results. The
+optimized rule is chosen on the grid of Section \ref{sec:resultsII} ($\phi_\pi\le50$), so at $\rho=1$ every number
+reproduces Table \ref{tab:phis}; the last value row repeats the optimized rule on the whole finer grid
+($\phi_\pi\le100$).
 
 \begin{table}[H]
 \centering
@@ -1554,16 +1552,16 @@ Network density $\rho$ & 0 & 0.5 & 1 (Chile) & 1.5 & 2 \\
 \quad Baseline rule ($\phi_\pi=1.5$, $\phi_y=0.5$) & 0.20 & 0.20 & 0.25 & 0.30 & 0.40 \\
 \quad Moderate rule ($\phi_\pi=5$, $\phi_y=1$) & 0.10 & 0.15 & 0.20 & 0.30 & 0.40 \\
 \quad Strong rule ($\phi_\pi=20$, $\phi_y=0$) & 0.15 & 0.15 & 0.15 & 0.20 & 0.20 \\
-\quad Optimized rule ($\phi_\pi\le50$) & 0.15 & 0.10 & 0.10 & 0.20 & 0.25 \\
+\quad Optimized rule ($\phi_\pi\le50$) & 0.2 & 0.2 & 0.2 & 0.2 & 0.3 \\
 \multicolumn{6}{l}{\emph{Value of the exchange-rate term (\% of the loss)}} \\
 \quad Baseline rule & 48.6 & 48.9 & 48.7 & 47.1 & 43.0 \\
 \quad Moderate rule & 4.9 & 8.2 & 12.4 & 16.4 & 18.4 \\
 \quad Strong rule & 5.8 & 7.3 & 9.4 & 12.3 & 15.5 \\
-\quad Optimized rule ($\phi_\pi\le50$) & 0.4 & 0.6 & 0.8 & 1.1 & 1.9 \\
-\quad Optimized rule ($\phi_\pi\le100$) & 0.1 & 0.1 & 0.2 & 0.3 & 0.8 \\
+\quad Optimized rule ($\phi_\pi\le50$) & 0.3 & 0.6 & 1.1 & 2.2 & 5.1 \\
+\quad Optimized rule, finer grid ($\phi_\pi\le100$) & 0.1 & 0.1 & 0.2 & 0.3 & 0.8 \\
 \midrule
-Best rule $(\phi_\pi,\phi_y,\phi_s)$, $\phi_\pi\le50$ & (50,0,0.15) & (50,0.25,0.1) & (50,0.25,0.1) & (50,0,0.2) & (50,0,0.25) \\
-Loss of the optimized rule ($\phi_\pi\le100$) & 2.17 & 2.27 & 2.47 & 2.88 & 3.91 \\
+Optimized rule $(\phi_\pi,\phi_y,\phi_s)$, $\phi_\pi\le50$ & (50,0,0.2) & (50,0,0.2) & (50,0,0.2) & (50,0,0.2) & (50,0,0.3) \\
+Loss of the optimized rule ($\phi_\pi\le50$) & 2.20 & 2.31 & 2.51 & 2.96 & 4.07 \\
 Loss of the baseline float rule & 20.3 & 23.9 & 30.3 & 42.1 & 66.0 \\
 \bottomrule
 \end{tabular}
@@ -1590,13 +1588,15 @@ Manufacturing sector to the large, sticky Services sector that buys from it. The
 divine-coincidence Phillips curve rises (from $m=0.130$ to $0.207$), so a given inefficient movement of the real import
 price creates more cost-push in the sectors the welfare loss weighs most, and dampening it is worth more. The same force
 raises the loss of every rule: the baseline float's loss more than triples between $\rho=0$ and $\rho=2$, and even the
-optimized loss rises by 80\%.
+optimized loss rises by 85\%.
 
 \paragraph{The rest of the rule hardly changes.} The best inflation coefficient is always the largest on the grid, and
-the best output coefficient stays between 0 and 0.25. Density changes how much the central bank should lean against the
-exchange rate, not how it should respond to inflation and the output gap. In the optimized rule, close to strict
-targeting of the divine-coincidence index, the value of leaning stays small at every density (below 2\% with
-$\phi_\pi\le50$, below 1\% with $\phi_\pi\le100$), but it too rises with density.
+the best output coefficient is zero (at most 0.25 on the finer grid). Density changes how much the central bank should
+lean against the exchange rate, not how it should respond to inflation and the output gap. In the optimized rule, close
+to strict targeting of the divine-coincidence index, the best coefficient stays at 0.2 up to one and a half times
+Chile's density and rises to 0.3 at twice the density. The value of leaning there is small but rises steeply with
+density: from 0.3\% of the loss with no network to 1.1\% at Chile's density and 5.1\% at twice that density (with
+$\phi_\pi\le50$; with $\phi_\pi$ up to 100 it stays below 1\%).
 
 \subsection{Korea and Czechia}
 \label{sec:dens_ctryrule}
@@ -1621,8 +1621,8 @@ Equivalent density (output multiplier) & 1.0 & 1.5 & & 1.07 & \\
 Import intensity $m$ & 0.158 & 0.213 & & 0.281 & \\
 Best $\phi_s$, moderate rule & 0.20 & 0.40 & 0.15 $\to$ 0.75 & 0.40 & 0.25 $\to$ 0.50 \\
 Value, moderate rule & 12.4\% & 26.1\% & 10.7 $\to$ 27.0\% & 23.1\% & 14.9 $\to$ 25.3\% \\
-Best $\phi_s$, optimized rule ($\phi_\pi\le50$) & 0.10 & 0.25 & 0.20 $\to$ 0.30 & 0.25 & 0.20 $\to$ 0.30 \\
-Value, optimized rule ($\phi_\pi\le50$) & 0.8\% & 3.2\% & 0.9 $\to$ 5.9\% & 2.6\% & 1.2 $\to$ 4.1\% \\
+Best $\phi_s$, optimized rule ($\phi_\pi\le50$) & 0.2 & 0.3 & 0.1 $\to$ 0.3 & 0.3 & 0.2 $\to$ 0.3 \\
+Value, optimized rule ($\phi_\pi\le50$) & 1.1\% & 3.7\% & 0.8 $\to$ 6.5\% & 3.1\% & 1.4 $\to$ 4.4\% \\
 Loss of the baseline float rule & 30.3 & 52.8 & 23.6 $\to$ 88.9 & 40.3 & 24.8 $\to$ 55.3 \\
 \bottomrule
 \end{tabular}
@@ -2256,8 +2256,7 @@ autocorrelation of $B^*$ is 0.991 and of $S$ above 0.999 in the baseline), so th
 \texttt{NaN} for the stationary variables, and moments are instead computed from a 20{,}000-period
 simulation with a fixed seed. The welfare terms depend only on stationary variables ($\tilde y_t$ and
 sectoral inflation), so the near-unit root in the level of $S$ does not affect them. Policy-rule
-coefficients and shock persistences do not enter the steady state, so grids over them (Sections
-\ref{sec:optrule} and \ref{sec:empirical}) parse the model once and re-solve with updated parameters and
+coefficients and shock persistences do not enter the steady state, so grids over them (Appendices \ref{sec:optrule} and \ref{sec:empirical}) parse the model once and re-solve with updated parameters and
 shock variances.
 
 %======================================================================
@@ -2430,12 +2429,10 @@ reported separately; ``export price refers to the shifter $P^X_t$ of Section \re
 terms-of-trade shock.
 
 
-This section compares the three exchange-rate regimes --- float, managed float and peg --- at one common,
-conventional policy rule ($\phi_\pi=1.5$, $\phi_y=0.5$, and $\phi_s=0.3$ for the managed float), decomposes each
-regime's welfare loss by shock and by component, and examines where in the network the loss falls. It answers the
-first-order question --- is pegging costly, and why? --- and establishes the facts on which the paper's main question
-is built. That question, how much the central bank should lean against the exchange rate when the rule is chosen
-optimally, is taken up in Appendix \ref{sec:structure}. All numbers in this section are for the three-sector Chile
+This appendix gives the details behind Section \ref{sec:resultsI}. It compares the three exchange-rate regimes ---
+float, managed float and peg --- at one common, conventional policy rule ($\phi_\pi=1.5$, $\phi_y=0.5$, and
+$\phi_s=0.3$ for the managed float), decomposes each regime's welfare loss by shock and by component, and examines where
+in the network the loss falls. All numbers in this appendix are for the three-sector Chile
 calibration with all shocks at 1\%; Appendices \ref{sec:headline} and \ref{sec:shock_decomp} measure the output gap
 against the flexible-price allocation (Section \ref{sec:efficient_fx}); Appendix \ref{sec:flexgap} shows what changes
 with the closed-economy gap.
@@ -2446,7 +2443,8 @@ with the closed-economy gap.
 Table \ref{tab:headline} reports the welfare loss of each regime, in units of $10^{-4}$ (basis points of
 steady-state consumption per quarter, so that $29.41$ means $0.29\%$ of consumption), computed from the first-order
 solution and split into the terms of equation \eqref{eq:welfare_main}. The bold row, the output-gap plus the
-within-sector term, is the loss used in the rest of the paper; the cross-sector term is small (below). For
+within-sector term, is the loss used in these appendices; adding the cross-sector term gives the full loss used in
+the main text (Table \ref{tab:main_decomp}). For
 comparison, the bottom panel repeats the totals with the output gap measured by the closed-economy gap $\tilde y_t$.
 
 \begin{table}[H]
@@ -2462,6 +2460,8 @@ Output-gap term & 5.70 & 6.15 & 79.87 \\
 Within-sector (price-dispersion) term & 23.71 & 8.68 & 20.44 \\
 \textbf{Welfare loss, gap + within} & \textbf{29.41} & \textbf{14.83} & \textbf{100.31} \\
 Relative to Managed & 2.0$\times$ & 1$\times$ (best) & 6.8$\times$ \\
+Cross-sector term & 0.79 & 0.85 & 5.57 \\
+Full loss (main text, Table \ref{tab:main_decomp}) & 30.20 & 15.67 & 105.88 \\
 \midrule
 \multicolumn{4}{l}{\emph{Output gap measured with the closed-economy gap $\tilde y_t$ (for comparison)}} \\
 Output-gap term & 2.34 & 1.71 & 64.66 \\
@@ -2480,16 +2480,14 @@ to stabilize output, and what remains is relative-price distortion in sticky sec
 \paragraph{The managed float beats the float at this rule, but this is mostly about the rule.} At the baseline
 rule the managed float's loss is half the float's. Almost all of the difference is price dispersion after
 productivity shocks in Services (Table \ref{tab:shock_decomp}): with a weak inflation response ($\phi_\pi=1.5$), the
-exchange-rate term in the managed rule acts as an additional, indirect response to inflation. Section
-\ref{sec:struct_regimes} shows that once both rules are optimized the gap between them shrinks to a few per cent, so the
+exchange-rate term in the managed rule acts as an additional, indirect response to inflation. Appendix \ref{sec:struct_regimes} shows that once both rules are optimized the gap between them shrinks to a few per cent, so the
 managed-over-float margin in Table \ref{tab:headline} should not be read as a general ranking of the two regimes. The
 peg's disadvantage, by contrast, grows when the rules are optimized.
 
 \paragraph{The cross-sector term is small.} It adds 2.7\% (float), 5.7\% (managed float) and 5.5\% (peg) to the
 losses in Table \ref{tab:headline} (0.79, 0.85 and 5.57) and does not change
-the ranking. Unless
-stated otherwise, the rest of the paper uses the output-gap-plus-within-sector total, as the robustness exercises do
-(they do not recompute the cross-sector term at every grid point).
+the ranking. The main text includes it; unless stated otherwise the appendices use the output-gap-plus-within-sector
+total, as the robustness exercises do (they do not recompute the cross-sector term at every grid point).
 
 \paragraph{The gap definition does not change the ranking.} With the closed-economy gap every loss is lower
 (by 3.4--15.2), and the peg is 3.3 rather than 3.4 times the float; the ranking is the same. Appendix \ref{sec:flexgap}
@@ -2576,8 +2574,7 @@ is mostly an output-gap loss (80\% of the total), and the risk-premium shock alo
 the float at the baseline rule: 38.1 against 27.2 with the flexible-price gap (1.4 times), and 1.45 times with the
 closed-economy gap: a peg is then essentially a float with a weak response to shocks, and its remaining disadvantage
 comes mostly from the import-price and Services productivity shocks. The size of the peg's disadvantage therefore depends on the risk-premium shock existing at roughly
-its calibrated size. Here that size is a calibration choice (the same 1\% as every other shock); Section
-\ref{sec:empirical} disciplines it with data, and Appendix \ref{sec:robustness} shows that the ranking survives large
+its calibrated size. Here that size is a calibration choice (the same 1\% as every other shock); Appendix \ref{sec:empirical} disciplines it with data, and Appendix \ref{sec:robustness} shows that the ranking survives large
 variations in the shock's size and in the debt elasticity of the risk premium, while the \emph{margin} of the peg's
 disadvantage is sensitive to both.
 
@@ -2695,7 +2692,10 @@ cost --- it need not pick a sectoral winner to improve on both corner regimes at
 \label{sec:structure}
 %======================================================================
 
-Appendix \ref{sec:results} compared regimes at one conventional rule. This section asks the paper's main question:
+\noindent\emph{Loss used in this appendix:} the two-part loss (output gap against the flexible-price allocation plus within-sector dispersion), unless a table says otherwise; see the note at the start of Appendix \ref{sec:results}.
+
+
+This appendix gives the details behind Sections \ref{sec:resultsII} and \ref{sec:density}. It asks
 when the central bank chooses its rule well, \emph{how much is it worth to lean against the exchange rate, and how does
 that depend on the economy's structure?} The theory of Section \ref{sec:struct_determinants} says that the answer depends
 on imported-input shares, the production network and price stickiness, which determine how much cost-push an
@@ -3172,6 +3172,9 @@ rule assumes the central bank observes the divine-coincidence index.
 \label{app:crossfull}
 %======================================================================
 
+\noindent\emph{Loss used in this appendix:} the two-part loss (output gap against the flexible-price allocation plus within-sector dispersion), unless a table says otherwise; see the note at the start of Appendix \ref{sec:results}.
+
+
 \subsection{Cross-Country Robustness: Korea and Czechia}
 \label{sec:crosscountry}
 
@@ -3338,6 +3341,9 @@ comparison now uses the same table at both resolutions, so its gap reflects reso
 \label{sec:robustness}
 %======================================================================
 
+\noindent\emph{Loss used in this appendix:} the two-part loss (output gap against the flexible-price allocation plus within-sector dispersion), unless a table says otherwise; see the note at the start of Appendix \ref{sec:results}.
+
+
 This section asks whether the regime ranking of Appendix \ref{sec:results} survives changes in the
 model's calibration and design. Because the peg's disadvantage rests, per Appendix \ref{sec:shock_decomp},
 so heavily on two specific calibration choices --- the risk-premium shock's standard deviation
@@ -3351,10 +3357,8 @@ scenario is solved with its own flexible-price twin (the code is listed in Appen
 order and the shocks are independent, each scenario is solved once with all shocks at 1\% and every loss is recorded
 shock by shock, so changes in shock sizes are exact rescalings. Levels are comparable with Table \ref{tab:headline}
 (the float, evaluated as the managed rule with $\phi_s=0$, is 29.50 rather than 29.41 there; peg 100.40 against
-100.31). The exercises test the \emph{regime ranking at the baseline rule}, not the optimal-rule results of Section
-\ref{sec:structure}, which have their own robustness checks there; where a result concerns the managed float's
-advantage over the float, recall that this advantage is specific to the baseline rule (Section
-\ref{sec:struct_regimes}). Network-density exercises scale the off-diagonal entries of the Chilean $\Omega^H$ by
+100.31). The exercises test the \emph{regime ranking at the baseline rule}, not the optimal-rule results of Appendix \ref{sec:structure}, which have their own robustness checks there; where a result concerns the managed float's
+advantage over the float, recall that this advantage is specific to the baseline rule (Appendix \ref{sec:struct_regimes}). Network-density exercises scale the off-diagonal entries of the Chilean $\Omega^H$ by
 $\rho\in[0,2]$ ($\rho=0$: no links between sectors; $\rho=1$: the data; $\rho=2$: double density), with the diagonal
 held fixed and the labor share absorbing the change.
 
@@ -3551,8 +3555,7 @@ Chain (Resource$\to$Manuf.$\to$Services) & 40.5 & 19.6 & 114.2 \\
 The baseline float targets the divine-coincidence index with conventional coefficients $(\phi_\pi,\phi_y)=(1.5,0.5)$.
 Replacing the index by strict CPI or strict PPI (domestic-bundle) inflation makes almost no difference at these
 coefficients: 30.24 (CPI) and 29.36 (PPI) against 29.50, within 5\% of one another at every density. The managed
-float's advantage at this rule therefore comes from its exchange-rate term, which, as Section
-\ref{sec:struct_regimes} shows, works mainly as a substitute for the weak inflation response.
+float's advantage at this rule therefore comes from its exchange-rate term, which, as Appendix \ref{sec:struct_regimes} shows, works mainly as a substitute for the weak inflation response.
 
 With a more aggressive rule ($\phi_\pi=5$, $\phi_y=0$) the indices separate. At the Chilean density strict PPI
 targeting (9.33) does somewhat better than targeting the divine-coincidence index (10.37), and both do far better than
@@ -3655,6 +3658,9 @@ Full native resolution ($N=12,33,81$) & Yes & see Appendix \ref{sec:fullres} \\
 \label{sec:empirical}
 %======================================================================
 
+\noindent\emph{Loss used in this appendix:} the two-part loss (output gap against the flexible-price allocation plus within-sector dispersion), unless a table says otherwise; see the note at the start of Appendix \ref{sec:results}.
+
+
 The robustness exercises of Appendix \ref{sec:robustness} treats the shock process as a free parameter
 and shows that the regime ranking survives wide variation in it. That leaves two questions that
 the data can speak to. First, what are plausible sizes for the shocks, and does the ranking,
@@ -3662,8 +3668,7 @@ and in particular the peg's disadvantage, survive at those sizes? Second, does t
 reproduce the broad volatilities and the exchange-rate pass-through of an actual small open economy?
 This section answers both for Chile, using freely available data (FRED and the Groningen Growth and
 Development Centre 10-Sector Database). It is a moment-based discipline of the calibration, not a
-structural estimation of the model; the limits of that distinction are discussed in Section
-\ref{sec:discussion}.
+structural estimation of the model; the limits of that distinction are discussed in Appendix \ref{sec:discussion}.
 
 \subsection{The risk-premium process}
 
@@ -4092,8 +4097,7 @@ $PT(4)=-0.044\ (0.089)$ and $PT(8)=-0.016\ (0.089)$.
 All estimation scripts are in \texttt{data\_estimation/} (\texttt{est\_rp.py}, \texttt{est\_sectoral\_vol.py},
 \texttt{est\_shocks.py}, \texttt{validate.py}); the downloaded series are stored there as CSV files. The model
 runs are \texttt{code/validation\_joint.m} (model moments of Table \ref{tab:validation}) and
-\texttt{code/match\_rp\_scale.m} (volatility-matched risk premium). The regime comparisons of Sections
-\ref{sec:robustness} and \ref{sec:empirical} (Table \ref{tab:rp_regimes}, Figure \ref{fig:rp_regimes}) and the
+\texttt{code/match\_rp\_scale.m} (volatility-matched risk premium). The regime comparisons of Appendices \ref{sec:robustness} and \ref{sec:empirical} (Table \ref{tab:rp_regimes}, Figure \ref{fig:rp_regimes}) and the
 cross-country and full-resolution results come from \texttt{code/regime\_point.m} and
 \texttt{code/nsector\_regime\_point.m}, driven by \texttt{code/drive\_regime\_campaign.sh} (scenario list
 \texttt{code/regime\_campaign\_scenarios.txt}) and \texttt{code/drive\_nsector\_campaign.sh}, and summarized by
