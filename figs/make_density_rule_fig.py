@@ -4,13 +4,16 @@ Chile 3-sector model along the density dial d (lines, rule strength = one blue r
 Korea / Czechia 3-sector models at their data, placed at their multiplier-equivalent d (hollow markers, moderate rule).
 Full loss (flex gap + within + cross-sector). Data: results/density/summary_fine.csv (code/analysis_density_rule.py),
 results/density/density_across_countries.csv (code/density_across_countries.py).
-Usage: python figs/make_density_rule_fig.py  -> figs/density_rule.pdf/.png"""
+Usage: python figs/make_density_rule_fig.py [rho]  -> figs/density_rule[_paper].pdf/.png"""
 import os
+import sys
 
 import matplotlib.pyplot as plt
 import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DIAL = sys.argv[1] if len(sys.argv) > 1 else 'd'   # 'rho' -> paper version (figs/density_rule_paper.*)
+SYM, OUT = (r'\rho', 'density_rule_paper') if DIAL == 'rho' else ('d', 'density_rule')
 s = pd.read_csv(os.path.join(ROOT, 'results', 'density', 'summary_fine.csv'))
 dens = pd.read_csv(os.path.join(ROOT, 'results', 'density', 'density_across_countries.csv'))
 dm = dens[dens.resolution == '3-sector'].set_index('country').d_mult
@@ -39,14 +42,14 @@ for x, col in [(a, 'phis_mod'), (b, 'val_mod')]:
         x.annotate(cty.capitalize(), (dm[cty], ctry.loc[cty, col]), xytext=(6, 4), textcoords='offset points',
                    fontsize=8, color=INK)
 for x in (a, b):
-    x.set_xlabel(r'network density $d$ (Chile data $=1$)')
+    x.set_xlabel(rf'network density ${SYM}$ (Chile data $=1$)')
     x.axvline(1, color=GRID, lw=1, zorder=0)
     x.grid(axis='y', color=GRID, lw=0.8)
     for sp in ['top', 'right']: x.spines[sp].set_visible(False)
     x.legend(frameon=False, fontsize=8, loc='upper left')
 fig.text(0.01, -0.02, 'Lines: Chile model along the density dial. Hollow markers: Korea / Czechia models at their own '
-         'data (moderate rule), placed at the d with the same output multiplier.', fontsize=7.5, color='#52514e')
+         'data (moderate rule), placed at the density with the same output multiplier.', fontsize=7.5, color='#52514e')
 fig.tight_layout()
 for ext in ['pdf', 'png']:
-    fig.savefig(os.path.join(ROOT, 'figs', f'density_rule.{ext}'), bbox_inches='tight', dpi=200)
-print('saved figs/density_rule.pdf')
+    fig.savefig(os.path.join(ROOT, 'figs', f'{OUT}.{ext}'), bbox_inches='tight', dpi=200)
+print(f'saved figs/{OUT}.pdf')
