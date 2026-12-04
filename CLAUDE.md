@@ -13,8 +13,8 @@ After editing any source run `bash update_deliverables.sh` (recompiles all five 
 
 | Source | Copy in `deliverables/` | State |
 |---|---|---|
-| `dissertation.tex` | `1_paper.pdf` (128 pp.) | **Restructured 2026-12-03 around the Dec 2 deck**: Intro, Lit, Model, Theory, Data, Results I (IRFs, peg vs float by shock/component, network x stickiness), Results II (phi_s table, structural features, gap benchmark), NEW Sec 8 Network density (across countries + best rule vs density), Conclusion. Main text = FULL loss (incl. cross-sector); everything else moved (not deleted) to appendices A-J (proofs, model, calibration, baseline-rule details, optimal-rule details, countries/full res, robustness, empirical, extended discussion, data) which keep the TWO-PART loss (note at the start of App. D). Export price presented as a shifter of export demand (no ToT). Old version: git history before this date. |
-| `working_draft.tex` | `ExchangeRates_ProductionNetworks_draft.pdf` (52 pp.) | Short version for supervisors (file name chosen by the user). **Rebuilt 2026-12-03 from the paper** (script logic: paper abstract+intro and Results I/II/Density/Conclusion text, the draft's own condensed lit/model/theory/calibration, density called d, no limitations / next-steps paragraphs, no orange boxes -- discussed in person, see `supervisor_talking_points.md`); its old results sections are now its appendix (two-part loss). |
+| `dissertation.tex` | `1_paper.pdf` (132 pp.) | **Restructured 2026-12-03 around the Dec 2 deck**: Intro, Lit, Model, Theory, Data, Results I (IRFs, peg vs float by shock/component, network x stickiness), Results II (phi_s table, structural features, gap benchmark), NEW Sec 8 Network density (across countries + best rule vs density), Conclusion. Main text = FULL loss (incl. cross-sector); everything else moved (not deleted) to appendices A-J (proofs, model, calibration, baseline-rule details, optimal-rule details, countries/full res, robustness, empirical, extended discussion, data) which keep the TWO-PART loss (note at the start of App. D). Export price presented as a shifter of export demand (no ToT). Old version: git history before this date. |
+| `working_draft.tex` | `ExchangeRates_ProductionNetworks_draft.pdf` (57 pp.) | Short version for supervisors (file name chosen by the user). **Rebuilt 2026-12-03 from the paper** (script logic: paper abstract+intro and Results I/II/Density/Conclusion text, the draft's own condensed lit/model/theory/calibration, density called d, no limitations / next-steps paragraphs, no orange boxes -- discussed in person, see `supervisor_talking_points.md`); its old results sections are now its appendix (two-part loss). |
 | `draft_slides.tex` (+ `draft_slides_backup.tex`, shared `slides_preamble.tex`) | `ExchangeRates_ProductionNetworks_slides.pdf` (19 main) + `..._slides_backup.pdf` (21 backup, separate file since 2026-11-30); 4:3, single column, 10pt | **The deck for Dec 2 (user's choice, 2026-11-27).** Restructured 2026-11-27, order since 2026-11-30: intro, model, theory (2 slides), calibration + IRFs, Results I peg vs float only (managed float appears only in Results II as the FX term, and in backup; since 2026-12-01) + network x stickiness (the peg's-margin slide folded into the decomposition slide as a bullet, 2026-12-01), Results II = one slide (loss by phi_s 0..2/peg for baseline/moderate/phi_pi=20/optimized rules at d=1; density table in backup; the wrong-output-gap slide moved to backup 2026-12-01; the structural-features table moved to backup 2026-12-02, its findings are two "results not shown" bullets on the network x stickiness slide), conclusion+policy); side material in backup. Theory = two slides since 2026-11-30 (Props 1-2 together; welfare with the cross-sector term written out), detailed theory slides are B1-B4. Slide list: `deliverables/presentation_structure.txt` (user will add their own structure there). Impulse-response block after Calibration (figs/make_irf_grid.py, one 2x3 grid per shock, float and peg as lines, loss per shock in the legend; no separate intro/summary slides, the reading guide is a line under each figure). All numbers on the flex gap. |
 | `soe_fx_presentation.tex` | `2_presentation_Dec2.pdf` | Older seminar deck (24 main + 17 backup). Does NOT contain the upstreamness exercise or the latest wording. `speech_notes.md` (-> `3_speech_notes.md`) is synced with THIS deck, not with `draft_slides`. |
 | `supervisor_talking_points.md` | `3b_supervisor_talking_points.md` | Points removed from the working draft, for in-person discussion. |
@@ -124,19 +124,33 @@ OECD ICIO CSV; OECD blocks automated downloads, so the user must download one ye
 phi_pi {1.5..100} x phi_y {0,.25,.5,1,2} x phi_s {0,.05,...,.4,.5,...,2}. Validated: at d=1 on the slide grid it
 reproduces the slide numbers exactly (`results/density/test_full.csv`). Chile, d = 0 / 0.5 / 1 / 1.5 / 2:
   - best phi_s: baseline rule 0.20/0.20/0.25/0.30/0.40; moderate (5,1) 0.10/0.15/0.20/0.30/0.40; (20,0) 0.15/0.15/0.15/0.20/0.20;
-    optimized (phi_pi<=50) 0.15/0.10/0.10/0.20/0.25 (phi_y drops from 0.25 to 0 at d>=1.5).
+    optimized on the SLIDE grid (main-text convention, column best_sg) 0.2/0.2/0.2/0.2/0.3 with (50,0,.).
   - FX-term value (1 - W_best/W_plain): moderate 4.9/8.2/12.4/16.4/18.4%; (20,0) 5.8/7.3/9.4/12.3/15.5%;
-    optimized (phi_pi<=50) 0.4/0.6/0.8/1.1/1.9%; at phi_pi<=100 0.1/0.1/0.2/0.3/0.8%. Baseline rule ~48% flat (43% at d=2).
+    optimized (slide grid, val_opt_sg) 0.3/0.6/1.1/2.2/5.1%, loss 2.20/2.31/2.51/2.96/4.07; at phi_pi<=100 0.1/0.1/0.2/0.3/0.8%. Baseline rule ~48% flat (43% at d=2).
   - The rest of the rule hardly moves: phi_pi always at the grid cap (100; 50 when capped), phi_y 0-0.25.
   - Float loss at the baseline rule rises 20.3/23.9/30.3/42.1/66.0.
-  - Korea (own data) best phi_s 0.40 (moderate), value 26% moderate / 3.2% optimized(<=50); Czechia 0.40, 23% / 2.6%.
+  - Korea (own data) best phi_s 0.40 (moderate), value 26% moderate / 3.7% optimized (slide grid); Czechia 0.40, 23% / 3.1%.
     Both sit ABOVE the Chile curve at their density (Chile d=1.5 moderate: 0.30, 16%) -> higher import intensity
     (m 0.21/0.28 vs 0.16) adds to density. Along their own dial (d=0/.5/1/1.5) the same monotone rise:
     Korea moderate phi_s 0.15/0.30/0.40/0.75, value 11/20/26/27%; Czechia 0.25/0.30/0.40/0.50, 15/19/23/25%.
   - Message: denser network -> lean MORE against the exchange rate (higher phi_s) and the FX term is worth more;
     the effect is large for realistic rules, small near strict DC-index targeting.
-Next: decompose the country gap into density vs import intensity (Chile model with each country's OF / OH swapped
-in one at a time); run ICIO metrics once the CSV is downloaded; decide whether a slide/paper section is wanted.
+**(c) Which features of density matter (2026-12-04; paper Sec 8.4 `sec:dens_features`, working draft same, slides:
+main slide "Which features of density matter" + backup table).** `code/density_rule_point.m` now takes `oh=<country>`,
+`of=<country>`, `diag=<x>`, `link=<ij>x<v>[+...]` and substitutes ALL OH and OF entries; driver
+`code/drive_density_features.sh` (appends to rule_grid_fine.csv); metrics `code/density_features_metrics.py`
+-> `features_metrics.csv`; merge `code/analysis_density_features.py` -> `features_summary.csv`; fig
+`figs/make_density_features_fig.py` -> `figs/density_features.pdf/png` (no d/rho symbol, used in all three).
+Moderate-rule best phi_s / value; strong-rule value; optimized value (slide grid):
+  data .20/12.4; 9.4; 1.1 | no own-sector use (diag x0) 0/0.0; 5.1; 0.0 (m .116) | diag x2 .50/9.7; 22.8; 8.8 (m .25,
+  multiplier 2.49, moderate loss 9x data) | Services buys no goods .15/9.3; 7.8; 0.9 | goods buy no Services .15/8.6; 7.2; 0.2 |
+  no R-M links .20/10.5; 8.5; 1.3 | Korea OH .40/19.7; 10.8; 0.6 (m .202) | Korea OF .20/12.0; 9.6; 0.9 (m .151) |
+  Czechia OH .25/13.3; 9.6; 1.4 | Czechia OF .30/18.1; 12.3; 2.5 (m .244).
+Message: the network enters the DC index's FX term only via m~ = 1 - wc(1-m), m = lambda'OF (import content of
+household consumption); across 14 Chile variants best phi_s (moderate) has rank corr 0.97 with m (0.70 with the
+cross-sector share), strong-rule value 0.95. Own-sector loops in import-intensive Manufacturing matter most. Korea
+leans more because of its NETWORK, Czechia because of its IMPORT SHARES. Optimized-rule values are less ordered by m.
+Next: run ICIO metrics (import content of consumption by country) once the CSV is downloaded.
 
 ## Open decisions / immediate next steps
 1. **Framing of the FX-term result (user to decide, raised 2026-11-25, NOT applied):** current text says the FX term

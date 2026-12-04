@@ -67,7 +67,8 @@ stickiness, risk premium. Calibrated to \textbf{Chile}.
 \item Leaning a little helps; less so the \hl{stronger the inflation response}.
 \item \hl{Imported inputs} and the \hl{network} make leaning more valuable; total import intensity counts, not where
 imports enter.
-\item \hl{Denser networks} call for more leaning; density differs across countries (Korea $\approx$ 1.5$\times$ Chile).
+\item \hl{Denser networks} call for more leaning, to the extent that they raise the \hl{import content of
+consumption}; Korea leans more because of its network, Czechia because of its imports.
 \end{enumerate}
 \end{frame}
 
@@ -337,6 +338,20 @@ Loss cut $=1-\mathbb W(\text{best }\phi_s)/\mathbb W(\phi_s{=}0)$.\par}
 \end{itemize}
 \end{frame}
 
+\begin{frame}{Which features of density matter}
+\centering
+\includegraphics[width=\textwidth]{figs/density_features.png}\par
+\vspace{1pt}{\scriptsize\color{gray}Chile model, one feature of $\Omega^H$ or $\Omega^F$ changed at a time; full loss.\par}
+\vspace{2pt}
+\begin{itemize}\small\setlength\itemsep{2pt}
+\item Theory: the network enters the DC index's FX term only via $m=\lambda^\top\Omega^F$, the \hl{import content of
+consumption}. Best $\phi_s$ lines up along $m$ (rank corr.\ 0.97; cross-sector share 0.70).
+\item \hl{Own-sector loops} matter most: without them $m=0.116$, gain $0$; links among low-import sectors hardly matter.
+\item Swaps: Korea's $\Omega^H$ $\to$ $\phi_s=0.4$, 20\% (its imports: 12\%, as Chile);
+Czechia's $\Omega^F$ $\to$ 0.3, 18\% (its network: 13\%).
+\end{itemize}
+\end{frame}
+
 %======================================================================
 \section{Conclusion}
 %======================================================================
@@ -350,8 +365,8 @@ Loss cut $=1-\mathbb W(\text{best }\phi_s)/\mathbb W(\phi_s{=}0)$.\par}
 the gain \hl{shrinks with $\phi_\pi$} (48\% $\to$ 1\%).
 \item \textbf{Structure:} \hl{imported inputs} and the \hl{network} make leaning more valuable; total import
 intensity counts, not where imports enter.
-\item \textbf{Density:} the denser the network, the more to lean (best $\phi_s$ 0.1 $\to$ 0.4); Korea, Czechia
-call for twice Chile's $\phi_s$.
+\item \textbf{Density:} the denser the network, the more to lean (best $\phi_s$ 0.1 $\to$ 0.4), through the
+\hl{import content of consumption}; Korea (network) and Czechia (imports) call for twice Chile's $\phi_s$.
 \end{itemize}
 \vfill
 \centering\large Thank you

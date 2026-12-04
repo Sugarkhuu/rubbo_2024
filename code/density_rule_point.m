@@ -18,31 +18,42 @@ function density_rule_point(mode, scen, optstr, out_csv)
 % RHO_RP is set to 0.8 for every country (as code/nsector_regime_point.m).
 addpath('C:\dynare\6.3\matlab');
 global oo_ M_ options_
-o = struct('country', 'chile', 'rho', 1, 'rp', 1, 'grid', 'fine');
+o = struct('country', 'chile', 'rho', 1, 'rp', 1, 'grid', 'fine', 'oh', '', 'of', '', 'diag', 1, 'link', '');
 parts = strsplit(optstr, ';');
 for p = 1:numel(parts)
     if isempty(strtrim(parts{p})), continue; end
     kv = strsplit(parts{p}, '='); key = strtrim(kv{1}); val = strtrim(kv{2});
-    if any(strcmp(key, {'rho', 'rp'})), o.(key) = str2double(val); else, o.(key) = val; end
+    if any(strcmp(key, {'rho', 'rp', 'diag'})), o.(key) = str2double(val); else, o.(key) = val; end
 end
+% extra keys (density characteristics, 2026-12-04):
+%   oh=<country>  take the domestic IO matrix Omega^H from that country's model file
+%   of=<country>  take the imported-input shares Omega^F from that country's model file
+%   diag=<x>      scale the DIAGONAL (own-sector use) of Omega^H by x (rho scales the off-diagonal)
+%   link=<ij>x<v>[+<ij>x<v>...]  scale single entries, e.g. link=32x0 (Services stops buying from Manufacturing)
 D = 'results/density'; if ~exist(D, 'dir'), mkdir(D); end
 flexmat = fullfile(D, sprintf('flex_%s.mat', scen));
 
 txt = fileread(sprintf('open_economy_network_%s.mod', o.country));
-num = @(name) str2double(regexp(txt, ['(?<![A-Za-z0-9_])' name '\s*=\s*([\d.]+)\s*;'], 'tokens', 'once'));
-OH0 = zeros(3); OF = zeros(1, 3);
-for i = 1:3
-    OF(i) = num(sprintf('OF%d', i));
-    for j = 1:3, OH0(i, j) = num(sprintf('OH%d%d', i, j)); end
-end
+rd = @(t) local_read(t);
+[OH0, OF] = rd(txt);
+if ~isempty(o.oh), [OH0, ~] = rd(fileread(sprintf('open_economy_network_%s.mod', o.oh))); end
+if ~isempty(o.of), [~, OF] = rd(fileread(sprintf('open_economy_network_%s.mod', o.of))); end
 OFF = (OH0 - diag(diag(OH0))) * o.rho;
-OHf = diag(diag(OH0)) + OFF;
+OHf = diag(diag(OH0)) * o.diag + OFF;
+if ~isempty(o.link)
+    for lk = strsplit(o.link, '+')
+        t = regexp(lk{1}, '^(\d)(\d)x([\d.]+)$', 'tokens', 'once');
+        OHf(str2double(t{1}), str2double(t{2})) = OHf(str2double(t{1}), str2double(t{2})) * str2double(t{3});
+    end
+end
+OFF = OHf;   % every entry is substituted below
 ALPHA = 1 - sum(OHf, 2)' - OF;
 if any(ALPHA <= 0), error('infeasible shares at rho=%g', o.rho); end
 sub = @(t, name, val) regexprep(t, ['(?<![A-Za-z0-9_])' name '\s*=\s*[\d.eE+-]+;'], sprintf('%s = %.8f;', name, val));
 for i = 1:3
     txt = sub(txt, sprintf('ALPHA%d', i), ALPHA(i));
-    for j = 1:3, if i ~= j, txt = sub(txt, sprintf('OH%d%d', i, j), OFF(i, j)); end, end
+    txt = sub(txt, sprintf('OF%d', i), OF(i));
+    for j = 1:3, txt = sub(txt, sprintf('OH%d%d', i, j), OHf(i, j)); end
 end
 txt = regexprep(txt, '@#define REGIME = "\w+"', '@#define REGIME = "managed"');
 if strcmp(mode, 'flex')
@@ -125,6 +136,15 @@ for q = 1:size(rules, 1)
 end
 fclose(fid);
 fprintf('OK grid %s\n', scen);
+end
+
+function [OH, OF] = local_read(txt)
+num = @(name) str2double(regexp(txt, ['(?<![A-Za-z0-9_])' name '\s*=\s*([\d.]+)\s*;'], 'tokens', 'once'));
+OH = zeros(3); OF = zeros(1, 3);
+for i = 1:3
+    OF(i) = num(sprintf('OF%d', i));
+    for j = 1:3, OH(i, j) = num(sprintf('OH%d%d', i, j)); end
+end
 end
 
 function x = local_get(irfs, f, H)

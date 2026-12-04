@@ -49,8 +49,11 @@ little against the exchange rate helps: the best exchange-rate coefficient is ab
 at a conventional rule, 12\% at a moderate rule and about 1\% when the rule responds very strongly to the right
 inflation index. Imported inputs and network density make leaning more valuable. Moving from no cross-sector links to
 twice Chile's density raises the best exchange-rate coefficient of a moderate rule from 0.1 to 0.4 and the share of the
-loss it removes from 5\% to 18\%. Across countries, Korea's network is about one and a half times as dense as Chile's
-and Czechia's about as dense; both import more inputs than Chile, and both call for a stronger exchange-rate response.
+loss it removes from 5\% to 18\%. Density matters through one statistic, the import content of household
+consumption: links that route imported inputs towards what households buy, above all own-sector loops in
+import-intensive sectors, raise the case for leaning; links among sectors that import little do not. Across countries,
+Korea's network is about one and a half times as dense as Chile's and calls for twice Chile's exchange-rate response
+because of its network; Czechia's is about as dense as Chile's and calls for more because it imports more inputs.
 \end{abstract}
 
 \tableofcontents
@@ -134,6 +137,15 @@ cross-sector links from zero to twice Chile's raises the best exchange-rate coef
 across countries: Korea's network has the output multiplier of the Chilean model at one and a half times Chile's
 density, Czechia's is close to Chile's. Korea and Czechia, which also import more inputs, call for $\phi_s=0.4$ at the
 moderate rule (Chile 0.2), and the exchange-rate term removes 23--26\% of their loss (Chile 12\%).
+
+\item \emph{Density matters through the import content of consumption (Section \ref{sec:dens_features}).} In the
+theory the network enters the exchange-rate cost-push of the divine-coincidence index only through $m$, the import
+content of household consumption. Changing one feature of the Chilean network at a time confirms that the best
+coefficient and the value of leaning line up along $m$, whatever feature moves it (rank correlation 0.97 for the best
+coefficient). Own-sector use is the strongest feature: without it $m$ falls below its no-network value and leaning is
+worth nothing at the moderate rule. Swapping countries' matrices into the Chilean model shows that Korea leans more
+because of its network (its $\Omega^H$ alone gives $\phi_s=0.4$ and 20\%), Czechia because of its imported inputs
+(its $\bm\Omega^F$ alone gives 0.3 and 18\%).
 \end{enumerate}
 
 \begin{table}[H]
@@ -158,6 +170,8 @@ Best $\phi_s$, moderate rule, network density 0 $\to$ 2 & 0.1 $\to$ 0.4 & \ref{s
 Loss removed by the FX term, moderate rule, density 0 $\to$ 2 & 5 $\to$ 18\% & \ref{sec:dens_rule} \\
 Network density relative to Chile (output multiplier): Czechia / Korea & 1.1 / 1.5 & \ref{sec:dens_countries} \\
 Best $\phi_s$, moderate rule: Chile / Czechia / Korea & 0.2 / 0.4 / 0.4 & \ref{sec:dens_ctryrule} \\
+Rank correlation of best $\phi_s$ with $m$ / with cross-sector share (14 variants) & 0.97 / 0.70 & \ref{sec:dens_features} \\
+Value, moderate rule: no own-sector use / Korea's $\Omega^H$ / Czechia's $\bm\Omega^F$ & 0 / 20 / 18\% & \ref{sec:dens_features} \\
 Peg / float at data-based shock sizes (two-part loss) & 2.2--11 (matched premium), 1.4--3.2 (spread) & \ref{sec:empirical} \\
 \bottomrule
 \end{tabular}
@@ -217,7 +231,7 @@ efficient and inefficient exchange-rate movements, and the welfare function. Sec
 calibration. Section \ref{sec:resultsI} shows how the shocks propagate under a float and a peg and where the losses
 come from. Section \ref{sec:resultsII} asks whether a floating central bank should lean against the exchange rate and
 which structural features make leaning valuable. Section \ref{sec:density} looks at network density: how it differs
-across countries and how the best rule changes with it. Section \ref{sec:conclusion} concludes. The appendices contain
+across countries, how the best rule changes with it, and which features of density matter. Section \ref{sec:conclusion} concludes. The appendices contain
 the proofs, the complete model, the calibration details, and the detailed results behind the main text: the regimes
 at the baseline rule (Appendix \ref{sec:results}), the optimal rule and structure (Appendix \ref{sec:structure}),
 other countries and full input--output resolution (Appendix \ref{app:crossfull}), robustness checks (Appendix
@@ -1471,8 +1485,10 @@ order for the question of how much to lean.
 %======================================================================
 
 Of the structural features in Section \ref{sec:whichstruct}, the density of the domestic network is the one that moves
-the value of leaning most, and it is also a feature in which countries differ. This section asks two questions. How
-dense are production networks in different countries? And how does the best exchange-rate rule change with density?
+the value of leaning most, and it is also a feature in which countries differ. This section asks three questions. How
+dense are production networks in different countries? How does the best exchange-rate rule change with density? And
+which features of density matter for it? The answer to the last is that density matters through one statistic, the
+import content of household consumption $m$, which own-sector loops in import-intensive sectors raise most.
 
 \subsection{How Dense Are Production Networks?}
 \label{sec:dens_countries}
@@ -1635,11 +1651,111 @@ density, steeply in Korea (0.15 to 0.75).
 
 \paragraph{Density is not the only reason.} Both countries lie above the Chilean curve in Figure \ref{fig:density_rule}:
 Chile's model at Korea's density calls for $\phi_s=0.30$ and gains 16\%, Korea's own model for 0.40 and 26\%. Czechia,
-about as dense as Chile, gains almost twice as much. The difference is import intensity: $m$ is 0.21 in Korea and 0.28
-in Czechia against 0.16 in Chile. Density and imported inputs enter the theory together, through the import intensity of
-final demand, and the cross-country comparison shows both at work. Separating them country by country (swapping one
-country's import shares or network into another's model at a time) is a natural next step, as is extending the density
-comparison to the roughly 76 countries of the OECD inter-country input--output tables.
+about as dense as Chile, gains almost twice as much. Import intensity is also higher: $m$ is 0.21 in Korea and 0.28 in
+Czechia against 0.16 in Chile. Section \ref{sec:dens_features} separates the two.
+
+\subsection{Which Features of Density Matter}
+\label{sec:dens_features}
+
+The density dial scales all cross-sector links at once. Countries' networks differ in more specific ways: in how much
+sectors buy from themselves, in which sectors are linked, and in where the imported inputs enter. To see which of these
+features shape the best rule, I change one feature of the Chilean model at a time and re-optimize the rule on the same
+grid as in Section \ref{sec:dens_rule}. The experiments are: (i) own-sector use (the diagonal of $\Omega^H$) removed or
+doubled, the cross-sector links unchanged; (ii) one group of cross-sector links removed: Services buying from the two goods
+sectors, the goods sectors buying from Services, or the links between Resource and Manufacturing; (iii) the Korean or the
+Czech domestic network $\Omega^H$ swapped into the Chilean model with Chile's imported-input shares, or their
+imported-input shares $\bm\Omega^F$ with Chile's network. Everything else (stickiness, household shares, shocks) is
+Chilean. Table \ref{tab:density_features} and Figure \ref{fig:density_features} report the results.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Which features of the network shape the best rule (Chilean model, one feature changed at a time; full loss, all
+shocks 1\%). $m=\bm\lambda^\top\bm\Omega^F$: import content of household consumption. Value: \% of the plain rule's
+loss removed by the best $\phi_s$. Moderate rule $(\phi_\pi,\phi_y)=(5,1)$, strong rule $(20,0)$, optimized rule
+$\phi_\pi\le50$.}
+\label{tab:density_features}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+ & Output & Cross-sector & & \multicolumn{2}{c}{Moderate rule} & Strong rule & Optimized \\
+\cmidrule(lr){5-6}
+ & multiplier & share & $m$ & best $\phi_s$ & value & value & value \\
+\midrule
+Chile, data & 1.60 & 0.159 & 0.158 & 0.20 & 12.4 & 9.4 & 1.1 \\
+\multicolumn{8}{l}{\emph{Cross-sector links (density dial)}} \\
+\quad none ($\rho=0$) & 1.29 & 0 & 0.130 & 0.10 & 4.9 & 5.8 & 0.3 \\
+\quad doubled ($\rho=2$) & 2.15 & 0.318 & 0.207 & 0.40 & 18.4 & 15.5 & 5.1 \\
+\multicolumn{8}{l}{\emph{Own-sector use (diagonal of $\Omega^H$)}} \\
+\quad none & 1.19 & 0.159 & 0.116 & 0 & 0.0 & 5.1 & 0.0 \\
+\quad doubled & 2.49 & 0.159 & 0.250 & 0.50 & 9.7 & 22.8 & 8.8 \\
+\multicolumn{8}{l}{\emph{One group of cross-sector links removed}} \\
+\quad Services buys no goods & 1.51 & 0.126 & 0.140 & 0.15 & 9.3 & 7.8 & 0.9 \\
+\quad goods buy no Services & 1.44 & 0.086 & 0.150 & 0.15 & 8.6 & 7.2 & 0.2 \\
+\quad no Resource--Manufacturing links & 1.48 & 0.106 & 0.151 & 0.20 & 10.5 & 8.5 & 1.3 \\
+\multicolumn{8}{l}{\emph{Another country's input--output shares in the Chilean model}} \\
+\quad Korea's network $\Omega^H$ & 1.81 & 0.193 & 0.202 & 0.40 & 19.7 & 10.8 & 0.6 \\
+\quad Korea's imported-input shares $\bm\Omega^F$ & 1.60 & 0.159 & 0.151 & 0.20 & 12.0 & 9.6 & 0.9 \\
+\quad Czechia's network $\Omega^H$ & 1.63 & 0.137 & 0.165 & 0.25 & 13.3 & 9.6 & 1.4 \\
+\quad Czechia's imported-input shares $\bm\Omega^F$ & 1.60 & 0.159 & 0.244 & 0.30 & 18.1 & 12.3 & 2.5 \\
+\midrule
+\multicolumn{8}{l}{\emph{Memo: the countries' own models}} \\
+\quad Korea & 1.83 & 0.147 & 0.213 & 0.40 & 26.1 & 11.1 & 3.7 \\
+\quad Czechia & 1.64 & 0.123 & 0.281 & 0.40 & 23.1 & 10.3 & 3.1 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figs/density_features.pdf}
+\caption{The best exchange-rate response and its value against the import content of household consumption $m$. Line:
+the Chilean model along the density dial. Markers: the Chilean model with one feature of the network ($\Omega^H$) or of
+the imported-input shares ($\bm\Omega^F$) changed (Table \ref{tab:density_features}). Full loss, all shocks 1\%.}
+\label{fig:density_features}
+\end{figure}
+
+\paragraph{What matters is how much the network raises the import content of consumption.} The theory points to one
+statistic. In the Phillips curve of the divine-coincidence index (Proposition \ref{prop:dc_flex}) the network enters
+the exchange-rate term only through $\tilde m=1-\omega_c(1-m)$, where $m=\bm\lambda^\top\bm\Omega^F$ is the import
+content of household consumption, direct and inherited through domestic suppliers. Density therefore matters to the
+extent that it raises $m$, that is, to the extent that it routes imported inputs towards what households buy. Figure
+\ref{fig:density_features} confirms this: across all fourteen variants of the Chilean model, the best exchange-rate
+coefficient of the moderate rule and the value of leaning line up along $m$, whatever feature produced it. The rank
+correlation with $m$ is 0.97 for the best coefficient and 0.95 for the value at the strong rule, against 0.70 and 0.74
+with the cross-sector share of costs. A network that is dense among sectors with few imported inputs adds to the output
+multiplier but little to $m$, and little to the case for leaning.
+
+\paragraph{Own-sector use is the strongest feature.} Manufacturing, the most import-intensive sector (19\% of its costs
+are imported inputs), spends a fifth of its costs on its own output, and every round of this loop adds imported content. Without
+own-sector use $m$ falls to 0.116, below its value with no cross-sector links at all (0.130), and at the moderate rule
+leaning against the exchange rate is no longer worth anything (best $\phi_s=0$). Doubling own-sector use raises $m$ to
+0.25 and the best coefficient to 0.50; the value at the strong rule rises to 23\%. The one result off the common pattern
+is the moderate rule in this extreme case (multiplier 2.5): its value of leaning is 9.7\%. There the moderate rule's loss is nine
+times as large as at the data, so the moderate rule's weak inflation response does most of the damage and the gain from leaning is a
+smaller share of it. This matters for measurement: the cross-sector share of costs, the most common density measure,
+misses the within-sector loops that do much of the work.
+
+\paragraph{Among cross-sector links, those that feed consumption count.} Removing any group of cross-sector links lowers
+the best coefficient (to 0.15--0.20) and the value of leaning (to 9--10\% at the moderate rule), roughly in proportion to
+the fall in $m$. Removing Services' purchases of goods cuts $m$ most (to 0.140), because Services is three quarters of
+household consumption and inherits the import content of the goods it buys. Removing the goods sectors' purchases of
+Services lowers the cross-sector share most (to 0.086) but $m$ by less, and it lowers the value of leaning about as much.
+
+\paragraph{Korea leans more because of its network, Czechia because of its imports.} Swapping one country's matrix at a
+time separates density from import intensity. Korea's network in the Chilean model raises $m$ to 0.20, the best
+coefficient to 0.40 and the value of leaning to 20\% at the moderate rule, most of the way to Korea's own model (0.40,
+26\%). Korea's imported-input shares change nothing (best $\phi_s$ 0.20, 12\%): they are concentrated in Manufacturing,
+which households buy little of directly, so with Chile's network they give a slightly lower $m$ than Chile's own. In
+Czechia it is the other way round: its network adds little (0.25, 13\%), its imported-input shares raise $m$ to 0.24
+and the value of leaning to 18\%. The two routes lead to the same place, because both work through $m$.
+
+\paragraph{Near strict targeting the ordering is weaker.} At the optimized rule the value of leaning is small in every
+variant (0--2.5\%, except 8.8\% with doubled own-sector use) and less closely ordered by $m$ (rank correlation 0.85;
+Korea's network gives 0.6\%, below Chile's 1.1\%). When the central bank responds very strongly to the
+divine-coincidence index, the exchange-rate term only fine-tunes the response to risk-premium shocks, and small
+differences in timing across networks matter more than the level of $m$.
 
 %======================================================================
 \section{Conclusion}
@@ -1669,14 +1785,18 @@ at a conventional rule to 1\% at the optimized rule; against real shocks alone i
 imports enter the supply chain hardly matter. Total import intensity counts.
 \item \emph{Density.} The denser the network, the more the central bank should lean: at a moderate rule the best
 coefficient doubles from no network to Chile's density and doubles again at twice Chile's density, and the gain rises
-from 5\% to 18\% of the loss. Korea's network is about one and a half times as dense as Chile's; Korea and Czechia,
-which also import more inputs, call for twice Chile's exchange-rate response.
+from 5\% to 18\% of the loss. What matters is how much the network raises the import content of household
+consumption: own-sector loops in import-intensive sectors matter most, links among sectors that import little hardly at
+all. Korea's network is about one and a half times as dense as Chile's, and Korea calls for twice Chile's
+exchange-rate response because of its network; Czechia does so because it imports more inputs.
 \end{enumerate}
 
 \paragraph{Policy implications.} The first-order lesson is not to peg. The second is to respond strongly to the right
 inflation index, one weighted towards large, sticky sectors --- in Chile essentially services inflation. The third is to
-lean somewhat against the exchange rate, more so in economies with dense production networks and many imported inputs,
-and when the inflation response is not very strong. The interest-rate rule is a blunt tool for this, because it responds
+lean somewhat against the exchange rate, more so in economies whose production networks carry many imported inputs
+to consumers --- dense networks around import-intensive sectors --- and when the inflation response is not very strong.
+For judging how much to lean, the relevant measure of density is the import content of consumption, not the share of
+inputs bought from other sectors. The interest-rate rule is a blunt tool for this, because it responds
 to all exchange-rate movements, efficient or not; an instrument aimed at the risk premium itself, such as
 foreign-exchange intervention, could target the inefficient part directly. Appendix \ref{sec:discussion} develops these
 implications.
@@ -1686,8 +1806,8 @@ a full open-economy loss, which would probably raise the value of leaning. The r
 second instrument. The model overstates exchange-rate pass-through relative to Chilean data (impact pass-through of
 0.20 against 0.065), which points to import prices sticky in domestic currency or distribution margins. The strength of
 the inflation response is not disciplined: optimizing the rule with a penalty on interest-rate volatility would make the
-``moderate rule'' less arbitrary. On density, the next steps are to separate density from import intensity across
-countries and to measure density for a broad set of countries from inter-country input--output tables. Appendix
+``moderate rule'' less arbitrary. On density, the next step is to measure the import content of consumption for a
+broad set of countries from inter-country input--output tables. Appendix
 \ref{sec:discussion} lists the limitations in full.
 
 %======================================================================

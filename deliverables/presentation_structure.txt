@@ -34,9 +34,11 @@ Results I: peg or float? (managed float NOT shown here, only in Results II and b
  16. Network and stickiness: losses by regime (absolute losses, Services delta3 0.05/0.16/0.40 x d=0/1/2, dashed separators, Peg/Float; last bullet carries the ranking robustness line)
 Results II: lean against the exchange rate?
  17. Should a floating central bank lean against the exchange rate? (2026-12-01: loss by phi_s = 0..2 and peg, rows baseline / moderate / phi_pi=20 / optimized, d=1, value column 50/13/10/1%; the density x shock-set table moved to backup B9)
- 18. Which structural features matter? (moderate and optimized rule: loss without / with the best FX term and the loss cut; row descriptions under the labels; 2026-12-01)
+ 18. Network density: lean more in denser networks (figure best phi_s and value vs d, Korea/Czechia markers; 2026-12-03)
+ 19. Which features of density matter (2026-12-04: figure vs import content of consumption m; own-sector loops, link removals, country swaps)
+     [the structural-features table, formerly 18, is in backup since 2026-12-02]
 Conclusion
- 19. Conclusion (four one-line messages: theory, peg, lean a little, structure; ends with Thank you; Next steps slide removed 2026-12-02)
+ 20. Conclusion (five one-line messages: theory, peg, lean a little, structure, density; ends with Thank you; Next steps slide removed 2026-12-02)
 Backup
  B1. Benchmark: divine coincidence in the closed network economy
  B2. Proposition 1 in detail (Gamma decomposition, Services' 41% inherited exposure)
@@ -59,3 +61,5 @@ Backup
  B19. Comparison with Chilean data
  B20. Impulse responses: Manufacturing productivity
  B21. Impulse responses: Resource productivity
+ B22. Network density across countries (tables)
+ B23. Which features of density matter (full table)
