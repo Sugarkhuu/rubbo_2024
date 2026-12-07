@@ -96,3 +96,4 @@ desktop.ini
 
 # OECD ICIO raw tables (2.2 GB)
 data_calibration/*_SML/
+data_calibration/*_SML.zip
