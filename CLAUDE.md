@@ -90,7 +90,7 @@ pmatrix, Silva merged, appendix headings title case).
 numerical); quadratic loss uses the Domar gross-output gap, which overstates output costs vs consumption/hours (a
 consumption-and-hours gap in the loss would align Q with U); sector-specific exports as the BASELINE (robustness row
 only); real terms-of-trade channel for the export price; appendices still on the two-part loss. Older open decisions
-below (FX-term framing, upstreamness IRFs) still apply. Nothing beyond 1f52ebf6 is pushed; push only if asked.
+below (FX-term framing, upstreamness IRFs) still apply. Pushed to GitHub up to 6f62475b (2026-12-07); push only if asked.
 
 # HANDOVER STATUS (2026-11-27)
 

@@ -1,0 +1,352 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\emergencystretch=2em
+
+\title{Network Density, Exchange-Rate Management and Development\\[3pt]
+\large Summary of new results for \emph{Exchange Rates and Production Networks}}
+\author{}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+\begin{abstract}
+\noindent Following the suggestion at the December seminar, this note asks how the density of the domestic production
+network shapes the best exchange-rate policy, how density differs across economies and over time, and whether it is
+related to development. In a multi-sector New Keynesian model of a small open economy calibrated to Chile, a hard peg
+is costly, a floating central bank should lean a little against the exchange rate (best coefficient about 0.2), and
+denser networks call for more leaning: from no cross-sector links to twice Chile's density the best coefficient of a
+moderate rule rises from 0.1 to 0.4 and the share of the loss it removes from 5\% to 18\%. The import content of
+household consumption $m$ is the best single guide to which network features matter, although density matters beyond
+it. Across 80 economies (OECD inter-country input--output tables, 1995--2022) networks have become sparser while $m$
+has risen, so the model-implied exchange-rate response has risen. Density is unrelated to income per capita.
+\end{abstract}
+
+\section{Setting}
+
+\paragraph{Model.} A small open economy with three sectors (Resource, Manufacturing, Services), each using labor,
+domestic intermediate inputs (the input--output matrix $\Omega^H$) and imported inputs (shares $\bm\Omega^F$), with
+Calvo prices whose stickiness differs by sector (Services stickiest). Households consume domestic goods and imports
+(imported share 22\%). Imports are priced in foreign currency; the exchange rate follows interest parity with a
+risk-premium shock. Seven shocks: sectoral productivity, foreign prices, foreign interest rate, risk premium and
+export demand. The calibration uses Chile's 2023 input--output table.
+
+\paragraph{Mechanism.} Imported inputs make the exchange rate a cost-push in every sector's Phillips curve, and the
+network passes it on from importing sectors to their customers. The closed-economy divine coincidence breaks: for the
+inflation index that weights sectors by size and stickiness, the Phillips curve measured against the flexible-price
+output gap has one extra term, the \emph{inefficient} part of the real exchange rate ($q-q^{\text{flex}}$), scaled by
+$\tilde m=1-\omega_c(1-m)$, where
+\[ m=\bm\lambda^\top\bm\Omega^F \]
+is the import content of household consumption, direct and inherited through domestic suppliers. Only inefficient
+exchange-rate movements, mainly risk-premium shocks in the model, create a trade-off. The network enters this term
+only through $m$.
+
+\paragraph{Policy and welfare.} The central bank sets
+\[ \log\frac{1+i_t}{1+\bar\imath}=\phi_\pi\,\pi^{DC}_t+\phi_y\,\tilde y_t+\phi_s\log S_t , \]
+where $\pi^{DC}$ is the index above, $\tilde y$ the flexible-price output gap and $S$ the nominal exchange rate. Float:
+$\phi_s=0$; managed float: $\phi_s>0$; peg: $\phi_s\to\infty$. Welfare is a quadratic loss in the output gap and sectoral
+inflation (with the cross-sector term), all shocks with s.d.\ 1\%, $\times10^{-4}$. The \emph{value of leaning} is the share
+of the plain rule's loss that the best $\phi_s$ removes, $1-\mathbb W(\text{best }\phi_s)/\mathbb W(\phi_s=0)$. Four
+rules: baseline $(\phi_\pi,\phi_y)=(1.5,0.5)$, moderate $(5,1)$, strong $(20,0)$, and the optimized rule
+($\phi_\pi\le50$).
+
+\paragraph{Density.} The density dial $d$ scales all cross-sector entries of $\Omega^H$: $d=0$ removes them, $d=1$ is
+Chile's data, $d=2$ doubles them. Each sector's own imported-input share is held fixed.
+
+\section{Main findings}
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+\item \textbf{Don't peg; float and lean a little.} At Chile's network a peg costs 3.5 times the float's loss at the
+baseline rule, mostly because of risk-premium shocks. The best exchange-rate coefficient is about 0.2 under every rule;
+its value falls as the inflation response strengthens (48\% / 12\% / 9\% / 1\% of the loss at the baseline / moderate /
+strong / optimized rule).
+\item \textbf{Denser networks call for more leaning.} From $d=0$ to $d=2$ the best $\phi_s$ of the moderate rule rises from
+0.10 to 0.40 and its value from 4.9\% to 18.4\%. The rest of the rule hardly moves.
+\item \textbf{$m$ is the best single guide, but density matters beyond it.} Across 14 variants of the network the best
+$\phi_s$ has rank correlation 0.97 with $m$ (0.70 with the cross-sector share of costs). Own-sector loops in
+import-intensive Manufacturing matter most. Holding $m$ fixed, density still raises the value of leaning (6.8\% to
+16.2\%); $m$ accounts for about a third of the density effect.
+\item \textbf{Across 80 economies networks got sparser but $m$ rose.} The median output multiplier fell from 1.69 (1995)
+to 1.62 (2022), the median $m$ rose from 0.12 to 0.18. The model-implied best $\phi_s$ of the median economy rose from
+0.13 (1995) to 0.21 (2019).
+\item \textbf{Density is not a development feature.} The output multiplier is unrelated to GDP per capita, across
+economies and within them. Openness predicts density (more imported inputs, sparser domestic network). The rise of $m$
+is a common worldwide shift, not a by-product of growth.
+\end{enumerate}
+
+\section{Managing the exchange rate at Chile's network}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Peg, float and leaning at Chile's density. Quadratic loss ($\times10^{-4}$) and the utility-based check
+(second-order welfare in the nonlinear model, with price dispersion).}
+\label{tab:regimes}
+\begin{tabular}{lcc}
+\toprule
+ & Quadratic loss & Utility-based loss \\
+\midrule
+Float, baseline rule & 30.3 & 24.3 \\
+Peg & 106.0 & 33.3 \\
+Peg / float & 3.5 & 1.4 \\
+Peg / float that leans (best $\phi_s$, baseline rule) & 6.8 & 3.4 \\
+\midrule
+\multicolumn{3}{l}{\emph{Value of leaning (best $\phi_s$, \% of the loss removed)}} \\
+\quad Baseline rule & 48.7 & 60 \\
+\quad Moderate rule & 12.4 & 25 \\
+\quad Strong rule & 9.4 & 4.5 \\
+\quad Optimized rule ($\phi_\pi\le50$) & 1.1 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item The peg's loss is mostly the risk-premium shock: the peg turns it into an output loss. The utility-based check
+shrinks the peg's margin over the float (1.4 instead of 3.5; at twice Chile's density the peg is slightly better than
+the baseline float, 0.86), because the gross-output gap in the quadratic loss moves more than consumption and hours.
+The peg still costs 2.5--4.2 times as much as a float that leans.
+\item The best $\phi_s$ is robust (0.1--0.25 across data-based shock sizes, export allocation, export-inclusive weights, a
+CPI rule, lower pass-through). The \emph{size} of the gain is not: with import prices sticky in pesos (pass-through 0.08,
+data 0.065) the moderate rule gains 7\% instead of 12\%. Responding to the depreciation instead of the level of $S$ gains
+less (2.8\% at the moderate rule), so part of the value is anchoring the level of the exchange rate.
+\item The optimized rule sits at the top of the $\phi_\pi$ grid; a penalty on policy-rate volatility does not make it
+interior. An optimized rule on CPI inflation, which the central bank observes, is interior, $(\phi_\pi,\phi_y,\phi_s)
+=(10,2,0.2)$, and the exchange-rate term removes 2.6\% of its loss.
+\end{itemize}
+
+\section{How dense are production networks?}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Network density in the three calibrated countries (national input--output tables, gross-output weighted).
+Equivalent $d$: the density of the Chilean model with the same output multiplier.}
+\label{tab:ctry}
+\begin{tabular}{lcccccc}
+\toprule
+ & Domestic interm. & Cross-sector & Output & Equivalent & Total import & \\
+ & share of costs & share & multiplier & $d$ & content & $m$ \\
+\midrule
+Chile (2023) & 0.376 & 0.159 & 1.60 & 1.00 & 0.173 & 0.158 \\
+Korea (2022) & 0.450 & 0.147 & 1.83 & 1.50 & 0.284 & 0.213 \\
+Czechia (2022) & 0.390 & 0.123 & 1.64 & 1.07 & 0.331 & 0.281 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Korea's network is the densest, but mostly within Manufacturing: by cross-sector links alone it is slightly below
+Chile. Czechia is about as dense as Chile but far more import-intensive. In all three, 37--50\% of the import content of
+gross output is inherited through domestic suppliers: the network is also an import channel.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figs/density_icio.pdf}
+\caption{Network density (output multiplier) and the import content of household consumption $m$ in 80 economies, OECD
+inter-country input--output tables (2025 edition, 50 industries). A: 2022 cross-section. B, C: median and interquartile
+range over time, with Chile, Korea and Czechia.}
+\label{fig:icio}
+\end{figure}
+
+Chile is a typical economy (30th of 80 by the multiplier; Korea 6th, Czechia 26th). Dense networks belong to large,
+less open economies, so density and import intensity partly offset each other (rank correlation of the multiplier with
+$m$: $-0.26$). Over time 69\% of economies became less dense while $m$ rose in 81\%: imported inputs replaced domestic
+links (the 2021--22 jump also reflects import prices).
+
+\section{How the best rule changes with density}
+
+\begin{table}[H]
+\centering
+\small
+\caption{The best rule by network density, Chilean model (full loss, all shocks 1\%; 455 rules per density).}
+\label{tab:densrule}
+\begin{tabular}{lccccc}
+\toprule
+Network density $d$ & 0 & 0.5 & 1 (Chile) & 1.5 & 2 \\
+\midrule
+Import content of consumption $m$ & 0.130 & & 0.158 & 0.179 & 0.207 \\
+\multicolumn{6}{l}{\emph{Best exchange-rate coefficient $\phi_s$}} \\
+\quad Baseline rule $(1.5,0.5)$ & 0.20 & 0.20 & 0.25 & 0.30 & 0.40 \\
+\quad Moderate rule $(5,1)$ & 0.10 & 0.15 & 0.20 & 0.30 & 0.40 \\
+\quad Strong rule $(20,0)$ & 0.15 & 0.15 & 0.15 & 0.20 & 0.20 \\
+\quad Optimized rule & 0.2 & 0.2 & 0.2 & 0.2 & 0.3 \\
+\multicolumn{6}{l}{\emph{Value of leaning (\% of the loss)}} \\
+\quad Baseline rule & 48.6 & 48.9 & 48.7 & 47.1 & 43.0 \\
+\quad Moderate rule & 4.9 & 8.2 & 12.4 & 16.4 & 18.4 \\
+\quad Strong rule & 5.8 & 7.3 & 9.4 & 12.3 & 15.5 \\
+\quad Optimized rule & 0.3 & 0.6 & 1.1 & 2.2 & 5.1 \\
+\midrule
+Loss of the baseline float & 20.3 & 23.9 & 30.3 & 42.1 & 66.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figs/density_rule.pdf}
+\caption{Best exchange-rate coefficient and its value by network density. Lines: Chilean model along the density dial.
+Hollow markers: the Korean and Czech models at their own data (moderate rule), placed at the density with the same
+output multiplier.}
+\label{fig:densrule}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \textbf{Why.} A denser network carries the cost of an inefficient depreciation from import-intensive
+Manufacturing to the large, sticky Services sector. $m$ rises, so the same inefficient exchange-rate movement creates
+more cost-push where the loss weighs most. Every rule's loss rises too (the baseline float's triples).
+\item \textbf{Only $\phi_s$ moves.} The best $\phi_\pi$ stays at the top of the grid and $\phi_y$ at 0--0.25: density
+changes how much to lean, not the response to inflation and output. At the weak baseline rule the value is flat
+(about 48\%): there the exchange-rate term stands in for the missing inflation response.
+\item \textbf{Korea and Czechia} call for $\phi_s=0.40$ at the moderate rule (value 26\% and 23\%) and sit above the
+Chilean curve at their density: both are more import-intensive (Table~\ref{tab:ctry}). Along their own density dials
+the same rise appears (Korea 0.15 $\to$ 0.75, Czechia 0.25 $\to$ 0.50 from $d=0$ to 1.5).
+\item \textbf{Under utility-based welfare} the value of leaning at the moderate rule also rises with density
+(12\% / 25\% / 44\% at $d=0/1/2$); at the strong rule it is small and flat (3--5\%).
+\end{itemize}
+
+\section{Which features of density matter}
+
+The dial scales all links at once. Changing one feature of the Chilean network at a time and re-optimizing gives
+Table~\ref{tab:features}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{One feature of the Chilean network changed at a time (moderate rule unless stated).}
+\label{tab:features}
+\begin{tabular}{lcccc}
+\toprule
+ & Output & & Best & Value \\
+ & multiplier & $m$ & $\phi_s$ & (\%) \\
+\midrule
+Chile, data & 1.60 & 0.158 & 0.20 & 12.4 \\
+No own-sector use (diagonal of $\Omega^H$ = 0) & 1.19 & 0.116 & 0 & 0.0 \\
+Own-sector use doubled & 2.49 & 0.250 & 0.50 & 9.7 (strong rule 22.8) \\
+Services buys no goods & 1.51 & 0.140 & 0.15 & 9.3 \\
+Goods buy no Services & 1.44 & 0.150 & 0.15 & 8.6 \\
+Korea's network $\Omega^H$ & 1.81 & 0.202 & 0.40 & 19.7 \\
+Korea's imported-input shares $\bm\Omega^F$ & 1.60 & 0.151 & 0.20 & 12.0 \\
+Czechia's network $\Omega^H$ & 1.63 & 0.165 & 0.25 & 13.3 \\
+Czechia's imported-input shares $\bm\Omega^F$ & 1.60 & 0.244 & 0.30 & 18.1 \\
+\midrule
+\multicolumn{5}{l}{\emph{$m$ held at 0.158 (imported-input shares rescaled)}} \\
+\quad $d=0$ / $d=2$ & 1.29 / 2.15 & 0.158 & 0.15 / 0.30 & 6.8 / 16.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figs/density_features.pdf}
+\caption{Best exchange-rate coefficient and its value against $m$. Line: density dial. Markers: one feature of the
+network ($\Omega^H$) or of the imported-input shares ($\bm\Omega^F$) changed.}
+\label{fig:features}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item Whatever feature changes, the best rule lines up with $m$: a network dense among sectors with few imported inputs
+adds to the multiplier but little to the case for leaning.
+\item Own-sector use is the strongest feature: Manufacturing, the most import-intensive sector, buys a fifth of its
+inputs from itself, and each round adds import content. The standard cross-sector density measure misses it.
+\item Korea leans more because of its \emph{network}, Czechia because of its \emph{imported-input shares}.
+\item $m$ is a summary statistic, not a sufficient one: at fixed $m$ density still more than doubles the value of
+leaning, through the slope of the Phillips curve, the welfare weights and the timing of cost-push across sticky sectors.
+\end{itemize}
+
+\section{Density and development}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figs/density_dev.pdf}
+\caption{Density, import content and GDP per capita (World Bank, PPP, constant 2021 dollars). A, B: 2022 cross-section.
+C: change in the output multiplier 1995--2022 against growth in log GDP per capita. 79 economies.}
+\label{fig:dev}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Density, import content and income, 79 economies, 1995--2022 (2,212 economy-years). Standard errors clustered by
+economy.}
+\label{tab:dev}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Output multiplier} & \multicolumn{3}{c}{Import content of consumption $m$} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & pooled & pooled & within & pooled & pooled & within \\
+\midrule
+Log GDP per capita & 0.012 (0.022) & 0.013 (0.029) & 0.053 (0.056) & 0.014 (0.006) & 0.027 (0.007) & $-$0.007 (0.011) \\
+Log size (gross output) & & 0.018 (0.021) & & & $-$0.017 (0.004) & \\
+Direct imported-input share & & $-$0.972 (0.326) & & & & \\
+Year effects & yes & yes & yes & yes & yes & yes \\
+Economy effects & no & no & yes & no & no & yes \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \textbf{Density is unrelated to income}: rank correlation 0.08 in 2022; pooled and within-economy coefficients
+close to zero (within: 0.05, s.e.\ 0.06, so a moderate positive effect cannot be ruled out). The ten fastest growers became
+slightly sparser, like the rest (Vietnam, 1.68 $\to$ 2.26, is the exception).
+\item \textbf{Openness predicts density}: ten points more imported inputs go with a multiplier about 0.1 lower
+(descriptive, partly mechanical).
+\item \textbf{$m$ is higher in richer economies} (rank correlation 0.33) but not within economies once common year
+effects are removed: the rise since 1995 is a worldwide shift towards imported inputs.
+\end{itemize}
+
+\section{Implied leaning across economies and over time}
+
+A linear fit across the 14 network variants of the Chilean model gives, for the moderate rule,
+$\phi_s\approx-0.26+2.93\,m$ ($R^2=0.82$; it predicts 0.36 for Korea's own model, against 0.40). Applied to the
+three-sector $m$ of every economy-year in the OECD tables (everything else Chilean):
+
+\begin{table}[H]
+\centering
+\small
+\caption{Model-implied best $\phi_s$ of the moderate rule. $^*$: $m$ outside the range spanned by the model variants
+(0.12--0.25). 2022 reflects the 2021--22 surge in import prices.}
+\label{tab:implied}
+\begin{tabular}{lcccc}
+\toprule
+ & 1995 & 2008 & 2019 & 2022 \\
+\midrule
+Median economy: $m$ (3 sectors) & 0.133 & 0.176 & 0.163 & 0.209 \\
+Median economy: implied $\phi_s$ & 0.13 & 0.25 & 0.21 & 0.35 \\
+Share of economies with $\phi_s\ge0.20$ & 36\% & 65\% & 53\% & 64\% \\
+\midrule
+Chile & 0.07$^*$ & 0.30 & 0.12 & 0.26 \\
+Korea & 0.17 & 0.42 & 0.30 & 0.41 \\
+Czechia & 0.35 & 0.43 & 0.44 & 0.49$^*$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The case for leaning has risen since 1995, through imported inputs rather than density, and it moves with import
+prices (high in 2008 and 2022). This is indicative: stickiness, shock sizes and household import shares are Chile's.
+
+\section{Caveats}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item The quadratic loss is an approximation without real-exchange-rate and trade-balance terms and uses a gross-output
+gap; the utility-based check confirms leaning and its rise with density at the baseline and moderate rules but
+shrinks the peg's margin.
+\item Producer-currency pricing gives about three times the data's pass-through; with peso-sticky import prices the
+value of leaning at the moderate rule is 5--7\%, still rising with density (1.3\% $\to$ 13.5\% from $d=0$ to 2).
+\item The rule responds to the level of the exchange rate; part of the gain is level anchoring.
+\item Export demand is one shifter; there is no real terms-of-trade channel for commodity exports.
+\end{itemize}
+
+\end{document}
