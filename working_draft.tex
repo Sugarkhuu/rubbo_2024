@@ -50,7 +50,9 @@ the network raises. Quantitatively, a hard peg costs 3.5
 times as much as a float, mostly because of risk-premium shocks, and most when large sectors are sticky. Leaning a
 little against the exchange rate helps: the best exchange-rate coefficient is about 0.2, and it removes 48\% of the loss
 at a conventional rule, 12\% at a moderate rule and about 1\% when the rule responds as strongly to the right
-inflation index as the grid allows. Imported inputs and network density make leaning more valuable. Moving from no cross-sector links to
+inflation index as the grid allows. The best coefficient is robust across calibration checks; the gains are not,
+and with pass-through brought close to the data the gain at the moderate rule falls to about 5\%. Imported inputs and
+network density make leaning more valuable. Moving from no cross-sector links to
 twice Chile's density raises the best exchange-rate coefficient of a moderate rule from 0.1 to 0.4 and the share of the
 loss it removes from 5\% to 18\%. Part of this value comes from anchoring the level of the exchange rate: a rule
 that responds to the depreciation rate gains less (3\% at the moderate rule), but its gain also rises with density.
@@ -139,6 +141,10 @@ $\phi_\pi\le100$). The
 exchange-rate term is mostly a stand-in for a weak inflation response; against real shocks alone it adds nothing to
 the optimized rule. The rule responds to the level of the exchange rate, and part of its value is anchoring the price
 level: a rule on the depreciation rate removes 16\% of the loss at the conventional rule and 3\% at the moderate rule.
+Across calibration checks (data-based shock sizes, sector-specific exports, export-inclusive welfare weights, a CPI
+rule, lower pass-through) the best coefficient stays between 0.1 and 0.25 and its value still rises with density, but
+the size of the gain varies: with pass-through close to the data it is 5\% at the moderate rule (Section
+\ref{sec:sensitivity}).
 
 \item \emph{Imported inputs and the network make leaning valuable; stickiness differences and where imports enter
 hardly matter (Section \ref{sec:resultsII}).} At the moderate rule the value of the exchange-rate term falls from 12\%
@@ -215,7 +221,7 @@ depreciation reduces it --- more so when the network carries more of the cost to
 central bank instead raises the interest rate to hold the exchange rate fixed, and the whole economy absorbs the
 shock through lower output. That is why the peg is so costly when risk-premium shocks are present. Contrast a rise in
 export demand: the peso appreciates, but the flexible-price economy would show the same appreciation, so there is
-little to correct, and resisting it (as a peg does) is costly.
+little to correct, and resisting it (as a peg does) is costly. Quantitatively, the network matters less through the cost increase Services inherits on impact, which is small, than through raising the import content of what households buy and the weight of sticky sectors in welfare (Sections \ref{sec:whichstruct} and \ref{sec:dens_features}).
 
 \paragraph{How to read the numbers.} (i) \emph{Units.} Welfare losses are second-order approximations to the
 household's loss per quarter, as a fraction of steady-state consumption, in units of $10^{-4}$ (basis points of
@@ -703,9 +709,8 @@ section (with the two-part loss), the comparison with the closed-economy gap, an
 Figures \ref{fig:irf_a3}--\ref{fig:irf_rp} show the responses to a one-standard-deviation shock of each type under the
 float (blue) and the peg (red): the exchange rate, the policy rate, consumer-price inflation, inflation in Services and
 Manufacturing, and the welfare-relevant output gap $x_t$. The legend of each figure reports the welfare loss caused by
-that shock alone, in the two-part loss (without the cross-sector term) and, for export demand, for the export-price
-shifter alone; Table \ref{tab:main_decomp} gives the full loss with both export-demand shifters, so its numbers are
-slightly higher.
+that shock alone (full loss, including the cross-sector term); for export demand it is the export-price shifter
+alone, while Table \ref{tab:main_decomp} adds both export-demand shifters.
 
 \begin{figure}[H]
 \centering
@@ -719,7 +724,7 @@ marginal cost, and Services inflation falls. Under the float the central bank cu
 points, but with $\phi_\pi=1.5$ it eases too little: output stays below its flexible-price level for years (the gap is
 $-0.7\%$ on impact and closes slowly), and the fall in Services' prices spreads as price dispersion inside a large,
 sticky sector. The peg cannot ease at all, so its output gap is larger at first ($-2\%$), but it closes within two
-years. This shock causes most of the float's loss (22.3 of 29.4 in the two-part loss of the legends); it is a problem of the weak inflation response, not of
+years. This shock causes most of the float's loss (22.9 of 30.2); it is a problem of the weak inflation response, not of
 the exchange rate.
 
 \begin{figure}[H]
@@ -733,7 +738,7 @@ the exchange rate.
 offsets most of the rise in the peso price of imports: inflation hardly moves and the output gap stays near zero (loss
 0.1). Under the peg the rise passes through in full, to Manufacturing first and then, through the network, to Services:
 consumer-price inflation jumps by 1.4 percentage points and output overshoots its flexible-price level by almost 2\%
-(loss 14.4).
+(loss 15.1).
 
 \begin{figure}[H]
 \centering
@@ -744,7 +749,7 @@ consumer-price inflation jumps by 1.4 percentage points and output overshoots it
 
 \paragraph{Export demand: an efficient move, a small cost.} Higher export demand appreciates the float's currency by
 0.3\%, and little else moves: the appreciation is what the flexible-price economy would also show, so it is efficient
-(loss 0.1). The peg prevents it, and output rises 0.7\% above its flexible-price level (loss 2.2). The model has two
+(loss 0.1). The peg prevents it, and output rises 0.7\% above its flexible-price level (loss 2.3). The model has two
 export-demand shifters, foreign demand and an export-price shifter, which enter exports in the same way (Section
 \ref{sec:foreign}); they are reported together as ``export demand'' and their responses are nearly identical.
 
@@ -757,9 +762,9 @@ export-demand shifters, foreign demand and an export-price shifter, which enter 
 
 \paragraph{Risk premium: inefficient moves and the peg's real cost.} A rise in the risk premium depreciates the float's
 currency by 1.9\%. The depreciation is \emph{inefficient}: the flexible-price economy would not show it. It raises
-inflation, first in Manufacturing and then, through the network, in Services, but output barely moves (loss 2.2). Under
+inflation, first in Manufacturing and then, through the network, in Services, but output barely moves (loss 2.3). Under
 the peg the interest rate must rise one for one with the premium to satisfy interest parity: the policy rate rises by
-4 percentage points (annualized) on impact, and output falls 4.8\% below its flexible-price level (loss 62.3).
+4 percentage points (annualized) on impact, and output falls 4.8\% below its flexible-price level (loss 65.7).
 
 \subsection{Peg versus Float: Which Shock Drives Which Loss?}
 \label{sec:pegfloat}
@@ -907,7 +912,12 @@ loss again, towards the peg's: at $\phi_s=2$ the moderate rule loses twice as mu
 the moderate rule, 9\% at the strong rule and 1\% at the optimized rule. The optimized rule responds as strongly to the
 divine-coincidence index as the grid allows ($\phi_\pi=50$, a corner of the grid: there is no cost of interest-rate
 volatility in the loss, so a stronger response always helps), not to the measured gap ($\phi_y=0$), and leans a little
-($\phi_s=0.2$); its loss is 2.51, a twelfth of the baseline float's and a forty-second of the peg's. Most of the gain
+($\phi_s=0.2$); its loss is 2.51, a twelfth of the baseline float's and a forty-second of the peg's. A cost of
+interest-rate volatility in the loss does not move the optimum off the corner: the strongest inflation response also
+gives the least volatile policy rate (standard deviation 3.0 percentage points, annualized, against 3.7 at the
+baseline rule), so with a penalty on the variance of the policy rate the best rule still sets $\phi_\pi$ at the top of
+the grid, and the exchange-rate term, which adds to rate volatility, is worth even less (0.1\% with a weight of 2 on the
+rate variance, nothing with a weight of 10). Most of the gain
 from good policy therefore comes from responding strongly to the right inflation index, an index dominated by the
 large, sticky Services sector. With a still stronger inflation response the exchange-rate term is worth even less
 (0.3\% at $\phi_\pi=1000$; Appendix \ref{sec:value}).
@@ -969,6 +979,70 @@ intensity leaves it at 11--12\%. Where imports enter changes the \emph{loss} of 
 optimized loss by about a quarter, from 2.51 to 3.11), but not how much the exchange-rate term can do about it. What counts is the import
 content of household consumption, which the network raises. Appendix \ref{sec:value} reports these exercises in
 detail, including data-based shock sizes.
+
+\subsection{How Robust Is the Case for Leaning?}
+\label{sec:sensitivity}
+
+The numbers so far rest on calibration choices that a referee could reasonably question: shocks of equal size, exports
+allocated like household consumption, welfare weights that leave out exports, a rule that targets the
+divine-coincidence index, an exchange-rate term in the level of the exchange rate, and pass-through to consumer prices
+three times the Chilean estimate (Appendix \ref{sec:empirical}). Table \ref{tab:sensitivity} changes one choice at a time
+and re-optimizes the rule on the same grid as Section \ref{sec:dens_rule} (full loss).
+
+\begin{table}[H]
+\centering
+\small
+\caption{How robust is the case for leaning? Best exchange-rate coefficient and value of the exchange-rate term
+(\% of the plain rule's loss removed), Chilean model, full loss. Moderate rule $(\phi_\pi,\phi_y)=(5,1)$, strong rule
+$(20,0)$, optimized rule on the grid of Table \ref{tab:phis}. $PT(0)$: impact pass-through
+$\mathrm{Cov}(\pi^C_t,\Delta e_t)/\mathrm{Var}(\Delta e_t)$ at the baseline float (data: 0.065).}
+\label{tab:sensitivity}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Moderate rule} & Strong rule & Optimized & \\
+\cmidrule(lr){2-4}
+ & best $\phi_s$ & value, $d=1$ & value, $d=0 / 2$ & value & value & $PT(0)$ \\
+\midrule
+Baseline (all shocks 1\%) & 0.20 & 12.4 & 4.9 / 18.4 & 9.4 & 1.1 & 0.23 \\
+\multicolumn{7}{l}{\emph{Shock sizes}} \\
+\quad data-based, half-size sectoral shocks & 0.15 & 10.7 & 3.4 / 18.5 & 3.7 & 0.6 & 0.20 \\
+\quad data-based, full-size sectoral shocks & 0.25 & 14.5 & 5.3 / 21.7 & 0.3 & 0.1 & 0.22 \\
+\multicolumn{7}{l}{\emph{Exports and welfare weights}} \\
+\quad sector-specific exports (data allocation) & 0.25 & 16.5 & -- & 8.0 & 2.2 & 0.24 \\
+\quad export-inclusive welfare weights & 0.25 & 15.6 & 6.5 / 23.4 & 7.7 & 1.3 & 0.23 \\
+\multicolumn{7}{l}{\emph{Pass-through}} \\
+\quad imported shares halved & 0.15 & 7.6 & -- & 4.5 & 1.1 & 0.14 \\
+\quad imported shares a quarter & 0.10 & 4.7 & -- & 1.7 & 0.4 & 0.09 \\
+\multicolumn{7}{l}{\emph{The rule}} \\
+\quad CPI inflation instead of the index & 0.20 & 7.9 & 3.0 / 14.5 & 0.0 & 2.6 & 0.22 \\
+\quad depreciation $\Delta\log S_t$ instead of the level & 0.30 & 2.8 & 1.5 / 4.8 & 2.7 & 0.3 & -- \\
+\quad moderate rule without gap response, $(5,0)$ & 0.15 & 36.9 & 32.0 / 39.0 & -- & -- & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\noindent\emph{Notes.} Data-based shock sizes: sectoral shocks scaled as in Appendix \ref{sec:empirical} (half or full
+size), the risk premium re-matched to the volatility of the peso (s.d.\ multiples 1.51 and 1.37) with persistence 0.9.
+Sector-specific exports: export shares of each sector's output as in the data (0.60, 0.18, 0.04), at Chile's density
+only. Export-inclusive weights: each sector's within-sector weight scaled by its total sales relative to its sales
+to domestic households. Pass-through: the imported share of household consumption and all imported-input shares
+scaled by one half or one quarter. CPI rule: $\phi_\pi$ multiplies CPI inflation; the optimized CPI rule's loss is
+14.9, six times the optimized index rule's.
+
+\paragraph{The best coefficient is stable; the value of leaning is not.} Across the checks the best exchange-rate
+coefficient of the moderate rule stays between 0.10 and 0.25 (0.30 on the depreciation), and wherever the check is run
+at several densities the value of leaning rises with density. The level of the value moves a good deal. It is
+larger with exports allocated as in the data (16.5\%), with export-inclusive welfare weights (15.6\%) and without a
+response to the measured gap (37\%): responding to the closed-economy gap is not what makes leaning valuable, it
+partly substitutes for it. It is smaller in three cases. With pass-through close to the data (imported shares a
+quarter of the baseline, impact pass-through 0.09 against 0.065 in the data), the moderate rule gains 4.7\% instead of
+12.4\% and the strong rule 1.7\% instead of 9.4\%; the baseline values are therefore upper bounds on what leaning is
+worth in Chile. With a rule on CPI inflation the gain at the moderate rule is 7.9\%, and the strong CPI rule gains
+nothing, though targeting CPI inflation is itself costly. With a rule on the depreciation rate the gain is about a
+quarter of the level rule's (see ``Level or depreciation'' above). At data-based shock sizes the moderate rule gains about as
+much as in the baseline (10.7--14.5\%), but the strong and optimized rules gain little (0.1--3.7\%), because larger
+sectoral shocks make the plain inflation response more valuable relative to the exchange-rate term.
 
 \subsection{Why the Output-Gap Benchmark Matters}
 \label{sec:gapbench}
@@ -1428,7 +1502,9 @@ input--output resolution and the robustness checks, failing only with prices muc
 exchange-rate coefficient is about 0.2. Its gain shrinks as the inflation response strengthens, from 48\% of the loss
 at a conventional rule to 1\% at the optimized rule, which sits at the top of the grid for $\phi_\pi$; against real
 shocks alone it adds nothing to the optimized rule. Part of the gain is anchoring the level of the exchange rate: a
-rule on the depreciation rate gains about a third as much at the conventional rule.
+rule on the depreciation rate gains about a third as much at the conventional rule. The best coefficient is
+robust across calibration checks; the size of the gain is not, and with pass-through close to the data it is about
+5\% at the moderate rule.
 \item \emph{Structure.} Imported inputs and the network make leaning valuable; differences in stickiness and where
 imports enter the supply chain hardly matter. The import content of household consumption counts.
 \item \emph{Density.} The denser the network, the more the central bank should lean: at a moderate rule the best

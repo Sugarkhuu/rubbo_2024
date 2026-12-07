@@ -8,8 +8,8 @@ Bonn internal seminar: **2026-12-02**.
 
 # STATE OF THE PAPER (2026-12-07) — read this first
 
-**Status: publication-/presentation-ready draft.** Paper `dissertation.tex` (138 pp.), working draft
-`working_draft.tex` (62 pp.), slides `draft_slides.tex` (23 frames) + `draft_slides_backup.tex` (26 pp.) all compile
+**Status: publication-/presentation-ready draft.** Paper `dissertation.tex` (141 pp.), working draft
+`working_draft.tex` (64 pp.), slides `draft_slides.tex` (23 frames) + `draft_slides_backup.tex` (27 pp.) all compile
 with 0 errors, 0 undefined references and no overfull boxes > 5pt (draft has one 0.8pt); slides render-checked for
 overflow. Last full build via `bash update_deliverables.sh` on 2026-12-07.
 
@@ -40,17 +40,40 @@ slides:
   moderate (12.4), 2.7% strong (9.4), 0.3% optimized (1.1); still rises with density (moderate 1.5 -> 4.8%, strong
   1.2 -> 5.4%; best coef .15 -> .75). Part of "leaning" is level anchoring.
 
-**Open items (need new modelling, not done):** rule optimized with an interest-rate-volatility penalty (interior
-phi_pi); full open-economy second-order loss (RER / trade-imbalance terms) or a utility-based second-order check on the
-flex gap; data-based shock sizes in the main tables; lower pass-through (LCP / peso-sticky import prices / distribution
-margins); CPI-targeting rule as a comparison; export-inclusive Domar weights; full Prop 2(b) index equation in the
-main text; sector-specific exports as baseline; IRF legends regenerated on the full loss; real terms-of-trade channel
-for the export price; appendices still on the two-part loss. Older open decisions below (FX-term framing, upstreamness
+**Reviews as a document:** `reviews/` holds the three reports verbatim (`review1_referee.md`, `review2_numbers.md`,
+`review3_language.md`) and a status table `00_status.md` (what was done with each comment); `bash
+reviews/build_reviews.sh` (pandoc + xelatex) -> `reviews/reviewer_comments.pdf` -> `deliverables/5_reviewer_comments.pdf`.
+UPDATE `00_status.md` when an open comment is addressed.
+
+**Calibration sensitivity (second round, 2026-12-07; paper/draft Sec 7.3 `sec:sensitivity`, Table `tab:sensitivity`;
+backup slide "how robust is the case for leaning?").** `code/density_rule_point.m` new options `rhorp`, `bf` (BF_TOT),
+`master=exp` + `kapex`, `cpi=1` (rule on log PIC), `long=1` (per-rule-per-shock rows -> `<out>_long.csv`: g_new, w1..w3,
+markup covariances, policy-rate sum of squares vi, pass-through moments; steady-state sales -> `<out>_ss.csv`). Driver
+`code/drive_sensitivity.sh` (12 scenarios, ~70 s each) -> `results/density/sens_grid*.csv`; analysis
+`code/analysis_sensitivity.py` -> `sens_summary.csv` (shock sizes, penalty, export-inclusive weights ex post).
+Moderate rule best phi_s / value at d=1 (d=0/2); strong; optimized; PT(0):
+baseline .20/12.4 (4.9/18.4); 9.4; 1.1; .23 | data-based half .15/10.7 (3.4/18.5); 3.7; 0.6; .20 | full .25/14.5
+(5.3/21.7); 0.3; 0.1 | sector-specific exports .25/16.5; 8.0; 2.2 | export-incl. weights .25/15.6 (6.5/23.4); 7.7; 1.3 |
+imports x0.5 .15/7.6; 4.5; 1.1; .14 | imports x0.25 .10/4.7; 1.7; 0.4; .09 | CPI rule .20/7.9 (3.0/14.5); 0.0; 2.6
+(optimized CPI loss 14.9 = 6x) | depreciation rule .30/2.8 (1.5/4.8); 2.7; 0.3 | (5,0) .15/36.9 (32/39).
+Penalty on policy-rate variance (weights .5/2/10/50): optimum stays at phi_pi=100 (strongest response also gives the
+lowest rate s.d., 3.0 vs 3.7 pp ann.), FX value 0.15/0.10/0/0%. Message: best phi_s robust (0.1-0.25), rises with
+density in every check; the SIZE of the gain is not (upper bound; ~5% at the moderate rule with data-like pass-through).
+IRF legends now on the full loss (`figs/make_irf_grid.py`, larger fonts); intro example says the network works through
+m and sticky-sector weights, not inherited impact exposure; language leftovers fixed (Equation count paragraph,
+pmatrix, Silva merged, appendix headings title case).
+
+**Open items (need new modelling, not done):** discipline for phi_pi (the volatility penalty does not do it: effective
+lower bound or estimated rules); full open-economy second-order loss (RER / trade-imbalance terms) or a utility-based
+second-order check on the flex gap; peso-sticky import prices (LCP) instead of scaled import shares for pass-through;
+full Prop 2(b) index equation in the main text; sector-specific exports as the BASELINE (only a robustness row now, at
+d=1); real terms-of-trade channel for the export price; appendices still on the two-part loss; density figures on
+slides still have small fonts; abstract ~350 words. Older open decisions below (FX-term framing, upstreamness
 IRFs) still apply. Nothing beyond 1f52ebf6 is pushed; push only if asked.
 
 # HANDOVER STATUS (2026-11-27)
 
-## Deliverables (sources in repo root; `deliverables/` holds COPIES)
+## Deliverables (sources in repo root; `deliverables/` holds COPIES, incl. `5_reviewer_comments.pdf` from `reviews/`)
 After editing any source run `bash update_deliverables.sh` (recompiles all five .tex files and recopies).
 
 | Source | Copy in `deliverables/` | State |

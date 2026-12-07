@@ -19,13 +19,22 @@ function density_rule_point(mode, scen, optstr, out_csv)
 addpath('C:\dynare\6.3\matlab');
 global oo_ M_ options_
 o = struct('country', 'chile', 'rho', 1, 'rp', 1, 'grid', 'fine', 'oh', '', 'of', '', 'diag', 1, 'link', '', ...
-    'ofs', 1, 'dlog', 0);
+    'ofs', 1, 'dlog', 0, 'rhorp', 0.8, 'bf', NaN, 'master', '', 'kapex', '', 'cpi', 0, 'long', 0);
 parts = strsplit(optstr, ';');
 for p = 1:numel(parts)
     if isempty(strtrim(parts{p})), continue; end
     kv = strsplit(parts{p}, '='); key = strtrim(kv{1}); val = strtrim(kv{2});
-    if any(strcmp(key, {'rho', 'rp', 'diag', 'ofs', 'dlog'})), o.(key) = str2double(val); else, o.(key) = val; end
+    if any(strcmp(key, {'rho', 'rp', 'diag', 'ofs', 'dlog', 'rhorp', 'bf', 'cpi', 'long'})), o.(key) = str2double(val); else, o.(key) = val; end
 end
+% calibration sensitivity (2026-12-07, second round):
+%   rhorp=<x>  risk-premium persistence (default 0.8; 0.9 for the data-based shock sizes of code/match_rp_scale.m)
+%   bf=<x>     imported share of household consumption BF_TOT (default: the model file's 0.2236)
+%   master=exp sector-specific exports (open_economy_network_chile_exp.mod), with kapex='k1,k2,k3'
+%   cpi=1      the rule responds to CPI inflation log(PIC) instead of the DC index piDC
+%   long=1     ALSO write, per rule AND per shock (unit shocks, rp=1), the loss pieces to <out>_long.csv
+%              (g_new, w1..w3, markup-gap covariances, policy-rate sum of squares, pass-through moments) and the
+%              steady-state sales needed for export-inclusive Domar weights to <out>_ss.csv. Losses are additive across
+%              shocks and scale with each shock's variance, so shock sizes are set ex post (code/analysis_sensitivity.py).
 % referee checks (2026-12-07):
 %   ofs=<x>   scale all imported-input shares Omega^F by x (used to hold m = lambda'OF fixed across densities)
 %   dlog=1    the rule responds to the depreciation log(S)-log(S(-1)) instead of the level log(S)
@@ -37,7 +46,8 @@ end
 D = 'results/density'; if ~exist(D, 'dir'), mkdir(D); end
 flexmat = fullfile(D, sprintf('flex_%s.mat', scen));
 
-txt = fileread(sprintf('open_economy_network_%s.mod', o.country));
+if strcmp(o.master, 'exp'), src = 'open_economy_network_chile_exp.mod'; else, src = sprintf('open_economy_network_%s.mod', o.country); end
+txt = fileread(src);
 rd = @(t) local_read(t);
 [OH0, OF] = rd(txt);
 if ~isempty(o.oh), [OH0, ~] = rd(fileread(sprintf('open_economy_network_%s.mod', o.oh))); end
@@ -61,6 +71,16 @@ for i = 1:3
     for j = 1:3, txt = sub(txt, sprintf('OH%d%d', i, j), OHf(i, j)); end
 end
 txt = regexprep(txt, '@#define REGIME = "\w+"', '@#define REGIME = "managed"');
+if ~isnan(o.bf), txt = sub(txt, 'BF_TOT', o.bf); end
+if ~isempty(o.kapex)
+    kx = str2double(strsplit(o.kapex, ','));
+    for i = 1:3, txt = sub(txt, sprintf('KAPEX%d', i), kx(i)); end
+end
+if o.cpi
+    pat = 'PHI_PI*piDC + PHI_Y*y_gap + PHI_S*log(S);';
+    if numel(strfind(txt, pat)) ~= 1, error('cpi: rule pattern not found once'); end
+    txt = strrep(txt, pat, 'PHI_PI*log(PIC) + PHI_Y*y_gap + PHI_S*log(S);');
+end
 if o.dlog
     n0 = numel(strfind(txt, 'PHI_S*log(S);'));
     if n0 ~= 1, error('dlog: rule pattern found %d times', n0); end
@@ -80,7 +100,8 @@ pn = cellstr(M_.param_names); en = cellstr(M_.exo_names); vn = cellstr(M_.endo_n
 gp = @(n) M_.params(find(strcmp(pn, n), 1)); ip = @(n) find(strcmp(pn, n), 1);
 if abs(gp('ALPHA3') - ALPHA(3)) > 1e-6 || abs(gp('OH32') - OFF(3, 2)) > 1e-6, error('substitution failed'); end
 if strcmp(mode, 'flex') && gp('DELTA3') < 0.99, error('flex substitution failed'); end
-M_.params(ip('RHO_RP')) = 0.8;
+M_.params(ip('RHO_RP')) = o.rhorp;
+if ~isnan(o.bf) && abs(gp('BF_TOT') - o.bf) > 1e-6, error('bf substitution failed'); end
 irp = find(strcmp(en, 'eps_rp'), 1);
 M_.Sigma_e(irp, irp) = M_.Sigma_e(irp, irp) * o.rp^2;
 
@@ -110,8 +131,20 @@ fprintf(fp, '%s,%s,%.4f,%.4f,%s\n', scen, o.country, o.rho, o.rp, strjoin(arrayf
     [ALPHA, reshape(OHf', 1, []), OF, gp('BH1'), gp('BH2'), gp('BH3'), gp('BF_TOT'), gp('ETA')], 'UniformOutput', false), ','));
 fclose(fp);
 
-vl = {'y_gap'; 'PI1'; 'PI2'; 'PI3'; 'P1'; 'P2'; 'P3'; 'MC1'; 'MC2'; 'MC3'};
-ss = cellfun(@(v) oo_.steady_state(strcmp(vn, v)), vl(5:10));
+vl = {'y_gap'; 'PI1'; 'PI2'; 'PI3'; 'P1'; 'P2'; 'P3'; 'MC1'; 'MC2'; 'MC3'; 'PIC'; 'S'; 'I'};
+ssv = @(v) oo_.steady_state(strcmp(vn, v));
+ss = cellfun(ssv, vl(5:10));
+if o.long
+    fs = [out_csv(1:end-4) '_ss.csv']; news = ~exist(fs, 'file'); fq = fopen(fs, 'a');
+    if news, fprintf(fq, 'scen,lam1,lam2,lam3,py1,py2,py3,ph_ch,pc_c,kap1,kap2,kap3,c_g\n'); end
+    py = [ssv('P1') * ssv('Y1'), ssv('P2') * ssv('Y2'), ssv('P3') * ssv('Y3')];
+    fprintf(fq, '%s,%s\n', scen, strjoin(arrayfun(@(x) sprintf('%.10g', x), [lam, py, ssv('PH') * ssv('CH'), ...
+        ssv('PC') * ssv('C'), kap, c_g], 'UniformOutput', false), ','));
+    fclose(fq);
+    fl = [out_csv(1:end-4) '_long.csv']; newl = ~exist(fl, 'file'); fidl = fopen(fl, 'a');
+    if newl, fprintf(fidl, 'scen,phi_pi,phi_y,phi_s,shock,status,g_new,w1,w2,w3,c11,c22,c33,c12,c13,c23,vi,pis,ds2\n'); end
+    sI = ssv('I'); sS = ssv('S');
+end
 if strcmp(o.grid, 'fine')
     [c, b, a] = ndgrid([0 0.05 0.1 0.15 0.2 0.25 0.3 0.4 0.5 0.75 1 1.5 2], [0 0.25 0.5 1 2], [1.5 3 5 10 20 50 100]);
 else
@@ -141,10 +174,27 @@ for q = 1:size(rules, 1)
         end
         v = [c_g * v(1), c_g * v(2), 0.5 * v(3)];
     end
+    if o.long
+        for k = 1:numel(en)
+            if st ~= 0
+                fprintf(fidl, '%s,%.4f,%.4f,%.4f,%s,%d%s\n', scen, rules(q, :), en{k}, st, repmat(',nan', 1, 13)); continue
+            end
+            g = @(x) local_get(oo_.irfs, [x '_' en{k}], H);
+            ys = g('y_gap'); w = zeros(1, 3);
+            for i = 1:3, w(i) = 0.5 * kap(i) * sum(g(sprintf('PI%d', i)).^2); end
+            mu = [g('P1') / ss(1) - g('MC1') / ss(4), g('P2') / ss(2) - g('MC2') / ss(5), g('P3') / ss(3) - g('MC3') / ss(6)];
+            Ck = mu' * mu;
+            sv = g('S') / sS; dS = [sv(1); diff(sv)]; pic = g('PIC');
+            fprintf(fidl, '%s,%.4f,%.4f,%.4f,%s,%d,%s\n', scen, rules(q, :), en{k}, st, strjoin(arrayfun(@(x) ...
+                sprintf('%.10g', x), [c_g * sum((ys - F.Yf(:, k)).^2), w, Ck(1,1), Ck(2,2), Ck(3,3), Ck(1,2), Ck(1,3), ...
+                Ck(2,3), sum((g('I') / sI).^2), sum(pic .* dS), sum(dS.^2)], 'UniformOutput', false), ','));
+        end
+    end
     fprintf(fid, '%s,%s,%.4f,%.4f,%.4f,%.4f,%.4f,%d,%.10g,%.10g,%.10g,%.10g,%.10g,%.10g,%.10g,%.10g,%.10g\n', ...
         scen, o.country, o.rho, o.rp, rules(q, :), st, v, C(1,1), C(2,2), C(3,3), C(1,2), C(1,3), C(2,3));
 end
 fclose(fid);
+if o.long, fclose(fidl); end
 fprintf('OK grid %s\n', scen);
 end
 

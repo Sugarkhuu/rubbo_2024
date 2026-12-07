@@ -19,4 +19,5 @@ cp soe_fx_presentation.pdf deliverables/2_presentation_Dec2.pdf
 cp speech_notes.md         deliverables/3_speech_notes.md
 cp supervisor_talking_points.md deliverables/3b_supervisor_talking_points.md
 [ -f framework_anatomy.pdf ] && cp framework_anatomy.pdf deliverables/4_framework_anatomy.pdf
+[ -f reviews/build_reviews.sh ] && bash reviews/build_reviews.sh > /dev/null
 echo "Updated deliverables/ on $(date '+%Y-%m-%d %H:%M')" | tee deliverables/LAST_UPDATED.txt

@@ -163,6 +163,37 @@ with the import price; it raises the loss at every $\phi_s$.
 \end{itemize}
 \end{frame}
 
+\begin{frame}{Backup: how robust is the case for leaning?}
+\scriptsize\textcolor{gray}{Chile, full loss, rule re-optimized on the fine grid. Value: \% of the plain rule's loss
+removed. $PT(0)$: impact pass-through at the baseline float (data 0.065).}\par
+\vspace{3pt}
+\footnotesize\setlength\tabcolsep{3.5pt}
+\par\centerline{\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Moderate (5,1)} & Strong & Opt. & \\
+ & best $\phi_s$ & $d$=1 & $d$=0 / 2 & value & value & $PT(0)$ \\
+\midrule
+Baseline (1\% shocks) & 0.20 & 12.4 & 4.9 / 18.4 & 9.4 & 1.1 & 0.23 \\
+Data-based shocks (half) & 0.15 & 10.7 & 3.4 / 18.5 & 3.7 & 0.6 & 0.20 \\
+Data-based shocks (full) & 0.25 & 14.5 & 5.3 / 21.7 & 0.3 & 0.1 & 0.22 \\
+Sector-specific exports & 0.25 & 16.5 & -- & 8.0 & 2.2 & 0.24 \\
+Export-incl.\ welfare weights & 0.25 & 15.6 & 6.5 / 23.4 & 7.7 & 1.3 & 0.23 \\
+Imports $\times$0.5 & 0.15 & 7.6 & -- & 4.5 & 1.1 & 0.14 \\
+Imports $\times$0.25 & 0.10 & 4.7 & -- & 1.7 & 0.4 & 0.09 \\
+CPI rule & 0.20 & 7.9 & 3.0 / 14.5 & 0.0 & 2.6 & 0.22 \\
+Depreciation $\Delta\log S$ & 0.30 & 2.8 & 1.5 / 4.8 & 2.7 & 0.3 & -- \\
+No gap response (5,0) & 0.15 & 36.9 & 32.0 / 39.0 & -- & -- & -- \\
+\bottomrule
+\end{tabular}}
+\vspace{4pt}
+\small
+\begin{itemize}\setlength\itemsep{2pt}
+\item Best $\phi_s$ stable (0.1--0.25); the gain rises with density in every check.
+\item Gain smaller with \hl{data-like pass-through}, a CPI rule, or a rule on the depreciation.
+\item A penalty on rate volatility does not make $\phi_\pi$ interior: the strongest response also stabilizes the rate.
+\end{itemize}
+\end{frame}
+
 \begin{frame}{Backup: value of the FX term by network density}
 \centering
 \includegraphics[width=0.8\textwidth]{figs/flexgap_value_network_d.pdf}
