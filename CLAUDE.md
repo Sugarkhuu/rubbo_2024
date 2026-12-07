@@ -116,8 +116,19 @@ gross-output weighted; aggregation-invariant measures agree at 3-sector and full
 | Czechia | 0.390 | 1.64 | **1.07** (1.13 full res) | 0.77 | 0.209 / 0.331 | 0.281 |
 Caveat: Korea's density is mostly WITHIN Manufacturing (diagonal), so the cross-sector-only measure ranks it below
 Chile; the model's dial scales only off-diagonal entries. Chile dial reference: multiplier 1.29/1.60/1.83/2.15 at d=0/1/1.5/2.
-Wider cross-country set: `code/density_icio.py` (UNTESTED parser) computes the same metrics for ~76 countries from an
-OECD ICIO CSV; OECD blocks automated downloads, so the user must download one year by hand into `data_calibration/icio/`.
+**ICIO panel (2026-12-07):** OECD ICIO 2025 edition (80 economies + ROW, 50 industries, 1995-2022, SML CSVs, one per
+year) in `data_calibration/<period>_SML/<year>_SML.csv` (2.2 GB, git-ignored). `code/density_icio.py [years]` ->
+`results/density/icio_panel.csv` (country x year; measures at 50 industries `_N` and at the model's 3-sector
+aggregation `_3`: dom_int, mult, imp_int, imp_tot, inherit, m = betaH'(I-OH)^-1 OF from HFCE, bf = imported HFCE share,
+offdiag/own, d_mult on the Chile dial). ~8 s per year. Fig `figs/make_density_icio_fig.py` -> `figs/density_icio.pdf`
+(NOT yet in paper/draft/slides). Checks vs the national tables: Chile ICIO 2022 dom .389 / mult 1.66 / m .172 / bf .21
+(BCCh 2023: .376/1.60/.158/.224); Korea .458/1.88/.213 (BoK .450/1.83/.213); Czechia .403/1.69/m .233 (.390/1.64/.281).
+Findings: (i) 2022 cross-section: denser economies are larger and less open, so multiplier vs m rank corr -0.26
+(vs direct import share -0.44, vs inherited share +0.94); Korea 6th / Czechia 26th / Chile 30th of 80 by multiplier.
+(ii) Over time the median multiplier FALLS 1.69 -> 1.62 (69% of economies less dense 1995-2022) while median m RISES
+0.116 -> 0.181 (81% rising; 2021-22 jump = import prices): imported inputs replace domestic links. (iii) Chile's density
+is stable (d_mult 1.05-1.15), its m rose .107 -> .172 (mostly 2022); Korea densifies (mult 1.78 -> 1.88); Czechia
+de-densifies (1.84 -> 1.69) with m stable high.
 **(b) Best rule vs density** (`code/density_rule_point.m` + `code/drive_density_rule.sh fine` ->
 `results/density/rule_grid_fine.csv`; `code/analysis_density_rule.py` -> `summary_fine.csv`; fig
 `figs/make_density_rule_fig.py` -> `figs/density_rule.pdf`). FULL loss (incl. cross-sector term); finer grid
@@ -150,7 +161,8 @@ Message: the network enters the DC index's FX term only via m~ = 1 - wc(1-m), m 
 household consumption); across 14 Chile variants best phi_s (moderate) has rank corr 0.97 with m (0.70 with the
 cross-sector share), strong-rule value 0.95. Own-sector loops in import-intensive Manufacturing matter most. Korea
 leans more because of its NETWORK, Czechia because of its IMPORT SHARES. Optimized-rule values are less ordered by m.
-Next: run ICIO metrics (import content of consumption by country) once the CSV is downloaded.
+Next (offered, not done): put the ICIO panel into the paper (Sec 8.1 cross-section + time trend, figure
+density_icio) and map each country-year's m to the model-implied best phi_s via the Chile m-relationship.
 
 ## Open decisions / immediate next steps
 1. **Framing of the FX-term result (user to decide, raised 2026-11-25, NOT applied):** current text says the FX term

@@ -93,3 +93,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# OECD ICIO raw tables (2.2 GB)
+data_calibration/*_SML/
