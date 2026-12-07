@@ -99,11 +99,11 @@ All shocks & closed-economy gap & 3.1 & 4.0 & 5.6 & 10.5 \\
 \begin{itemize}\setlength\itemsep{3pt}
 \item Export-demand shocks move output and the exchange rate with flexible prices too:
 \hl{efficient}, but costs under the closed-economy gap (output-gap loss 0.35 vs.\ 0.02, $\phi_s=0.3$).
-\item Risk-premium moves stay costly under both gaps $\Rightarrow$ \hl{inefficient} (Prop.~2: $q\neq q^{\text{flex}}$).
+\item Risk-premium moves stay costly under both gaps $\Rightarrow$ \hl{inefficient} ($q\neq q^{\text{flex}}$).
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Backup: Proposition 2 --- the divine coincidence breaks, and what remains}
+\begin{frame}{Backup: breakdown of the divine coincidence (closed-economy gap)}
 \textbf{(a)} With imported inputs ($m\equiv\bm\lambda^\top\bm\Omega^F>0$) \hl{no inflation index is free of cost-push}.
 \\[4pt]
 \textbf{(b)} Under the maintained approximation, with $q_t=p^F_t-\bm\beta^{H\top}\bm p_t$ (real import price):
@@ -180,6 +180,7 @@ Sector-specific exports & 0.25 & 16.5 & -- & 8.0 & 2.2 & 0.24 \\
 Export-incl.\ welfare weights & 0.25 & 15.6 & 6.5 / 23.4 & 7.7 & 1.3 & 0.23 \\
 Imports $\times$0.5 & 0.15 & 7.6 & -- & 4.5 & 1.1 & 0.14 \\
 Imports $\times$0.25 & 0.10 & 4.7 & -- & 1.7 & 0.4 & 0.09 \\
+Import prices sticky in pesos & 0.15 & 7.0 & 1.3 / 13.5 & 1.5 & 0.0 & 0.08 \\
 CPI rule & 0.20 & 7.9 & 3.0 / 14.5 & 0.0 & 2.6 & 0.22 \\
 Depreciation $\Delta\log S$ & 0.30 & 2.8 & 1.5 / 4.8 & 2.7 & 0.3 & -- \\
 No gap response (5,0) & 0.15 & 36.9 & 32.0 / 39.0 & -- & -- & -- \\
@@ -189,8 +190,39 @@ No gap response (5,0) & 0.15 & 36.9 & 32.0 / 39.0 & -- & -- & -- \\
 \small
 \begin{itemize}\setlength\itemsep{2pt}
 \item Best $\phi_s$ stable (0.1--0.25); the gain rises with density in every check.
-\item Gain smaller with \hl{data-like pass-through}, a CPI rule, or a rule on the depreciation.
-\item A penalty on rate volatility does not make $\phi_\pi$ interior: the strongest response also stabilizes the rate.
+\item Gain smaller with \hl{data-like pass-through} (scaled imports or peso-sticky import prices), a CPI rule, or a
+rule on the depreciation.
+\item A rate-volatility penalty does not make $\phi_\pi$ interior; a CPI rule does: $(10,2,0.2)$, FX value 2.6\%.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: a utility-based check of the welfare function}
+\scriptsize\textcolor{gray}{U: household welfare to second order in the nonlinear model (price dispersion, production
+subsidy), relative to the flexible-price economy; Q: the quadratic (full) loss. $\times10^{-4}$, all shocks 1\%. Leaning:
+\% of the loss removed by the best $\phi_s$ (in parentheses), $\phi_s\in\{0,.1,.2,.3,.5,1\}$.}\par
+\vspace{3pt}
+\footnotesize\setlength\tabcolsep{3.5pt}
+\par\centerline{\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{$d=0$} & \multicolumn{2}{c}{$d=1$ (Chile)} & \multicolumn{2}{c}{$d=2$} \\
+ & U & Q & U & Q & U & Q \\
+\midrule
+Float, baseline rule & 17.5 & 20.3 & 24.3 & 30.3 & 42.1 & 66.0 \\
+Peg & 32.2 & 74.6 & 33.3 & 106.0 & 36.2 & 195.6 \\
+Peg / float & 1.83 & 3.68 & \textbf{1.37} & \textbf{3.50} & 0.86 & 2.96 \\
+Peg / leaning float & 4.2 & 7.2 & 3.4 & 6.8 & 2.5 & 5.2 \\
+Leaning, baseline (1.5,.5) & 56 (.3) & 49 (.2) & 60 (.3) & 48 (.2) & 66 (.5) & 43 (.3) \\
+Leaning, moderate (5,1) & 12 (.2) & 5 (.1) & 25 (.5) & 12 (.2) & 44 (1) & 18 (.5) \\
+Leaning, strong (20,0) & 4.9 (.2) & 5.5 (.1) & 4.5 (.2) & 9.0 (.2) & 3.2 (.1) & 15.5 (.2) \\
+\bottomrule
+\end{tabular}}
+\vspace{4pt}
+\small
+\begin{itemize}\setlength\itemsep{2pt}
+\item \hl{Leaning survives}: best $\phi_s$ small and positive; gain at realistic rules as large or larger, rising with $d$.
+\item \hl{The peg's margin shrinks}: risk premium under the peg costs 16 (U) vs 66 (Q). Output (Domar) $-4.4\%$, but
+hours $-0.8\%$, consumption $-3.0\%$.
+\item The peg still loses to a float that leans (2.5--4.2$\times$).
 \end{itemize}
 \end{frame}
 
@@ -226,7 +258,7 @@ Loss cut by FX term (\%) & $d$=0 & 0.5 & 1 & 1.5 \\
 \vspace{4pt}
 \begin{itemize}\setlength\itemsep{3pt}
 \item Against real shocks alone the optimized rule gains \hl{nothing} from the FX term; the moderate rule gains even then.
-\item The \hl{network} raises the value under both rules (higher $\tilde m$, Prop.~2).
+\item The \hl{network} raises the value under both rules (higher $\tilde m$).
 \end{itemize}
 \end{frame}
 

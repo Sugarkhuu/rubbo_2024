@@ -63,7 +63,8 @@ stickiness, risk premium. Calibrated to \textbf{Chile}.
 \textbf{Findings}
 \begin{enumerate}\setlength\itemsep{4pt}
 \item The exchange rate is a \hl{cost-push in every sector}; only \hl{inefficient} moves are costly.
-\item A \hl{peg} costs 3.5$\times$ a float, mostly from risk-premium shocks; most when \hl{large sectors are sticky}.
+\item A \hl{peg} costs 3.5$\times$ a float (1.4$\times$ under utility-based welfare), mostly from risk-premium
+shocks; it loses to a float that \hl{leans a little} under both measures.
 \item Leaning a little helps; less so the \hl{stronger the inflation response}.
 \item \hl{Imported inputs} and the \hl{network} make leaning more valuable; the import content of consumption
 counts, not where imports enter.
@@ -113,14 +114,14 @@ production structure scales the cost of \emph{inefficient} FX moves.
 Log marginal cost:
 \[ mc_{it}=\alpha_iw_t+\sum_j\Omega^H_{ij}p_{jt}+\Omega^F_i\,p^F_t-\log A_{it},\qquad p^F_t\equiv e_t+p^*_t \]
 \begin{itemize}\small\setlength\itemsep{4pt}
-\item Imports priced in dollars: $P^F_t=\mathcal E_tP^*_t$.
+\item Imports priced in foreign currency (producer-currency pricing): $P^F_t=\mathcal E_tP^*_t$.
 \item \hl{Costs travel downstream}: import centrality $M_i=[(I-\Omega^H)^{-1}\bm\Omega^F]_i$.
 \item \hl{Domar weights} $\bm\lambda^\top=\bm\beta^{H\top}(I-\Omega^H)^{-1}$: suppliers inherit weight from customers.
 \item Sector-specific Calvo stickiness $\delta_i$.
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Monetary policy: float or peg}
+\begin{frame}{Monetary policy: float, lean or peg}
 \[ \log\frac{1+i_t}{1+\bar\imath}=\phi_\pi\,\pi^{DC}_t+\phi_y\,\tilde y_t+\phi_s\log S_t \]
 \where{$\pi^{DC}_t$: inflation weighted towards large, sticky sectors (Theory).}
 \begin{itemize}\setlength\itemsep{6pt}
@@ -269,7 +270,8 @@ Loss ($\times10^{-4}$) & Float & Peg \\
 \vspace{4pt}
 \small
 \begin{itemize}\setlength\itemsep{1pt}
-\item Peg: \hl{3.5$\times$ the float's loss}, mostly \emph{output gap}.
+\item Peg: \hl{3.5$\times$ the float's loss}, mostly \emph{output gap} (1.4$\times$ under utility-based welfare:
+the Domar output gap overstates the cost; backup).
 \begin{itemize}
 \item Even with \hl{no premium shock} under the peg, it loses (peg/float 1.3): its rate cannot respond to real
 shocks.
@@ -308,7 +310,7 @@ Peg / Float & 10.7 & 9.6 & 6.9 & 3.7 & \textbf{3.5} & 3.0 & 1.8 & 1.5 & 1.2 \\
 
 
 
-\begin{frame}{Should a floating central bank lean against the exchange rate?}
+\begin{frame}{Lean a little: best $\phi_s\approx0.2$; the gain shrinks with $\phi_\pi$}
 \vspace{4pt}
 \footnotesize\setlength\tabcolsep{3.5pt}
 \par\centerline{\begin{tabular}{l:*{7}{c}@{\hspace{9pt}}c@{\hspace{9pt}}c}
@@ -328,8 +330,8 @@ Loss cut $=1-\mathbb W(\text{best }\phi_s)/\mathbb W(\phi_s{=}0)$.\par}
 \item Best $\phi_s=0.2$ under every rule (0.15--0.25 on a finer grid); larger $\phi_s$ $\Rightarrow$ loss rises
 towards the peg's.
 \item Loss cut \hl{shrinks with $\phi_\pi$}: 48\% $\to$ 1\%.
-\item Best $\phi_s$ \hl{robust} (0.1--0.25 across calibration checks); the gain is not: 3\% on $\Delta\log S$, 5\% with
-data-like pass-through (moderate rule).\end{itemize}
+\item Best $\phi_s$ \hl{robust} (0.1--0.25 across calibration checks, also under utility-based welfare); the gain is
+not: 3\% on $\Delta\log S$, 5--7\% with data-like pass-through (moderate rule).\end{itemize}
 \end{frame}
 
 \begin{frame}{Network density: lean more in denser networks}
@@ -380,8 +382,8 @@ economies: density and imports partly offset, so $m$ is the better guide.
 \begin{frame}{Conclusion}
 \begin{itemize}\setlength\itemsep{10pt}
 \item \textbf{Theory:} the exchange rate is a \hl{cost-push in every sector}; only \hl{inefficient} moves are costly.
-\item \textbf{Don't peg:} 3.5$\times$ the float's loss, mostly from \hl{risk-premium} shocks; costliest when
-\hl{large sectors are sticky} (up to 11$\times$).
+\item \textbf{Don't peg; float and lean:} 3.5$\times$ the float's loss (1.4$\times$ under utility-based welfare),
+mostly from \hl{risk-premium} shocks; 2.5--4$\times$ a float that leans, under both measures.
 \item \textbf{Lean a little:} best $\phi_s=0.2$ on top of a rule targeting \hl{size $\times$ stickiness} inflation;
 the gain \hl{shrinks with $\phi_\pi$} (48\% $\to$ 1\%).
 \item \textbf{Structure:} \hl{imported inputs} and the \hl{network} make leaning more valuable; the import content

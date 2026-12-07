@@ -17,6 +17,8 @@ SYM, OUT = (r'\rho', 'density_rule_paper') if DIAL == 'rho' else ('d', 'density_
 s = pd.read_csv(os.path.join(ROOT, 'results', 'density', 'summary_fine.csv'))
 dens = pd.read_csv(os.path.join(ROOT, 'results', 'density', 'density_across_countries.csv'))
 dm = dens[dens.resolution == '3-sector'].set_index('country').d_mult
+dial = s.scen.str.fullmatch(r'(chile|korea|czechia)_d[0-9.]+')   # density dial only, no feature/robustness runs
+s = s[dial]
 ch = s[s.country == 'chile'].sort_values('d')
 ctry = s[(s.country != 'chile') & (s.d == 1)].set_index('country')
 
@@ -27,28 +29,27 @@ series_a = [('phis_base', r'baseline $(1.5,\,0.5)$', RAMP[0]), ('phis_mod', r'mo
 series_b = [('val_mod', r'moderate $(5,\,1)$', RAMP[1]), ('val_pi20', r'strong $(20,\,0)$', RAMP[2]),
             ('val_opt_sg', r'optimized ($\phi_\pi\leq 50$)', RAMP[3])]
 
+plt.rcParams.update({'font.size': 12, 'xtick.labelsize': 11, 'ytick.labelsize': 11, 'axes.labelsize': 12})
 fig, (a, b) = plt.subplots(1, 2, figsize=(9.6, 3.7))
 for col, lab, c in series_a:
     a.plot(ch.d, ch[col], '-o', color=c, lw=2, ms=5, label=lab)
 a.set_ylabel(r'best $\phi_s$')
-a.set_title(r'A. Best FX coefficient $\phi_s$', loc='left', fontsize=10, color=INK)
+a.set_title(r'A. Best FX coefficient $\phi_s$', loc='left', fontsize=14, color=INK)
 for col, lab, c in series_b:
     b.plot(ch.d, ch[col], '-o', color=c, lw=2, ms=5, label=lab)
 b.set_ylabel('loss removed by the FX term (%)')
-b.set_title('B. Value of the FX term', loc='left', fontsize=10, color=INK)
+b.set_title('B. Value of the FX term', loc='left', fontsize=14, color=INK)
 for x, col in [(a, 'phis_mod'), (b, 'val_mod')]:
     for cty in ['korea', 'czechia']:
         x.plot(dm[cty], ctry.loc[cty, col], 'o', mfc='white', mec=ORANGE, mew=2, ms=8, zorder=5)
         x.annotate(cty.capitalize(), (dm[cty], ctry.loc[cty, col]), xytext=(6, 4), textcoords='offset points',
-                   fontsize=8, color=INK)
+                   fontsize=11.2, color=INK)
 for x in (a, b):
     x.set_xlabel(rf'network density ${SYM}$ (Chile data $=1$)')
     x.axvline(1, color=GRID, lw=1, zorder=0)
     x.grid(axis='y', color=GRID, lw=0.8)
     for sp in ['top', 'right']: x.spines[sp].set_visible(False)
-    x.legend(frameon=False, fontsize=8, loc='upper left')
-fig.text(0.01, -0.02, 'Lines: Chile model along the density dial. Hollow markers: Korea / Czechia models at their own '
-         'data (moderate rule), placed at the density with the same output multiplier.', fontsize=7.5, color='#52514e')
+    x.legend(frameon=False, fontsize=11.2, loc='upper left')
 fig.tight_layout()
 for ext in ['pdf', 'png']:
     fig.savefig(os.path.join(ROOT, 'figs', f'{OUT}.{ext}'), bbox_inches='tight', dpi=200)

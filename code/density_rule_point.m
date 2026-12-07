@@ -19,18 +19,20 @@ function density_rule_point(mode, scen, optstr, out_csv)
 addpath('C:\dynare\6.3\matlab');
 global oo_ M_ options_
 o = struct('country', 'chile', 'rho', 1, 'rp', 1, 'grid', 'fine', 'oh', '', 'of', '', 'diag', 1, 'link', '', ...
-    'ofs', 1, 'dlog', 0, 'rhorp', 0.8, 'bf', NaN, 'master', '', 'kapex', '', 'cpi', 0, 'long', 0);
+    'ofs', 1, 'dlog', 0, 'rhorp', 0.8, 'bf', NaN, 'master', '', 'kapex', '', 'cpi', 0, 'long', 0, 'lcp', 0);
 parts = strsplit(optstr, ';');
 for p = 1:numel(parts)
     if isempty(strtrim(parts{p})), continue; end
     kv = strsplit(parts{p}, '='); key = strtrim(kv{1}); val = strtrim(kv{2});
-    if any(strcmp(key, {'rho', 'rp', 'diag', 'ofs', 'dlog', 'rhorp', 'bf', 'cpi', 'long'})), o.(key) = str2double(val); else, o.(key) = val; end
+    if any(strcmp(key, {'rho', 'rp', 'diag', 'ofs', 'dlog', 'rhorp', 'bf', 'cpi', 'long', 'lcp'})), o.(key) = str2double(val); else, o.(key) = val; end
 end
 % calibration sensitivity (2026-12-07, second round):
 %   rhorp=<x>  risk-premium persistence (default 0.8; 0.9 for the data-based shock sizes of code/match_rp_scale.m)
 %   bf=<x>     imported share of household consumption BF_TOT (default: the model file's 0.2236)
 %   master=exp sector-specific exports (open_economy_network_chile_exp.mod), with kapex='k1,k2,k3'
 %   cpi=1      the rule responds to CPI inflation log(PIC) instead of the DC index piDC
+%   lcp=<x>    import prices sticky in pesos: Calvo importers with reset probability x (0 = producer-currency
+%              pricing, the baseline); the flex twin sets x = 0.999
 %   long=1     ALSO write, per rule AND per shock (unit shocks, rp=1), the loss pieces to <out>_long.csv
 %              (g_new, w1..w3, markup-gap covariances, policy-rate sum of squares, pass-through moments) and the
 %              steady-state sales needed for export-inclusive Domar weights to <out>_ss.csv. Losses are additive across
@@ -85,6 +87,20 @@ if o.dlog
     n0 = numel(strfind(txt, 'PHI_S*log(S);'));
     if n0 ~= 1, error('dlog: rule pattern found %d times', n0); end
     txt = strrep(txt, 'PHI_S*log(S);', 'PHI_S*(log(S)-log(S(-1)));');
+end
+if o.lcp > 0
+    dF = o.lcp; if strcmp(mode, 'flex'), dF = 0.999; end
+    if numel(strfind(txt, 'PFH = S*PF;')) ~= 2, error('lcp: PFH pattern'); end
+    txt = regexprep(txt, '(?m)^var\s*$', sprintf('var\n  X1_F X2_F PSTARF PIF'), 'once');
+    im = regexp(txt, '(?m)^model;', 'once');
+    txt = [txt(1:im - 1) sprintf('parameters DELTAF;\nDELTAF = %.6f;\n', dF) txt(im:end)];
+    blk = sprintf(['X1_F = (S*PF/PFH)*IM + (1-DELTAF)*BETA*(C(+1)/C)^(-GAMMA)*PIF(+1)^EPS*X1_F(+1);\n' ...
+        'X2_F = IM + (1-DELTAF)*BETA*(C(+1)/C)^(-GAMMA)*PIF(+1)^(EPS-1)*X2_F(+1);\n' ...
+        'PSTARF = X1_F/X2_F;\n1 = (1-DELTAF)*PIF^(EPS-1) + DELTAF*PSTARF^(1-EPS);\nPFH = PIF*PFH(-1);']);
+    k = strfind(txt, 'PFH = S*PF;'); k = k(1);          % the model-block occurrence comes first
+    if k > regexp(txt, '(?m)^steady_state_model;', 'once'), error('lcp: order'); end
+    txt = [txt(1:k - 1) blk txt(k + numel('PFH = S*PF;'):end)];
+    txt = strrep(txt, 'IM = PH*EX/PFH;', sprintf('IM = PH*EX/PFH;\nPIF = 1; PSTARF = 1; X1_F = IM/(1-(1-DELTAF)*BETA); X2_F = X1_F;'));
 end
 if strcmp(mode, 'flex')
     for i = 1:3, txt = regexprep(txt, sprintf('(?m)^DELTA%d\\s*=\\s*[\\d.]+;', i), sprintf('DELTA%d = 0.999;', i)); end

@@ -36,4 +36,11 @@ run sens_d2_cpi "country=chile;rho=2;cpi=1"
 # (e) lower pass-through: imported consumption share and imported-input shares scaled down together
 run sens_d1_pt50 "country=chile;rho=1;bf=0.1118;ofs=0.5"
 run sens_d1_pt25 "country=chile;rho=1;bf=0.0559;ofs=0.25"
+# (f) import prices sticky in pesos (local-currency pricing by importers), reset probability 0.5 / 0.25 per quarter
+run sens_d1_lcp50 "country=chile;rho=1;lcp=0.5"
+run sens_d1_lcp25 "country=chile;rho=1;lcp=0.25"
+run sens_d0_lcp25 "country=chile;rho=0;lcp=0.25"
+run sens_d2_lcp25 "country=chile;rho=2;lcp=0.25"
+run sens_d0_lcp50 "country=chile;rho=0;lcp=0.5"
+run sens_d2_lcp50 "country=chile;rho=2;lcp=0.5"
 echo DONE > $D/done_sens.txt

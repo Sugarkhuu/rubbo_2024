@@ -17,6 +17,7 @@ grp = [('chile_diag0', 'no own-sector use', ORANGE, 'v'), ('chile_diag2', 'own-s
        ('chile_goods0', 'no Resource–Manuf. links', GREEN, 'p'),
        ('chile_ohKR', r"Korea's network $\Omega^H$", PURPLE, 'D'), ('chile_ofKR', r"Korea's import shares $\Omega^F$", PURPLE, 's'),
        ('chile_ohCZ', r"Czechia's network $\Omega^H$", RED, 'D'), ('chile_ofCZ', r"Czechia's import shares $\Omega^F$", RED, 's')]
+plt.rcParams.update({'font.size': 12, 'xtick.labelsize': 11, 'ytick.labelsize': 11, 'axes.labelsize': 12})
 fig, axs = plt.subplots(1, 3, figsize=(11, 3.6))
 for ax, col, ttl in [(axs[0], 'phis_mod', r'A. Best $\phi_s$, moderate rule'),
                      (axs[1], 'val_mod', 'B. Value of FX term, moderate rule (%)'),
@@ -26,11 +27,11 @@ for ax, col, ttl in [(axs[0], 'phis_mod', r'A. Best $\phi_s$, moderate rule'),
         r = d[d.scen == s].iloc[0]
         ax.plot(r.m, r[col], mm, mfc='white', mec=c, mew=2, ms=7, zorder=5, label=lab)
     ax.set_xlabel(r"import content of consumption $m$")
-    ax.set_title(ttl, loc='left', fontsize=9.5, color=INK)
+    ax.set_title(ttl, loc='left', fontsize=13.3, color=INK)
     ax.grid(axis='y', color=GRID, lw=0.8)
     for sp in ['top', 'right']: ax.spines[sp].set_visible(False)
 h, l = axs[0].get_legend_handles_labels()
-fig.legend(h, l, loc='lower center', ncol=5, frameon=False, fontsize=7.5, bbox_to_anchor=(0.5, -0.13))
+fig.legend(h, l, loc='lower center', ncol=4, frameon=False, fontsize=10.5, bbox_to_anchor=(0.5, -0.26))
 fig.tight_layout()
 for ext in ['pdf', 'png']:
     fig.savefig(os.path.join(ROOT, 'figs', f'density_features.{ext}'), bbox_inches='tight', dpi=200)

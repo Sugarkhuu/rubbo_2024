@@ -6,7 +6,7 @@ structure shape the cost of exchange-rate movements and the value of leaning aga
 Builds on Rubbo (2024, closed economy). Supervisors: Christian, Benny, Adam (feedback in `speech_feedback_20260722.txt`).
 Bonn internal seminar: **2026-12-02**.
 
-# STATE OF THE PAPER (2026-12-07) — read this first
+# STATE OF THE PAPER (2026-12-07, third round) — read this first
 
 **Status: publication-/presentation-ready draft.** Paper `dissertation.tex` (141 pp.), working draft
 `working_draft.tex` (64 pp.), slides `draft_slides.tex` (23 frames) + `draft_slides_backup.tex` (27 pp.) all compile
@@ -63,13 +63,34 @@ IRF legends now on the full loss (`figs/make_irf_grid.py`, larger fonts); intro 
 m and sticky-sector weights, not inherited impact exposure; language leftovers fixed (Equation count paragraph,
 pmatrix, Silva merged, appendix headings title case).
 
-**Open items (need new modelling, not done):** discipline for phi_pi (the volatility penalty does not do it: effective
-lower bound or estimated rules); full open-economy second-order loss (RER / trade-imbalance terms) or a utility-based
-second-order check on the flex gap; peso-sticky import prices (LCP) instead of scaled import shares for pass-through;
-full Prop 2(b) index equation in the main text; sector-specific exports as the BASELINE (only a robustness row now, at
-d=1); real terms-of-trade channel for the export price; appendices still on the two-part loss; density figures on
-slides still have small fonts; abstract ~350 words. Older open decisions below (FX-term framing, upstreamness
-IRFs) still apply. Nothing beyond 1f52ebf6 is pushed; push only if asked.
+**Third round (2026-12-07, all referee/language comments addressed; status in `reviews/00_status.md`).**
+- **Utility-based welfare** (paper/draft Sec 7.4 `sec:utility`, `tab:utility`; backup slide): `code/welfare_point.m`
+  (adds Calvo dispersion DSP_i to factor demands, production subsidy MUW=1, UTIL/WELF; order 2, conditional at ss;
+  loss = (1-beta)(W_flex - W)*1e4; per shock + all) + `code/drive_welfare.sh` (d=0,1,2) -> `results/welfare2/welfare.csv`;
+  `code/analysis_welfare2.py` -> `compare.csv` (Q from the fine grid; peg Q hard-coded 74.6/106.0/195.6).
+  U vs Q: float 17.5/20.3, 24.3/30.3, 42.1/66.0; peg 32.2/74.6, 33.3/106.0, 36.2/195.6; peg/float U 1.83/1.37/0.86 vs Q
+  3.68/3.50/2.96; peg / best leaning baseline rule U 4.2/3.4/2.5 (Q 7.2/6.8/5.2). Leaning (% removed, best phi_s) U vs Q:
+  baseline 56/60/66 vs 49/48/43; moderate 12/25/44 vs 5/12/18; strong 4.9/4.5/3.2 vs 5.5/9.0/15.5. Peg RP shock U 16.0 vs
+  Q 65.7 (`code/check_peg_cy.m`: RP under peg, Domar y_gap -4.4%, C -3.0%, L -0.8%). Headline now "don't peg; float and
+  lean": 3.5x (quadratic), 1.4x (utility), 2.5-4.2x a leaning float.
+- **Prop 3 numerical check** (`code/check_pc_flex.m` + `code/drive_pccheck.sh` -> `results/pccheck/*.mat`;
+  `code/check_pc_flex.py` -> `pccheck_summary.csv`): Calvo step and price block + labor supply exact
+  (K(piDC - rho piDC') = (1-m)(gamma c~ + varphi l~) + mtilde q~, 0.000 unexplained); with the Domar y_gap in place of
+  c~, l~ it fails (y~ ~4x c~, l~): the approximation is C=Y=L. Paragraph "A numerical check" after the proof.
+- **LCP** (`density_rule_point.m` option `lcp=<deltaF>`: Calvo importers in pesos): reset 0.5 -> PT(0) .084, moderate
+  best .15 / 7.0% (d=0 1.3, d=2 13.5), strong 1.5, opt 0; reset .25 -> PT .029, 3.6% (0.0/9.9), strong 0. Rows in
+  tab:sensitivity; "5-7% with data-like pass-through" in abstract/intro/conclusion/slides.
+- CPI rule = discipline for phi_pi: optimized CPI rule interior (10,2,.2), value 2.6% (corner paragraph Sec 7.1).
+- Prop 2(b) full equation `eq:dc_full` (paper); abstract cut to ~320 words (paper and draft); QWXZ section and Remark 1
+  halved; Calvo source sentence (Medina, Rappoport and Soto 2007, Central Bank of Chile WP 432 -- user to verify the
+  reference); "Managed float" naming; density figures x1.4 fonts, footnotes dropped; `make_density_rule_fig.py` now
+  filters the density-dial scenarios (summary_fine.csv also holds feature/robustness rows); slide titles.
+
+**Open items (need new modelling, not done):** an analytical open-economy second-order loss (the utility check is
+numerical); quadratic loss uses the Domar gross-output gap, which overstates output costs vs consumption/hours (a
+consumption-and-hours gap in the loss would align Q with U); sector-specific exports as the BASELINE (robustness row
+only); real terms-of-trade channel for the export price; appendices still on the two-part loss. Older open decisions
+below (FX-term framing, upstreamness IRFs) still apply. Nothing beyond 1f52ebf6 is pushed; push only if asked.
 
 # HANDOVER STATUS (2026-11-27)
 
