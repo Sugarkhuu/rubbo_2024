@@ -6,16 +6,58 @@ structure shape the cost of exchange-rate movements and the value of leaning aga
 Builds on Rubbo (2024, closed economy). Supervisors: Christian, Benny, Adam (feedback in `speech_feedback_20260722.txt`).
 Bonn internal seminar: **2026-12-02**.
 
-# HANDOVER STATUS (2026-11-27) — read this first
+# STATE OF THE PAPER (2026-12-07) — read this first
+
+**Status: publication-/presentation-ready draft.** Paper `dissertation.tex` (138 pp.), working draft
+`working_draft.tex` (62 pp.), slides `draft_slides.tex` (23 frames) + `draft_slides_backup.tex` (26 pp.) all compile
+with 0 errors, 0 undefined references and no overfull boxes > 5pt (draft has one 0.8pt); slides render-checked for
+overflow. Last full build via `bash update_deliverables.sh` on 2026-12-07.
+
+**What the paper is now.** "Exchange Rates and Production Networks": in a multi-sector NK small open economy with a
+domestic network and imported inputs, (i) the exchange rate is a cost-push in every sector and the divine coincidence
+breaks; only INEFFICIENT exchange-rate moves (q != q^flex, mainly risk-premium shocks) create a trade-off; (ii) don't
+peg (3.5x the float's loss at the baseline rule, mostly risk premium); (iii) lean a little (best phi_s ~0.2; value
+48/12/9/1% at baseline/moderate/strong/optimized rules, full loss); (iv) denser networks call for more leaning
+(moderate rule best phi_s 0.1 -> 0.4, value 5 -> 18% from d=0 to 2); the import content of household consumption m is
+the best single guide to which network features matter (own-sector loops in import-intensive sectors most), but density
+matters beyond m; (v) across 80 economies (OECD ICIO 1995-2022) networks got sparser but m rose, so the model-implied
+phi_s rose (median 0.13 in 1995 -> 0.21 in 2019); density is unrelated to income.
+
+**Three independent reviews (2026-12-07: referee, numbers consistency, language).** Verdict: solid chapter; main
+referee concerns were (1) the optimized rule is a corner of phi_pi (no rate-volatility cost), (2) welfare is an
+approximation without RER / trade-imbalance terms, (3) "density matters only through m" overclaimed, (4) the rule
+responds to the LEVEL of S (part of the value may be price-level anchoring), (5) PCP + 22% imported consumption gives
+3x the data's pass-through, (6) peg/float ratio sensitive to export allocation (2.3) and shock sizes (1.4-11).
+Fixes applied in paper, draft and slides: typos/quotes, consistent m naming, softened claims (abstract, intro,
+Sec 8, conclusion), caveats for (1), (2), (5), (6), stale appendix numbers, Rubbo framing, layout (resizebox tables,
+emergencystretch, split equations), IRF legends flagged as two-part loss, implied phi_s endpoint 2019.
+Two new robustness runs (`code/drive_referee_checks.sh`, rows in `results/density/rule_grid_fine.csv`, summary
+`summary_fine.csv`), now in the paper (Sec 7 "Level or depreciation", Sec 8.4 "Density matters beyond m"), draft,
+slides:
+- **m held fixed** (option `ofs=<x>` scales Omega^F so m = 0.158): moderate value d=0 -> 2 6.8 -> 16.2% (vs 4.9 -> 18.4%),
+  best phi_s .15 -> .30; strong 6.5 -> 13.3%; diag x0 2.5%, diag x2 8.0%. m accounts for ~1/3 of the density effect.
+- **Depreciation rule** (option `dlog=1`: PHI_S*(log S - log S(-1))): at d=1 value 16.5% baseline (48.7 level), 2.8%
+  moderate (12.4), 2.7% strong (9.4), 0.3% optimized (1.1); still rises with density (moderate 1.5 -> 4.8%, strong
+  1.2 -> 5.4%; best coef .15 -> .75). Part of "leaning" is level anchoring.
+
+**Open items (need new modelling, not done):** rule optimized with an interest-rate-volatility penalty (interior
+phi_pi); full open-economy second-order loss (RER / trade-imbalance terms) or a utility-based second-order check on the
+flex gap; data-based shock sizes in the main tables; lower pass-through (LCP / peso-sticky import prices / distribution
+margins); CPI-targeting rule as a comparison; export-inclusive Domar weights; full Prop 2(b) index equation in the
+main text; sector-specific exports as baseline; IRF legends regenerated on the full loss; real terms-of-trade channel
+for the export price; appendices still on the two-part loss. Older open decisions below (FX-term framing, upstreamness
+IRFs) still apply. Nothing beyond 1f52ebf6 is pushed; push only if asked.
+
+# HANDOVER STATUS (2026-11-27)
 
 ## Deliverables (sources in repo root; `deliverables/` holds COPIES)
 After editing any source run `bash update_deliverables.sh` (recompiles all five .tex files and recopies).
 
 | Source | Copy in `deliverables/` | State |
 |---|---|---|
-| `dissertation.tex` | `1_paper.pdf` (136 pp.) | **Restructured 2026-12-03 around the Dec 2 deck**: Intro, Lit, Model, Theory, Data, Results I (IRFs, peg vs float by shock/component, network x stickiness), Results II (phi_s table, structural features, gap benchmark), NEW Sec 8 Network density (across countries + best rule vs density), Conclusion. Main text = FULL loss (incl. cross-sector); everything else moved (not deleted) to appendices A-J (proofs, model, calibration, baseline-rule details, optimal-rule details, countries/full res, robustness, empirical, extended discussion, data) which keep the TWO-PART loss (note at the start of App. D). Export price presented as a shifter of export demand (no ToT). Old version: git history before this date. |
-| `working_draft.tex` | `ExchangeRates_ProductionNetworks_draft.pdf` (61 pp.) | Short version for supervisors (file name chosen by the user). **Rebuilt 2026-12-03 from the paper** (script logic: paper abstract+intro and Results I/II/Density/Conclusion text, the draft's own condensed lit/model/theory/calibration, density called d, no limitations / next-steps paragraphs, no orange boxes -- discussed in person, see `supervisor_talking_points.md`); its old results sections are now its appendix (two-part loss). |
-| `draft_slides.tex` (+ `draft_slides_backup.tex`, shared `slides_preamble.tex`) | `ExchangeRates_ProductionNetworks_slides.pdf` (19 main) + `..._slides_backup.pdf` (21 backup, separate file since 2026-11-30); 4:3, single column, 10pt | **The deck for Dec 2 (user's choice, 2026-11-27).** Restructured 2026-11-27, order since 2026-11-30: intro, model, theory (2 slides), calibration + IRFs, Results I peg vs float only (managed float appears only in Results II as the FX term, and in backup; since 2026-12-01) + network x stickiness (the peg's-margin slide folded into the decomposition slide as a bullet, 2026-12-01), Results II = one slide (loss by phi_s 0..2/peg for baseline/moderate/phi_pi=20/optimized rules at d=1; density table in backup; the wrong-output-gap slide moved to backup 2026-12-01; the structural-features table moved to backup 2026-12-02, its findings are two "results not shown" bullets on the network x stickiness slide), conclusion+policy); side material in backup. Theory = two slides since 2026-11-30 (Props 1-2 together; welfare with the cross-sector term written out), detailed theory slides are B1-B4. Slide list: `deliverables/presentation_structure.txt` (user will add their own structure there). Impulse-response block after Calibration (figs/make_irf_grid.py, one 2x3 grid per shock, float and peg as lines, loss per shock in the legend; no separate intro/summary slides, the reading guide is a line under each figure). All numbers on the flex gap. |
+| `dissertation.tex` | `1_paper.pdf` (138 pp.) | **Restructured 2026-12-03 around the Dec 2 deck**: Intro, Lit, Model, Theory, Data, Results I (IRFs, peg vs float by shock/component, network x stickiness), Results II (phi_s table, structural features, gap benchmark), NEW Sec 8 Network density (across countries + best rule vs density), Conclusion. Main text = FULL loss (incl. cross-sector); everything else moved (not deleted) to appendices A-J (proofs, model, calibration, baseline-rule details, optimal-rule details, countries/full res, robustness, empirical, extended discussion, data) which keep the TWO-PART loss (note at the start of App. D). Export price presented as a shifter of export demand (no ToT). Old version: git history before this date. |
+| `working_draft.tex` | `ExchangeRates_ProductionNetworks_draft.pdf` (62 pp.) | Short version for supervisors (file name chosen by the user). **Rebuilt 2026-12-03 from the paper** (script logic: paper abstract+intro and Results I/II/Density/Conclusion text, the draft's own condensed lit/model/theory/calibration, density called d, no limitations / next-steps paragraphs, no orange boxes -- discussed in person, see `supervisor_talking_points.md`); its old results sections are now its appendix (two-part loss). |
+| `draft_slides.tex` (+ `draft_slides_backup.tex`, shared `slides_preamble.tex`) | `ExchangeRates_ProductionNetworks_slides.pdf` (23 main) + `..._slides_backup.pdf` (26 backup, separate file since 2026-11-30); 4:3, single column, 10pt | **The deck for Dec 2 (user's choice, 2026-11-27).** Restructured 2026-11-27, order since 2026-11-30: intro, model, theory (2 slides), calibration + IRFs, Results I peg vs float only (managed float appears only in Results II as the FX term, and in backup; since 2026-12-01) + network x stickiness (the peg's-margin slide folded into the decomposition slide as a bullet, 2026-12-01), Results II = one slide (loss by phi_s 0..2/peg for baseline/moderate/phi_pi=20/optimized rules at d=1; density table in backup; the wrong-output-gap slide moved to backup 2026-12-01; the structural-features table moved to backup 2026-12-02, its findings are two "results not shown" bullets on the network x stickiness slide), conclusion+policy); side material in backup. Theory = two slides since 2026-11-30 (Props 1-2 together; welfare with the cross-sector term written out), detailed theory slides are B1-B4. Slide list: `deliverables/presentation_structure.txt` (user will add their own structure there). Impulse-response block after Calibration (figs/make_irf_grid.py, one 2x3 grid per shock, float and peg as lines, loss per shock in the legend; no separate intro/summary slides, the reading guide is a line under each figure). All numbers on the flex gap. |
 | `soe_fx_presentation.tex` | `2_presentation_Dec2.pdf` | Older seminar deck (24 main + 17 backup). Does NOT contain the upstreamness exercise or the latest wording. `speech_notes.md` (-> `3_speech_notes.md`) is synced with THIS deck, not with `draft_slides`. |
 | `supervisor_talking_points.md` | `3b_supervisor_talking_points.md` | Points removed from the working draft, for in-person discussion. |
 | `framework_anatomy.tex` | `4_framework_anatomy.pdf` | Crib sheet "what each model piece does"; not updated for the latest results. |
@@ -147,7 +189,7 @@ reproduces the slide numbers exactly (`results/density/test_full.csv`). Chile, d
   - Message: denser network -> lean MORE against the exchange rate (higher phi_s) and the FX term is worth more;
     the effect is large for realistic rules, small near strict DC-index targeting.
 **(c) Which features of density matter (2026-12-04; paper Sec 8.4 `sec:dens_features`, working draft same, slides:
-main slide "Which features of density matter" + backup table).** `code/density_rule_point.m` now takes `oh=<country>`,
+main slide "Which features of density matter" + backup table).** `code/density_rule_point.m` now takes `oh=<country>`, `ofs=<x>`, `dlog=1`,
 `of=<country>`, `diag=<x>`, `link=<ij>x<v>[+...]` and substitutes ALL OH and OF entries; driver
 `code/drive_density_features.sh` (appends to rule_grid_fine.csv); metrics `code/density_features_metrics.py`
 -> `features_metrics.csv`; merge `code/analysis_density_features.py` -> `features_summary.csv`; fig

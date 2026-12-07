@@ -18,13 +18,17 @@ function density_rule_point(mode, scen, optstr, out_csv)
 % RHO_RP is set to 0.8 for every country (as code/nsector_regime_point.m).
 addpath('C:\dynare\6.3\matlab');
 global oo_ M_ options_
-o = struct('country', 'chile', 'rho', 1, 'rp', 1, 'grid', 'fine', 'oh', '', 'of', '', 'diag', 1, 'link', '');
+o = struct('country', 'chile', 'rho', 1, 'rp', 1, 'grid', 'fine', 'oh', '', 'of', '', 'diag', 1, 'link', '', ...
+    'ofs', 1, 'dlog', 0);
 parts = strsplit(optstr, ';');
 for p = 1:numel(parts)
     if isempty(strtrim(parts{p})), continue; end
     kv = strsplit(parts{p}, '='); key = strtrim(kv{1}); val = strtrim(kv{2});
-    if any(strcmp(key, {'rho', 'rp', 'diag'})), o.(key) = str2double(val); else, o.(key) = val; end
+    if any(strcmp(key, {'rho', 'rp', 'diag', 'ofs', 'dlog'})), o.(key) = str2double(val); else, o.(key) = val; end
 end
+% referee checks (2026-12-07):
+%   ofs=<x>   scale all imported-input shares Omega^F by x (used to hold m = lambda'OF fixed across densities)
+%   dlog=1    the rule responds to the depreciation log(S)-log(S(-1)) instead of the level log(S)
 % extra keys (density characteristics, 2026-12-04):
 %   oh=<country>  take the domestic IO matrix Omega^H from that country's model file
 %   of=<country>  take the imported-input shares Omega^F from that country's model file
@@ -46,6 +50,7 @@ if ~isempty(o.link)
         OHf(str2double(t{1}), str2double(t{2})) = OHf(str2double(t{1}), str2double(t{2})) * str2double(t{3});
     end
 end
+OF = OF * o.ofs;
 OFF = OHf;   % every entry is substituted below
 ALPHA = 1 - sum(OHf, 2)' - OF;
 if any(ALPHA <= 0), error('infeasible shares at rho=%g', o.rho); end
@@ -56,6 +61,11 @@ for i = 1:3
     for j = 1:3, txt = sub(txt, sprintf('OH%d%d', i, j), OHf(i, j)); end
 end
 txt = regexprep(txt, '@#define REGIME = "\w+"', '@#define REGIME = "managed"');
+if o.dlog
+    n0 = numel(strfind(txt, 'PHI_S*log(S);'));
+    if n0 ~= 1, error('dlog: rule pattern found %d times', n0); end
+    txt = strrep(txt, 'PHI_S*log(S);', 'PHI_S*(log(S)-log(S(-1)));');
+end
 if strcmp(mode, 'flex')
     for i = 1:3, txt = regexprep(txt, sprintf('(?m)^DELTA%d\\s*=\\s*[\\d.]+;', i), sprintf('DELTA%d = 0.999;', i)); end
 end

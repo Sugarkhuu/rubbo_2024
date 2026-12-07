@@ -65,9 +65,9 @@ stickiness, risk premium. Calibrated to \textbf{Chile}.
 \item The exchange rate is a \hl{cost-push in every sector}; only \hl{inefficient} moves are costly.
 \item A \hl{peg} costs 3.5$\times$ a float, mostly from risk-premium shocks; most when \hl{large sectors are sticky}.
 \item Leaning a little helps; less so the \hl{stronger the inflation response}.
-\item \hl{Imported inputs} and the \hl{network} make leaning more valuable; total import intensity counts, not where
-imports enter.
-\item \hl{Denser networks} call for more leaning, to the extent that they raise the \hl{import content of
+\item \hl{Imported inputs} and the \hl{network} make leaning more valuable; the import content of consumption
+counts, not where imports enter.
+\item \hl{Denser networks} call for more leaning, most when they raise the \hl{import content of
 consumption}; Korea leans more because of its network, Czechia because of its imports. Across 80 economies the
 implied $\phi_s$ has risen since 1995.
 \end{enumerate}
@@ -141,9 +141,7 @@ Log marginal cost:
 +\underbrace{\boxed{\Gamma\,p^F_t}}_{\text{import price}},\qquad \Gamma=\mathcal V\mathbf 1\neq\mathbf 0 \]
 \vspace{-8pt}
 \begin{itemize}\small\setlength\itemsep{1pt}
-\item Import price = \hl{cost-push in every sector}, passed downstream.
-\item $\Gamma=\mathcal V\mathbf 1\neq\mathbf 0$: imported inputs break the closed-economy zero row sums. $\Gamma_i$:
-sector $i$'s exposure.
+\item Import price = \hl{cost-push in every sector}, passed downstream; $\Gamma_i$: sector $i$'s exposure.
 \end{itemize}
 \vspace{2pt}
 \textbf{Proposition 2} (divine-coincidence index)
@@ -157,10 +155,10 @@ sector $i$'s exposure.
 stickiness): \hl{large, sticky} sectors (Services 93\%).
 \item $q_t=p^F_t-\bm\beta^{H\top}\bm p_t$: \hl{real import price}; $q^{\text{flex}}_t$: its value with flexible prices.
 \item \hl{DC breaks} only for \hl{inefficient} moves, $q\neq q^{\text{flex}}$ (mainly RP).
-\item The network raises import intensity $m$, hence $\kappa_q$.
+\item The network raises the import content of consumption $m$, hence $\kappa_q$.
 \end{itemize}
 \where{$\mathcal V$: pass-through matrix (stickiness $\times$ input--output links); $\tilde y$: aggregate output vs.\
-productivity-only level; $x=y-y^{\text{flex}}$; $\tilde m$, $m$: import intensity.}
+productivity-only level; $x=y-y^{\text{flex}}$; $\tilde m=1-\omega_c(1-m)$.}
 \end{frame}
 
 \begin{frame}{Welfare}
@@ -210,6 +208,7 @@ DC index weight & 0.00 & 0.07 & \textbf{0.93} \\
 \begin{frame}{Services productivity: a weak rule, not the exchange rate}
 \centering
 \includegraphics[width=0.94\textwidth]{figs/irf_eps_a3.png}\par
+{\scriptsize\color{gray}Losses in the legend: without the cross-sector term.\par}
 \begin{itemize}\footnotesize\setlength\itemsep{1pt}
 \item Float: $\phi_\pi=1.5$ eases too little $\Rightarrow$ output \hl{below flexible level for years}.
 \item Peg: cannot ease $\Rightarrow$ larger gap at first.
@@ -219,6 +218,7 @@ DC index weight & 0.00 & 0.07 & \textbf{0.93} \\
 \begin{frame}{Import price: the float's appreciation absorbs it}
 \centering
 \includegraphics[width=0.94\textwidth]{figs/irf_eps_pF.png}\par
+{\scriptsize\color{gray}Losses in the legend: without the cross-sector term.\par}
 \begin{itemize}\footnotesize\setlength\itemsep{1pt}
 \item Float: currency \hl{appreciates}, absorbs most of the shock.
 \item Peg: full pass-through $\Rightarrow$ inflation and output overshoot.
@@ -228,6 +228,7 @@ DC index weight & 0.00 & 0.07 & \textbf{0.93} \\
 \begin{frame}{Export demand: an efficient move, a small cost}
 \centering
 \includegraphics[width=0.94\textwidth]{figs/irf_eps_pX.png}\par
+{\scriptsize\color{gray}Losses in the legend: without the cross-sector term.\par}
 \begin{itemize}\footnotesize\setlength\itemsep{1pt}
 \item Float: small appreciation, little else moves.
 \item Peg: no appreciation $\Rightarrow$ output above flexible level.
@@ -237,6 +238,7 @@ DC index weight & 0.00 & 0.07 & \textbf{0.93} \\
 \begin{frame}{Risk premium: inefficient moves and the peg's real cost}
 \centering
 \includegraphics[width=0.94\textwidth]{figs/irf_eps_rp.png}\par
+{\scriptsize\color{gray}Losses in the legend: without the cross-sector term.\par}
 \begin{itemize}\footnotesize\setlength\itemsep{1pt}
 \item Float: \hl{inefficient} depreciation, inflation rises, output barely moves.
 \item Peg: rate $+4$ pp $\Rightarrow$ output \hl{4.8\% below} flexible level.
@@ -323,8 +325,11 @@ Optimized & 2.54 & 2.53 & \textbf{2.51} & 2.53 & 2.66 & 3.50 & 6.67 & 106.0 & 1\
 Loss cut $=1-\mathbb W(\text{best }\phi_s)/\mathbb W(\phi_s{=}0)$.\par}
 \vspace{2pt}\small
 \begin{itemize}\setlength\itemsep{3pt}
-\item Best $\phi_s=0.2$ under every rule; larger $\phi_s$ $\Rightarrow$ loss rises towards the peg's.
-\item Loss cut \hl{shrinks with $\phi_\pi$}: 48\% $\to$ 1\%.\end{itemize}
+\item Best $\phi_s=0.2$ under every rule (0.15--0.25 on a finer grid); larger $\phi_s$ $\Rightarrow$ loss rises
+towards the peg's.
+\item Loss cut \hl{shrinks with $\phi_\pi$}: 48\% $\to$ 1\%.
+\item Part of it is \hl{level anchoring}: responding to the depreciation $\Delta\log S$ instead cuts 16\% / 3\% (baseline /
+moderate).\end{itemize}
 \end{frame}
 
 \begin{frame}{Network density: lean more in denser networks}
@@ -350,6 +355,7 @@ consumption}. Best $\phi_s$ lines up along $m$ (rank corr.\ 0.97; cross-sector s
 \item \hl{Own-sector loops} matter most: without them $m=0.116$, gain $0$; links among low-import sectors hardly matter.
 \item Swaps: Korea's $\Omega^H$ $\to$ $\phi_s=0.4$, 20\% (its imports: 12\%, as Chile);
 Czechia's $\Omega^F$ $\to$ 0.3, 18\% (its network: 13\%).
+\item $m$ is the best guide, not all of it: at fixed $m$, $d$ 0 $\to$ 2 still raises the gain 7 $\to$ 16\%.
 \end{itemize}
 \end{frame}
 
@@ -360,10 +366,10 @@ Czechia's $\Omega^F$ $\to$ 0.3, 18\% (its network: 13\%).
 \vspace{2pt}
 \begin{itemize}\small\setlength\itemsep{2pt}
 \item Chile is typical (30th of 80 by multiplier; Korea 6th). Dense networks belong to \hl{large, less open}
-economies: density and imports partly offset, so $m$ is the statistic to look at.
+economies: density and imports partly offset, so $m$ is the better guide.
 \item Since 1995: median multiplier 1.69 $\to$ 1.62, median $m$ 0.12 $\to$ 0.18 (imports replace domestic links).
 \item Model-implied best $\phi_s$ (moderate rule, $\phi_s\approx-0.26+2.93\,m$): median economy
-\hl{0.13 (1995) $\to$ 0.35 (2022)}; density itself is unrelated to income.
+\hl{0.13 (1995) $\to$ 0.21 (2019)}; density itself is unrelated to income.
 \end{itemize}
 \end{frame}
 
@@ -375,12 +381,12 @@ economies: density and imports partly offset, so $m$ is the statistic to look at
 \begin{itemize}\setlength\itemsep{10pt}
 \item \textbf{Theory:} the exchange rate is a \hl{cost-push in every sector}; only \hl{inefficient} moves are costly.
 \item \textbf{Don't peg:} 3.5$\times$ the float's loss, mostly from \hl{risk-premium} shocks; costliest when
-\hl{large sectors are sticky} (up to 10$\times$).
+\hl{large sectors are sticky} (up to 11$\times$).
 \item \textbf{Lean a little:} best $\phi_s=0.2$ on top of a rule targeting \hl{size $\times$ stickiness} inflation;
 the gain \hl{shrinks with $\phi_\pi$} (48\% $\to$ 1\%).
-\item \textbf{Structure:} \hl{imported inputs} and the \hl{network} make leaning more valuable; total import
-intensity counts, not where imports enter.
-\item \textbf{Density:} the denser the network, the more to lean (best $\phi_s$ 0.1 $\to$ 0.4), through the
+\item \textbf{Structure:} \hl{imported inputs} and the \hl{network} make leaning more valuable; the import content
+of consumption counts, not where imports enter.
+\item \textbf{Density:} the denser the network, the more to lean (best $\phi_s$ 0.1 $\to$ 0.4), largely through the
 \hl{import content of consumption}; Korea (network) and Czechia (imports) call for twice Chile's $\phi_s$;
 across 80 economies the implied $\phi_s$ has risen since 1995.
 \end{itemize}
