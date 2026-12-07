@@ -1,0 +1,41 @@
+merged: 79 economies, 2212 economy-years; no GDP per capita for ['TWN']
+
+== 2022 cross-section: Spearman rank correlation with log GDP per capita
+  output multiplier                          +0.08
+  import content of consumption m            +0.33
+  direct imported-input share                +0.27
+  inherited share of import content          +0.04
+  log size (gross output)                    +0.36
+  imported share of household consumption    +0.30
+
+== 2022 medians by income tercile
+             gdppc  mult_N    m_N  imp_int_N  inherit_N     bf
+tercile                                                       
+low       8750.994   1.576  0.125      0.097      0.362  0.151
+middle   38952.906   1.628  0.196      0.154      0.382  0.210
+high     64865.054   1.625  0.197      0.144      0.384  0.213
+
+== 1995 medians by income tercile
+             gdppc  mult_N    m_N  imp_int_N
+tercile                                     
+low       4477.323   1.637  0.098      0.082
+middle   16798.319   1.700  0.135      0.098
+high     44860.384   1.686  0.120      0.082
+
+== Pooled, year fixed effects, SE clustered by economy (coef (se))
+  output multiplier                gdp            lgdp +0.012 (0.022)
+  output multiplier                gdp+sq         lgdp -0.008 (0.023)  lgdp2 -0.028 (0.014)
+  output multiplier                gdp+size       lgdp -0.013 (0.027)  lsize +0.033 (0.019)
+  output multiplier                gdp+size+imp   lgdp +0.013 (0.029)  lsize +0.018 (0.021)  imp_int_N -0.972 (0.326)
+  import content of consumption m  gdp            lgdp +0.014 (0.006)
+  import content of consumption m  gdp+sq         lgdp +0.015 (0.008)  lgdp2 +0.001 (0.005)
+  import content of consumption m  gdp+size       lgdp +0.027 (0.007)  lsize -0.017 (0.004)
+
+== Within economy (economy and year fixed effects), SE clustered by economy
+  output multiplier                          log GDP pc +0.053 (0.056)
+  import content of consumption m            log GDP pc -0.007 (0.011)
+  direct imported-input share                log GDP pc -0.002 (0.010)
+  inherited share of import content          log GDP pc +0.008 (0.021)
+
+== Long differences 1995-2022 (Spearman): growth of log GDP pc with change in multiplier -0.17, with change in m -0.03; initial income with change in multiplier +0.09
+  ten fastest-growing economies: median change in multiplier -0.098 (all: -0.083); in m +0.061 (all: +0.051); CHN, MMR, VNM, KHM, LTU, LVA, LAO, IRL, IND, BGD

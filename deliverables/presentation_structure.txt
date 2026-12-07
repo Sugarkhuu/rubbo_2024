@@ -64,3 +64,4 @@ Backup
  B21. Impulse responses: Resource productivity
  B22. Network density across countries (tables)
  B23. Which features of density matter (full table)
+ B24. Density, openness and development (ICIO x World Bank GDP per capita; 2026-12-07)

@@ -55,7 +55,7 @@ import-intensive sectors, raise the case for leaning; links among sectors that i
 Korea's network is about one and a half times as dense as Chile's and calls for twice Chile's exchange-rate response
 because of its network; Czechia's is about as dense as Chile's and calls for more because it imports more inputs.
 Across 80 economies since 1995, domestic networks have become sparser but consumption more import-intensive, so the
-exchange-rate response the model implies has risen.
+exchange-rate response the model implies has risen. Density is unrelated to income and lower in more open economies.
 \end{abstract}
 
 \tableofcontents
@@ -153,7 +153,9 @@ because of its network (its $\Omega^H$ alone gives $\phi_s=0.4$ and 20\%), Czech
 \ref{sec:dens_implied}).} In the OECD inter-country input--output tables, Chile's network is of typical density.
 Since 1995 domestic networks have become sparser but consumption more import-intensive (median $m$ from 0.12 to 0.18).
 Mapped through the model, the median economy's best exchange-rate coefficient rises from 0.13 in 1995 to 0.35 in 2022,
-and two thirds of economies should lean at least as much as Chile.
+and two thirds of economies should lean at least as much as Chile. Density is not a feature of development: it is
+unrelated to GDP per capita across and within economies, and lower in more open economies; $m$ is higher in richer
+economies but has not risen with growth.
 \end{enumerate}
 
 \begin{table}[H]
@@ -1584,6 +1586,52 @@ reflects the surge in import prices). Chile's density has been stable (equivalen
 $m$ rose from 0.11 to 0.17; Korea's network has become denser (multiplier 1.78 to 1.88) and Czechia's sparser (1.84 to
 1.69), with its $m$ high throughout.
 
+\paragraph{Density, openness and development.} Merging the tables with GDP per capita (World Bank, PPP, constant
+2021 dollars; 79 economies, Taiwan has no series) shows that density is not a feature of development
+(Figure \ref{fig:density_dev}, Table \ref{tab:density_dev}). Across economies, the output multiplier is unrelated to
+income in 2022 (rank correlation 0.08), and in the pooled panel with year effects its coefficient on log GDP per capita
+is close to zero with or without controls. What predicts density is openness: ten percentage points more imported
+inputs go with a multiplier lower by about 0.1, conditional on income and size. Within economies, growing richer has not
+made networks denser either: the coefficient with economy and year effects is small and imprecise, and the ten
+fastest-growing economies (among them China, Vietnam and India) became slightly sparser on average, like the rest
+(median change $-0.10$ against $-0.08$). Vietnam, whose multiplier rose from 1.68 to 2.26, is the exception. The import
+content of consumption behaves differently. Richer economies have a higher $m$ (rank correlation 0.33; the poorest
+third of economies has a median $m$ of 0.13, the middle and top thirds 0.20), and conditional on size the gradient is
+larger. Over time, however, growth itself has not raised $m$: within economies the coefficient is zero once the common
+year effects are removed. The rise in $m$ since 1995 is a common, worldwide shift towards imported inputs, not a
+by-product of growth.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figs/density_dev.pdf}
+\caption{Density, import content and development. A, B: 2022 cross-section against GDP per capita (World Bank, PPP,
+constant 2021 dollars, log scale). C: change in the output multiplier between 1995 and 2022 against the growth of log GDP
+per capita. OECD inter-country input--output tables (2025 edition), 79 economies.}
+\label{fig:density_dev}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Density, import content and income, 79 economies, 1995--2022 (2,212 economy-years). Coefficients with
+standard errors clustered by economy in parentheses.}
+\label{tab:density_dev}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Output multiplier} & \multicolumn{3}{c}{Import content of consumption $m$} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & pooled & pooled & within & pooled & pooled & within \\
+\midrule
+Log GDP per capita & 0.012 (0.022) & 0.013 (0.029) & 0.053 (0.056) & 0.014 (0.006) & 0.027 (0.007) & $-$0.007 (0.011) \\
+Log size (gross output) & & 0.018 (0.021) & & & $-$0.017 (0.004) & \\
+Direct imported-input share & & $-$0.972 (0.326) & & & & \\
+Year effects & yes & yes & yes & yes & yes & yes \\
+Economy effects & no & no & yes & no & no & yes \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \subsection{How the Best Rule Changes with Density}
 \label{sec:dens_rule}
 
@@ -1839,7 +1887,9 @@ median economy's implied coefficient is 0.35, and two thirds of the economies ar
 calibration. The implied coefficient has risen over time with $m$: for the median economy from 0.13 in 1995 to 0.21 in
 2019 and 0.35 in 2022. Since domestic networks have become sparser over the same period, the rise comes from imported
 inputs rather than from density: global value chains have raised the case for leaning against the exchange rate by
-raising the import content of what households consume. The implied coefficient also moves with the cycle of import
+raising the import content of what households consume. Since neither density nor $m$ rises with growth within
+economies (Section \ref{sec:dens_countries}), the case for leaning is shaped by openness and by the worldwide shift to
+imported inputs, not by the stage of development. The implied coefficient also moves with the cycle of import
 prices (high in 2008 and 2022), which is a reminder that $m$ is measured at current prices; Chile's own 2023 table
 gives $m=0.158$ and the calibrated 0.20, against 0.26 from the 2022 OECD table.
 
@@ -1877,7 +1927,8 @@ consumption: own-sector loops in import-intensive sectors matter most, links amo
 all. Korea's network is about one and a half times as dense as Chile's, and Korea calls for twice Chile's
 exchange-rate response because of its network; Czechia does so because it imports more inputs. Across 80 economies,
 domestic networks have become sparser since 1995 but consumption more import-intensive, and the implied exchange-rate
-response of the median economy has risen from 0.13 to 0.35.
+response of the median economy has risen from 0.13 to 0.35. Density does not rise with development; openness, not
+income, shapes it.
 \end{enumerate}
 
 \paragraph{Policy implications.} The first-order lesson is not to peg. The second is to respond strongly to the right
