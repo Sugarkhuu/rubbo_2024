@@ -37,6 +37,7 @@ Results II: lean against the exchange rate?
  18. Network density: lean more in denser networks (figure best phi_s and value vs d, Korea/Czechia markers; 2026-12-03)
  19. Which features of density matter (2026-12-04: figure vs import content of consumption m; own-sector loops, link removals, country swaps)
      [the structural-features table, formerly 18, is in backup since 2026-12-02]
+ 19b. 80 economies, 1995-2022: sparser networks, more imports (2026-12-07: ICIO figure; implied phi_s 0.13 -> 0.35)
 Conclusion
  20. Conclusion (five one-line messages: theory, peg, lean a little, structure, density; ends with Thank you; Next steps slide removed 2026-12-02)
 Backup

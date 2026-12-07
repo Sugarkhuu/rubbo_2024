@@ -30,7 +30,7 @@
 \noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep}{\small
 \textbf{About this draft.} This is the working version of the chapter: the idea, the model, the main theoretical
 results with proof sketches, and the main quantitative results, including network density across countries and
-how the best rule changes with it, and which features of density matter (Section \ref{sec:density}). The appendix collects the detailed results.}}
+how the best rule changes with it, which features of density matter, and what this implies across 80 economies (Section \ref{sec:density}). The appendix collects the detailed results.}}
 
 \tableofcontents
 \newpage
@@ -55,6 +55,8 @@ consumption: links that route imported inputs towards what households buy, above
 import-intensive sectors, raise the case for leaning; links among sectors that import little do not. Across countries,
 Korea's network is about one and a half times as dense as Chile's and calls for twice Chile's exchange-rate response
 because of its network; Czechia's is about as dense as Chile's and calls for more because it imports more inputs.
+Across 80 economies since 1995, domestic networks have become sparser but consumption more import-intensive, so the
+exchange-rate response the model implies has risen.
 \end{abstract}
 
 \tableofcontents
@@ -147,6 +149,12 @@ coefficient). Own-sector use is the strongest feature: without it $m$ falls belo
 worth nothing at the moderate rule. Swapping countries' matrices into the Chilean model shows that Korea leans more
 because of its network (its $\Omega^H$ alone gives $\phi_s=0.4$ and 20\%), Czechia because of its imported inputs
 (its $\bm\Omega^F$ alone gives 0.3 and 18\%).
+
+\item \emph{Across 80 economies and over time, the case for leaning has grown (Sections \ref{sec:dens_countries} and
+\ref{sec:dens_implied}).} In the OECD inter-country input--output tables, Chile's network is of typical density.
+Since 1995 domestic networks have become sparser but consumption more import-intensive (median $m$ from 0.12 to 0.18).
+Mapped through the model, the median economy's best exchange-rate coefficient rises from 0.13 in 1995 to 0.35 in 2022,
+and two thirds of economies should lean at least as much as Chile.
 \end{enumerate}
 
 \begin{table}[H]
@@ -173,6 +181,8 @@ Network density relative to Chile (output multiplier): Czechia / Korea & 1.1 / 1
 Best $\phi_s$, moderate rule: Chile / Czechia / Korea & 0.2 / 0.4 / 0.4 & \ref{sec:dens_ctryrule} \\
 Rank correlation of best $\phi_s$ with $m$ / with cross-sector share (14 variants) & 0.97 / 0.70 & \ref{sec:dens_features} \\
 Value, moderate rule: no own-sector use / Korea's $\Omega^H$ / Czechia's $\bm\Omega^F$ & 0 / 20 / 18\% & \ref{sec:dens_features} \\
+80 economies, 1995 $\to$ 2022: median multiplier / median $m$ & 1.69 $\to$ 1.62 / 0.12 $\to$ 0.18 & \ref{sec:dens_countries} \\
+Model-implied best $\phi_s$ (moderate rule), median economy 1995 $\to$ 2022 & 0.13 $\to$ 0.35 & \ref{sec:dens_implied} \\
 Peg / float at data-based shock sizes (two-part loss) & 2.2--11 (matched premium), 1.4--3.2 (spread) & \ref{sec:empirical} \\
 \bottomrule
 \end{tabular}
@@ -219,7 +229,7 @@ leaning against the exchange rate. The results are consistent with the argument 
 that deviations from interest parity, not fundamentals, create the trade-off in exchange-rate policy; the contribution
 here is to show how the production structure scales that trade-off.
 
-\paragraph{Roadmap.} Section \ref{sec:litreview} places the chapter in the literature and Section \ref{sec:model} presents the model. Section \ref{sec:theory} derives the open-economy Phillips curve, the breakdown of the divine coincidence and the welfare function, and Section \ref{sec:calibration} describes the calibration. Section \ref{sec:resultsI} shows how the shocks propagate under a float and a peg and where the losses come from; Section \ref{sec:resultsII} asks how much a floating central bank should lean against the exchange rate; Section \ref{sec:density} studies network density across countries, how the best rule changes with it, and which features of density matter; Section \ref{sec:conclusion} concludes. The appendix collects the detailed results behind the main text.
+\paragraph{Roadmap.} Section \ref{sec:litreview} places the chapter in the literature and Section \ref{sec:model} presents the model. Section \ref{sec:theory} derives the open-economy Phillips curve, the breakdown of the divine coincidence and the welfare function, and Section \ref{sec:calibration} describes the calibration. Section \ref{sec:resultsI} shows how the shocks propagate under a float and a peg and where the losses come from; Section \ref{sec:resultsII} asks how much a floating central bank should lean against the exchange rate; Section \ref{sec:density} studies network density across countries, how the best rule changes with it, which features of density matter, and what this implies across 80 economies since 1995; Section \ref{sec:conclusion} concludes. The appendix collects the detailed results behind the main text.
 
 \section{Related literature}
 \label{sec:litreview}
@@ -946,7 +956,9 @@ Of the structural features in Section \ref{sec:whichstruct}, the density of the 
 the value of leaning most, and it is also a feature in which countries differ. This section asks three questions. How
 dense are production networks in different countries? How does the best exchange-rate rule change with density? And
 which features of density matter for it? The answer to the last is that density matters through one statistic, the
-import content of household consumption $m$, which own-sector loops in import-intensive sectors raise most.
+import content of household consumption $m$, which own-sector loops in import-intensive sectors raise most. The
+section ends by measuring density and $m$ in 80 economies from 1995 to 2022 and translating $m$ into the exchange-rate
+response the model implies.
 
 \subsection{How Dense Are Production Networks?}
 \label{sec:dens_countries}
@@ -1001,6 +1013,35 @@ the total import content rises from 0.14 with no network to 0.24 at twice the de
 import share fixed; this is the channel through which density raises the import intensity $m$ in the divine-coincidence
 Phillips curve (Proposition \ref{prop:flex}).
 
+\paragraph{Eighty economies, 1995--2022.} To see where the three calibrated countries sit in a wider distribution and
+how density has changed over time, I compute the same measures for the 80 economies of the OECD inter-country
+input--output tables (2025 edition; 50 industries, every year from 1995 to 2022), separating each economy's domestic
+suppliers from foreign ones. These tables reproduce the national ones closely: for Chile in 2022 the output multiplier
+is 1.66 and the import content of household consumption $m$ is 0.172 (0.158 in the 2023 national table), for Korea
+1.88 and 0.213 (0.213). Figure \ref{fig:density_icio} shows three facts.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figs/density_icio.pdf}
+\caption{Network density and the import content of household consumption $m$ in 80 economies (OECD inter-country
+input--output tables, 2025 edition, 50 industries, gross-output weighted). A: 2022 cross-section. B, C: the
+cross-country median and interquartile range over time, and Chile, Korea and Czechia.}
+\label{fig:density_icio}
+\end{figure}
+
+First, Chile is a typical economy: it ranks 30th of 80 by the output multiplier, Czechia 26th and Korea 6th. Second,
+across economies density and import intensity partly offset each other. Dense networks belong to large, less open
+economies (China, the United States), whose firms buy fewer inputs abroad: the rank correlation of the multiplier with
+the direct imported-input share is $-0.44$ and with $m$ $-0.26$, although density raises the share of import content
+that is inherited through the network (rank correlation 0.94). Density alone is therefore a poor guide to how exposed
+consumers are to the exchange rate; $m$ combines both. Third, over time domestic networks have become sparser while
+consumption has become more import-intensive. The median multiplier fell from 1.69 in 1995 to 1.62 in 2022, and 69\%
+of the economies have a less dense network in 2022 than in 1995; the median $m$ rose from 0.12 to 0.18, and rose in
+81\% of the economies, as imported inputs replaced domestic ones in global value chains (the jump in 2021--22 also
+reflects the surge in import prices). Chile's density has been stable (equivalent $d$ between 1.05 and 1.15), while its
+$m$ rose from 0.11 to 0.17; Korea's network has become denser (multiplier 1.78 to 1.88) and Czechia's sparser (1.84 to
+1.69), with its $m$ high throughout.
+
 \subsection{How the Best Rule Changes with Density}
 \label{sec:dens_rule}
 
@@ -1017,6 +1058,7 @@ smaller, 0.8\% rather than 1.1\%, because the finer $\phi_y$ grid improves the b
 \caption{The best rule by network density, Chilean model ($\times10^{-4}$ and \% of the loss; full loss, all shocks
 1\%). Value: share of the plain rule's loss removed by the best $\phi_s$.}
 \label{tab:density_rule}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccc}
 \toprule
 Network density $d$ & 0 & 0.5 & 1 (Chile) & 1.5 & 2 \\
@@ -1037,7 +1079,7 @@ Best rule $(\phi_\pi,\phi_y,\phi_s)$, $\phi_\pi\le50$ & (50,0,0.15) & (50,0.25,0
 Loss of the optimized rule ($\phi_\pi\le100$) & 2.17 & 2.27 & 2.47 & 2.88 & 3.91 \\
 Loss of the baseline float rule & 20.3 & 23.9 & 30.3 & 42.1 & 66.0 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{figure}[H]
@@ -1212,6 +1254,51 @@ Korea's network gives 0.6\%, below Chile's 1.1\%). When the central bank respond
 divine-coincidence index, the exchange-rate term only fine-tunes the response to risk-premium shocks, and small
 differences in timing across networks matter more than the level of $m$.
 
+\subsection{Implications Across Countries and Over Time}
+\label{sec:dens_implied}
+
+Because the best exchange-rate coefficient lines up along $m$ in the Chilean model, $m$ measured in the data gives a
+rough guide to how much other economies, and Chile at other times, should lean. A linear fit across the fourteen
+variants of Table \ref{tab:density_features} gives, for the moderate rule, $\phi_s\approx-0.26+2.93\,m$ ($R^2=0.82$).
+It predicts 0.36 for Korea's own model (0.40 in Table \ref{tab:density_ctry_rule}). I apply it to the three-sector $m$
+of every economy and year in the OECD tables, keeping everything else at Chile's values, and treat values outside the
+range of $m$ that the variants span (0.12 to 0.25) as extrapolation. The exercise is indicative: stickiness, shock
+sizes and the household import share differ across economies, and the fit is linear in a relationship that flattens
+at high $m$.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Model-implied best exchange-rate coefficient of the moderate rule, $\phi_s\approx-0.26+2.93\,m$, from the
+three-sector $m$ in the OECD inter-country input--output tables. $^*$: $m$ outside the range of the model variants
+(0.12--0.25).}
+\label{tab:density_implied}
+\begin{tabular}{lcccc}
+\toprule
+ & 1995 & 2008 & 2019 & 2022 \\
+\midrule
+Median economy: $m$ & 0.133 & 0.176 & 0.163 & 0.209 \\
+Median economy: implied $\phi_s$ & 0.13 & 0.25 & 0.21 & 0.35 \\
+Share of economies with implied $\phi_s\ge0.20$ & 36\% & 65\% & 53\% & 64\% \\
+Share of economies inside the range & 55\% & 69\% & 61\% & 60\% \\
+\midrule
+Chile & 0.07$^*$ & 0.30 & 0.12 & 0.26 \\
+Korea & 0.17 & 0.42 & 0.30 & 0.41 \\
+Czechia & 0.35 & 0.43 & 0.44 & 0.49$^*$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Most economies should lean at least as much as Chile, and more than they would have in 1995.} In 2022 the
+median economy's implied coefficient is 0.35, and two thirds of the economies are at or above the 0.20 of the Chilean
+calibration. The implied coefficient has risen over time with $m$: for the median economy from 0.13 in 1995 to 0.21 in
+2019 and 0.35 in 2022. Since domestic networks have become sparser over the same period, the rise comes from imported
+inputs rather than from density: global value chains have raised the case for leaning against the exchange rate by
+raising the import content of what households consume. The implied coefficient also moves with the cycle of import
+prices (high in 2008 and 2022), which is a reminder that $m$ is measured at current prices; Chile's own 2023 table
+gives $m=0.158$ and the calibrated 0.20, against 0.26 from the 2022 OECD table.
+
+
 %======================================================================
 \section{Conclusion}
 \label{sec:conclusion}
@@ -1243,7 +1330,9 @@ coefficient doubles from no network to Chile's density and doubles again at twic
 from 5\% to 18\% of the loss. What matters is how much the network raises the import content of household
 consumption: own-sector loops in import-intensive sectors matter most, links among sectors that import little hardly at
 all. Korea's network is about one and a half times as dense as Chile's, and Korea calls for twice Chile's
-exchange-rate response because of its network; Czechia does so because it imports more inputs.
+exchange-rate response because of its network; Czechia does so because it imports more inputs. Across 80 economies,
+domestic networks have become sparser since 1995 but consumption more import-intensive, and the implied exchange-rate
+response of the median economy has risen from 0.13 to 0.35.
 \end{enumerate}
 
 \paragraph{Policy implications.} The first-order lesson is not to peg. The second is to respond strongly to the right
