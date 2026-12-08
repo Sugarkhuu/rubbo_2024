@@ -6,12 +6,27 @@ structure shape the cost of exchange-rate movements and the value of leaning aga
 Builds on Rubbo (2024, closed economy). Supervisors: Christian, Benny, Adam (feedback in `speech_feedback_20260722.txt`).
 Bonn internal seminar: **2026-12-02**.
 
-# STATE OF THE PAPER (2026-12-07, third round) — read this first
+# STATE OF THE PAPER (2026-12-08) — read this first
 
-**Status: publication-/presentation-ready draft.** Paper `dissertation.tex` (141 pp.), working draft
-`working_draft.tex` (64 pp.), slides `draft_slides.tex` (23 frames) + `draft_slides_backup.tex` (27 pp.) all compile
-with 0 errors, 0 undefined references and no overfull boxes > 5pt (draft has one 0.8pt); slides render-checked for
-overflow. Last full build via `bash update_deliverables.sh` on 2026-12-07.
+**Status: publication-/presentation-ready draft; all referee and language comments addressed (third round).** Paper
+`dissertation.tex` (141 pp.), working draft `working_draft.tex` (67 pp.), slides `draft_slides.tex` (28 pp.) +
+`draft_slides_backup.tex` (28 pp.) all compile with 0 errors and 0 undefined references; one pre-existing 15.7pt overfull
+on the theory slide renders fine. Last full build via `bash update_deliverables.sh` on 2026-12-07; slides and note
+recompiled 2026-12-08.
+
+**Latest (2026-12-08).**
+- **Note for Christian** `density_note.tex` -> `deliverables/6_density_note.pdf` (7 pp., self-contained, addressed to
+  Christian's seminar suggestion): setting, five findings, managing the FX at Chile's network (Q vs utility), density
+  across countries + ICIO figure, best rule vs density, which features matter (incl. fixed m), density and development
+  (figure + regression table), implied phi_s 1995-2022, caveats. Numbers copied from the paper (Sec 7-8); keep in sync
+  if results change. Built by `update_deliverables.sh`.
+- **Slides:** new slide 12 "What an input--output table says: Chile, three sectors" before the calibration slide
+  (3x5 cost-share table Omega^H | Omega^F | alpha from the .mod, a worked Manufacturing example, network/multiplier
+  1.60, density dial on off-diagonals). Listed as 10a in `deliverables/presentation_structure.txt`. Not in the paper/draft.
+- **Git:** pushed to GitHub up to 6f62475b; local commits 026fa517 (note) and ddb54ae6 (IO slide, note to Christian)
+  NOT pushed; push only if asked.
+- To check by the user: the Medina, Rappoport and Soto (2007, CBC WP 432) reference for the Calvo sentence; the new
+  "don't peg; float and lean" headline (peg/float 1.4x under utility welfare instead of 3.5x).
 
 **What the paper is now.** "Exchange Rates and Production Networks": in a multi-sector NK small open economy with a
 domestic network and imported inputs, (i) the exchange rate is a cost-push in every sector and the divine coincidence
@@ -90,7 +105,7 @@ pmatrix, Silva merged, appendix headings title case).
 numerical); quadratic loss uses the Domar gross-output gap, which overstates output costs vs consumption/hours (a
 consumption-and-hours gap in the loss would align Q with U); sector-specific exports as the BASELINE (robustness row
 only); real terms-of-trade channel for the export price; appendices still on the two-part loss. Older open decisions
-below (FX-term framing, upstreamness IRFs) still apply. Pushed to GitHub up to 6f62475b (2026-12-07); push only if asked.
+below (FX-term framing, upstreamness IRFs) still apply.
 
 # HANDOVER STATUS (2026-11-27)
 
@@ -296,7 +311,7 @@ reproduces every hard-coded primitive to 4 decimals and gives 1-wc = 0.2236). `d
 this machine is that same 2023 file; on the original machine it held the 2008 table used by the full-resolution run.
 
 ## Repo state at handover
-- Nothing pushed to GitHub (user commits locally; push only if asked).
+- Pushed to GitHub up to 6f62475b (2026-12-07); later commits local (see 'Latest' at the top). Push only if asked.
 - **This machine:** MATLAB R2018a + Dynare 7.0 (no 6.3). Dynare 7 needs `code/compat_r2018a/sparse.m` (int32 index shim,
   numerically identical; reproduced the old baseline exactly). The flex-gap drivers add it automatically. Python:
   `/d/anaconda3/python.exe`.
