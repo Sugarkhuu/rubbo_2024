@@ -24,6 +24,7 @@ Theory
   8. Theory: the exchange rate as a cost-push shock (Prop. 1 + Prop. 2, short implications)
   9. Welfare (cross-sector term written out)
 Calibration and impulse responses (each IRF slide: one-line reading guide under the figure; float and peg as lines, loss per shock in the legend)
+ 10a. What an input-output table says: Chile, three sectors (cost-share table, reading example; 2026-12-08)
  10. Calibration: Chile, three sectors
  11. Services productivity: a weak rule, not the exchange rate
  12. Import price: the float's appreciation absorbs it
