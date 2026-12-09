@@ -14,7 +14,19 @@ Bonn internal seminar: **2026-12-02**.
 on the theory slide renders fine. Last full build via `bash update_deliverables.sh` on 2026-12-07; slides and note
 recompiled 2026-12-08.
 
-**Latest (2026-12-08).**
+**Latest (2026-12-09): two forces, openness vs density (density note only, NOT in paper/draft/slides).**
+`code/density_two_forces.py` -> `results/density/two_forces_{fit.txt,panel.csv}`; fig `figs/make_two_forces_fig.py`
+-> `figs/two_forces.pdf`; new Sec "Two forces" in `density_note.tex` (11 pp.) + finding 6 + abstract sentence.
+Fit over 18 Chile runs (dial, m-fixed dial, imports x0.5/x0.25 [OF and bf], 9 variants), moderate rule:
+phi_s = -0.034 + 1.43 m - 0.32 bf + 0.10 d (R2 .96; out of sample Korea .39 / Czechia .43 vs model .40/.40). Imported
+INPUTS raise leaning, imported consumption does not (bf rests on 2 runs); one index m~ fits worse (R2 .92, OOS .27).
+Exact decomposition of ICIO changes (m = imp_int x amplification x mix, LMDI): 1995-2019 median openness +.043
+(inputs +.053, cons -.009), density -.015 (via m -.005, beyond -.009), net +.021 (fitted median .22 -> .25);
+openness up in 78%, density down in 70%, opposed 59%, net up 64%. 1995-2022 net +.044. 2008-2019 net -.020 (falls in
+72%: density decided). Chile openness only (+.015), Korea/Turkiye/Vietnam both up, Czechia/Hungary cancel, US flat.
+NB the one-variable m mapping of Sec 8.5 (.13 -> .21) loads density-beyond-m onto m; consider bringing this to the paper.
+
+**Earlier (2026-12-08).**
 - **Note for Christian** `density_note.tex` -> `deliverables/6_density_note.pdf` (7 pp., self-contained, addressed to
   Christian's seminar suggestion): setting, five findings, managing the FX at Chile's network (Q vs utility), density
   across countries + ICIO figure, best rule vs density, which features matter (incl. fixed m), density and development

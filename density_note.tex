@@ -32,7 +32,9 @@ denser networks call for more leaning: from no cross-sector links to twice Chile
 moderate rule rises from 0.1 to 0.4 and the share of the loss it removes from 5\% to 18\%. The import content of
 household consumption $m$ is the best single guide to which network features matter, although density matters beyond
 it. Across 80 economies (OECD inter-country input--output tables, 1995--2022) networks have become sparser while $m$
-has risen, so the model-implied exchange-rate response has risen. Density is unrelated to income per capita.
+has risen. Separating the two forces, more imported inputs call for more leaning and thinner networks for less; for
+the median economy the first won narrowly between 1995 and 2019, and after 2008 the second dominated. Density is
+unrelated to income per capita.
 \end{abstract}
 
 \section{Setting}
@@ -82,6 +84,12 @@ import-intensive Manufacturing matter most. Holding $m$ fixed, density still rai
 \item \textbf{Across 80 economies networks got sparser but $m$ rose.} The median output multiplier fell from 1.69 (1995)
 to 1.62 (2022), the median $m$ rose from 0.12 to 0.18. The model-implied best $\phi_s$ of the median economy rose from
 0.13 (1995) to 0.21 (2019).
+\item \textbf{Openness and density pulled in opposite directions, and openness won narrowly.} Separating the two
+in the model, imported inputs raise the best $\phi_s$ (imported consumption does not), and density raises it both
+through $m$ and beyond. From 1995 to 2019 the openness term was positive in 78\% of economies and the density term
+negative in 70\%. For the median economy the net change was $+0.02$ (openness $+0.04$, density $-0.015$). After 2008
+density decided and the implied $\phi_s$ fell. Chile's change is mostly openness; in Czechia and Hungary the two cancel
+(Section~\ref{sec:twoforces}).
 \item \textbf{Density is not a development feature.} The output multiplier is unrelated to GDP per capita, across
 economies and within them. Openness predicts density (more imported inputs, sparser domestic network). The rise of $m$
 is a common worldwide shift, not a by-product of growth.
@@ -336,6 +344,126 @@ Czechia & 0.35 & 0.43 & 0.44 & 0.49$^*$ \\
 
 The case for leaning has risen since 1995, through imported inputs rather than density, and it moves with import
 prices (high in 2008 and 2022). This is indicative: stickiness, shock sizes and household import shares are Chile's.
+
+\section{Two forces: openness and density}
+\label{sec:twoforces}
+
+Since 1995 the two determinants of leaning have moved in opposite directions: economies have become more open (more
+imported inputs) and less dense (fewer domestic links). Both call for more leaning when they rise. This section asks
+which force has dominated, economy by economy.
+
+\paragraph{Separating the two forces in the model.} The fit of the previous section uses $m$ alone, so it attributes
+to $m$ everything that moves with it, including the part of density that works beyond $m$. To separate the forces I fit
+the best $\phi_s$ of the moderate rule on three variables across 18 runs of the Chilean model. The runs are the density
+dial ($d=0$ to 2), the dial with $m$ held fixed, imported inputs and consumption scaled by 0.5 and 0.25, and the 9
+network variants:
+\[
+\phi_s \;\approx\; -0.03\;+\;1.43\,m\;-\;0.32\,b_F\;+\;0.10\,d \qquad (R^2=0.96).
+\]
+Here $m$ is the import content of household consumption, $b_F$ is the imported share of household consumption and $d$
+is density on the Chile dial, matched on the output multiplier. The fit predicts the Korean and Czech models out of
+sample: 0.39 and 0.43 against 0.40 and 0.40. Three points stand out:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \textbf{Openness that matters is imported \emph{inputs}.} Ten points more import content of consumption raise
+the best $\phi_s$ by about 0.14. Imported inputs are a cost-push on sticky domestic producers, and this is what a
+lean against inefficient exchange-rate moves offsets.
+\item \textbf{Imported \emph{consumption} does not call for more leaning.} Its coefficient is small and, if anything,
+negative. Imported final goods pass the exchange rate into the CPI at once, but they are not a cost to sticky
+domestic sectors. (This coefficient rests on two runs only.) A single index that adds the two kinds of imports, the
+theory's $\tilde m=b_F+(1-b_F)m$, fits worse ($R^2=0.92$) and misses Korea and Czechia (0.27 for both).
+\item \textbf{Density acts twice.} It raises $m$, because every extra domestic stage carries imported inputs, and it
+raises $\phi_s$ beyond $m$, by $0.10$ per unit of $d$ (about 0.025 per 0.1 of the output multiplier around Chile).
+\end{itemize}
+
+\paragraph{Decomposition.} For each economy of the OECD panel, the change in the fitted $\phi_s$ between two years splits
+exactly into:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{openness}: imported inputs (the gross-output-weighted direct imported-input share) and imported
+consumption ($b_F$);
+\item \emph{density}: the network's amplification of imported inputs (total over direct import content), which works
+through $m$, plus density beyond $m$ (the change in $d$);
+\item a small \emph{consumption-mix} term: household spending moving between sectors of different import content.
+\end{itemize}
+The split of $m$ uses log-mean weights.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figs/two_forces.pdf}
+\caption{Openness and density as forces on the model-implied best $\phi_s$ of the moderate rule, 1995--2019. A: the
+openness term against the density term for each of the 80 economies; below the dashed line the net change is
+negative. B: the decomposition for selected economies; dots show the net change.}
+\label{fig:twoforces}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Change in the model-implied best $\phi_s$ and its sources. 1995--2019 unless stated; medians over 80
+economies (the terms' medians need not add up to the median total).}
+\label{tab:twoforces}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{2}{c}{Best $\phi_s$} & \multicolumn{2}{c}{Openness} & \multicolumn{2}{c}{Density} & Mix & Net \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & 1995 & 2019 & inputs & consumption & via $m$ & beyond $m$ & & change \\
+\midrule
+Median economy, 1995--2019 & 0.22 & 0.25 & $+0.053$ & $-0.009$ & $-0.005$ & $-0.009$ & $-0.003$ & $+0.021$ \\
+Median economy, 1995--2022 & 0.22 & 0.28$^a$ & $+0.103$ & $-0.018$ & $-0.012$ & $-0.020$ & $-0.003$ & $+0.044$ \\
+Median economy, 2008--2019 & 0.27$^b$ & 0.25 & $-0.005$ & $-0.001$ & $-0.005$ & $-0.008$ & $+0.001$ & $-0.020$ \\
+\midrule
+Chile & 0.19 & 0.21 & $+0.036$ & $-0.011$ & $-0.002$ & $-0.001$ & $-0.007$ & $+0.015$ \\
+Korea & 0.30 & 0.36 & $+0.069$ & $-0.008$ & $-0.000$ & $+0.003$ & $-0.004$ & $+0.060$ \\
+Czechia & 0.36 & 0.35 & $+0.144$ & $-0.021$ & $-0.046$ & $-0.034$ & $-0.054$ & $-0.011$ \\
+Mexico & 0.18 & 0.20 & $+0.109$ & $-0.030$ & $-0.020$ & $-0.034$ & $-0.005$ & $+0.020$ \\
+Poland & 0.25 & 0.32 & $+0.180$ & $-0.043$ & $-0.021$ & $-0.029$ & $-0.012$ & $+0.075$ \\
+Hungary & 0.34 & 0.32 & $+0.288$ & $-0.048$ & $-0.090$ & $-0.095$ & $-0.066$ & $-0.012$ \\
+T\"urkiye & 0.17 & 0.29 & $+0.105$ & $-0.009$ & $+0.001$ & $+0.013$ & $+0.006$ & $+0.116$ \\
+India & 0.22 & 0.25 & $+0.099$ & $-0.005$ & $-0.011$ & $-0.042$ & $-0.009$ & $+0.032$ \\
+Vietnam & 0.31 & 0.63 & $+0.203$ & $-0.003$ & $+0.072$ & $+0.070$ & $-0.027$ & $+0.315$ \\
+Germany & 0.18 & 0.24 & $+0.103$ & $-0.019$ & $-0.008$ & $-0.005$ & $-0.009$ & $+0.062$ \\
+Japan & 0.15 & 0.22 & $+0.096$ & $-0.011$ & $-0.004$ & $-0.010$ & $-0.001$ & $+0.070$ \\
+United States & 0.14 & 0.14 & $+0.010$ & $-0.003$ & $-0.002$ & $-0.009$ & $-0.003$ & $-0.006$ \\
+\bottomrule
+\multicolumn{9}{l}{\footnotesize $^a$ 2022. $^b$ 2008. 2021--22 includes the surge in import prices.}
+\end{tabular}}
+\end{table}
+
+\paragraph{What the decomposition shows.}
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+\item \textbf{The forces were opposed in most economies.} From 1995 to 2019 openness raised the implied $\phi_s$ in 78\%
+of the economies and density lowered it in 70\%; both happened in 59\%.
+\item \textbf{Openness won, but not by much.} For the median economy openness added $+0.04$ (imported inputs $+0.05$,
+imported consumption $-0.01$), density took away $-0.015$ (a third through $m$, two thirds beyond it), and the net
+change was $+0.02$. Openness was the larger force in 69\% of economies and the net change was positive in 64\%. To
+2022, with the import-price surge, the net change is $+0.04$ and positive in 76\%.
+\item \textbf{After 2008 density decided.} Between 2008 and 2019 imported inputs stopped rising (openness term
+about zero) while networks kept thinning, so the implied $\phi_s$ \emph{fell} in 72\% of economies (median $-0.02$).
+\item \textbf{Economies differ in which force dominates.}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \emph{Openness only}: Chile, Germany and Japan. The density term is close to zero; the net change,
+$+0.015$ to $+0.07$, is openness.
+\item \emph{Both forces up}: Korea, T\"urkiye and Vietnam became more open and denser. Vietnam's implied $\phi_s$
+doubles (0.31 $\to$ 0.63).
+\item \emph{The forces cancel}: in Czechia and Hungary large gains in imported inputs ($+0.14$, $+0.29$) were offset
+by de-densification and a shift of household spending towards less import-intensive sectors. Their net change is about
+zero, although both are among the most import-intensive economies.
+\item \emph{Openness wins in part}: in Poland, Mexico and India density gave back between a third and two thirds of
+the openness gain.
+\item \emph{Neither}: the United States hardly moves.
+\end{itemize}
+\item \textbf{The two forces are partly the same process.} Offshoring replaces domestic suppliers with foreign ones.
+This raises imported inputs and thins the domestic network at the same time, which is why the forces tend to oppose
+each other in panel A. That openness usually wins says that importing an input, rather than buying it from a domestic
+supplier, on balance raises the economy's exposure of sticky domestic prices to the exchange rate.
+\end{enumerate}
+
+\paragraph{Reading the numbers.} The fit is a linear summary of the Chilean model; everything except $m$, $b_F$ and the
+multiplier (stickiness, shocks, sector composition) is held at Chile's values. The levels of the fitted $\phi_s$
+differ from the one-variable fit of the previous section. That fit loads the effect of density beyond $m$ onto $m$, so
+it overstates both the level dispersion and the rise since 1995 (0.13 $\to$ 0.21 against 0.22 $\to$ 0.25 here). The
+signs and the ranking of the forces are robust; their size is a model-based indication. Small, very open economies
+(Ireland, Luxembourg, Malta, Singapore) lie outside the range spanned by the model runs.
 
 \section{Caveats}
 
