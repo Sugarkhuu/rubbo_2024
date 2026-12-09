@@ -14,6 +14,18 @@ Bonn internal seminar: **2026-12-02**.
 on the theory slide renders fine. Last full build via `bash update_deliverables.sh` on 2026-12-07; slides and note
 recompiled 2026-12-08.
 
+**REMINDER (2026-12-09) -- run on the HOME PC (it has the OECD ICIO raw files; this office machine does not):**
+the 2.2 GB `data_calibration/<period>_SML/<year>_SML.csv` files are git-ignored and live only on the user's home PC.
+Planned job there: model-based best phi_s per economy with each economy's OWN 3-sector IO (instead of the linear fit in
+`code/density_two_forces.py`). Steps: (1) extend `code/density_icio.py` to also save per economy-year the 3x3 OH, OF,
+betaH, bf, sector weights (e.g. `results/density/icio_matrices.csv`); (2) add an option `io=<country>_<year>` to
+`code/density_rule_point.m` that substitutes all OH/OF/betaH/BF_TOT entries from that file; check the steady state
+solves for extreme economies (IRL, LUX, MLT, SGP); (3) bash driver over 80 economies x {1995, 2008, 2019}, ~70 s each,
+~5 h, sequential, moderate/strong/optimized rules; (4) exact model decomposition: swap only OF (openness) or only OH
+(density) 1995 -> 2019 and re-solve; (5) optional: scale the risk-premium shock to each economy's FX volatility
+(pattern `code/match_rp_scale.m`); stickiness stays common (Dhyne et al. euro-area values), say so. Then update the
+"Two forces" section of `density_note.tex`.
+
 **Latest (2026-12-09): two forces, openness vs density (density note only, NOT in paper/draft/slides).**
 `code/density_two_forces.py` -> `results/density/two_forces_{fit.txt,panel.csv}`; fig `figs/make_two_forces_fig.py`
 -> `figs/two_forces.pdf`; new Sec "Two forces" in `density_note.tex` (11 pp.) + finding 6 + abstract sentence.
